@@ -64,6 +64,7 @@ export function hasEnglishVersion(pathname: string): boolean {
     || path === "/education/optical-training/otdr-launch-cable-box-datasheet-length-selection-connector-loss-reflectance-basis-readout"
     || path === "/education/optical-training/pon-coexistence-element-datasheet-passband-per-port-insertion-loss-basis-isolation-directivity-readout"
     || path === "/education/optical-training/mechanical-splice-datasheet-insertion-loss-basis-return-loss-cleave-condition-fiber-retention-readout"
+    || path === "/education/optical-training/fusion-splicer-datasheet-splice-loss-average-basis-time-definition-tension-test-electrode-life-battery-cycles-readout"
     || path === "/education/optical-training/01-fiber-types-link-design"
     || path === "/education/optical-training/02-fiber-market-infrastructure"
     || path === "/education/optical-training/01-rf-over-fiber-lecture"

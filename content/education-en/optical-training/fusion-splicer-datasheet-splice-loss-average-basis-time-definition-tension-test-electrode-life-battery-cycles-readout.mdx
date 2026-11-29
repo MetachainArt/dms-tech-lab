@@ -1,0 +1,211 @@
+---
+title: "Reading Fusion Splicer Datasheets: Splice Loss Average Basis, Splice Time Definition, Tension Test, Electrode Life and Battery Cycles"
+date: "2026-11-29"
+desc: "A 10-minute lesson on reading the splice loss, splice and heat time, tension test, electrode life and battery cycle lines of fusion splicer datasheets. It compares Fujikura, Sumitomo, INNO, Furukawa FITEL, Swift and Signal Fire documents with FOA material, explains why 0.01 dB and 0.02 dB are averages, calculates the loss sum of 40 splices, and shows why electrode life runs from 3,500 to 6,000."
+coverImage: "/images/education/optical-training/fusion-splicer-datasheet-splice-loss-average-basis-time-definition-tension-test-electrode-life-battery-cycles-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+The 0.02 dB splice loss on a fusion splicer datasheet is not a pass line. It is an average the maker measured by the cut-back method on identical fibers, and the splice time, heat time, electrode life and battery cycle lines each carry their own measuring conditions. None of the field single-fiber splicer documents read here printed a maximum loss line, and among the manufacturer documents the splice time ran from 5 s to 16 s, the tension test from 1.96 N to 2.25 N, the electrode life from 3,500 to 6,000, and the battery from 200 to 355 cycles. So copy whether the loss is an average or a maximum, where the time was measured from and to, and whether the electrode life counts splices or arc discharges, then recalculate with a loss budget multiplied by the number of splices before using the datasheet.
+
+Based on the documents checked on November 29, 2026.
+
+## Learning objectives
+
+- Read whether a splice loss line is an average, a typical or a maximum and on which fiber and by which method it was measured, then multiply by the number of splices and compare it with the loss budget.
+
+- Check from which moment to which moment the splice time and the heat time are measured, and which sleeve and mode they belong to, and know that fiber preparation time is not in them.
+
+- Separate the conditions of the tension test, estimated loss, electrode life, battery cycles and operating environment lines, and explain why the estimated loss is not an acceptance criterion.
+
+## Is the 0.02 dB splice loss on a fusion splicer datasheet an average or a maximum?
+
+It is an average or a typical value, and none of the documents read here has a maximum loss line. The Fujikura 90S+ data sheet (uploaded to the European site in July 2025) prints an average of 0.02 dB for ITU-T G.652 fiber, and its footnote says the value was measured by a cut-back method relevant to ITU-T and IEC standards after splicing Fujikura identical fibers and that it changes with the environment and fiber characteristics. The Sumitomo TYPE-Q102-CA+ sheet (September 2026 edition) prints 0.01 dB for single-mode fiber, and its footnote says it is the average of the final inspection at room temperature with Sumitomo identical fiber, measured by the cut-back method. Both makers splice their own fiber, and the value for splicing another company's fibers in the field is not on the line. So the gap between 0.01 dB and 0.02 dB cannot be read as a performance gap between splicers alone (DMS interpretation).
+
+| Document | Single-mode line (as printed, dB) | Basis wording | Condition wording |
+| --- | --- | --- | --- |
+| Fujikura 90S+ (Europe, July 2025) and 100S (October 2025) | G.652 0.02, G.651 0.01, G.653 0.04, G.655 0.04, G.657 0.02 (100S adds G.654 0.04) | Average (Avg.) | Fujikura identical fibers, cut-back method, changes with environment and fiber |
+| AFL 90S+ (revision 4, July 18, 2023) | Same values with G.654 0.04 | Average (Avg.) | No condition wording in the line |
+| Fujikura 70S+ (AFL revision 5, February 22, 2018) | SM 0.02, MM 0.01, DS 0.04, NZDS 0.04 | Typical average | Cut-back method, ITU-T and IEC |
+| Sumitomo Q102-CA+ (September 2026) and 72C+ (May 2020) | SMF 0.01, MMF 0.01, DSF 0.03, NZDSF 0.03 | Typical | Final inspection average, room temperature, Sumitomo identical fiber, cut-back method |
+| INNO View 7 (catalog Ver. 1.33) | SM 0.02, MM 0.01, DS 0.04, NZDS 0.04, G.657 0.02 | Typical | Manual: cut-back method relevant to ITU-T |
+| Distributor listing of INNO View 7 | SM 0.03, MM 0.02, DS 0.05, NZDS 0.05, G.657 0.03 | Typical | No date printed |
+| Swift K11 (manual, no date printed) | SM 0.02, MM 0.01, DS 0.04, NZDS 0.04 | Basis not stated | None |
+| FITEL S179 (catalog) / S179+ (April 2024) | S179: SM 0.02, MM 0.01, DSF 0.04, NZD 0.04 / S179+: 0.01, 0.01, 0.03, 0.04 | Average | S179+ not guaranteed at a high cleave angle, 2 degrees or less recommended |
+| FITEL S185HS (July 2020 edition) | SM 0.014 | Typical | Reference value, varies with environment and conditions |
+| Signal Fire AI-9 | Manual SM 0.025 / web page SM 0.02 | Basis not stated | None |
+
+Lines drift even within one product family. The manufacturer catalog of the INNO View 7 prints SM 0.02 dB while a distributor listing prints 0.03 dB, and its heat time and battery lines differ as well. The Signal Fire AI-9 manual prints 0.025 dB and its web page 0.02 dB. The European Fujikura 90S+ sheet has no G.654 line, while the AFL edition and the 100S data sheet print 0.04 dB. Which edition is current cannot be told from the documents alone, so copy the edition number and date of the datasheet of the machine in use. The return loss lines read at least 60 dB for Sumitomo, much greater than 60 dB for INNO, better than 60 dB for Signal Fire, more than 60 dB for the Fujikura 70S+ and 70 dB or more for the FITEL S179, and the Fujikura 90S+ and 100S data sheets have no such line. The sign and range of return loss are covered in [Reading Reflectance and ORL Test Reports](/en/education/optical-training/reflectance-orl-sign-and-scope).
+
+## How does the loss sum change when it is multiplied by 40 splices?
+
+An average of 0.02 dB multiplied by 40 splices gives 0.80 dB with plenty of room, but the same 40 splices reach 12.00 dB when read as a per-splice limit. This is a hypothetical calculation. A section has 40 fusion splices, and 0.1 dB is assigned to each splice for an allowed loss of 4.00 dB.
+
+| Document and value (one splice) | One splice (dB) | Sum of 40 (dB) | Margin to the 4.00 dB allowance (dB) |
+| --- | --- | --- | --- |
+| Sumitomo Q102-CA+ single-mode typical | 0.010 | 0.40 | 3.60 |
+| Fujikura 90S+ G.652 average, INNO View 7 | 0.020 | 0.80 | 3.20 |
+| Signal Fire AI-9 manual | 0.025 | 1.00 | 3.00 |
+| Distributor listing of INNO View 7 | 0.030 | 1.20 | 2.80 |
+| Fujikura and INNO DS and NZDS lines | 0.040 | 1.60 | 2.40 |
+| FOA TIA 568 summary splice limit | 0.300 | 12.00 | −8.00 |
+
+The manufacturer averages give sums of 0.40 dB to 1.60 dB, inside the allowance. The FOA summary of TIA 568, however, says a fusion or mechanical splice shall not exceed 0.3 dB, and that limit has a different basis from the datasheet average. The average is the expected value over many splices and the limit is the pass line of each splice, so using the 0.02 dB average as a limit leaves the pass decision of each splice empty (DMS interpretation). The chance that all 40 splices land at the limit is low, but the documents do not state it. The bars below draw this table.
+
+![Bars comparing the sum of 40 splices at fusion splicer datasheet values with the allowed loss of 4.00 dB](/images/education/optical-training/fusion-splicer-datasheet-splice-loss-average-basis-time-definition-tension-test-electrode-life-battery-cycles-readout/bars-en.svg)
+
+- Each bar is the sum of 40 splices and the dashed line is the hypothetical allowance of 4.00 dB
+
+- The manufacturer averages stay inside the allowance and the sum at the 0.3 dB limit goes over it
+
+- 40 splices and 4.00 dB are DMS assumptions and not tested values
+
+Field measurement and the datasheet are read separately. One reviewer (FiberFan, October 26, 2025, a used AI-9 and about 100 splices) wrote that the successful splices measured 0.1 dB to 0.3 dB with an OLTS, most of them 0.2 dB or less. This is one person's experience (author experience or opinion), the fibers and the measurement setup differ from the datasheet, so it is not generalized to the splicer and not placed on the same line as the manual average of 0.025 dB. The pass decision after splicing is made with the OTDR bidirectional average or an OLTS, which is covered in [Reading Splicer Estimated Loss Against OTDR Results](/en/education/optical-training/splicer-estimated-loss-vs-otdr-readout).
+
+## From where to where are the splice time and heat time measured?
+
+For Fujikura the splice time runs from the moment the fiber image appears on the screen to the moment the estimated loss is displayed, the heat time runs from the start beep to the finish beep, and neither includes the time to strip, clean, cleave and load the fiber. The footnotes of the Fujikura 90S+ data sheet define the splice time as measured at room temperature from the fiber image appearing on the LCD to the estimated loss displayed, and the heat time as measured at room temperature with the AC adapter from the start beep to the finish beep. The other makers have no such definition in the line, so putting them in one table places values with different starting and ending points side by side. The heat time is also tied to the sleeve and the mode.
+
+| Document | Splice time | Heat time | Sum (s) | Sleeve and mode |
+| --- | --- | --- | --- | --- |
+| Fujikura 90S+ (July 2025) | SM FAST average 7–9 s | 60 mm slim 9–10 s / 60 mm 13–15 s | 16–19 / 20–24 | 60 mm slim mode / 60 mm mode |
+| AFL 90S+ (July 2023) | SM FAST 8–10 s, SM AUTO 11–13 s, AUTO 14–16 s | Slim 9–10 s / 60 mm 13–15 s | 17–20 / 21–25 | Same model, splice time 1 s larger than the European edition |
+| Fujikura 70S+ (AFL, 2018) | ULTRA FAST 6 s, SM FAST 7 s, SM AUTO 10 s | Typical 14 s (FP-03 sleeve) | 20–24 | 30 heating modes |
+| Sumitomo Q102-CA+ (September 2026) | 5 s (SM G652 Quick, APDS off), 7 s (Std, Auto) | 8 s | 13–15 | FPS-61-2.6 sleeve (61 mm, 2.6 mm after shrink), Quick mode |
+| INNO View 7 (catalog Ver. 1.33) | Quick 7 s, Auto 8 s | Typical 13 s | 20–21 | Distributor listing: Auto 9 s, heat 30 s |
+| Swift K11 (manual) | About 6 s (Quick) | 9 s (IS-45) / 13 s (IS-60) | 15 / 19 | Sleeve and mode tied by name |
+| FITEL S179+ (April 2024) | 6 s (semi-auto), S179 regular mode 9 s | 9 s (Tyco SMOUV1120-01) / 13 s / 15 s (FITEL S921 250 µm / 900 µm) | 15 / 19 / 21 | First heat after power on can be longer |
+| Signal Fire AI-9 | 5 s | 15 s | 20 | Heat mode adjusted to the outside environment |
+
+Take one calculation. If 144 splices were made, the shortest sum of 13 s gives 144 × 13 = 1,872 s, or 31.2 min, and the 24 s line of the Fujikura 90S+ with the standard sleeve gives 144 × 24 = 3,456 s, or 57.6 min. The same 144 splices run from 31.2 min to 57.6 min, but these values leave out the time to strip, clean, cleave, load the fiber and slide on the sleeve, and the sleeve thickness and splice mode differ, so they cannot serve as a speed comparison between splicers (DMS interpretation). The Sumitomo manual says the APDS function that recognizes the fiber type is disabled in Quick mode, so the 5 s line is a value where the fiber type is chosen by hand. Read the heat time with [Splicer Heater Programs and Sleeve Shrink Readout](/en/education/optical-training/splicer-heater-program-sleeve-shrink-readout), and the cleave angle before splicing is covered in [Reading Cleave Angle and Keeping the Cleaver in Shape](/en/education/optical-training/cleave-angle-readout-and-cleaver-upkeep).
+
+## Can the tension test and the estimated loss serve as an acceptance criterion?
+
+No. The tension test is a fixed force applied to the splice and the estimated loss is a value calculated from the fiber image on the screen, so neither replaces the pass decision of an individual splice. The names and values differ by document.
+
+| Document | Line name | Printed value | Gram-force conversion | Manual description |
+| --- | --- | --- | --- | --- |
+| Fujikura 90S+ and 100S | Fiber tensile test force | Approx. 2.0 N | About 204 gf | One value only |
+| Fujikura 70S+ | Tension test | 1.96–2.25 N | 200–229 gf | Printed as a range |
+| Sumitomo Q102-CA+ | Proof test | 1.96–2.09 N | 200–213 gf | Manual: starts automatically after splicing and cannot be cancelled once started |
+| INNO View 7 | Tension test | 1.96–2.25 N | 200–229 gf | Manual: runs after splicing when the Pull test setting is On |
+| Swift K11 | Tensile strength | 1.96–2.25 N | 200–229 gf | Manual: a tensile test is run after splicing |
+| FITEL S179 and S179+ / S185HS | Tension test / Tension strength | 1.96 N / 1.96 N (+0% to +20%) | 200 gf / 200–240 gf | S185HS up to about 2.35 N |
+| Signal Fire AI-9 web page | Tensile testing standard | 2 N | About 204 gf | One value only |
+
+The values stay within about 20 % of each other, from 1.96 N (200 gf) to 2.35 N (240 gf), but the time and method of applying the force are not in the line and the machines name it differently, so one machine's test cannot be called the same test as another's (DMS interpretation). The Sumitomo manual describes the proof test as a test to verify the tensile strength of the splice and warns not to flex the spliced fiber. The INNO manual has a setting that turns the test on and off, so whether the tension test line of the datasheet is actually on in the field has to be checked on the machine.
+
+The estimated loss needs more care. The INNO View 7 manual says the estimated loss is a reference, is calculated for single-mode fiber at a wavelength of 1.31 µm, and cannot be used as the basis of acceptance. The Sumitomo manual says the displayed estimated loss varies with the fiber type and usage environment and may not match the actual splice loss, and recommends measuring the actual loss with a power meter. The Swift K11 manual also says the estimate rests on factors such as the mode field diameter and is affected by several error factors, and recommends splicing again if the result is not good enough even when no error message appears. A question on the FOA FAQ page describes three fusion splicers that all displayed 0.00 dB on a 216-fiber aerial cable while an OTDR read more than 0.04 dB, and FOA answers that the estimates of the splicer and of the OTDR are both uncertain and the difference is within the uncertainty of the two instruments. So use the estimated loss on the screen only as a signal for whether to splice again, and decide acceptance separately with the OTDR bidirectional average or an OLTS.
+
+## Under what conditions are electrode life, battery cycles and operating environment measured?
+
+The electrode life counts splices in some documents and arc discharges in others, and the battery cycle count can be compared only when the line states how many seconds one splice and heat cycle took. Both carry wording that they change with the usage environment.
+
+| Document | Electrode life | Battery splice and heat cycles | Battery condition |
+| --- | --- | --- | --- |
+| Fujikura 90S+ and 100S | Approx. 5,000 splices, varies with environment, fiber and splice mode | Approx. 300 | 1-minute cycle, power save, healthy battery, room temperature |
+| AFL 90S+ (2023) | Approx. 5,000 splices | Approx. 300 | Recharge temperature 0–30 °C (European edition 0–40 °C) |
+| Fujikura 70S+ (AFL, 2018) | 5,000 arc discharges | Typical 200 | With power save functions on |
+| Sumitomo Q102-CA+ and 72C+ | 6,000 arc discharges, laboratory condition | Approx. 320 (BU-16) | Varies with battery status and environment, no cycle time |
+| INNO View 7 (Ver. 1.33) | 5,500 arcs, extendable with an electrode grinder | Typical 355 (9000 mAh) | No cycle time |
+| Distributor listing of INNO View 7 | 3,500 arcs | Typical 170 (4200 mAh) | No cycle time |
+| Swift K11 (manual) | Replacement recommended at about 3,500 | About 250 (4700 mAh) | No cycle time |
+| FITEL S179 and S179+ | No line (electrode sharpener is a standard item) | Typical 220 | 90-second cycle, 20 °C, semi-auto splicing, regular heating |
+| Signal Fire AI-9 web page | Service text says electrodes are consumables and cover ends after 4,000 splices | About 260 fibers of continuous splicing and heating (7800 mAh) | No cycle time |
+
+Dividing the electrode line by the daily splice count shows the replacement time. If 144 splices were made a day, 3,500 is reached in 24.3 days, 5,000 in 34.7 days and 6,000 in 41.7 days. If arc discharges are counted, one splice may use more than one arc and the documents do not state the arcs per splice, so the real replacement time may be shorter (DMS interpretation). The Sumitomo 72C+ manual says the arc count on the screen turns yellow above 5,000 with a message to change the electrodes soon, a warning appears at every power on above 6,000, and continuing to use the electrodes may raise the splice loss and lower the splice strength. The Swift manual also says that without replacement the splice loss increases and the tensile force of the splice weakens. Electrode replacement and arc calibration are covered in [Replacing Splicer Electrodes and Running Arc Calibration](/en/education/optical-training/splicer-electrode-replacement-arc-calibration).
+
+Only documents that state the cycle time can turn the battery into hours. The Fujikura 300 cycles at a 1-minute cycle are 300 min, or 5.0 hours, and the FITEL S179 220 cycles at a 90-second cycle are 19,800 s, or 5.5 hours. The Sumitomo 320 and INNO 355 have no cycle time in the line, so they are not converted to hours. For operating conditions, the Fujikura 90S+ and 100S print −10 °C to 50 °C and an altitude of at most 5,000 m but have no wind line, while the Fujikura 70S+ prints wind up to 15 m/s. Sumitomo prints an altitude of 6,000 m and 15 m/s, INNO and FITEL print 5,000 m and 15 m/s, and the Signal Fire web page prints −15 °C to 50 °C, 5,000 m and wind up to 15 m/s. For arc calibration, Sumitomo and INNO say it compensates automatically for environmental changes, and Furukawa says the FITEL S179+ gives a more stable splice loss than the previous model under a pressure change of 110 hPa (about 1,000 m of altitude) without an arc check (manufacturer claim). One reviewer wrote that the AI-9 needed arc calibration at the start of each day (author experience or opinion).
+
+![Order for reading a fusion splicer datasheet](/images/education/optical-training/fusion-splicer-datasheet-splice-loss-average-basis-time-definition-tension-test-electrode-life-battery-cycles-readout/concept-en.svg)
+
+- Copy whether the splice loss is an average or a maximum, the fiber and the method, and multiply by the number of splices to compare with the allowed loss
+
+- Copy the start and end, sleeve and mode of the splice and heat time, and record that fiber preparation time is not in the value
+
+- Copy whether the electrode life counts splices or arcs and the cycle time and temperature of the battery, and leave the estimated loss out of the acceptance criterion
+
+The material has limits. The texts of IEC 61300-3-4 and ITU-T L.12 and the test procedures of the splicer makers were not read, and where a datasheet says it follows a standard the sentence of the document was copied. The 2021 brochure of the Fujikura 90S+ did not open because of an access restriction, so only a search result excerpt was seen and it is not counted in the comparison. The Swift K11 manual, the Signal Fire documents and the distributor listings have no printed date, and none of the documents could be confirmed as the current edition. The Fujikura 90S+ and AFL 90S+ and the Sumitomo 72C+ and Q102-CA+ repeat the same values across documents and are not counted as independent evidence. All values are those published by the manufacturers or distributors and were not tested this time.
+
+## Checklist
+
+- Did you copy from the datasheet of your splicer whether the splice loss is an average, a typical or a maximum, with the fiber type, the method (cut-back) and the condition wording, and compare the sum multiplied by the number of splices with the allowed loss?
+
+- Did you copy the start and end of the splice and heat time, the sleeve length and thickness and the splice mode, and record that fiber preparation time is not in the value?
+
+- Did you copy the tension test value in newtons and check on the machine that the test is on?
+
+- Is there a procedure that does not use the estimated loss as the acceptance criterion and decides acceptance separately with the OTDR bidirectional average or an OLTS?
+
+- Did you copy whether the electrode life counts splices or arcs, the cycle time and temperature of the battery cycles, and the operating environment (temperature, altitude, wind), and calculate the replacement time from the daily splice count?
+
+## Review questions
+
+### 1. A fusion splicer datasheet prints an average of 0.02 dB and the contract pass line is 0.1 dB or less per splice. Can the datasheet value guarantee the pass of 50 splices?
+
+Answer and explanation: It cannot. The 0.02 dB is the average the maker measured by the cut-back method on identical fiber, so the expected sum of 50 splices is 50 × 0.02 = 1.00 dB, but it does not mean that each splice stays within 0.1 dB. Acceptance is decided by measuring each splice with the OTDR bidirectional average or an OLTS. This is a hypothetical calculation (DMS interpretation).
+
+### 2. Document A prints a splice time of 5 s and a heat time of 8 s (61 mm slim sleeve), and document B prints a splice time of 7–9 s and a heat time of 13–15 s (60 mm standard mode). Can you multiply the machine time for 144 splices and compare the speed of the two machines?
+
+Answer and explanation: You can calculate it, but it is not a speed comparison. A is 13 s, so 144 × 13 = 1,872 s, or 31.2 min, and B is 20–24 s, so 2,880–3,456 s, or 48.0–57.6 min. However, the sleeve thickness and splice mode differ, the Quick mode may have the automatic fiber type recognition switched off, and the time to strip, clean, cleave and load the fiber is not in the values. Do not compare them directly before measuring with the same sleeve and mode under the same definition.
+
+### 3. The Sumitomo 72C+ manual says a yellow warning appears at 5,000 arc discharges and replacement is needed at about 6,000. If 120 splices are made a day and one splice uses one arc, on which day do the warning and the replacement arrive?
+
+Answer and explanation: The warning arrives on day 42 because 5,000 ÷ 120 = 41.7, and the replacement on day 50 because 6,000 ÷ 120 = 50. If one splice uses more than one arc they arrive earlier, and the document does not state the arcs per splice, so the real number of days may be shorter. This is a hypothetical calculation (DMS interpretation).
+
+## Sources and editions
+
+- [Fujikura Europe: 90S+ core alignment fusion splicer data sheet (uploaded July 2025)](https://www.europe.fujikura.com/wp-content/uploads/2025/07/90SPlus-data-sheet.pdf) · page 1 specification table and footnotes 1–8
+
+- [Fujikura Europe: 100S core alignment fusion splicer data sheet (uploaded October 2025)](https://www.europe.fujikura.com/wp-content/uploads/2025/10/100S-data-sheet.pdf) · page 1 specification table and footnotes
+
+- [AFL: Fujikura 90S+ specifications (PP-4-00121, revision 4, July 18, 2023)](https://objects.eanixter.com/PD650193.PDF) · page 3 specification table
+
+- [Maunt: Fujikura 90S+ datasheet (distributor copy, no date printed)](https://www.maunt.com/files/m10000386_datasheet-fusion-splicer-90sx2b-fujikura.pdf.pdf) · pages 2–4
+
+- [AFL: Fujikura 70S+ spec sheet (0489, revision 5, February 22, 2018)](https://www.trsrentelco.com/sites/default/files/resources-pdfs/AFL_Global_Fujikura_FSM_70SPLUS_Spec_Sheet.pdf) · page 2 technical specifications
+
+- [AFL: Fujikura 70S+ datasheet (PP-4-00059, revision 12, 2019, Wyoming Electronics copy)](https://wyomingelectronicsinc.s3.us-east-2.amazonaws.com/uploads/2023/11/Fujikura-70S-Datasheet.pdf) · page 1
+
+- [Sumitomo Electric Lightwave: TYPE-Q102-CA+ specification sheet (September 2026)](https://sumitomoelectriclightwave.com/wp-content/uploads/2023/09/SEI_09.16.26_FUS-Q102-CA-_v2.pdf) · page 2 specification table and footnotes
+
+- [Sumitomo: TYPE-72C+ catalogue (May 2020)](https://fibreplus.co.uk/storage/app/media/2023/Sumitomo/type72ccatalogue.pdf) · page 2 specification table and footnotes
+
+- [Sumitomo: TYPE-72C+ operation manual (version 1.05)](https://global-sei.com/sumitomo-electric-splicers/manuals/fusion_splicers/72cp/TYPE-72Cp_OME2024078_Ver.1.05.pdf) · sections on electrode replacement, proof test and splice programs
+
+- [INNO Instrument: View 7 catalog (Ver. 1.33)](https://innoinstrument.com/wp-content/uploads/2023/11/VIEW7-Catalog-V1.33_20220718_L.pdf) · specification table
+
+- [INNO Instrument: View 7 user manual (Rev. 1.11)](https://uk.innoinstrument.com/wp-content/uploads/2025/08/View7-Manual-Rev.1.11_170530-1.pdf) · chapter 1 technical specifications and splice mode settings
+
+- [DoubleRadius: INNO View 7 product listing (distributor, no date printed)](https://shopdoubleradius.com/products/inno-instrument-view7-active-arc-fusion-splicer-kit) · product specification list
+
+- [Swift K11 manual (UCL Swift North America copy, no date printed)](https://uclswiftna.com/wp-content/uploads/2018/08/Swift_K11_MANUAL.pdf) · specifications, splice and electrode replacement sections
+
+- [Furukawa FITEL S179 fusion splicer catalog](https://www.furukawaelectric.com/en/product/catalogue/pdf/s179_j449.pdf) · product specifications
+
+- [Furukawa FITEL S179+ fusion splicer (April 2024)](https://www.furukawaelectric.com/splicer/en/technical/u27bji0000000jj6-att/fset23045-04-s179+-fusion-splicer.pdf) · pages 2–3
+
+- [Furukawa FITEL S185HS and S185PM (July 2020 edition)](https://www.furukawa.co.uk/wp-content/uploads/2023/11/S185HS_S185PM-rev-July-2020.pdf) · specifications and footnotes
+
+- [Signal Fire: AI-9 product manual (distributor copy, no date printed)](https://domusntw.com/wp-content/uploads/Signal-Fire-AI-9-Fusionadora.pdf) · basic parameters
+
+- [Signal Fire: AI-9 product web page](http://www.signalfire.in/AI-9.html) · basic parameters and service commitment
+
+- [FOA: Fiber FAQs](https://www.thefoa.org/FiberFAQs.html) · splice loss question and answer
+
+- [FOA: TIA 568 for fiber optics (2021)](https://thefoa.org/tech/tia568b3.htm) · splices section
+
+- [FiberFan: Gear review of the Signal Fire AI-9 (October 26, 2025, secondary source)](https://fiberfan.org/gear-review-signalfire-ai-9-2) · splice performance section
+
+## Continue with
+
+- [Optical training curriculum](/fttx-training)
+
+- [Reading Splicer Estimated Loss Against OTDR Results](/en/education/optical-training/splicer-estimated-loss-vs-otdr-readout)
+
+- [Replacing Splicer Electrodes and Running Arc Calibration](/en/education/optical-training/splicer-electrode-replacement-arc-calibration)
+
+- [Splicer Heater Programs and Sleeve Shrink Readout](/en/education/optical-training/splicer-heater-program-sleeve-shrink-readout)
+
+- [Reading Mechanical Splice Datasheets: Insertion Loss Basis, Return Loss Conditions and Fiber Retention](/en/education/optical-training/mechanical-splice-datasheet-insertion-loss-basis-return-loss-cleave-condition-fiber-retention-readout)
