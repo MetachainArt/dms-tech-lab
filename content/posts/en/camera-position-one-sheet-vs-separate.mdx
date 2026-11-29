@@ -1,0 +1,137 @@
+---
+title: "Changing Only the Camera on One Photo: Three Separate Requests or One Three-Panel Sheet?"
+subtitle: "The same cafe photo reframed three ways with a camera-position sentence and a keep list"
+excerpt: "When you hand an AI one photo and ask for a different composition, a name like 'low angle' is a weak instruction. I wrote the camera position as a sentence, added a list of things to keep, and compared three separate requests with one three-panel request on the same photo. Here are the results and a template you can copy."
+date: "2026-11-29"
+readTime: "9 min"
+coverImage: "/images/camera-position-sheet-vs-separate-20261129/cover.webp"
+series: "future-arts"
+tags: ["Camera Angles", "Prompts", "AI Images", "GPT Image", "Beginner Guide"]
+translationSourceHash: "c25bb45e483ca0c46955fafb9b262acbc7439685ad133a4b597ed43e1ca2f66e"
+---
+
+To change only the composition of one photo, describe where the camera sits in a single sentence and add a list of things that must not change. In this test, three separate requests and one three-panel request both kept the woman, the mustard sweater, the glasses, the mug, the sketchbook and the plant. What differed was the size of each view and the woman's pose.
+
+This guide draws on one public Instagram post and OpenAI's image prompting guide, both checked on November 29, 2026. I ran each approach once on one photo with three camera positions, so I do not claim that either approach is generally better.
+
+## Which post did this start from?
+
+It started from a [public Instagram post](https://www.instagram.com/p/DgUAKX-D7Kd/) by mirae_code. The caption says the account built 21 camera compositions from a single portrait photo, and that a Notion page holds example images, copyable prompts and ways to change the background and pose. When I checked, the post had 21 likes.
+
+I did not open that Notion page and I did not comment on or message the post. The 21 composition names and prompts are not in this guide. I took one broad direction only: fix one photo as the reference and change the composition one step at a time. The reference photo, the prompts and the test method are all new.
+
+## What do you write instead of a composition name?
+
+Write the camera position as a sentence. Put height, direction and distance into one line, and say what fills the frame from there. Then add "only the camera position changes" and a list of what to keep.
+
+OpenAI's [image prompting guide](https://developers.openai.com/api/docs/guides/image-prompting) says to separate changes from constraints in an edit. It suggests "change only X" and a list of details to preserve, such as identity, geometry, layout, lighting or camera angle. It also says to refine one thing at a time and inspect the result. The same page warns that camera specifications are cues for appearance and not a guarantee of exact physical simulation, so I did not use lens numbers here. A test of lens names alone is in [Lens Names in AI Image Prompts: How Fisheye and Ultra-Wide Differed](/en/blog/lens-name-prompt-fisheye-vs-ultrawide), and the idea of naming camera height first is in [Prompting a Low-Angle Shot: Say Where the Camera Sits First](/en/blog/low-angle-prompt-camera-height).
+
+The template has three slots.
+
+| Slot | What to write | Example in this test |
+| --- | --- | --- |
+| Camera position | Height, direction, distance and what fills the frame | Directly above the table, looking down |
+| Keep list | People, clothes, objects, place | The same woman, mustard sweater, round glasses |
+| Limit the change | "Change only the camera position" | Change only the camera position |
+
+## How did I run the test?
+
+I first made one reference photo of a fictional woman at a cafe window. She is not a real person. I passed that photo as the input and asked for three camera positions in two ways. The AI agent that wrote this guide ran everything with Aside's image generation tool (GPT image) and checked each result by eye. Each request ran once, and I did not pick or regenerate results.
+
+This is the prompt that made the reference photo.
+
+```
+A candid photo of a fictional woman in her 30s sitting at a wooden cafe table by a window in soft daylight. She wears a mustard-yellow knit sweater and round tortoiseshell glasses, short black bob haircut, holding a white ceramic mug with both hands. On the table: an open sketchbook and a small green plant in a terracotta pot. Eye-level, medium shot, 3:2 landscape, natural photo look, no text anywhere.
+```
+
+These are the three camera positions.
+
+```
+Camera position: directly above the table, looking straight down (top-down view), so the table surface, the sketchbook, the mug and the plant fill the frame and she is seen from above.
+Camera position: at table height, 90 degrees to her left side, so we see her in clean side profile looking toward the window, with the mug, the sketchbook and the plant on the table.
+Camera position: very close to the table at table height, a tight close-up on her two hands holding the mug and the edge of the sketchbook, her face out of frame, the plant softly blurred behind.
+```
+
+Every request carried the same keep list and limit sentence.
+
+```
+Keep exactly the same woman, the mustard-yellow knit sweater, round tortoiseshell glasses, short black bob, white ceramic mug, open sketchbook, small potted green plant, and the same cafe window. Change only the camera position. No text.
+```
+
+In the first approach, each request was "Re-photograph this same scene." followed by one camera position and the keep list, sent three times. In the second approach, all three positions went into one request for a three-panel image. This is the sentence I used.
+
+```
+Re-photograph this same scene as one image made of three side-by-side panels, with thin white gaps between them. Panel 1 (left): directly above the table, looking straight down (top-down view), so the table surface, the sketchbook, the mug and the plant fill the frame and she is seen from above. Panel 2 (middle): at table height, 90 degrees to her left side, so we see her in clean side profile looking toward the window, with the mug, the sketchbook and the plant on the table. Panel 3 (right): very close to the table at table height, a tight close-up on her two hands holding the mug and the edge of the sketchbook, her face out of frame, the plant softly blurred behind. Keep exactly the same woman, the mustard-yellow knit sweater, round tortoiseshell glasses, short black bob, white ceramic mug, open sketchbook, small potted green plant, and the same cafe window. Change only the camera position. No text. No text or labels.
+```
+
+![Four views of the same cafe scene in a grid, AI-generated examples. Top left is the eye-level reference photo, top right is a view from above, bottom left is a side profile, and bottom right is a close-up of hands holding the mug](/images/camera-position-sheet-vs-separate-20261129/cover.webp)
+
+## How did the results differ?
+
+I checked six items visible in the reference photo: the mustard sweater, the round glasses, the short black bob, the white mug, the sketchbook and the plant. In the hands close-up the face is out of frame by request, so glasses and hair were not checked there.
+
+| Approach | Requests | Output size | Viewpoint | Items kept |
+| --- | --- | --- | --- | --- |
+| Separate | 3 | 1536×1024 each | All three changed as requested | From above 6/6, side profile 6/6, hands 4/4 |
+| Three-panel sheet | 1 | 2172×724, about 720×724 per panel | All three panels changed as requested | From above 6/6, side profile 6/6, hands 4/4 |
+
+I checked these by eye, not by pixel comparison. The house and tree drawings in the sketchbook stayed recognizable in both approaches, but the fine lines were redrawn for each view.
+
+![One wide AI-generated image from a single three-panel request. The left panel is a view from above, the middle panel is a side profile looking out of the window, and the right panel is a close-up of hands holding the mug](/images/camera-position-sheet-vs-separate-20261129/one-sheet.webp)
+
+Three differences showed up.
+
+1. **Size of each view.** A separate request gave about 1.57 million pixels per view. In the sheet, each panel had about 0.52 million pixels, roughly one third. That can matter if small objects or text are important in the result.
+2. **The woman's pose.** My prompt did not mention gaze or pose, and in the view from above the two approaches differed. In the separate request she looked up at the camera, as in the reference photo. In the sheet she looked down into the mug while drinking.
+3. **Background.** In the view from above, both approaches replaced the cafe interior with floor. A changed viewpoint naturally shows a different background, but "the same cafe window" in the keep list did not preserve the whole background.
+
+![On the left, the view from above from a separate request. On the right, the first panel cropped from the three-panel request. The woman on the left looks up at the camera and the woman on the right looks down at the mug. AI-generated examples](/images/camera-position-sheet-vs-separate-20261129/top-down-compare.webp)
+
+One more point. I asked for a view "looking straight down", but neither result was exactly vertical. Both were closer to a steep high-angle shot. A camera-position sentence changes the direction a lot, but it does not reliably set the exact angle.
+
+## How do you adapt the template?
+
+The template below is a fill-in-the-blank version of the sentences I actually used. This template itself was not run. The prompts that ran are the English code blocks above.
+
+```
+Re-photograph this same scene.
+Camera position: [height], looking [direction] from [distance]. [What fills the frame] fills the view.
+Keep: the same [person], [clothes], [object they hold], [place]. Gaze: [at the camera / out of the window / down at the object].
+Change only the camera position. No text.
+```
+
+There are four values to adjust. First, describe height and direction with a body or object reference, such as "table height" or "90 degrees to her left side". Second, write one line for what fills the frame. Third, add gaze to the keep list, since pose and gaze were the things that moved in this test. OpenAI's guide advises describing gaze and interaction with objects when people are in the picture, which is why I added that slot, though I did not test whether it keeps the pose. Fourth, decide how many views to put on one sheet. A sheet is convenient for comparing drafts, while separate requests suit a view you will use large.
+
+## What are the limits?
+
+- This is one reference photo, three camera positions, one run per approach. Results can change with the subject, the place and the positions.
+- I checked results by eye, and there is no answer key. "Kept" means it looks the same to a person, not that the face is guaranteed identical.
+- The view from above did not reach a vertical angle. If you need an exact angle, adjust the sentence after looking at the result and ask again.
+- I did not repeat any run, so I cannot tell whether the pose change came from the approach or from chance.
+- The template with blanks was not run, and I did not open the original Notion material.
+- All images in this guide are AI-generated examples, not photos of a real place or person.
+
+## Frequently asked questions
+
+### Should I reframe a photo one view at a time or ask for three panels at once?
+
+In this test both changed the viewpoint as requested and kept every item that should be visible. Use separate requests when you will use one view large, and use a sheet when you want to compare several compositions side by side. Keep in mind that each panel has about a third of the pixels.
+
+### What do I write so the person does not change?
+
+Put the person's distinctive features in the keep list and limit the change to the camera position. I wrote round glasses, a mustard sweater and a short bob, and both approaches kept those features in the panels where they were visible. Pose and gaze can change if you do not write them down.
+
+### How do I get a true top-down photo?
+
+The sentence "directly above the table, looking straight down" did not give a vertical view here. I suspect that showing only objects on the table, without the person, may get closer, but I did not test it.
+
+## Sources and scope
+
+- Starting post: mirae_code's [Instagram post](https://www.instagram.com/p/DgUAKX-D7Kd/). I used only the broad direction of changing the composition of one fixed photo step by step. I did not check or reproduce the 21 compositions or the Notion material. Checked on November 29, 2026.
+- OpenAI [image prompting guide](https://developers.openai.com/api/docs/guides/image-prompting): separate changes from constraints and use "change only X" with a preserve list, refine one thing at a time, treat camera specifications as cues and not exact physical simulation, and describe gaze and actions when people are in the picture. Checked on November 29, 2026.
+- Reference photo, camera-position sentences, keep list and test results: created for this guide. The woman is fictional and each request was run once.
+- All images: examples generated with Aside's image generation tool (GPT image). The cover and the comparison image were made by placing or cropping the same generated results.
+
+## What to read next
+
+To turn prompts like these into a working method for your organization, DMS.Labs' [generative AI course](/education/gen-ai) covers how to structure a prompt and review its result. That course page is in Korean. Keeping one room consistent while taking several angles from a set image is covered in [One Set Image, Many Camera Angles: A Prompt for Keeping the Same Room](/en/blog/isometric-set-multi-angle-prompt), and writing light and what to keep instead of a mood word is in [Write the Light, Not Just 'Moody'](/en/blog/mood-word-light-keep-prompt).
