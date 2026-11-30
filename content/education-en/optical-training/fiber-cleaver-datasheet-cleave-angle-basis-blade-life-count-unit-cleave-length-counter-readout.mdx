@@ -1,0 +1,201 @@
+---
+title: "Reading Fiber Cleaver Datasheets: Cleave Angle Basis, Blade Life Count, Cleave Length and Counter Lines"
+date: "2026-11-30"
+desc: "A 10-minute lesson on reading the cleave angle, blade life, cleave length and counter lines of fiber cleaver datasheets. It compares Fujikura, AFL, Sumitomo, INNO, Furukawa FITEL and Greenlee documents, explains why a typical 0.5 degrees and an average of 0.3 to 0.9 degrees are not the same basis, works out the per-position count behind a 60,000 blade life, and shows when one ribbon cleave is counted as 12 fibers."
+coverImage: "/images/education/optical-training/fiber-cleaver-datasheet-cleave-angle-basis-blade-life-count-unit-cleave-length-counter-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+The 0.5 degree cleave angle and the 60,000 blade life on a fiber cleaver datasheet each rest on a different basis in each document, so the numbers cannot be compared side by side. Among the documents read here, Fujikura printed the angle as an average of 0.3 to 0.9 degrees measured with an interferometer, Sumitomo and INNO printed a typical 0.5 degrees, and Greenlee printed less than 0.5 degrees. Blade life ran from 48,000 to 60,000, and the count per blade position ran from 1,000 to 3,000. So copy whether the angle is an average or a typical value, whether the life counts fibers or cleaves, and where the counter sits, then divide by the number of cleaves per day to get a replacement date before relying on the datasheet.
+
+Based on the documents checked on November 30, 2026.
+
+## Learning objectives
+
+- Read whether a cleave angle line is an average, a typical or a less-than value and by which method it was measured, and keep it apart from the angle shown on a splicer screen.
+
+- Break a blade life down into positions, count per position and height steps to check it, and separate a life counted in fibers from one counted in cleaves, ribbons included.
+
+- Copy the conditions of the cleave length, fiber count, counter and blade alarm lines, and use the number of cleaves per day to work out when a position and a blade must be replaced.
+
+## Is the 0.5 degree cleave angle on a cleaver datasheet an average or a typical value?
+
+It differs by document. The Sumitomo FC-8R and FC-6+ documents and the INNO V12 print a typical 0.5 degrees, the Greenlee 910CL data sheet prints less than 0.5 degrees, and the AFL CT-30 series says the cleave angle capability is typically less than 0.5 degrees. The Fujikura CT50 and CT60 print a range instead: an average of 0.3 to 0.9 degrees for a single fiber and 0.3 to 1.2 degrees for a ribbon. The footnote says the angle was measured with an interferometer at room temperature, not with a splicer, using a new blade for both single and ribbon fibers, and that the average changes with environmental conditions, blade condition, operating method and cleanliness. The specification lines of the other documents do not say how the angle was measured. So you cannot read 0.5 degrees against 0.3 to 0.9 degrees and conclude that the first is better (DMS interpretation).
+
+That a typical 0.5 degrees is one point on a spread can be seen in the INNO VF-78 sheet (no date printed, distributor copy). Its specification line says 0.5 degrees, while the product performance report bars show 75% of cleaves under 0.6 degrees, 4% from 0.6 to 0.7, 6% from 0.7 to 0.8, 2% from 0.8 to 0.9, 4% from 0.9 to 1.0 and 9% in the others bin (manufacturer claim). The angle graph in the same document states 125 µm single-mode fiber and a stripped length of 16 mm. Seeing this, it is safer to read a typical 0.5 degrees as a point in a distribution, not as a promise that every cleave is 0.5 degrees or less (DMS interpretation).
+
+| Document | Cleave angle line (as printed) | Basis word | Condition text |
+| --- | --- | --- | --- |
+| Fujikura CT50 (Europe, uploaded July 2025) and CT60 (October 2025) | Single 0.3°–0.9°, ribbon 0.3°–1.2° | Average (avg.) | Interferometer, room temperature, not a splicer, new blade |
+| AFL CT50 (PP-4-00108 revision 8, November 8, 2023) | Single 0.3°–0.9°, ribbon 0.3°–1.2° | Average (Avg.) | No condition text beside the line |
+| Sumitomo lineup (December 2018) and FC-6+ (October 2021) | 0.5°, with single fiber | Typical (Typ.) | None |
+| INNO V12 (August 2024) and V2 | Single fiber 0.5° | Typical | None |
+| INNO VF-78 (no date printed) | 0.5° | No basis word | Performance report with share per angle band |
+| Greenlee 910CL (data sheet June 2014) | Less than 0.5° (the manual table says 0.5° or less) | No basis word | None |
+| AFL CT-30 series (revision 2, February 7, 2011) | Typically less than 0.5° | Capability | None |
+| Furukawa FITEL S326 (June 2018) and S325A | No line | Not applicable | S310 and S315 text says skill is needed |
+
+The FITEL S326 and S325A sheets have no cleave angle line, and the S310 and S315 introduction in the same document says some skill is required to reach the desired cleave angle and that they may not suit some splicing applications. Because the Fujikura footnote says the value was not measured with a splicer, it is not treated as the same number as the angle shown on the splicer screen before a splice. The decision just before splicing follows the criteria of the splicer maker in use, and a table comparing a standard with manufacturer criteria is in the lesson [Reading Cleave Angle and Keeping the Cleaver in Shape](/en/education/optical-training/cleave-angle-readout-and-cleaver-upkeep).
+
+## What does a blade life of 60,000 actually count?
+
+It is the number of positions multiplied by the count per position (and by the height steps), and some documents count fibers while others count cleaves. The Fujikura CT50 data sheet writes 60,000 fibres out as 1,250 fibre at three heights over 16 positions. The Sumitomo FC-8R manual gives 2,500 × 24 positions for 60,000, and the INNO V12 gives the same 2,500 × 24. The same 60,000 therefore means 1,250 per position at Fujikura and 2,500 at Sumitomo. The Sumitomo FC-6S+ is 2,250 × 24 = 54,000, the Furukawa FITEL S326 is 2,000 × 24 = 48,000, and the INNO VF-78 is 1,000 per position × 16 positions × 3 heights = 48,000.
+
+The AFL CT-30 series says only that its 16-position blade gives 48,000 single-fiber cleaves and does not print a count per position, which comes to 3,000 per position when divided by 16 (DMS calculation). The Greenlee 910CL manual says usually 1,000 cleaves per blade position, says the wheel can be used again after all 16 positions by raising the height, and gives 48,000 in total with the wheel rotated two times. But 16 × 1,000 × 2 is 32,000, so the printed numbers do not agree with each other, and the document alone does not show which one is right.
+
+| Document | Printed life and counting unit | Positions | Count per position | Check by multiplying |
+| --- | --- | --- | --- | --- |
+| Fujikura CT50 | 60,000 fibres | 16 | 1,250 (3 heights) | 1,250 × 3 × 16 = 60,000 |
+| Fujikura CT60 | 60,000 cleaves | No line | No line | Cannot be checked |
+| AFL CT50 (2023) | About 60,000 fiber cleaves, 5,000 for a 12-fiber ribbon | 16 | No line | 60,000 ÷ 12 = 5,000 |
+| Sumitomo FC-8R manual | 60,000 fibers | 24 | 2,500 | 2,500 × 24 = 60,000 |
+| Sumitomo FC-6S+ (2021) | 54,000 fibers | 24 | 2,250 | 2,250 × 24 = 54,000 |
+| INNO V12 and V2 | Total 60,000 (typical) | 24 | 2,500 | 2,500 × 24 = 60,000 |
+| INNO VF-78 | Total 48,000 cleaves | 16 | 1,000 (3 heights) | 1,000 × 16 × 3 = 48,000 |
+| Furukawa FITEL S326 | 48,000 fibers | 24 | 2,000 | 2,000 × 24 = 48,000 |
+| AFL CT-30 (2011) | 48,000 fiber cleaves, 4,000 for a 12-fiber ribbon | 16 | No line | 4,000 × 12 = 48,000 |
+| Greenlee 910CL | 48,000 (wheel rotated twice) | 16 | About 1,000 (manual) | 16 × 1,000 × 2 = 32,000, mismatch |
+
+Whether the life is a guarantee also differs. The Sumitomo FC-8R manual says blade life is not guaranteed and may vary with the operating environment. The Fujikura footnote says it changes with environmental conditions, operating method and the fibre type cleaved, and INNO prints a typical life. The Furukawa FITEL S326 has a footnote mark on its blade life line, but the footnote text was not found in the document read. So treat the datasheet life as an upper bound for replacement, and if field cleave defects show up first, follow those records (DMS interpretation). The Fujikura 45S manual lets the user choose the blade alarm criterion between cleaving count and image analysis, and says to replace the blade after raising the height twice and using all 16 positions.
+
+For ribbons the counting unit matters more. The AFL CT50 says 60,000 single-fiber cleaves or 5,000 12-fiber ribbon cleaves, and the CT-30 says 48,000 single-fiber cleaves or 4,000 12-fiber ribbon cleaves, so a ribbon cleave counts as 12 fibers. The Fujikura CT50 says fibres, the CT60 says cleaves, and Sumitomo and INNO say fibers or cleaves, with no line saying how many a ribbon cleave counts for.
+
+## How many days do a position and a blade last at a given number of cleaves per day?
+
+If 144 splices are made a day and both fibers are cleaved once, that is 288 cleaves, and under this hypothetical condition a position lasts 3.5 to 10.4 days and a blade 166.7 to 208.3 days. This is a DMS assumption and leaves out re-cleaves; each re-cleave shortens the days.
+
+| Count per position | Document | One position (days) | Blade total (cleaves) | One blade (days) |
+| --- | --- | --- | --- | --- |
+| 1,000 | Greenlee 910CL manual | 3.5 | 48,000 | 166.7 |
+| 1,250 | Fujikura CT50 | 4.3 | 60,000 | 208.3 |
+| 2,000 | Furukawa FITEL S326 | 6.9 | 48,000 | 166.7 |
+| 2,250 | Sumitomo FC-6S+ | 7.8 | 54,000 | 187.5 |
+| 2,500 | Sumitomo FC-8R, INNO V12 | 8.7 | 60,000 | 208.3 |
+| 3,000 | AFL CT-30 (divided by 16) | 10.4 | 48,000 | 166.7 |
+
+A small count per position means the position has to be turned more often even when the blade total is the same. The Fujikura CT50 can pair with a splicer by wireless to receive a position change alarm, and the Sumitomo FC-8R turns the blade about 15 degrees on every cleave and cycles through its 24 positions, with a fixed mode as an option. For a cleaver whose position a person turns, the days per position are useful, and for one that turns itself the total days per blade are more useful (DMS interpretation).
+
+![Days one position lasts at 288 cleaves a day, compared by count per position](/images/education/optical-training/fiber-cleaver-datasheet-cleave-angle-basis-blade-life-count-unit-cleave-length-counter-readout/bars-en.svg)
+
+- Each bar shows how many days one position lasts at 288 cleaves a day
+
+- The count per position differs threefold, from 1,000 to 3,000, while the blade total runs from 48,000 to 60,000
+
+- The 288 a day and the no re-cleave condition are DMS assumptions and not tested values
+
+Do not calculate days for a ribbon until the basis is known. If 144 fibers are spliced as twelve 12-fiber ribbons, both ends mean 24 cleaves, which is 288 when counted in fibers. On the fiber basis used by Fujikura and AFL that gives 60,000 ÷ 288 = 208.3 days, but if one cleave counts as 1 and the same 60,000 is applied, 60,000 ÷ 24 = 2,500 days, a twelvefold difference (DMS calculation). Which basis applies must be confirmed in the manual of the cleaver in use.
+
+## Under what conditions are the cleave length and fiber count lines read?
+
+The cleave length is tied to the coating diameter and the adapter (holder) in use, and the range under 10 mm carries extra conditions. The footnote of the Fujikura CT50 and CT60 says that when the cleave length is under 10 mm the coating diameter should be 250 µm or less, a blade height adjustment is required before cleaving, and the average cleave angle is worse than the specification. So the 5 mm minimum applies only to a 250 µm coating, and the angle line above is read as not applying at that length. The stripping and cleave length that a field-installable connector or a mechanical splice requires should be checked in that product's manual and compared against the cleaver range. Those lines are covered in [Reading Field-Installable Connector Datasheets](/en/education/optical-training/field-installable-connector-datasheet-loss-basis-cable-range-reterminations-pull-strength-readout) and [Reading Mechanical Splice Datasheets](/en/education/optical-training/mechanical-splice-datasheet-insertion-loss-basis-return-loss-cleave-condition-fiber-retention-readout).
+
+| Document | 250 µm coating | 900 µm and above | Ribbon | Fiber count |
+| --- | --- | --- | --- | --- |
+| Fujikura CT50 (Europe) | 5–20 mm | 10–20 mm (printed as under 250 µm), up to 3 mm cord | Holder 10 mm (13 mm from the holder edge) | Single to 16 |
+| AFL CT50 (2023) | 5–20 mm | 10–20 mm (250–1,000 µm), 14–20 mm (1,000 µm to 3 mm) | Holder about 10 mm | Single to 16 |
+| Fujikura CT60 (2025) | 5–20 mm | 10–20 mm (to 900 µm), 14–20 mm (to 3 mm) | Holder 10 mm | Single, dual, ribbon up to 16 |
+| Sumitomo FC-8R manual (2016) | 6–20 mm | 10–20 mm (900 µm) | 10 mm | Single to 12-fiber ribbon |
+| Sumitomo FC-8R web, FC-6+ (2021) | 5–20 mm | 10–20 mm (900 µm) | 10 mm | Single to 12-fiber ribbon |
+| INNO V12 (2024) | 5–24 mm | 10–20 mm, 2–3 mm listed under applicable cable | 10 mm | Single, 2–16 ribbon |
+| Furukawa FITEL S326 (2018) | Variable 3–20 mm, fixed 10 and 16 mm | No separate line by coating | Fixed 10 mm | Single to 12-fiber ribbon |
+| AFL CT-30A and CT-30 (2011) | 6–20 mm | 10–20 mm | 10 mm | Single or 12-fiber ribbon (by model) |
+| Greenlee 910CL | Fixed 10 mm | No separate line | Not applicable | Single |
+
+The maximum fiber count is 16 at Fujikura and INNO and 12 at Sumitomo, the AFL CT-30 and FITEL, so a site that uses 16-fiber ribbons is screened out on this line first. The ribbon length is one value of 10 mm in every document, and the Sumitomo manual says the ribbon cleave length depends on the fiber preparation method and assumes the coating was removed with a JR-6 hot jacket remover. The same manual says the fiber bin only collects offcuts at a specified cleave length and may not collect them if the length is not right.
+
+Even the same model carries different lines depending on the edition of the document. The Sumitomo FC-8R manual prints 6–20 mm for a 250 µm coating while the US web page prints 5–20 mm, and the web page gives the FC-8R-F a blade life of 54,000 (2,250 × 24) while the manual and the 2018 lineup give the FC-8R-F 60,000 (2,500 × 24). The Fujikura CT50 Europe data sheet prints coating diameter under 250 µm on its 10–20 mm line, which disagrees with its own footnote and with the over 250 µm wording of the AFL CT50 and the Fujikura CT60. The document alone cannot show whether this is a misprint, so copy the edition number and date of the latest manual for the cleaver in use.
+
+## Where is the counter and the blade alarm, and what do they count?
+
+The counter may be in the cleaver or in the splicer, and the counting unit and the reset rule differ by model. The Sumitomo FC-8R-FC has a counter in the cleaver and the FC-8R-F does not. According to the Sumitomo manual, the LCD of the FC-8R-FC shows a cleave count (display limit 99,999) and a total cleave count, and the cleave count can be reset at any time while the total cannot. Replacing the battery does not reset the counts, and once the display limit is exceeded they return to 0. The manual says the cleaver counts only when a fiber holder or single fiber adapter is fitted, so a cleave made without one does not enter the count. The CR1220 battery is rated at about 60,000 counts, but that is an in-house standard at room temperature with a Panasonic CR1220, and the battery installed at shipment is only for checking the counter and should be replaced with a new one. The manual also suggests resetting the cleave count at each field job or blade replacement so that it is easy to see how many cleaves were made.
+
+The Fujikura CT50 has its blade state managed by the splicer. In the Fujikura 45S manual the cleaver blade alarm has three alarms, blade position change, blade height change and blade replacement, each of which can be turned on or off, and the criterion is chosen from cleaving count, image analysis or off. Image analysis judges by how many cleaving errors occurred within the most recent splices, and the manual example is 3 errors in 10 splices. The manual says these alarm functions turn off when wireless data communication is unavailable, and AFL sells a CT50 No Bluetooth model whose wireless interface is permanently disabled. So even the same CT50 cannot be expected to give a position change alarm without wireless (a judgment combining the manufacturer statements and DMS interpretation). The INNO V12 introduction mentions a digital counter, but its specification lines give no counting method, unit or reset condition.
+
+The procedure after a blade change is also outside the specification lines. The Fujikura support page says that after replacing the CT50 blade, the cleaver counter initialization must be run from the splicer maintenance menu to finish the replacement, and the blade height must then be adjusted again. The height adjustment has 9 steps and is tuned by cleaving the same fiber three times in a row while finding the height that does not cleave and the height that does. For repeated bad cleaves at the splicer, read the lesson [Reading Fusion Splicer Datasheets](/en/education/optical-training/fusion-splicer-datasheet-splice-loss-average-basis-time-definition-tension-test-electrode-life-battery-cycles-readout) together with the cleave angle lesson above.
+
+![Order for reading a fiber cleaver datasheet](/images/education/optical-training/fiber-cleaver-datasheet-cleave-angle-basis-blade-life-count-unit-cleave-length-counter-readout/concept-en.svg)
+
+- Copy the cleave angle as average, typical or less-than with its method, and keep it apart from the splicer screen angle
+
+- Break the blade life into positions × count per position × heights, and copy the counting unit and the ribbon conversion
+
+- Copy the cleave length by coating and adapter and the counter by location and reset rule, and divide by cleaves per day
+
+The material has limits too. The standard text on cleave angle, the manufacturers' test procedures and any counter accuracy test were not read. Two Sumitomo FC-8R European brochures are image files with no text and were left out of the evidence, and the 2014 revision 3 of the AFL CT-30 data sheet could not be opened because the connection failed, so revision 2 of 2011 was used. The INNO VF-78, the Furukawa FITEL S325A and the distributor copy of the Fujikura 45S manual carry no date or only a revision mark, and none of the documents could be confirmed as the current edition. The Greenlee 910CL documents are from 2014 and whether the model is still sold was not checked. Every value is one published by a manufacturer or distributor and none was tested this time. The 288 cleaves a day and the ribbon calculations are DMS assumptions.
+
+## Checklist
+
+- On the cleaver datasheet in use, did you copy whether the cleave angle line is an average, typical or less-than value, the single and ribbon split, the measurement method and the blade condition?
+
+- Did you break the blade life into positions × count per position (× height steps), check that the total matches, and copy the counting unit (fibers or cleaves) and the ribbon conversion?
+
+- Did you calculate the days for one position and one blade from the cleaves per day (splices × 2 plus re-cleaves)?
+
+- Did you copy the cleave length by coating diameter and adapter, and check whether the under 10 mm condition overlaps the length required by the connector or mechanical splice in use?
+
+- Did you copy whether the counter is in the cleaver or the splicer, whether a holder is needed for it to count, the reset rule, the wireless condition for the alarm, and the reset and height adjustment steps after a blade change?
+
+## Review questions
+
+### 1. Cleaver A prints a typical 0.5° (Sumitomo) and cleaver B prints an average of 0.3°–0.9° (Fujikura, interferometer). Since the upper end of B is 0.9°, can you say A has the better angle?
+
+Answer and explanation: No. A is one typical point with no measurement method on the specification line, and B is the range of an average measured with an interferometer, a new blade and room temperature. A typical 0.5° also does not mean every cleave is 0.5° or less, because the INNO VF-78 performance report shows a spread of 75% under 0.6° and 9% in the others bin. Compare only values measured by the same method.
+
+### 2. With 144 splices a day and both fibers cleaved once, that is 288 cleaves. How many days does one position last on a machine with 2,500 per position and on one with 1,250 per position?
+
+Answer and explanation: 2,500 ÷ 288 = 8.68, so about 8.7 days, and 1,250 ÷ 288 = 4.34, so about 4.3 days. Even with the same blade total of 60,000, the interval for turning the position differs by nearly a factor of two. Re-cleaves shorten the days further. This is a hypothetical calculation (DMS interpretation).
+
+### 3. The AFL CT-30 prints its life as 4,000 12-fiber ribbon cleaves. For a 144-fiber span (twelve 12-fiber ribbons) with both ends cleaved once, how many spans can one blade serve?
+
+Answer and explanation: One span takes 12 ribbons × 2 ends = 24 cleaves, so 4,000 ÷ 24 = 166.7, that is up to 166 spans. Converted to fibers, 48,000 ÷ 288 = 166.7 gives the same value. Mixing in a basis that counts one cleave as 1 shifts the answer by a factor of 12, so check the counting unit first. This is a hypothetical calculation (DMS interpretation).
+
+## Sources and editions
+
+- [Fujikura Europe: CT50 optical fibre cleaver data sheet (uploaded July 2025)](https://www.europe.fujikura.com/wp-content/uploads/2026/03/CT50-data-sheet.pdf) · page 1 specification table and notes 1–5
+
+- [Fujikura Europe: CT60 optical fibre cleaver data sheet (October 2025)](https://www.europe.fujikura.com/wp-content/uploads/2025/10/CT60-data-sheet.pdf) · page 1 specification table and notes
+
+- [Fujikura: 45S fusion splicer manual (Rev02, distributor copy)](https://www.foss-as.info/media/files/Manual_45S.pdf) · sections on blade height change, blade replacement and the cleaver blade alarm
+
+- [Fujikura: How to adjust the blade height of CT50 (March 23, 2026)](https://www.optic-product.fujikura.com/support-resources_services/fusion-splicer-maintenance/how-to-adjust-the-blade-height-of-ct50) · 9-step procedure
+
+- [Fujikura: How to replace the cleaver blade of CT50 (March 23, 2026)](https://www.optic-product.fujikura.com/support-resources_services/fusion-splicer-maintenance/how-to-replace-cleaver-blade-of-ct50) · 14-step procedure, counter initialization
+
+- [AFL: CT50 fiber cleaver data sheet (PP-4-00108, revision 8, November 8, 2023)](https://www.trsrentelco.com/sites/default/files/resources-pdfs/AFL_Global_Fujikura_CT50_Data_Sheet.pdf) · pages 1–2 specification table
+
+- [AFL: CT-30 series fiber cleaver specifications (revision 2, February 7, 2011, distributor copy)](https://fiberopticsupply.com/content/spec_sheet/afl-ct-30.pdf) · page 1 specification table
+
+- [Sumitomo Electric: FC-8R operation manual (OME1326009A, September 2, 2016)](https://global-sei.com/sumitomo-electric-splicers/manuals/fiber-cleavers/fc-8r/FC-8R_OME1326009A.pdf) · page 1 specification table and notes, counter section
+
+- [Sumitomo Electric: fiber cleaver product lineup (FCLN01, December 2018)](https://global-sei.com/sumitomo-electric-splicers/common/img/products/fiber-cleavers/fc-6sc/32_Cleaver_FCLN01-GLOB_E.pdf) · specification tables
+
+- [Sumitomo Electric: FC-6+ series brochure (FC6+01-US-EN001, October 2021)](https://global-sei.com/sumitomo-electric-splicers/common/img/products/fiber-cleavers/fc-6rp/FC-6plus_US_low.pdf) · page 2 specification table
+
+- [Sumitomo Electric Lightwave: FC-8R product web page](https://sumitomoelectriclightwave.com/product/fc-8r-precision-automatic-blade-rotation-cleaver/) · specification table
+
+- [Furukawa FITEL: S326 cleaver specifications (June 2018, distributor copy)](https://www.aaatesters.com/pub/media/datasheets/fitel_s326_cleaver_specifications_spec_sheet.pdf) · page 2 specification table
+
+- [Furukawa FITEL: S325A, S310 and S315 cleaver specifications (distributor copy, no date printed)](https://www.aaatesters.com/pub/media/datasheets/fitel_s325a_specifications_spec_sheet.pdf) · product specifications and introduction text
+
+- [INNO Instrument: V12 brochure (v.3, August 2024)](https://innoinstrument.com/wp-content/uploads/2024/08/V12-brochure_v.3.pdf) · page 2 technical specifications
+
+- [INNO Instrument: V2 product catalogue](https://innoinstrument.com/wp-content/uploads/2023/10/V2_Product_Catalogue_Print__Web-1.pdf) · page 2 technical specifications
+
+- [INNO Instrument: VF-78 high precision cleaver specifications (distributor copy, no date printed)](https://testequipment.center/Product_Documents/9942_A49E757F.pdf) · page 2 technical specifications and performance report
+
+- [Greenlee: 910CL optical fiber cleaver data sheet (MA-6053, June 2014)](https://res.cloudinary.com/iwh/image/upload/q_auto,g_center/assets/1/26/Greenlee_910CL_Fiber_Cleaver_Data_Sheet.pdf) · specification table
+
+- [Greenlee: 910CL optical fiber cleaver instruction manual (March 2014)](https://res.cloudinary.com/iwh/image/upload/q_auto,g_center/assets/1/26/Greenlee_910CL_Fiber_Cleaver_Instruction_Manual.pdf) · blade position and height, specification table
+
+## Continue with
+
+- [Optical training curriculum](/fttx-training)
+
+- [Reading Cleave Angle and Keeping the Cleaver in Shape](/en/education/optical-training/cleave-angle-readout-and-cleaver-upkeep)
+
+- [Reading Fusion Splicer Datasheets: Splice Loss Average Basis, Splice Time Definition, Tension Test, Electrode Life and Battery Cycles](/en/education/optical-training/fusion-splicer-datasheet-splice-loss-average-basis-time-definition-tension-test-electrode-life-battery-cycles-readout)
+
+- [Reading Field-Installable Connector Datasheets](/en/education/optical-training/field-installable-connector-datasheet-loss-basis-cable-range-reterminations-pull-strength-readout)
+
+- [Reading Mechanical Splice Datasheets: Insertion Loss Basis, Return Loss Conditions and Fiber Retention](/en/education/optical-training/mechanical-splice-datasheet-insertion-loss-basis-return-loss-cleave-condition-fiber-retention-readout)
