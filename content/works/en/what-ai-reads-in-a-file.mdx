@@ -1,0 +1,100 @@
+---
+title: "How Much of a File Does AI Read?"
+excerpt: "A practical guide to how much of a PDF, Word or Excel file actually reaches an AI model, based on three pages of official OpenAI and Anthropic documentation, with two PDFs I made and a hand-calculated 1,200-row sheet to show what a scanned PDF and the first-1,000-rows rule mean in practice, and a five-box file check card."
+date: "2026-12-01"
+readTime: "10 min"
+kind: "guide"
+tags: ["Work", "Workplace automation", "AX transformation"]
+---
+
+How much of a file reaches an AI model depends on the file type. According to the official OpenAI and Anthropic documentation, a PDF is sent as text plus a picture of each page, a Word document is read as text only on OpenAI, and OpenAI reads only the first 1,000 rows of each spreadsheet sheet. Anthropic's document block accepts only PDF and plain text files. Before you upload anything, write down what from that file will reach the model and what will not.
+
+This account is as of December 1, 2026, and rests on three documentation pages: the [OpenAI file inputs guide](https://developers.openai.com/api/docs/guides/file-inputs), the [Anthropic PDF support page](https://platform.claude.com/docs/en/build-with-claude/pdf-support) and the [Anthropic Files API page](https://platform.claude.com/docs/en/build-with-claude/files). It also uses two PDFs I made and a calculation on an imaginary sheet. I did not send real files to a model to see what came back, and this is not a customer case. The check card near the end is a DMS.Labs proposal.
+
+## How does what the AI reads differ by file type?
+
+The same quote reaches the model differently as a PDF, a Word file or a spreadsheet. Here are the two companies' descriptions side by side.
+
+| File type | OpenAI documentation | Anthropic documentation |
+| --- | --- | --- |
+| PDF | Extracts text and a page image for each page and sends both, to models that accept image input. | Converts each page to an image, extracts the text, and provides the text alongside that page's image. |
+| Word, PowerPoint | Extracts text only. Embedded images and charts are not extracted. | The document block does not support these; `.docx` is its example. You convert the file to plain text and put it in the message yourself. |
+| Excel, CSV | Parses up to the first 1,000 rows per sheet and adds model-generated summary and header metadata. | `.xlsx` is not supported by the document block. `.csv` can be read as text, and datasets for analysis go to the code execution tool. |
+| Text (`.txt`, `.md`) | Extracts the text. | Can be uploaded as plain text in a document block. |
+
+The two companies' rules differ, so a file that reads well with one provider is not guaranteed to read the same way with the other. Even within one provider the route matters. OpenAI says Chat Completions accepts only PDF files, and tells you to use the Responses API for other file types.
+
+## Does a scanned PDF still get read if it has no text?
+
+Yes, as a picture. Both documents say a PDF goes to the model as text plus page images, so a scan still delivers every page. What differs is the text side, which is empty, and how well the model reads depends on how clear the picture is.
+
+![A wooden desk by a window with a flatbed scanner, its lid half raised and one blank sheet of paper lying on the glass, and a stack of blank paper and a pencil to the left.](/images/works/what-ai-reads-in-a-file/flatbed-scanner-and-blank-sheets.webp)
+
+To see the difference, I made two small files. One is an imaginary quote saved as a PDF straight from the browser. The other is a photo of that same screen placed inside a PDF, which behaves like a scan. I then ran a PDF text extraction tool on both.
+
+| File | How it was made | Characters extracted (without spaces) |
+| --- | --- | --- |
+| Text PDF | Saved as a PDF from the screen | 78. The company name, item, quantity, unit price, total and due date came through |
+| Scan-type PDF | A picture of the same screen placed inside a PDF | 0 |
+
+All this test shows is what sits on the text side of the file. I did not check whether a model reads 48,000 won correctly from the page picture of the scan-type file. For how well pictures get read, the Anthropic page offers hints: standard fonts, clear and legible text, pages rotated upright, and large PDFs split into chunks.
+
+There is an easy check before uploading. In a PDF viewer, try dragging to select a line of text, or search for a word such as "total". If neither works, the text side is probably empty. This check is my suggestion, and it relies on the same idea as the test above.
+
+Cost differs as well. Anthropic says each page typically uses 1,500 to 3,000 text tokens, and each page image uses at most 1,568 visual tokens. OpenAI lets you set a `detail` value for PDF page images, with `high` for small print and dense charts and `low` for fewer input tokens. The same page says `auto` uses `high` for GPT-5.6 and later models and `low` for earlier ones, so check which applies to the model you use.
+
+## What happens to tables and pictures inside Word and PowerPoint files?
+
+Uploaded as is to OpenAI, a Word file delivers only its text, and charts or diagrams placed in it as pictures do not arrive. Anthropic does not accept `.docx` in a document block, so you convert it to text and place that in the message.
+
+OpenAI's page recommends converting a file to PDF first if charts and diagrams matter. Both companies accept PDF, so saving as a PDF is one route when information beyond plain text is needed.
+
+When you convert to text yourself, the converter becomes a variable, because it decides what to do with table layouts and pictures. I did not compare converters here. I suggest opening the converted text and checking two things: whether table cells stayed aligned, and whether any spot where a picture used to be is now just empty.
+
+## How many rows of an Excel sheet get read?
+
+OpenAI's page says it reads up to the first 1,000 rows per sheet. It adds a model-generated summary and header metadata, and it also says it does not pass entire sheets to the model. For spreadsheet work that needs detailed analysis, such as aggregations, joins, charting or custom calculations, the same page points to its hosted shell tool.
+
+![A long sheet of ruled paper folded accordion-style across a wooden desk by a window. The near end is in sunlight and the far folds fade into shadow, with a wooden ruler across one fold and a brass paper clip beside it.](/images/works/what-ai-reads-in-a-file/accordion-ruled-paper-and-ruler.webp)
+
+Some arithmetic shows how big a gap this can open. Suppose an imaginary ledger has 1,200 rows, and row i is worth ((i mod 5) + 1) × 10,000 won. Row 1 is 20,000 won, row 2 is 30,000 won and row 5 is 10,000 won. Every five rows add up to 150,000 won, so the 1,200-row total is 36,000,000 won and the first 1,000 rows total 30,000,000 won. Rows 1,001 to 1,200 hold 6,000,000 won, about 16.7 percent of the total.
+
+This is arithmetic built on the documentation's "first 1,000 rows" sentence. The page does not say how rows after 1,000 are treated, and I did not send a file to the API to find out. So I suggest two things. Split any sheet longer than 1,000 rows before uploading. And do not ask the AI for totals or counts; compute them with spreadsheet functions or code, then let the AI read and explain the numbers.
+
+## What are the page and size limits?
+
+OpenAI says each file must be under 50 MB and all files in a request together must also stay within 50 MB. Anthropic lists 128 MB for the request on its own API (varying by platform) and 600 pages, but only 100 pages when the request's context window is under 1 million tokens.
+
+| Item | OpenAI documentation | Anthropic documentation |
+| --- | --- | --- |
+| Size | Each file under 50 MB; 50 MB combined across the request | 128 MB per request on the first-party API (varies by platform) |
+| Pages | I did not find a page limit in the part I read | 600 pages, or 100 when the context window is under 1 million tokens |
+| Other conditions | Reading PDF page images requires a model that accepts image input | Passwords and encryption are not allowed on PDFs |
+
+Anthropic says both limits apply to the entire request payload, including anything sent alongside the PDF. Because the page limit depends on the context window of the request, check which side of that line your model and settings fall on. These numbers change when the web pages change, so record them with the date you read them.
+
+## What should you write down before uploading?
+
+I suggest filling in five boxes on one sheet for every automation that passes files to an AI. The right-hand column is an imaginary example built from the material above: a six-person construction contractor that has AI summarize supplier quote PDFs (some scanned), a schedule spreadsheet of about 1,300 rows, and a specification document in Word with embedded diagrams. It is not a real customer case.
+
+| Box | What to write | Imaginary example |
+| --- | --- | --- |
+| File and service | The file formats and the AI service they go to | Quote PDFs, a schedule spreadsheet and a Word specification go to one service |
+| What gets read | The parts that reach the model, per the documentation | PDF as text plus page images, Word as text only, Excel as the first 1,000 rows per sheet (OpenAI's rule) |
+| What is left out | The parts that do not reach it | Diagrams placed as pictures in the specification, and the schedule from row 1,001 on |
+| Check before upload | What a person opens and looks at | Whether text in the quote can be selected, the schedule's row count, and whether the diagrams show when the specification is saved as a PDF |
+| When over a limit | Whether to split the file or send it another way | Split the schedule at about 1,000 rows and compute totals with spreadsheet functions |
+
+With this card, what gets dropped is not something only the person who uploaded the file knows. For choosing what material to give an AI in the first place, see [Choosing Data to Share with AI](/en/works/choosing-data-for-ai). For checking an answer that fits the fields but holds wrong values, see [Right Format, Wrong Answer](/en/works/right-format-wrong-answer). Reading a result "successful" from outside is covered in [Read It Back After Success](/en/works/read-back-after-success), and the card for naming who checks is in [Naming a Reviewer for AI Output](/en/works/ai-output-reviewer-card).
+
+## What can't this account tell you?
+
+I did not send files to a model. I do not know how accurately a model reads numbers from a scan-type PDF, how rows after 1,000 are handled, or how well a table survives conversion to text. The two PDFs are an imaginary quote I made, and 78 characters versus 0 reflects the text side only. The sheet calculation restates a sentence from the documentation as arithmetic and is not a tested result.
+
+All three sources are web pages and can change. What is written above is the version I read on December 1, 2026. I did not read the file input rules of other companies such as Google or of models you install yourself, and I could not check how Korean HWP documents are handled. Limits on pages and size may differ by platform, as Anthropic's page says for request size.
+
+## What to read next
+
+If you want to design which files reach an AI, and how, in an automation that summarizes business documents or moves them into tables, see the DMS.Labs workplace automation page, which is provided in Korean only. For a consultation, use the [contact page](/en/contact). This account covers three public documentation pages and one small test I built. It does not promise any cost, time saved, inquiries or revenue.
+
+The two images in this article are newly generated illustrative scenes. They are not photographs of real work screens or a customer site.

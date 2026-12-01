@@ -8,6 +8,13 @@ export interface ShowcaseWorkItem {
 
 export const SHOWCASE_WORKS: ShowcaseWorkItem[] = [
   {
+    title: "AI는 파일을 어디까지 읽나",
+    summary: "PDF, 워드, 엑셀 파일을 AI에게 넘길 때 파일 종류마다 AI에게 닿는 부분이 어떻게 다른지 OpenAI와 Anthropic 공식 문서 세 쪽으로 확인하고, 직접 만든 PDF 두 개와 가상의 1,200행 시트로 글자가 없는 스캔형 PDF와 시트의 처음 1,000행 문제를 짚은 뒤 다섯 칸짜리 파일 점검 카드를 제안하는 업무 자동화 실무 가이드입니다.",
+    tags: ["Work", "업무 자동화", "AX 전환"],
+    image: "/images/works/what-ai-reads-in-a-file/flatbed-scanner-and-blank-sheets.webp",
+    link: "/works/what-ai-reads-in-a-file",
+  },
+  {
     title: "칸은 맞는데 답이 틀릴 때",
     summary: "AI의 답을 정해 둔 JSON 칸에 맞춰 받는 구조화된 출력이 무엇을 보장하고 무엇을 보장하지 않는지 OpenAI와 Anthropic 공식 문서 두 곳으로 확인하고, 손으로 만든 견적 메일 모의 답 9건으로 형식 검사와 업무 규칙 검사가 각각 어떤 틀림을 잡는지 보여 준 뒤 다섯 칸짜리 칸 점검 카드를 제안하는 업무 자동화 실무 가이드입니다.",
     tags: ["Work", "업무 자동화", "AX 전환"],
