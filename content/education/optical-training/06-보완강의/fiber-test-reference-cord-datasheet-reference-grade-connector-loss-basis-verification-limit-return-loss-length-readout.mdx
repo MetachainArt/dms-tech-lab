@@ -1,0 +1,177 @@
+---
+title: "시험 기준 코드 사양서의 기준 등급 손실 기준·검증 한도·반사 감쇠량·교체 주기 판독"
+date: "2026-12-01"
+desc: "광 손실 시험용 시험 기준 코드(test reference cord, TRC) 사양서에서 기준 등급 0.1 dB와 0.2 dB, 기준 코드 대비 삽입손실, 접속 전 검증 한도, 반사 감쇠량, 길이와 삽입 횟수를 읽는 10분 교안입니다. Fluke, VIAVI, EXFO, AFL, Nexconec, NetPeppers, Senko, Connectix, Corning 문서를 비교해 단일모드 검증 한도가 0.20 dB, 0.25 dB, 0.5 dB로 갈리는 이유와 하루 144회 시험에서 커넥터 500회 정격이 며칠 가는지를 다룹니다."
+coverImage: "/images/education/optical-training/fiber-test-reference-cord-datasheet-reference-grade-connector-loss-basis-verification-limit-return-loss-length-readout/cover.svg"
+readTime: "10 min"
+lang: "ko"
+---
+
+시험 기준 코드(test reference cord, TRC) 사양서의 기준 등급(reference grade) 0.1 dB와 0.2 dB는 기준 등급 커넥터끼리 맞물렸을 때의 손실 기준이고, 제조사 사양 줄의 삽입손실은 대개 기준 코드(master)와 맞물린 값이라서 두 숫자를 나란히 놓고 비교할 수 없습니다. 이번에 읽은 문서에서 Fluke Networks는 단일모드 UPC를 기준 코드 대비 0.17 dB 이하로 적고, Nexconec은 기준 코드 대비 0.10 dB 미만과 무작위 맞물림 97%에서 0.20 dB 미만을 따로 적습니다. 접속 전에 TRC 두 개를 맞물려 재는 검증 한도는 단일모드에서 0.20 dB, 0.25 dB, 0.5 dB로 문서마다 달랐습니다. 그래서 TRC 사양서는 손실이 무엇과 맞물린 값인지, 검증 한도가 몇 dB인지, 커넥터가 몇 번 맞물리면 바꾸는지를 먼저 옮기고, 하루 시험 수로 나눠 점검 주기를 계산한 뒤에 씁니다.
+
+2026년 12월 1일 확인한 자료 기준입니다.
+
+## 학습 목표
+
+- 기준 등급 0.1 dB·0.2 dB, 기준 코드 대비 삽입손실, 무작위 맞물림 값이 각각 무엇과 맞물린 값인지 읽고 서로 바꿔 쓰지 않습니다.
+
+- 접속 전 검증 한도(단일모드 0.20 dB, 0.25 dB, 0.5 dB)를 계약서나 시험기 설정과 맞춰 고르고, 측정값과 함께 기록합니다.
+
+- 반사 감쇠량, 길이, 삽입 횟수, 검증 주기 줄을 옮기고, 하루 시험 수로 나눠 TRC 교체 시기를 계산합니다.
+
+## 시험 기준 코드 사양서의 기준 등급 0.1 dB·0.2 dB는 무엇에 대한 값입니까?
+
+기준 등급 커넥터 두 개를 맞물렸을 때의 손실 기준이며, 제조사 사양 줄의 삽입손실과는 맞물린 대상이 다릅니다. Fluke Networks는 TRC가 ANSI/TIA-526-14-C와 ISO/IEC 14763-3에 맞는 기준 등급 커넥터를 쓰고, 이 표준들의 커넥터 손실 요구가 다중모드 0.10 dB, 단일모드 0.20 dB라고 적습니다. VIAVI 백서도 기준 등급끼리 맞물리면 단일모드 0.2 dB 이하, 다중모드 0.1 dB 이하이고, 기준 등급과 표준 등급을 맞물리면 TIA-568.3-E에서 가져온 0.5 dB 이하라고 적습니다. 일반 패치 코드의 맞물림 한도는 0.75 dB이므로 TRC는 한도 자체가 낮은 부품입니다. 다만 Fluke의 2014년 지식 문서 하나는 TIA 쪽에는 단일모드 값이 아직 없고 ISO/IEC 14763-3에서 0.20 dB를 찾을 수 있다고 적어서, 같은 회사 문서 안에서도 단일모드 0.20 dB의 출처가 표준마다 다르게 쓰여 있습니다. 표준 본문은 읽지 못했으므로 어느 표준의 값인지 확정하지 않습니다.
+
+제조사 사양 줄은 기준이 다릅니다. Fluke의 TRC 사양은 삽입손실을 기준 시험 코드(master test cord, MTC) 대비 다중모드 0.07 dB 이하, 단일모드 UPC 0.17 dB 이하, 단일모드 APC 0.15 dB 이하로 적습니다. 각주는 2.5 mm 페룰의 최대 삽입손실이 호환성과 표준편차 2개에 근거하며 95%가 사양을 만족해야 한다고 적고, APC 줄 각주는 E2000만 0.40 dB 이하라고 적습니다. 같은 줄에 무작위 맞물림 0.1 dB 미만과 0.2 dB 미만이 함께 있어서, 앞에서 본 표준의 0.1 dB·0.2 dB는 무작위 맞물림 쪽 숫자입니다. Nexconec 문서는 기준 코드 대비 최대 손실(합격 시험)을 단일모드와 다중모드 모두 0.10 dB 미만, 평균 0.08 dB 미만으로 적고, 무작위 맞물림 97%의 최대 손실을 단일모드 0.20 dB 미만, 다중모드 0.25 dB 미만으로 따로 적습니다. 다중모드 0.25 dB는 기준 등급 0.1 dB를 넘으므로 같은 문서의 기준 코드 대비 0.10 dB와 무작위 맞물림 0.25 dB는 같은 값으로 읽으면 안 됩니다. NetPeppers는 보장 삽입손실을 다중모드 0.1 dB 이하, 단일모드 0.2 dB 이하로 적고 성적서에 기준 대비 삽입손실이 들어 있다고 적지만, 사양 줄에는 무엇과 맞물린 값인지 적히지 않습니다.
+
+기준 코드 대비 값과 무작위 맞물림 값이 다른 이유는 Senko 응용 노트(2021년 3월)에 정리돼 있습니다. 제조사는 가장 좋은 기준 코드와 어댑터를 맞물려 시험하고, 텔코디아 GR-326은 평균 0.2 dB·최대 0.4 dB, IEC는 평균 0.25 dB·최대 0.5 dB를 권고한다고 적습니다. 같은 노트의 SC UPC 패치 코드 예에서 두 묶음 모두 기준 코드 대비 최대 0.4 dB를 만족했지만, 무작위로 맞물리면 한 묶음은 최대 1.0 dB를 넘고 다른 묶음은 0.2 dB였습니다(제조사 주장). 이 예는 TRC가 아니라 일반 패치 코드이지만, 기준 코드 대비 값은 부품이 얼마나 기준에 가까운지를 말하고 무작위 맞물림 값은 아무 커넥터와 맞물릴 때의 기대치를 말한다는 구분은 TRC 사양서에도 그대로 적용됩니다(DMS 해석).
+
+| 문서 | 다중모드 삽입손실 | 단일모드 삽입손실 | 맞물린 대상 표기 | 반사 감쇠량 |
+| --- | --- | --- | --- | --- |
+| Fluke TRC 사양 (지식 문서 2014년 8월, PDF 2024년 4월) | 기준 코드 대비 0.07 dB 이하(무작위 0.1 dB 미만) | UPC 0.17 dB 이하(무작위 0.2 dB 미만), APC 0.15 dB 이하(E2000 0.40 dB) | 기준 시험 코드, 95% 만족 | 다중모드 40, UPC 50, APC 65 dB (최대로 인쇄) |
+| Nexconec 마스터 기준 패치 코드 (저작권 줄 2027) | 기준 코드 대비 0.10 dB 미만, 무작위 97% 0.25 dB 미만 | 기준 코드 대비 0.10 dB 미만, 무작위 97% 0.20 dB 미만 | 기준 코드와 무작위를 따로 인쇄 | 55/70 dB, UPC·APC 표기 없음 |
+| NetPeppers 기준 시험 케이블 키트 (2026) | 0.1 dB 이하(보장) | 0.2 dB 이하(보장) | 사양 줄에 없음, 성적서에 기준 대비 | 다중모드 UPC 35, 단일모드 UPC 50, APC 85 dB 초과 |
+| VIAVI 백서 (2023년 2월) | 기준 등급끼리 0.1 dB 이하 | 기준 등급끼리 0.2 dB 이하 | 맞물린 한 쌍, 표준 등급과는 0.5 dB 이하 | 줄 없음 |
+| AFL EF 기준 등급 시험 코드 (구매 안내서 2026년 10월 15일) | 손실 숫자 없음 | 해당 없음 | 50 µm OM4, 2 m, 한 방향 인증 | 줄 없음 |
+| AFL 시험 리드 키트 (개정 6, 2022년 6월 21일) | 손실 숫자 없음 | 손실 숫자 없음 | 시험 리드마다 접촉면 형상 간섭계 보고서 | 줄 없음 |
+
+## 접속 전 검증 한도는 몇 dB입니까?
+
+단일모드 기준으로 0.20 dB, 0.25 dB, 0.5 dB가 모두 쓰이며, 어느 한도인지는 계약서나 시험기 설정에서 정해야 합니다. 검증은 기준을 설정한 뒤 TRC 두 개를 어댑터로 맞물려 손실을 재는 단계입니다. EXFO는 기준을 설정할 때 커넥터가 열린 검출기에 닿기 때문에 맞물린 상태의 손실이 드러나지 않고, 두 번째 코드의 상태도 기준에 들어 있지 않다고 설명합니다. 그래서 1코드 방식에서 두 번째 코드를 추가해 한 번 더 재야 한다고 적습니다. Fluke는 3코드 기준이 음수 손실을 자주 만든다고 적고 1코드 방식을 권고하며, Corning, EXFO, VIAVI, FOA도 링크 시험에 1코드 방식을 권장하거나 기본으로 둡니다. 1코드 방식은 링크 양쪽 끝의 연결 손실을 결과에 포함하므로 TRC 상태가 측정값에 그대로 들어갑니다(DMS 해석).
+
+Fluke의 ISO/IEC 14763-3 시험 절차 문서(2014년)는 단일모드 TRC 손실을 0.20 dB로 보고, 검증에서는 어댑터 불확도 0.05 dB를 더해 1310 nm와 1550 nm에서 0.25 dB 이하이면 통과로 봅니다. 같은 문서는 ISO/IEC 14763-3의 한도가 0.20 dB TRC를 전제로 하며, 맞물린 TRC와 임의 커넥터의 한도가 0.50 dB라서 TRC가 0.25 dB보다 나쁘면 0.50 dB를 맞추기 어렵다고 적습니다. 기준과 표준 등급을 맞물릴 때의 허용치도 문서마다 다릅니다. VIAVI는 TIA-568.3-E에서 가져온 0.5 dB를 다중모드와 단일모드에 모두 적고, Fluke 지식 문서는 한도 이름이 TIA-568.3-E로 바뀌면서 다중모드 기준 등급의 첫·끝 커넥터 허용치가 0.30 dB에서 0.50 dB로 바뀌었다고 적습니다. Connectix 시험 사양은 첫·끝 맞물림 예산을 다중모드 0.30 dB, 단일모드 0.50 dB로 적습니다. 판본 차이로 보이지만 표준 본문을 읽지 못해 확정하지 못했습니다(추가 검증 필요).
+
+| 문서 | 단일모드 | 다중모드 | 조건 문구 |
+| --- | --- | --- | --- |
+| VIAVI 백서 (2023년 2월) | 0.2 dB 이하 | 0.1 dB 이하 | 송신·수신 TRC를 품질 좋은 어댑터로 맞물려 측정 |
+| Fluke 14763-3 절차 (2014년 3월) | 0.25 dB 이하 (TRC 0.20 + 어댑터 0.05) | 줄 없음 | 1310·1550 nm, 기준 설정 뒤 어댑터로 연결 |
+| EXFO 응용 노트 340 (2016년) | 0.25 dB (기준 등급) | 0.15 dB (기준 등급) | 표준 등급은 0.75 dB, 두 번째 코드를 추가하는 검증 단계 |
+| Connectix 시험 사양 v2.0 (2025) | 0.25 dB 이하 | 0.15 dB 이하 | 서로 맞물려 측정하고 결과를 시험 결과와 함께 저장·납품 |
+| Corning LAN-1561 (2019년 11월 게시본) | 0.5 dB 이하 | 모드 구분 없음 | 1코드 방식에서 두 번째 점퍼를 추가해 확인 |
+| VIAVI MPO 가이드 (2025년 11월) | 줄 없음 | 12심 MPO APC 맞물린 한 쌍 0.35 dB 이하 | 낮은 감쇠 등급 TRC 조건 |
+
+![단일모드 TRC 접속 전 검증 한도를 문서별로 비교한 막대](/images/education/optical-training/fiber-test-reference-cord-datasheet-reference-grade-connector-loss-basis-verification-limit-return-loss-length-readout/bars-ko.svg)
+
+- 막대는 문서가 적은 단일모드 검증 한도(dB)입니다
+
+- VIAVI 0.20, Fluke·EXFO·Connectix 0.25, Corning 0.5로 최대 2.5배 갈립니다
+
+- 한도는 문서 값이며 이번에 시험한 값이 아닙니다
+
+검증 한도는 하나를 고르고 측정값을 같이 적어야 합니다. 예를 들어 측정값이 0.22 dB이면 0.25 dB 한도에서는 통과이고 0.20 dB 한도에서는 불합격입니다(DMS 해석). 계약서에 한도가 없으면 시험기 제조사 절차를 따르고, 어떤 한도를 썼는지를 보고서에 남깁니다. Connectix 사양은 이 검증 결과를 시험 결과와 함께 저장해 납품하라고 요구하며, Fluke 블로그(2026년 2월)는 기준을 설정한 뒤 몇 시간이 지났다면 다시 설정하는 편이 낫다고 적습니다.
+
+## 반사 감쇠량·접촉면 형상·광섬유 줄은 어디까지 읽어야 합니까?
+
+반사 감쇠량은 UPC와 APC를 나눠 읽고, 접촉면 형상과 광섬유는 표의 값보다 제조사가 주는 시험 성적서와 형상 보고서가 근거가 됩니다. Fluke는 반사 감쇠량을 다중모드 40 dB, 단일모드 UPC 50 dB, APC 65 dB로 적으면서 모두 최대(maximum)라고 인쇄했습니다. 반사 감쇠량은 클수록 좋은 값이라 최대라는 말이 하한을 뜻하는지 문서만으로는 알 수 없습니다. NetPeppers는 다중모드 UPC 35 dB 초과, 단일모드 UPC 50 dB 초과, APC 85 dB 초과로 적어서 APC가 Fluke 65 dB와 20 dB 차이입니다. Nexconec은 55/70 dB만 적고 UPC·APC 표기가 없습니다. Senko가 정리한 IEC 61753-1 반사 감쇠량 등급은 1등급이 맞물림 60 dB 이상(맞물리지 않은 상태 55 dB 이상), 4등급이 26 dB 이상입니다(제조사 요약).
+
+접촉면 형상은 Fluke가 GR-326 기준으로 곡률 반경 7–25 mm(UPC)와 5–12 mm(APC), 정점 오프셋 0–50 µm, 광섬유 높이 −100 nm에서 +100 nm, 각도 오프셋 ±0.3°(APC는 7.5°–8.5°), 거칠기 0–50 nm를 적습니다. Nexconec은 곡률 반경 10–20 mm(ST, SC, FC)와 7–20 mm(LC), 정점 오프셋 최대 50 µm를 적고, AFL은 시험 리드마다 접촉면 형상 간섭계 보고서를 준다고 적습니다. 곡률 반경 범위가 문서마다 다르므로 표의 범위를 외우는 대신 구입할 때 받은 보고서를 TRC와 함께 보관하는 쪽이 근거가 됩니다(DMS 해석).
+
+광섬유 줄도 다릅니다. Fluke는 단일모드에 Corning SMF-28e+, 다중모드에 OFS LaserWave 300(OM3, 코어 ±1.0 µm)과 OFS 62.5 XL을 적고, Nexconec은 단일모드 G.657A1(클래드 125±0.7 µm, 코어·클래드 동심도 0.5 µm 이하), NetPeppers는 OS2와 OM4, AFL은 50 µm OM4를 적습니다. FOA는 발사·수신 코드의 광섬유가 시험하는 케이블 플랜트와 같아야 한다고 적습니다. Fluke 지식 문서는 다중모드 TRC를 직접 만들 때 굽힘 둔감 다중모드 광섬유를 쓰면 안 된다고 경고합니다. 25 mm 맨드릴에 감아도 850 nm의 고차 모드가 제거되지 않아 손실이 비관적으로 나오고, 4 mm 맨드릴은 1300 nm 측정을 해친다는 설명입니다(제조사 주장).
+
+## 삽입 횟수와 검증 주기는 며칠로 바꿉니까?
+
+사양서의 정격 횟수를 하루에 맞물리는 횟수로 나누면 됩니다. 길이는 Fluke 2 m(모델 목록), AFL 2 m, NetPeppers 1.5 m이고 Connectix 사양은 광 손실 시험용 TRC를 2–5 m로, FOA는 일반적으로 1–3 m로 적습니다. 삽입 횟수는 VIAVI가 광섬유 커넥터가 500회 맞물림을 정격으로 한다고 적고, Nexconec은 기계적 내구성을 1,000회 맞물림(IEC 61300-2-2)으로 적습니다. Fluke는 금속 LC의 래치를 10,000회 삽입까지 시험했다고 적는데, 이는 래치 기구의 시험 문구이며 광 성능의 정격으로 읽지 않습니다(DMS 해석). Fluke는 TRC가 소모품이라 288회 시험마다 검증하고 결과를 기록하라고 권하며, 먼지가 많은 환경에서는 더 자주 하라고 적습니다.
+
+하루 144개 광섬유를 한 번씩 시험하고 시험마다 TRC 한쪽 커넥터가 한 번 맞물린다고 가정하면, 500회 정격은 3.5일, 1,000회는 6.9일, 10,000회는 69.4일입니다. 288회 검증 주기는 이 가정에서 이틀마다입니다. 아래는 DMS 가정이며 기준 설정과 검증 때의 맞물림, 청소 횟수, 양방향 시험은 넣지 않았습니다. 이런 횟수가 더해지면 날수는 그만큼 줄어듭니다.
+
+| 정격 횟수 | 문서 | 하루 144회 시험 시 날수 |
+| --- | --- | --- |
+| 500 | VIAVI (광섬유 커넥터 일반) | 3.5 |
+| 1,000 | Nexconec (IEC 61300-2-2) | 6.9 |
+| 10,000 | Fluke (금속 LC 래치 시험 문구) | 69.4 |
+| 288 | Fluke 검증 주기 | 2.0 |
+
+![TRC 사양서를 읽는 순서](/images/education/optical-training/fiber-test-reference-cord-datasheet-reference-grade-connector-loss-basis-verification-limit-return-loss-length-readout/concept-ko.svg)
+
+- 손실 줄은 기준 코드 대비인지 무작위 맞물림인지, 기준 등급 한 쌍인지 옮깁니다
+
+- 검증 한도는 계약서나 시험기 설정과 맞춰 하나를 고르고 측정값과 함께 기록합니다
+
+- 반사 감쇠량은 UPC·APC로 나눠 옮기고 길이와 삽입 횟수는 하루 시험 수로 나눕니다
+
+## 다중모드 EF TRC는 어떤 시험기에서도 씁니까?
+
+아닙니다. 다중모드는 시험기의 광원과 TRC가 함께 EF(encircled flux, 코어에 모인 빛의 분포) 조건을 맞춰야 하고, 문서마다 쓰는 짝이 정해져 있습니다. Fluke는 EF 표기가 있는 다중모드 TRC가 CertiFiber Pro용 EF 조절기를 포함하며 다른 시험기에는 권장하지 않는다고 적고, EF 규격이 필요하면 TRC를 직접 만들 수 없다고 적습니다. AFL은 EF 기준이 EF 광학계를 가진 광원과 EF 인증을 받은 기준 등급 시험 코드를 모두 요구한다고 적고, 이 코드는 한 방향으로 인증되어 입력과 출력을 표시한다고 적습니다. EXFO는 시험기 안에 EF 조절기를 넣고 코어 크기와 형상이 제어된 TRC를 쓰는 방식이며, AFL 시험 리드 문서는 AFL의 EF 호환 장비와 AFL 기준 등급 리드를 함께 쓸 때 EF 모드 조절기가 필요 없다고 적습니다. 그래서 다중모드 TRC를 사면 시험기 모델과 방향 표시를 사양서에서 먼저 확인합니다(제조사 주장과 DMS 해석을 합친 판단).
+
+이번 자료의 한계도 있습니다. ANSI/TIA-526-14-C, TIA-568.3-E, ISO/IEC 14763-3, IEC 61280-4-1, IEC 61753-1, IEC 61300-3-34, 텔코디아 GR-326 본문은 읽지 못했고 제조사와 유통사가 인용한 값만 비교했습니다. Corning AEN135는 문서를 찾지 못했고 IEC 61300-3-34 미리보기는 접근이 막혀 읽지 못했습니다. Fluke 지식 문서 일부는 2014년 문서이고 Nexconec 문서는 저작권 줄이 2027년으로 인쇄돼 판 날짜를 알 수 없으며, 어느 문서도 현행 판인지 확인하지 못했습니다. Senko 문서는 같은 노트 안에서 A 등급의 최대 손실을 한 표에서 0.15 dB, 다른 표에서 0.12 dB로 적습니다. Fluke 반사 감쇠량의 최대 표기와 Nexconec의 55/70 dB 표기는 제조사에 확인하지 못했고 인쇄된 대로 적었습니다. 모든 값은 제조사나 유통사가 공표한 값이며 이번에 시험한 값이 아닙니다. 하루 144회 계산은 DMS 가정입니다.
+
+## 업무 점검표
+
+- 쓰는 TRC 사양서의 삽입손실 줄이 기준 코드 대비인지, 무작위 맞물림인지, 기준 등급 한 쌍인지와 표시된 백분율(95%, 97%)을 옮겼습니까?
+
+- 접속 전 검증 한도(단일모드 0.20, 0.25, 0.5 dB 등)를 계약서나 시험기 설정과 맞춰 하나 고르고, 측정값과 함께 보고서에 남겼습니까?
+
+- 반사 감쇠량을 UPC와 APC로 나눠 옮기고, 최대·초과 표기와 단위를 확인했습니까?
+
+- 접촉면 형상 보고서와 광섬유 종류를 TRC와 함께 보관하고, 다중모드는 EF 짝(시험기 모델, 입력·출력 방향)을 확인했습니까?
+
+- 길이와 삽입 정격을 하루 시험 수로 나눠 교체 시기와 검증 주기를 계산했습니까?
+
+## 확인 문제와 정답
+
+### 1. TRC A는 기준 코드 대비 삽입손실 0.17 dB 이하(Fluke), TRC B는 보장 삽입손실 0.2 dB 이하(NetPeppers)로 적혀 있습니다. A가 더 낮은 손실이라고 말할 수 있습니까?
+
+정답·해설: 말할 수 없습니다. A는 기준 코드와 맞물린 값이고 95%가 만족해야 하는 한도이며, B는 무엇과 맞물린 값인지 사양 줄에 적혀 있지 않습니다. Fluke도 같은 줄에 무작위 맞물림 0.2 dB 미만을 따로 적습니다. 맞물린 대상이 같을 때만 숫자를 비교합니다.
+
+### 2. 단일모드 TRC 검증에서 0.22 dB가 나왔습니다. 통과입니까?
+
+정답·해설: 쓰는 한도에 따라 다릅니다. Fluke, EXFO, Connectix의 0.25 dB 이하에서는 통과이고 Corning의 0.5 dB 이하에서도 통과이지만 VIAVI의 0.2 dB 이하에서는 불합격입니다. 계약서나 시험기 설정에서 한도를 하나 정하고 측정값과 한도를 함께 기록합니다.
+
+### 3. 하루 144개 광섬유를 한 번씩 시험하고 시험마다 TRC 커넥터가 한 번 맞물린다고 가정합니다. 정격 500회인 TRC는 며칠 쓰고, Fluke의 288회 검증은 며칠마다 합니까?
+
+정답·해설: 500 ÷ 144 = 3.47이므로 약 3.5일이고, 288 ÷ 144 = 2이므로 이틀마다입니다. 기준 설정, 검증, 청소 때의 맞물림과 양방향 시험을 넣으면 날수가 줄어듭니다. 가상 계산(DMS 해석)입니다.
+
+## 출처와 판본
+
+- [Fluke Networks: Test Reference Cord specifications (지식 문서 2014년 8월 26일)](https://www.flukenetworks.com/knowledge-base/certifiber-pro/test-reference-cord-specifications) · 사양 목록과 각주 1–3
+
+- [Fluke Networks: Test Reference Cord specifications (PDF, 유통사 사본 2024년 4월)](https://assets.testequity.com/te1/Documents/pdf/fluke/Fluke_Networks_Test-Reference-Cord-Specifications_0424.pdf) · 사양 목록과 각주
+
+- [Fluke Networks: New Loss Budget Values for Reference Grade Connectors in ANSI/TIA-568.3-D (지식 문서, 2019년 2월 표기)](https://www.flukenetworks.com/knowledge-base/certifiber-pro/new-loss-budget-values-reference-grade-connectors-ansitia-5683-d) · Versiv 6.0·6.1 항목
+
+- [Fluke Networks: Test reference cords (TRCs) vs. patch cords (2014년 10월 16일)](https://www.flukenetworks.com/knowledge-base/certifiber-pro/test-reference-cords-trcs-vs-patch-cords) · TRC와 패치 코드 비교, 검증 288회
+
+- [Fluke Networks: ISO/IEC 14763-3 testing SC/APC to SC/APC (2014년 3월 31일)](https://www.flukenetworks.com/knowledge-base/dtx-sfm2-fiber-adapters/isoiec-14763-3-testing-scapc-scapc-duplex-singlemode-dtx-sfm2) · TRC 0.20 dB와 검증 0.25 dB
+
+- [Fluke Networks: Fiber Optic Test Cords 데이터시트 (유통사 사본 2025년 10월)](https://assets.testequity.com/te1/Documents/pdf/flukenetworks/Fluke-Networks_Fiber-Optic-Test-Cords_Datasheet_1025.pdf) · 금속 LC, EF 표기, 모델 목록
+
+- [Fluke Networks: Why the 1-Jumper Reference Is Recommended (2026년 2월 24일)](http://www.flukenetworks.com/blog/cabling-chronicles/why-1-jumper-reference-recommended) · TRC 정의, 검증 288회, 기준 재설정
+
+- [VIAVI: Four Factors in Accurate Fiber Certification (2023년 2월)](https://www.viavisolutions.com/en-us/literature/four-factors-accurate-fiber-certification-white-papers-books-en.pdf) · 표 1, 검증 절차
+
+- [VIAVI: Referencing and Testing UNPINNED 12 Fiber MM MPO APC Links (2025년 11월)](https://eguides.viavisolutions.com/fas/assets/pdf/MM%20MPO%20APC%20Testing%20with%20Viavi%20MPOLx%20-UNPINNED%20Trunks.pdf) · 6–7쪽 TRC 조건
+
+- [EXFO: Application Note 340, When and why to use the one-cord, two-cord and three-cord reference methods (2016년)](https://www.exfo.com/contentassets/6290fd7f630440c88a9bc7c2c0d427b6/exfo_anote340_choosing-the-right-reference-method_en.pdf) · 1코드 방식과 검증 단계
+
+- [AFL: Test and Inspection Buyer's Guide (2026년 10월 15일)](https://afl-delivery.stylelabs.cloud/api/public/content/BG.pdf) · 38쪽 EF 기준 등급 시험 코드
+
+- [AFL: Reference Grade Test Lead Kits (개정 6, 2022년 6월 21일)](https://www.aflglobal.com/en/au/products/test-and-inspection/accessories/test-lead-kits) · 특징과 기준 설정 절차
+
+- [FOA: Fiber Optic Reference Cables (날짜 미인쇄, 2022 저작권 표기)](https://www.thefoa.org/tech/ref/testing/Instruments/refcables.html) · 1·2·3코드 기준, 길이
+
+- [Nexconec: Master Reference Patch Cord 데이터시트 (저작권 줄 2027)](https://nexconec.com/datasheet/master-reference-patch-cord.pdf) · 2쪽 사양 표
+
+- [NetPeppers: Reference Test Cable Kits 데이터시트 (2026)](https://www.netpeppers.com/fileadmin/produkte/test-analyse/glasfasertest/netpeppers_Referenzkabelmess-Kits/NetPeppers_Referenzkabel_DS.pdf) · 2쪽 기술 데이터
+
+- [Senko: Random Mating IL versus IL by Master Jumper (Rev. 01, 2021년 3월)](https://www.senko.com/wp-content/uploads/2022/04/Random-Mating-IL-vs-IL-by-Master-Jumper-110221.pdf) · 삽입손실, 무작위 맞물림, 묶음 예
+
+- [Senko: Low Loss Connectors and Fiber Outside Diameter (2024년 1월)](https://www.senko.com/wp-content/uploads/2024/01/Application-Note_Low-Loss-Connectors-and-Fiber-OD.pdf) · IEC 61753-1 등급 표
+
+- [Connectix: Fibre (TIA) Field Test Specifications (v2.0, 2025)](https://www.connectixcablingsystems.com/themes/connectix_2025/assets/pdf/Fibre%20(TIA)%20Field%20Test%20Specification.pdf) · 기준 등급 정의, 길이, 검증 한도
+
+- [Corning: Recommended Fiber Optic Test Guidelines LAN-1561-AEN (2019년 11월 게시본, 유통사 사본으로 읽음)](https://www.accu-tech.com/Portals/54495/docs/lan-1561-aen.pdf) · 6절 기준 절차
+
+## 다음에 볼 교안
+
+- [광통신 교육 목차](/education/optical-training)
+
+- [OLTS 광원 사양서 출력·안정도·발사 조건 판독](/education/optical-training/olts-light-source-spec-output-stability-launch-readout)
+
+- [광파워미터 사양서 불확도·교정 파장·범위 판독](/education/optical-training/optical-power-meter-spec-uncertainty-wavelength-readout)
+
+- [광커넥터 검사 결과 인계](/education/optical-training/connector-inspection-evidence-handover)
+
+- [광 점퍼 코드·피그테일 사양서의 길이 허용 오차·삽입손실 기준·인장·굽힘 반경 판독](/education/optical-training/fiber-patch-cord-pigtail-datasheet-length-tolerance-insertion-loss-basis-tensile-bend-radius-readout)
+
+- [OTDR 런치 케이블 박스 사양서의 길이 선택·연결부 손실·반사 기준 판독](/education/optical-training/otdr-launch-cable-box-datasheet-length-selection-connector-loss-reflectance-basis-readout)

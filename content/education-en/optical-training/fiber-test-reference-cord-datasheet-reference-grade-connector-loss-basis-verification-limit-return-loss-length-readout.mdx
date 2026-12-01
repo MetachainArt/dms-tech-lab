@@ -1,0 +1,177 @@
+---
+title: "Reading Fiber Test Reference Cord Datasheets: Reference-Grade Loss Basis, Verification Limit, Return Loss and Replacement Interval"
+date: "2026-12-01"
+desc: "A 10-minute lesson on reading the lines of a test reference cord (TRC) datasheet used for optical loss testing: the reference-grade 0.1 dB and 0.2 dB, insertion loss against a master cord, the verification limit before testing, return loss, length and mating count. It compares Fluke, VIAVI, EXFO, AFL, Nexconec, NetPeppers, Senko, Connectix and Corning documents, shows why the singlemode verification limit is 0.20 dB, 0.25 dB or 0.5 dB, and works out how many days a 500-mating rating lasts at 144 tests a day."
+coverImage: "/images/education/optical-training/fiber-test-reference-cord-datasheet-reference-grade-connector-loss-basis-verification-limit-return-loss-length-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+The reference-grade 0.1 dB and 0.2 dB on a test reference cord (TRC) datasheet is a loss criterion for two reference-grade connectors mated together, while the insertion loss line of a manufacturer specification is usually a value measured against a master cord, so the two numbers cannot be compared side by side. Among the documents read here, Fluke Networks printed singlemode UPC as 0.17 dB maximum against a master test cord, and Nexconec printed less than 0.10 dB against the master and less than 0.20 dB for 97% of random matings as separate lines. The limit for checking two TRCs mated together before testing ran from 0.20 dB to 0.25 dB to 0.5 dB for singlemode across documents. So copy what the loss is mated against, which verification limit applies, and how many matings the cord is rated for, then divide by the number of tests per day to get a check interval before relying on the datasheet.
+
+Based on the documents checked on December 1, 2026.
+
+## Learning objectives
+
+- Read the reference-grade 0.1 dB and 0.2 dB, the insertion loss against a master cord and the random mating value as three separate bases, and do not swap them.
+
+- Choose one verification limit (singlemode 0.20 dB, 0.25 dB or 0.5 dB) that matches the contract or the tester setting, and record it with the measured value.
+
+- Copy the return loss, length, mating count and verification interval lines, and divide by the tests per day to work out when to replace the cord.
+
+## What are the reference-grade 0.1 dB and 0.2 dB on a test reference cord datasheet measured against?
+
+They are loss criteria for two reference-grade connectors mated together, and they are not the same thing as the insertion loss line of a manufacturer specification. Fluke Networks says its TRCs use reference-grade connectors in accordance with ANSI/TIA-526-14-C and ISO/IEC 14763-3, and that the requirement of these standards for loss at the connector is 0.10 dB for multimode and 0.20 dB for singlemode. The VIAVI white paper also gives 0.2 dB or less for singlemode and 0.1 dB or less for multimode when reference-grade connectors are mated, and 0.5 dB or less when a reference grade is mated to a standard grade, taken from TIA-568.3-E. The mated limit for an ordinary patch cord is 0.75 dB, so a TRC is a part with a much lower limit. One 2014 Fluke knowledge-base page, however, says the TIA version does not specify a singlemode value at this time and that 0.20 dB can be found in ISO/IEC 14763-3, so even inside one company the source of the singlemode 0.20 dB is written differently from page to page. The standard texts were not read, so which standard the value comes from is not confirmed here.
+
+The manufacturer specification lines use a different basis. The Fluke TRC specification prints insertion loss against a master test cord (MTC) as 0.07 dB maximum for multimode, 0.17 dB maximum for singlemode UPC and 0.15 dB maximum for singlemode APC. The footnote says the maximum for 2.5 mm ferrules is based on interoperability and two standard deviations, with 95% expected to meet it, and the footnote on the APC line says E2000 alone is 0.40 dB maximum. The same lines carry random mating figures of less than 0.1 dB and less than 0.2 dB, so the 0.1 dB and 0.2 dB seen in the standards above are the random mating numbers. The Nexconec master reference patch cord document prints the maximum loss against the master (acceptance) as less than 0.10 dB for both singlemode and multimode with an average of less than 0.08 dB, and separately prints the maximum for 97% of random matings as less than 0.20 dB for singlemode and less than 0.25 dB for multimode. Since 0.25 dB for multimode is above the reference-grade 0.1 dB, the 0.10 dB against the master and the 0.25 dB random mating in the same document must not be read as one value. NetPeppers prints a guaranteed insertion loss of 0.1 dB or less for multimode and 0.2 dB or less for singlemode and says the certificate holds insertion loss against a reference, but the specification line does not say what it is mated against.
+
+Why the master value and the random mating value differ is laid out in a Senko application note (March 2021). The manufacturer tests against its best-case master cord and an adapter, and the note says Telcordia GR-326 recommends a mean of 0.2 dB and a maximum of 0.4 dB while IEC recommends a mean of 0.25 dB and a maximum of 0.5 dB. In the SC UPC patch cord example in the same note, two batches both met the 0.4 dB maximum against a master cord, but when randomly mated one batch exceeded 1.0 dB maximum and the other was 0.2 dB (manufacturer claim). The example concerns ordinary patch cords and not TRCs, but the split it shows applies to a TRC datasheet as well: a value against a master says how close the part is to the reference, and a random mating value says what to expect when it meets any connector (DMS interpretation).
+
+| Document | Multimode insertion loss | Singlemode insertion loss | What it is mated against | Return loss |
+| --- | --- | --- | --- | --- |
+| Fluke TRC specifications (knowledge base August 2014, PDF April 2024) | 0.07 dB maximum against master (random mating less than 0.1 dB) | UPC 0.17 dB maximum (random less than 0.2 dB), APC 0.15 dB maximum (E2000 0.40 dB) | Master test cord, 95% to meet | Multimode 40, UPC 50, APC 65 dB (printed as maximum) |
+| Nexconec master reference patch cord (copyright line 2027) | Less than 0.10 dB against master, 97% random mating less than 0.25 dB | Less than 0.10 dB against master, 97% random mating less than 0.20 dB | Master and random mating printed separately | 55/70 dB, no UPC or APC label |
+| NetPeppers reference test cable kits (2026) | 0.1 dB or less (guaranteed) | 0.2 dB or less (guaranteed) | Not on the specification line, certificate says against reference | Multimode UPC above 35, singlemode UPC above 50, APC above 85 dB |
+| VIAVI white paper (February 2023) | 0.1 dB or less between reference grades | 0.2 dB or less between reference grades | A mated pair, 0.5 dB or less against a standard grade | No line |
+| AFL EF reference grade test cords (buyer's guide October 15, 2026) | No loss number | Not applicable | 50 µm OM4, 2 m, qualified in one direction | No line |
+| AFL test lead kits (revision 6, June 21, 2022) | No loss number | No loss number | Connector geometry interferometry report with every lead | No line |
+
+## What is the verification limit before testing, in dB?
+
+For singlemode, 0.20 dB, 0.25 dB and 0.5 dB are all in use, and which one applies has to be decided in the contract or the tester setup. Verification is the step of mating two TRCs through an adapter after the reference is set and measuring the loss. EXFO explains that when the reference is set the connector touches an open-beam detector, so the loss of a mated connection is not seen and the state of the second cord is not in the reference. Its one-cord method therefore adds the second cord and measures once more. Fluke says the three-jumper reference often gives negative losses and recommends the one-jumper method, and Corning, EXFO, VIAVI and FOA also recommend or default to the one-cord method for link tests. The one-cord method includes the connection loss at both ends of the link, so the state of the TRC goes straight into the measured value (DMS interpretation).
+
+The Fluke ISO/IEC 14763-3 procedure (2014) treats a singlemode TRC as 0.20 dB and passes the verification at 0.25 dB or less at 1310 nm and 1550 nm, adding 0.05 dB for the uncertainty of the adapter. The same page says the limits of ISO/IEC 14763-3 assume a 0.20 dB TRC, and that the limit for a mated TRC against a random connector is 0.50 dB, so a TRC worse than 0.25 dB may have trouble meeting 0.50 dB. The allowance for mating a reference grade to a standard grade also differs by document. VIAVI prints 0.5 dB from TIA-568.3-E for both multimode and singlemode, and a Fluke knowledge-base page says that when the limit name changed to TIA-568.3-E the first and last connector allowance for multimode reference grade changed from 0.30 dB to 0.50 dB. The Connectix test specification prints a first and last mating budget of 0.30 dB for multimode and 0.50 dB for singlemode. The difference looks like an edition difference, but the standard text was not read, so it is not confirmed (needs further verification).
+
+| Document | Singlemode | Multimode | Condition wording |
+| --- | --- | --- | --- |
+| VIAVI white paper (February 2023) | 0.2 dB or less | 0.1 dB or less | Transmit and receive TRCs mated with a high-quality adapter |
+| Fluke 14763-3 procedure (March 2014) | 0.25 dB or less (TRC 0.20 + adapter 0.05) | No line | 1310 and 1550 nm, connected through an adapter after the reference is set |
+| EXFO application note 340 (2016) | 0.25 dB (reference grade) | 0.15 dB (reference grade) | Standard grade 0.75 dB, verification step that adds the second cord |
+| Connectix test specification v2.0 (2025) | 0.25 dB or less | 0.15 dB or less | Mated against each other, stored and delivered with the test results |
+| Corning LAN-1561 (November 2019 edition) | 0.5 dB or less | No mode distinction | Second jumper added in the one-jumper method and checked |
+| VIAVI MPO guide (November 2025) | No line | 12-fiber MPO APC mated pair 0.35 dB or less | Low attenuation grade TRC condition |
+
+![Bar chart comparing the singlemode verification limit before testing by document](/images/education/optical-training/fiber-test-reference-cord-datasheet-reference-grade-connector-loss-basis-verification-limit-return-loss-length-readout/bars-en.svg)
+
+- The bars are the singlemode verification limits (dB) printed by each document
+
+- VIAVI 0.20, Fluke, EXFO and Connectix 0.25, and Corning 0.5 differ by up to 2.5 times
+
+- The limits are document values and were not tested here
+
+Pick one verification limit and record it with the measured value. For example, a reading of 0.22 dB passes a 0.25 dB limit and fails a 0.20 dB limit (DMS interpretation). If the contract has no limit, follow the tester manufacturer's procedure and write the limit used in the report. The Connectix specification asks for this verification result to be stored and delivered with the test results, and a Fluke blog post (February 2026) says the reference should be reset if several hours have passed since it was set.
+
+## How far should return loss, end face geometry and fiber lines be read?
+
+Read return loss separately for UPC and APC, and treat the end face geometry and fiber as supported by the test certificate and geometry report the manufacturer supplies more than by the table values. Fluke prints return loss as 40 dB for multimode, 50 dB for singlemode UPC and 65 dB for APC, all printed as maximum. Return loss is a value where larger is better, so the document alone does not show whether maximum is meant as a lower bound. NetPeppers prints above 35 dB for multimode UPC, above 50 dB for singlemode UPC and above 85 dB for APC, which puts its APC 20 dB away from the Fluke 65 dB. Nexconec prints only 55/70 dB with no UPC or APC label. The IEC 61753-1 return loss grades summarized by Senko run from grade 1 at 60 dB or more mated (55 dB or more unmated) down to grade 4 at 26 dB or more (manufacturer summary).
+
+For end face geometry, Fluke prints per GR-326 a radius of curvature of 7–25 mm (UPC) and 5–12 mm (APC), apex offset 0–50 µm, fiber height from −100 nm to +100 nm, angular offset ±0.3° (7.5°–8.5° for APC) and roughness 0–50 nm. Nexconec prints a radius of curvature of 10–20 mm (ST, SC, FC) and 7–20 mm (LC) with apex offset 50 µm maximum, and AFL says an interferometry report is supplied with every test lead. Since the radius range differs between documents, the report received with the purchase, kept with the TRC, is the better evidence than memorized table ranges (DMS interpretation).
+
+The fiber lines differ too. Fluke lists Corning SMF-28e+ for singlemode and OFS LaserWave 300 (OM3, core ±1.0 µm) and OFS 62.5 XL for multimode, Nexconec lists G.657A1 for singlemode (cladding 125±0.7 µm, core and cladding concentricity 0.5 µm or less), NetPeppers lists OS2 and OM4, and AFL lists 50 µm OM4. FOA says the launch and receive cords must use the same fiber as the cable plant under test. A Fluke knowledge-base page warns that a multimode TRC made in the field must not use bend-insensitive multimode fiber: wrapped on a 25 mm mandrel it fails to strip the higher-order modes at 850 nm and gives pessimistic readings, while a 4 mm mandrel would degrade the 1300 nm measurement (manufacturer claim).
+
+## How do the mating count and verification interval turn into days?
+
+Divide the rated mating count on the datasheet by the number of matings per day. For length, Fluke lists 2 m in its model list, AFL 2 m and NetPeppers 1.5 m, while the Connectix specification gives 2–5 m for optical loss test TRCs and FOA gives 1–3 m as typical. For mating count, VIAVI says fiber connectors are rated for 500 matings and Nexconec prints a mechanical endurance of 1,000 matings (IEC 61300-2-2). Fluke says its metal LC latch was tested to 10,000 insertions, but that is wording about the latch mechanism and is not read as an optical performance rating (DMS interpretation). Fluke says TRCs are consumables and recommends verifying them every 288 tests and recording the result, more often in dusty environments.
+
+Suppose 144 fibers are tested once a day and each test mates one connector of a TRC once. A 500-mating rating then lasts 3.5 days, 1,000 matings 6.9 days and 10,000 matings 69.4 days, and the 288-test verification interval comes every two days. This is a DMS assumption and leaves out matings for setting the reference, verification and cleaning, and bidirectional testing. Adding those matings shortens the days by the same amount.
+
+| Rated matings | Document | Days at 144 tests a day |
+| --- | --- | --- |
+| 500 | VIAVI (fiber connectors in general) | 3.5 |
+| 1,000 | Nexconec (IEC 61300-2-2) | 6.9 |
+| 10,000 | Fluke (metal LC latch test wording) | 69.4 |
+| 288 | Fluke verification interval | 2.0 |
+
+![Reading order for a TRC datasheet](/images/education/optical-training/fiber-test-reference-cord-datasheet-reference-grade-connector-loss-basis-verification-limit-return-loss-length-readout/concept-en.svg)
+
+- For the loss line, copy whether it is against a master, a random mating or a reference-grade pair
+
+- Choose the verification limit to match the contract or tester setting and record it with the measured value
+
+- Split return loss into UPC and APC, and divide length and mating ratings by the tests per day
+
+## Can a multimode EF TRC be used with any tester?
+
+No. For multimode the tester's source and the TRC must meet the EF (encircled flux, the distribution of light inside the core) condition together, and each document names its own pairing. Fluke says a multimode TRC with an EF designation includes an EF conditioner made for the CertiFiber Pro and is not recommended for other testers, and that a TRC cannot be made in the field if EF compliance is required. AFL says the EF requirement needs both a source with EF-compliant optics and an EF-qualified reference grade test cord, and that these cords are qualified in one direction and marked input and output. EXFO puts the EF conditioner inside the tester and uses TRCs with a controlled core size and geometry, and the AFL test lead document says an EF modal controller is not needed when EF-compliant AFL equipment is used with AFL reference grade leads. So when buying a multimode TRC, check the tester model and the direction marking in the datasheet first (a judgment combining manufacturer claims and DMS interpretation).
+
+The limits of these documents also need stating. The texts of ANSI/TIA-526-14-C, TIA-568.3-E, ISO/IEC 14763-3, IEC 61280-4-1, IEC 61753-1, IEC 61300-3-34 and Telcordia GR-326 were not read, and only the values quoted by manufacturers and distributors were compared. Corning AEN135 could not be found and the IEC 61300-3-34 preview was blocked. Some Fluke knowledge-base pages date from 2014 and the Nexconec document prints 2027 in its copyright line, so the edition date cannot be read, and none of the documents was confirmed as the current edition. The Senko note prints the maximum loss of grade A as 0.15 dB in one table and 0.12 dB in another. The Fluke maximum wording on return loss and the Nexconec 55/70 dB were not confirmed with the manufacturers and are written as printed. Every value is a figure published by a manufacturer or distributor and was not tested here. The 144-a-day calculation is a DMS assumption.
+
+## Checklist
+
+- Did you copy whether the insertion loss line of your TRC datasheet is against a master cord, a random mating or a reference-grade pair, with the percentage printed (95%, 97%)?
+
+- Did you choose one verification limit before testing (singlemode 0.20, 0.25 or 0.5 dB and so on) to match the contract or the tester setting, and record it with the measured value in the report?
+
+- Did you copy return loss separately for UPC and APC and check the maximum or above wording and the unit?
+
+- Did you keep the end face geometry report and the fiber type with the TRC, and for multimode check the EF pairing (tester model, input and output direction)?
+
+- Did you divide the length and mating ratings by the tests per day to get the replacement time and verification interval?
+
+## Review questions
+
+### 1. TRC A prints insertion loss of 0.17 dB maximum against a master cord (Fluke) and TRC B prints a guaranteed insertion loss of 0.2 dB or less (NetPeppers). Can you say A has the lower loss?
+
+Answer and explanation: No. A is a value mated against a master cord and a limit that 95% must meet, and B does not say on its specification line what it is mated against. Fluke also prints a random mating figure of less than 0.2 dB on the same line. Compare numbers only when they are mated against the same thing.
+
+### 2. A singlemode TRC verification reads 0.22 dB. Does it pass?
+
+Answer and explanation: It depends on the limit in use. It passes at the 0.25 dB or less of Fluke, EXFO and Connectix and at the 0.5 dB or less of Corning, but fails at the 0.2 dB or less of VIAVI. Fix one limit in the contract or the tester setup and record the limit with the measured value.
+
+### 3. Suppose 144 fibers are tested once a day and each test mates one TRC connector once. How many days does a TRC rated for 500 matings last, and how often does the Fluke 288-test verification fall?
+
+Answer and explanation: 500 ÷ 144 = 3.47, so about 3.5 days, and 288 ÷ 144 = 2, so every two days. Matings for setting the reference, verification, cleaning and bidirectional tests would shorten the days. This is a hypothetical calculation (DMS interpretation).
+
+## Sources and editions
+
+- [Fluke Networks: Test Reference Cord specifications (knowledge base, August 26, 2014)](https://www.flukenetworks.com/knowledge-base/certifiber-pro/test-reference-cord-specifications) · specification list and footnotes 1–3
+
+- [Fluke Networks: Test Reference Cord specifications (PDF, distributor copy April 2024)](https://assets.testequity.com/te1/Documents/pdf/fluke/Fluke_Networks_Test-Reference-Cord-Specifications_0424.pdf) · specification list and footnotes
+
+- [Fluke Networks: New Loss Budget Values for Reference Grade Connectors in ANSI/TIA-568.3-D (knowledge base, dated February 2019)](https://www.flukenetworks.com/knowledge-base/certifiber-pro/new-loss-budget-values-reference-grade-connectors-ansitia-5683-d) · Versiv 6.0 and 6.1 entries
+
+- [Fluke Networks: Test reference cords (TRCs) vs. patch cords (October 16, 2014)](https://www.flukenetworks.com/knowledge-base/certifiber-pro/test-reference-cords-trcs-vs-patch-cords) · TRC versus patch cord, verification at 288
+
+- [Fluke Networks: ISO/IEC 14763-3 testing SC/APC to SC/APC (March 31, 2014)](https://www.flukenetworks.com/knowledge-base/dtx-sfm2-fiber-adapters/isoiec-14763-3-testing-scapc-scapc-duplex-singlemode-dtx-sfm2) · TRC 0.20 dB and verification 0.25 dB
+
+- [Fluke Networks: Fiber Optic Test Cords datasheet (distributor copy October 2025)](https://assets.testequity.com/te1/Documents/pdf/flukenetworks/Fluke-Networks_Fiber-Optic-Test-Cords_Datasheet_1025.pdf) · metal LC, EF designation, model list
+
+- [Fluke Networks: Why the 1-Jumper Reference Is Recommended (February 24, 2026)](http://www.flukenetworks.com/blog/cabling-chronicles/why-1-jumper-reference-recommended) · TRC definition, verification at 288, resetting the reference
+
+- [VIAVI: Four Factors in Accurate Fiber Certification (February 2023)](https://www.viavisolutions.com/en-us/literature/four-factors-accurate-fiber-certification-white-papers-books-en.pdf) · table 1, verification procedure
+
+- [VIAVI: Referencing and Testing UNPINNED 12 Fiber MM MPO APC Links (November 2025)](https://eguides.viavisolutions.com/fas/assets/pdf/MM%20MPO%20APC%20Testing%20with%20Viavi%20MPOLx%20-UNPINNED%20Trunks.pdf) · pages 6–7, TRC conditions
+
+- [EXFO: Application Note 340, When and why to use the one-cord, two-cord and three-cord reference methods (2016)](https://www.exfo.com/contentassets/6290fd7f630440c88a9bc7c2c0d427b6/exfo_anote340_choosing-the-right-reference-method_en.pdf) · one-cord method and verification step
+
+- [AFL: Test and Inspection Buyer's Guide (October 15, 2026)](https://afl-delivery.stylelabs.cloud/api/public/content/BG.pdf) · page 38, EF reference grade test cords
+
+- [AFL: Reference Grade Test Lead Kits (revision 6, June 21, 2022)](https://www.aflglobal.com/en/au/products/test-and-inspection/accessories/test-lead-kits) · features and referencing procedure
+
+- [FOA: Fiber Optic Reference Cables (no date printed, 2022 copyright)](https://www.thefoa.org/tech/ref/testing/Instruments/refcables.html) · one, two and three cord references, length
+
+- [Nexconec: Master Reference Patch Cord datasheet (copyright line 2027)](https://nexconec.com/datasheet/master-reference-patch-cord.pdf) · page 2 specification table
+
+- [NetPeppers: Reference Test Cable Kits datasheet (2026)](https://www.netpeppers.com/fileadmin/produkte/test-analyse/glasfasertest/netpeppers_Referenzkabelmess-Kits/NetPeppers_Referenzkabel_DS.pdf) · page 2 technical data
+
+- [Senko: Random Mating IL versus IL by Master Jumper (Rev. 01, March 2021)](https://www.senko.com/wp-content/uploads/2022/04/Random-Mating-IL-vs-IL-by-Master-Jumper-110221.pdf) · insertion loss, random mating, batch example
+
+- [Senko: Low Loss Connectors and Fiber Outside Diameter (January 2024)](https://www.senko.com/wp-content/uploads/2024/01/Application-Note_Low-Loss-Connectors-and-Fiber-OD.pdf) · IEC 61753-1 grade table
+
+- [Connectix: Fibre (TIA) Field Test Specifications (v2.0, 2025)](https://www.connectixcablingsystems.com/themes/connectix_2025/assets/pdf/Fibre%20(TIA)%20Field%20Test%20Specification.pdf) · reference grade definition, length, verification limit
+
+- [Corning: Recommended Fiber Optic Test Guidelines LAN-1561-AEN (November 2019 edition, read from a distributor copy)](https://www.accu-tech.com/Portals/54495/docs/lan-1561-aen.pdf) · section 6, reference procedures
+
+## Continue with
+
+- [Optical training curriculum](/fttx-training)
+
+- [Reading an OLTS Light Source Datasheet: Output, Stability and Launch Condition](/en/education/optical-training/olts-light-source-spec-output-stability-launch-readout)
+
+- [Reading Optical Power Meter Specifications: Uncertainty, Calibrated Wavelengths and Range](/en/education/optical-training/optical-power-meter-spec-uncertainty-wavelength-readout)
+
+- [Fiber Inspection Evidence Handover](/en/education/optical-training/connector-inspection-evidence-handover)
+
+- [Reading Fiber Patch Cord and Pigtail Datasheets: Length Tolerance, Insertion Loss Basis, Tensile Load and Bend Radius](/en/education/optical-training/fiber-patch-cord-pigtail-datasheet-length-tolerance-insertion-loss-basis-tensile-bend-radius-readout)
+
+- [Reading OTDR Launch Cable Box Datasheets: Length Selection, Connector Loss and Reflectance Basis](/en/education/optical-training/otdr-launch-cable-box-datasheet-length-selection-connector-loss-reflectance-basis-readout)
