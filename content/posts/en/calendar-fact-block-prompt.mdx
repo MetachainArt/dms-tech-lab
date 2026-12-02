@@ -1,0 +1,130 @@
+---
+title: "Making a Monthly Calendar Image With AI: Do You Need to Spell Out the Weekday Layout?"
+subtitle: "A December 2026 calendar wallpaper requested once without weekday facts and once with them"
+excerpt: "I asked an AI for a December calendar wallpaper with six plans, once with a plain request and once with the weekday layout and allowed text spelled out. The dates and plan positions were right even without the facts. The request with facts gave an even grid and dropped the decorations. Here is a copyable prompt and a checking order."
+date: "2026-12-02"
+readTime: "9 min"
+coverImage: "/images/calendar-fact-block-prompt-20261202/cover.webp"
+series: "future-arts"
+tags: ["Calendar Image", "Prompts", "AI Images", "GPT Image", "Beginner Guide"]
+translationSourceHash: "6df5aeb0914e772467646cd500f3e210eda8cd2bc07fad629d52b777af254372"
+---
+
+When you ask an AI for a monthly calendar image, you do not always have to spell out the weekday layout. In this test, a plain request still got the weekday row of December 2026, the 31 days and the positions of six plans right. A request that spelled out the layout and the allowed text did not change correctness. It changed the look: the cells came out even and the icons attached to each plan disappeared. A correct result is still not guaranteed, so check three things yourself in the finished image.
+
+This is based on one public Instagram post and OpenAI's image prompting guide, both checked on December 2, 2026. I ran each request once, so I do not generalize about which one is better.
+
+## Which post did this start from?
+
+It started from a [public Instagram post](https://www.instagram.com/p/DgbrWOWkaaT/) by prompt_what. It says that if you turn memory on in ChatGPT settings and paste one prompt, ChatGPT fills in every day of December from your earlier conversations and draws a calendar image sized for a phone lock screen. Book titles and the names of things you recently bought are said to appear in the cells exactly. The post had 28 likes when I checked.
+
+The post says the prompt is sent by DM if you leave a comment. I did not comment or send a DM while writing this, and I never saw the original prompt, so none of it is reproduced here. What I took from it is one broad direction: put a list of plans into the date cells of a single calendar image. I did not test the memory approach, which needs personal conversation history. I made up six plans and wrote them directly into the request.
+
+## Where is an AI likely to get a calendar wrong?
+
+I suspected three places. First, which weekday column the 1st lands in. Second, how many days the month has and how many rows it ends in. Third, the spelling of each plan and the date cell it sits in.
+
+OpenAI's [image prompting guide](https://developers.openai.com/api/docs/guides/image-prompting) says that when an image needs exact text, you quote the wording, ask for no other text, and then check spelling and legibility. For slides and charts, it says to put the numbers and labels in the prompt and to check any figure the model adds. I carried that advice over to a calendar as a block of layout facts.
+
+| Item | What to write | Value in this test |
+| --- | --- | --- |
+| Week start | Which weekday is the first column | Sunday first, Sun to Sat |
+| Weekday of the 1st | How many empty cells come before the 1 | Tuesday, two empty cells |
+| Days and rows | Last date, its weekday, and the row count | 31 days, ends Thursday, five rows |
+| Allowed text | The full list of text allowed on the calendar | Title, weekdays, numbers 1 to 31, six plans |
+
+You can read the weekday of the 1st off any phone or computer calendar. In a spreadsheet, `=WEEKDAY(DATE(2026,12,1))` returns 3, which is Tuesday when Sunday counts as 1 in the default setting.
+
+## How did I test it?
+
+I picked six fictional plans: Dec 5 Piano lesson, Dec 11 Book club: Quiet Harbor, Dec 14 Unbox new kettle, Dec 18 Team dinner 7pm, Dec 24 Gift wrapping, Dec 31 Year-end trip. The calendar text is in English so the same images can be used in the Korean version of this guide and on X.
+
+The AI agent that wrote this guide ran the test with Aside's image generation tool (GPT Image), once per request. I did not pick a favorite or regenerate. Both results were 941 by 1672 pixels, a tall phone-screen ratio.
+
+Request A is the plain version with no weekday facts. This is the exact text I used.
+
+```
+Create a phone lock-screen wallpaper, tall portrait, showing a monthly calendar for December 2026 with my plans written on the right days. Plans: Dec 5: Piano lesson; Dec 11: Book club: Quiet Harbor; Dec 14: Unbox new kettle; Dec 18: Team dinner 7pm; Dec 24: Gift wrapping; Dec 31: Year-end trip. Soft pastel, clean, easy to read.
+```
+
+Request B is A with the fact block added after it.
+
+```
+Create a phone lock-screen wallpaper, tall portrait, showing a monthly calendar for December 2026 with my plans written on the right days. Plans: Dec 5: Piano lesson; Dec 11: Book club: Quiet Harbor; Dec 14: Unbox new kettle; Dec 18: Team dinner 7pm; Dec 24: Gift wrapping; Dec 31: Year-end trip. Soft pastel, clean, easy to read.
+Layout facts to follow exactly: the week starts on Sunday, with columns Sun Mon Tue Wed Thu Fri Sat. December 1, 2026 is a Tuesday, so the first row has two empty cells before the 1. The month has 31 days and ends on Thursday, December 31, so the grid has five rows. Write each plan only inside its own date cell and copy the plan text exactly. Do not add any other plan. The only text allowed is the title "December 2026", the weekday labels, the date numbers 1 to 31, and the six plans.
+```
+
+![Two AI-generated December calendar wallpapers side by side. On the left, the result of the plain request, with an icon and a colored pill on each plan. On the right, the result of the request with weekday layout and allowed text, with an even grid and plain text only](/images/calendar-fact-block-prompt-20261202/cover.webp)
+
+## How did the results differ?
+
+I checked each item by eye. I read the date cells from start to end and matched the six plans against the list in the request, line by line.
+
+| Check | Request A, no fact block | Request B, with fact block |
+| --- | --- | --- |
+| The 1st sits in the Tuesday column | Correct | Correct |
+| Numbers 1 to 31 | All 31 present | All 31 present |
+| The 31st is a Thursday, five rows | Correct | Correct |
+| Date cells of the six plans | All correct | All correct |
+| Spelling of the plan text | All six match | All six match |
+| Any text beyond the plans | None | None |
+| Decoration | An icon and a colored pill per plan, a winter scene | Plain text with no icons, light cells |
+| Cell shape | Column widths and vertical lines vary slightly by row | Even cells |
+
+The differences are in the last two rows. Request A attached a small icon and a colored pill to every plan, and when zoomed in, its vertical lines are off from row to row. Request B added no icons and the cells are the same size. I cannot say the fact block fixed the dates, because A was right too. Whether the change in look came from the fact block or from ordinary run-to-run variation is something one run each cannot settle.
+
+![A zoomed crop of the result for request A, showing the plan pills on the 11th and 18th and vertical lines sitting at slightly different positions from row to row](/images/calendar-fact-block-prompt-20261202/plain-request-detail.webp)
+
+![The full result for request B, with a Sunday to Saturday header, five even rows of date cells, and six plans in plain text](/images/calendar-fact-block-prompt-20261202/fact-block-result.webp)
+
+## So how do I write the request?
+
+A one-line request got the dates right here, but if you want an even grid with text only, adding the fact block is a simple thing to try. The template below is a fill-in version of the exact request above. Only the English block above was actually run.
+
+```
+Create a phone lock-screen wallpaper, tall portrait, showing a monthly calendar for [month] [year] with my plans written on the right days. Plans: [date: plan text; date: plan text; ...]
+Layout facts to follow exactly: the week starts on Sunday, with columns Sun Mon Tue Wed Thu Fri Sat. [month] 1, [year] is a [weekday], so the first row has [number] empty cells before the 1. The month has [days] days and ends on a [last weekday], so the grid has [rows] rows. Write each plan only inside its own date cell and copy the plan text exactly. Do not add any other plan. The only text allowed is the title, the weekday labels, the date numbers 1 to [days], and the plans.
+```
+
+You change three things. Fill the month, the weekday of the 1st, the number of days and the row count from a real calendar. Keep each plan short, because it becomes lettering inside the image, and check its spelling beforehand. If you want any other text on the image, add it to the allowed-text sentence, since the request tells the model not to add anything that is not on the list.
+
+## In what order do I check the finished image?
+
+1. Check that the 1st is in the right weekday column. If the number of empty cells before it is wrong, the whole calendar shifts by a day.
+2. Check the last date, its weekday and the row count. Read the numbers from 1 to the last day and look for any that are missing or repeated.
+3. Match the plans against your list, line by line. Confirm each plan's date cell and spelling, and look for any plan or text you did not ask for.
+
+If it passes all three, shrink it to phone size and see whether it is still readable. I did not check whether the clock widget on a lock screen overlaps the calendar, because that can differ by device.
+
+## What are the limits?
+
+- I ran each request once. The same request can give different results each time, so repeating it may change the outcome.
+- I tested only December 2026, English lettering and six plans. I did not test Korean plan text or a month that needs six rows.
+- The checking was done by eye by the AI agent that wrote this guide. I did not use text recognition or a pixel comparison.
+- I did not test the original memory approach or the original prompt, and the plans are fictional.
+- Every image here is an AI-generated example, not a real schedule.
+
+## Frequently asked questions
+
+### Will an AI get the dates of a month right on its own?
+
+In this December calendar it did, even without weekday facts. That does not guarantee other months or other requests, so it is safer to go through the three checks above every time.
+
+### Does spelling out the weekday layout make it accurate?
+
+Both requests were correct in this test, so I saw no difference in accuracy. What changed was the look, with even cells and no icons, and I could not tell why.
+
+### Can I write the plans in Korean?
+
+I tested English only. I did not test Korean plan text, so check the lettering in the result one character at a time.
+
+## Sources and scope
+
+- Starting post: prompt_what's [Instagram post](https://www.instagram.com/p/DgbrWOWkaaT/). I took only the broad direction of making a December calendar image from memory and one prompt, and I did not receive the prompt sent by DM. Checked on December 2, 2026.
+- OpenAI [image prompting guide](https://developers.openai.com/api/docs/guides/image-prompting): the advice to quote exact text, ask for no other text and then check spelling and legibility; the advice to write numbers and labels into the prompt and check any value the model adds; and the advice to inspect text and layout before using an image. Checked on December 2, 2026.
+- The requests, the fictional plans and the test results are new material made while writing this guide. Each request was run once.
+- All images: examples made with Aside's image generation tool (GPT Image). The cover places the two results side by side, and the zoomed image is a crop of the request A result.
+
+## What to read next
+
+To turn prompt writing into a working method for your organization, DMS.Labs' [generative AI course](/education/gen-ai) covers how to structure a request and review its result. That course page is in Korean. For how ChatGPT's memory and personalization settings actually appear on screen, see [Before You Switch On Every ChatGPT Setting](/en/blog/chatgpt-personalization-settings-check), and for writing down what to keep unchanged instead of a mood word, see [Write the Light, Not Just 'Moody'](/en/blog/mood-word-light-keep-prompt).
