@@ -1,0 +1,222 @@
+---
+title: "Reading Variable Optical Attenuator Datasheets: Insertion Loss at the 0 dB Setting, Attenuation Range, Accuracy Basis, Repeatability and Settling Time"
+date: "2026-12-02"
+desc: "A 10-minute lesson on reading the lines of a variable optical attenuator (VOA) datasheet: the insertion loss that remains at the 0 dB setting, the attenuation range, accuracy, uncertainty and linearity, repeatability and settling time. It compares EXFO, VIAVI, Santec, Quantifi, OZ Optics, Yokogawa, Agilent and Thorlabs documents, shows why the 0 dB setting loss runs from 0.9 dB or less to 3.0 dB or less, what conditions sit behind each accuracy line and how settling time changes with step size, and works out the error band of a setting and the time of a test sweep."
+coverImage: "/images/education/optical-training/variable-optical-attenuator-datasheet-zero-setting-insertion-loss-attenuation-range-accuracy-basis-repeatability-settling-time-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+The numbers on a variable optical attenuator (VOA) datasheet can only be compared once you know the condition behind each one: the insertion loss (IL) that remains when the unit is set to 0 dB, the attenuation range, the accuracy, the repeatability and the settling time. Among the documents read here, the 0 dB IL line ran from 0.9 dB or less at VIAVI to 1.5 dB maximum at the EXFO FVA-3150 and 2.0 dB maximum at the OZ Optics digital attenuator, and the accuracy lines printed ±0.1 dB, ±0.3 dB and ±0.8 dB side by side. Settling time is printed against different step sizes too: EXFO gives 90 ms for a 0.1 dB step, 185 ms for a 1 dB step and 3 s for the full range, while Agilent gives 100 ms for a step below 1 dB and about 6 s for the full range. So copy these five lines together with the conditions in their footnotes, check that your wavelength and setting range fall inside those conditions, and only then calculate an error band to work with.
+
+Based on the documents checked on December 2, 2026.
+
+## Learning objectives
+
+- Read whether the 0 dB IL is typical or maximum, how connectors and the wavelength window are handled, and whether the display mode is absolute or relative, and carry that into the link loss calculation.
+
+- Copy the attenuation range and the range over which accuracy and repeatability are specified as separate lines (for example 65 dB maximum with repeatability only up to 45 dB), and calculate an error band for the setting.
+
+- Check the step size behind the settling time, the calibration wavelengths and the calibration interval, and confirm that your wavelength falls inside the window of the datasheet.
+
+## How much insertion loss is left when a variable optical attenuator is set to 0 dB?
+
+Some path loss always remains inside the attenuator at 0 dB, and in the singlemode instrument documents read here the line ran from 0.9 dB or less on the VIAVI mVOA-C1 to 3.0 dB or less on the Yokogawa AQ23332A. Three conditions sit behind that line: whether the number is typical or maximum, whether connectors are counted, and at which wavelength it was measured. The EXFO FVA-3150 prints 1.0 dB typical and 1.5 dB maximum, measured at 1310 nm and 1550 nm and excluding connectors, while the EXFO FVA-600 prints 1.5 dB or less without a typical and maximum split, in windows of 1310 ±30 nm and 1550 ±40 nm and excluding connectors. VIAVI prints 0.9 dB or less at 1550 ±15 nm and 1310 ±15 nm, only at +23/-5 °C, and says to add 0.2 dB typically for connectors. The Agilent 81570A prints both a 0.7 dB typical value excluding connectors and a value below 1.6 dB (1.0 dB typical) including connectors for the same model. The Yokogawa AQ23332A prints 1.8 dB typical excluding connectors and 3.0 dB or less including connectors on one row, so its typical and maximum figures use different connector bases. The Santec OVA-100 prints two numbers, 1.2 and 1.5, and attaches a note to the second saying to add 0.3 dB at 1310 nm, so the table alone does not show which number belongs to which wavelength or attenuation range.
+
+| Document | IL at the 0 dB setting | Typical or maximum | Connectors | Wavelength and conditions |
+| --- | --- | --- | --- | --- |
+| EXFO FVA-3150 (printed May 2015) | 1.0 dB / 1.5 dB | Typical / maximum | Excluded | 1310 nm and 1550 nm |
+| EXFO FVA-600 (August 2025) | 1.5 dB or less | Not stated | Excluded | 1310 ±30 nm, 1550 ±40 nm |
+| VIAVI mVOA-C1 (May 2024) | 0.9 dB or less (1.5 dB or less with the monitor tap option) | Maximum | Excluded, add 0.2 dB typically for connectors | 1550 ±15 nm, 1310 ±15 nm, +23/-5 °C |
+| Agilent 81570A (distributor copy) | 0.7 dB / below 1.6 dB | Typical / maximum (1.0 typical) | Excluded / included | 1550 ±15 nm, add 0.1 dB typically at 1310 nm |
+| Yokogawa AQ23332A (web) | 1.8 dB / 3.0 dB or less | Typical / maximum | Excluded / included | 1550 ±15 nm |
+| Santec OVA-100 (2022) | 1.2 / 1.5 | Not stated | Excluded | Note: add 0.3 dB at 1310 nm |
+| OZ Optics DA-100 (2015) | 1.0 dB / 2.0 dB | Typical / maximum | Excluded | No conditions printed |
+| Quantifi VOA 1001 (November 2026) | Below 1.3 dB at 1310 nm, below 2.0 dB for the others | Below | Excluded | By calibration wavelength |
+| Thorlabs VOA50 (web) | 1.5 dB or less | Or less | Not stated | 1310 ±20 nm, 1550 ±20 nm |
+
+The display mode has to be read as well. The EXFO FVA-3150 offers an absolute mode (including insertion loss), a relative mode (in reference to the 0.00 dB level) and an X+B mode (display relative to a selected reference value), and the FVA-600 offers absolute, relative and power modes. A relative display of 0.00 dB does not mean the loss in the optical path is gone, so record which display mode the received power was read under when the attenuator is put into a link (DMS interpretation).
+
+The following is a hypothetical calculation. Suppose a link measures 18.00 dB before the attenuator is added and the attenuator is set to 0 dB. Adding the printed maximum IL gives 18.90 dB for VIAVI, 19.50 dB for the EXFO FVA-3150 and 20.00 dB for the OZ Optics digital attenuator, a spread of 1.1 dB. All three figures exclude connectors, so connector loss is added separately. On a link with 3 dB of margin, that spread alone is more than a third of the margin (DMS interpretation).
+
+A receiver protection example from the FOA (Fiber Optic Association) puts this calculation into field numbers. With a transmitter at 0 dBm, a receiver operating range of -15 dBm to -30 dBm and a cable plant loss of 10 dB, the receiver sees -10 dBm, which is above the -15 dBm overload limit, so an attenuator is needed, and the FOA says to add 10 dB to bring the receiver power near -20 dBm. If 10.00 dB is set in a relative mode and the maximum IL at the 0 dB setting is 1.5 dB, the loss actually added could be up to 11.5 dB and the receiver power about -21.5 dBm (a DMS calculation that depends on the reference step). The FOA says to place the attenuator near the receiver and to check the receiver power directly with a power meter.
+
+## Are the attenuation range, accuracy and repeatability specified over the same range?
+
+No. In many documents the attenuation range, the range over which accuracy is specified and the range over which repeatability is specified are different. The EXFO FVA-3150 prints at least 65 dB of maximum attenuation at 1550 nm and below, but prints the linearity of ±0.1 dB for singlemode only up to 60 dB at 1310 nm and 1550 nm, and the 2 sigma (2σ) repeatability of ±0.01 dB only up to 45 dB. The VIAVI mVOA-C1 has a 70 dB range, but limits its relative attenuation uncertainty of ±0.1 dB and its repeatability of ±0.01 dB to 0 dB through 45 dB, relative to the 0 dB position, with light of degree of polarization below 5% and a low-coherence laser source above 500 MHz. The error of a 50 dB or 60 dB setting therefore cannot be read from these datasheets alone (DMS interpretation).
+
+Some documents also do not start the range at 0 dB. The OZ Optics digital attenuator prints its attenuation range as the insertion loss up to 60 dB, and the Thorlabs manual attenuators print 1.3 dB to 50 dB for the 1064 nm model and 3.0 dB to 50 dB for the 630 nm model. Quantifi splits the range into a typical value above 46 dB and a guaranteed value above 40 dB. Compare the maximum attenuation you need with the guaranteed value, not the typical one.
+
+| Document | Attenuation range | Name and value of the accuracy line | Range and conditions of that value | Repeatability |
+| --- | --- | --- | --- | --- |
+| EXFO FVA-3150 | At least 65 dB (1550 nm and below) | Linearity ±0.1 dB | 1310 and 1550 nm, singlemode up to 60 dB, non-polarized light | 2σ ±0.01 dB, up to 45 dB |
+| EXFO FVA-600 | 65 dB | Linearity ±0.1 dB (typical) | 1310 ±30 nm, 1550 ±40 nm | 2σ ±0.1 dB, 1550 ±40 nm |
+| VIAVI mVOA-C1 | 70 dB | Relative attenuation uncertainty ±0.1 dB | 0–45 dB, relative to 0 dB, polarization degree below 5% | ±0.01 dB |
+| Santec OVA-100 | 60 dB or 100 dB | Absolute accuracy ±0.1 dB | No conditions printed | ±0.01 dB |
+| Agilent 81566A | 0–60 dB | Accuracy (uncertainty) ±0.1 dB | 1550 ±15 nm, input below +10 dBm, 23 ±5 °C | ±0.01 dB (attenuation setting) |
+| Yokogawa AQ2200-312 | 60 dB (singlemode) | Attenuation accuracy ±0.1 dB or less | No conditions in the bulletin | ±0.01 dB or less |
+| Yokogawa AQ23332A | 40 dB | Typical ±0.15 / ±0.20 / ±0.45 dB (0–10, 10–20, 20–40 dB) | 2σ, 1 minute after setting, reference master cord | Typical ±0.10 (0–20 dB), ±0.15 (20–40 dB) |
+| OZ Optics DA-100 | Insertion loss to 60 dB | ±0.3 / ±0.5 / ±1.0 dB (up to 40 dB, 40–55, 55–60 dB) | Tested at 23 °C | ±0.03 (up to 10 dB), ±0.10 (up to 30 dB) |
+| FS custom | 0–60 dB | Attenuation accuracy ±0.8 dB | No conditions printed | No line |
+| Quantifi VOA | Typical above 46 dB, guaranteed above 40 dB | No attenuator accuracy line | Built-in power meter uncertainty ±0.34 dB (typical), ±0.55 dB (maximum) | No line |
+
+The accuracy line has a different name at almost every vendor. EXFO calls it linearity, VIAVI relative attenuation uncertainty, Santec absolute accuracy, Agilent accuracy (uncertainty) and Yokogawa attenuation accuracy. The ±0.1 dB of the Agilent 81566A is for 1550 ±15 nm with an input below +10 dBm, and the typical ±0.15, ±0.20 and ±0.45 dB of the Yokogawa AQ23332A are 2σ values measured 1 minute after setting with the Yokogawa reference master cord. The linearity of ±0.1 dB on the EXFO FVA-600 is a typical value, and its 2σ repeatability of ±0.1 dB is ten times the ±0.01 dB of the FVA-3150. The OZ Optics digital attenuator prints stepped values by range, ±0.3 dB up to 40 dB, ±0.5 dB for 40–55 dB and ±1.0 dB for 55–60 dB, and the FS custom attenuator prints ±0.8 dB over 0–60 dB with no conditions.
+
+Resolution is not accuracy. The Agilent 81566A has a resolution of 0.001 dB and an accuracy of ±0.1 dB, and Santec has a resolution of 0.01 dB and an absolute accuracy of ±0.1 dB. The Thorlabs manual attenuators print a resolution of 0.15 dB typical for the narrowband models and 0.1 dB typical for the dual-band 1310/1550 nm model. To see the error of a setting rather than the size of the display step, read the accuracy line (DMS interpretation). As a hypothetical calculation, a 10.00 dB setting lies between 9.90 dB and 10.10 dB for a ±0.1 dB document, between 9.70 dB and 10.30 dB for a ±0.3 dB document and between 9.20 dB and 10.80 dB for a ±0.8 dB document. If the test condition allows ±0.25 dB, only the first case supports it, and only when its conditions are met (DMS interpretation).
+
+The basis of repeatability also differs. The EXFO MOA-3800 defines repeatability within 100 cycles and prints 0.1 dB maximum, the OZ Optics MEMS device prints 0.1 dB after 100 cycles, and the Yokogawa AQ23332A prints typical ±0.10 dB and ±0.15 dB under step operation at 0, 10, 20, 30 and 40 dB. If your own repeat test uses a different sequence, the same repeatability should not be expected (DMS interpretation).
+
+![Bar chart comparing the printed accuracy limits of variable optical attenuator documents](/images/education/optical-training/variable-optical-attenuator-datasheet-zero-setting-insertion-loss-attenuation-range-accuracy-basis-repeatability-settling-time-readout/bars-en.svg)
+
+- Each bar is the accuracy or uncertainty limit (dB) printed by the document, and the conditions differ by document
+
+- The document with no conditions at 0.8 dB and the documents at 0.1 dB are eight times apart
+
+- These are document values, not values tested here
+
+## What step size is the settling time printed against?
+
+Only settling times printed with their step size can be compared. The 2011 Chinese sheet and the user guide of the EXFO FVA-3150 print a typical 90 ms, including command processing, for a 0.1 dB step, and a footnote spells out 185 ms for a 1 dB step and 3 s for the full range. The Agilent 81566A prints a typical 100 ms for a step size below 1 dB, a typical 6 s for the full range and a typical 300 ms for power setting. The VIAVI mVOA-C1 prints only 55 ms or less with no step size, and the mVOA-C2B prints below 500 µs, also without a step size. The 2015 English sheet of the same FVA-3150 has no settling time line at all, only a transition speed of 23 dB/s.
+
+| Document | Settling time | Step size basis | Transition speed | Note |
+| --- | --- | --- | --- | --- |
+| EXFO FVA-3150 (2011 sheet, user guide) | 90 ms | 0.1 dB step, GPIB command processing included | Up to 23 dB/s | 185 ms for a 1 dB step, 3 s for the full range |
+| EXFO FVA-3150 (2015 English sheet) | No line | Not applicable | Up to 23 dB/s | Same model |
+| Agilent 81566A | 100 ms typical | Step below 1 dB | 0.1–12 dB/s (81570A) | 6 s full range, 300 ms power setting |
+| VIAVI mVOA-C1 | 55 ms or less | No step size | 25 dB/s or more | Singlemode |
+| VIAVI mVOA-C2B | Below 500 µs | No step size | 0.1–1000 dB/s | Column of the input and output monitor configuration |
+| Yokogawa AQ23332A | No line | Accuracy 1 minute after setting | 80–4 dB/s | Given as setting speed only |
+| OZ Optics DA-100 | 100 ms | 3 dB change from a 10 dB setting | No line | Digital attenuator |
+| OZ Optics MEMS DTS0078 | 2.0 ms typical (5 ms maximum) | 6.5 V device | No line | Component |
+| Lumentum MATT | Tuning speed 20 ms | No step size | No line | Component |
+
+Transition speed (dB/s) is a different line from settling time. EXFO prints up to 23 dB/s, the VIAVI mVOA-C1 25 dB/s or more, Agilent 0.1 to 12 dB/s, the Yokogawa AQ23332A 80 to 4 dB/s, and the VIAVI mVOA-C2B and Quantifi 0.1 to 1000 dB/s. A fast transition does not mean the setting has settled at the same speed, and the Yokogawa AQ23332A states its accuracy 1 minute after setting. Component documents use yet another basis: the OZ Optics MEMS device prints a typical response time of 2.0 ms (5 ms maximum), Lumentum MATT prints a tuning speed of 20 ms, and the OZ Optics digital attenuator prints 100 ms for a 3 dB change from 10 dB.
+
+The following is a hypothetical calculation. Raising the attenuation from 0 dB to 20 dB in 1 dB steps for a bit error rate (BER) test takes 20 steps at the EXFO 1 dB step value of 185 ms, which is 3.7 s. The same range in 0.1 dB steps is 200 steps at 90 ms, which is 18.0 s. Agilent prints no 1 dB step value, so the same calculation cannot be made, and its full range of about 6 s applies to moving across all 60 dB (DMS interpretation). These times include GPIB command time, so another control interface may give different times.
+
+## Do documents for the same model print different numbers?
+
+Yes. The EXFO FVA-3150 documents read here, a 2011 Chinese sheet, a 2015 English sheet and an undated user guide, print different lines, and the VIAVI mVOA-C1 prints a different accuracy in its overview paragraph than in its table. The documents alone do not show which is right, so write both values with the document dates, and for contracts or test criteria use the table values with their condition footnotes together with a check of the current specification (DMS interpretation). EXFO states that the web version takes precedence when it differs from printed literature.
+
+| Item | Document A | Document B | How to read it |
+| --- | --- | --- | --- |
+| FVA-3150 multimode maximum attenuation | 2015 English sheet: at least 60 dB | 2011 Chinese sheet and user guide: 65 dB | Write both values with the document dates |
+| FVA-3150 monitor output | 2015 English sheet and user guide: 12.8 dB | 2011 Chinese sheet: 14.5 dB | Check the current web specification or the calibration certificate |
+| FVA-3150 spectral uniformity | Key features: ±0.03 dB | Table of the same sheet: ±0.05 dB (1510–1605 nm) | Use the table value with its conditions and record the difference |
+| mVOA-C1 accuracy and repeatability | Overview paragraph: ±0.01 dB and ±0.015 dB | Table: uncertainty ±0.1 dB, repeatability ±0.01 dB | Use the table with its footnotes and record the difference |
+| mVOA-C2B relative accuracy | 10–20 dB line: ±0.15 dB (typical) | 10–20 dB line: ±0.20 dB (typical) | Record that the range of 0.20 dB cannot be determined |
+| Calibration interval | EXFO FVA-600, VIAVI mVOA-C1: 3 years | Agilent 2 years, VIAVI mVOA-C2B 1 year, Quantifi recommends 12 months | Copy the document value into your calibration plan |
+
+Check whether the model is still sold. The EXFO product page prints a discontinued date of February 28, 2017 and an end-of-service date of February 28, 2022 for the FVA-3150, and says calibration services continue until further notice. This sheet is therefore useful for checking equipment already owned, and a current model sheet is the safer basis when comparing new equipment (DMS interpretation). Calibration intervals differ as well. Even for accuracy at the same ±0.1 dB level, a calibration interval of 1 year against 3 years changes how long the printed value can be relied on, so check whether the date of use falls inside the calibration interval (DMS interpretation).
+
+Some printing problems sit inside the documents. The VIAVI mVOA-C2B prints the open-loop relative accuracy on three lines, and the second and third both say 10–20 dB with different values, ±0.15 dB and ±0.20 dB, so the range of the ±0.20 dB value cannot be determined. The Yokogawa AQ23332A prints its optical return loss as 40 dB or less, and because return loss is a larger-is-better value the document alone does not show whether this is a printing error. Lines like these are left as unconfirmed and copied as printed.
+
+## Which wavelength and direction should you use in the field, and what should you check first?
+
+Check first whether the wavelengths you test at fall inside the condition windows, where the attenuator will sit, and whether the power-off state or the direction is restricted. The key features of the EXFO FVA-600 list 1310, 1490, 1550 and 1625 nm as standard FTTx wavelengths, but its calibration wavelengths are 1310 nm and 1550 nm, and the windows in the footnotes are 1310 ±30 nm (1280–1340 nm) and 1550 ±40 nm (1510–1590 nm) for the insertion loss and linearity lines and 1550 ±40 nm for the repeatability line. Against those windows, 1490 nm and 1625 nm fall outside and 1577 nm falls inside (DMS interpretation). The sheet does not print accuracy for wavelengths outside the windows, so for 1490 nm or 1625 nm this sheet alone cannot give the error. The Quantifi VOA 1002 prints 1310, 1490 and 1550 nm as calibration wavelengths, and the FS custom attenuator prints an operating wavelength list that includes 1490 nm and 1585 nm.
+
+Return loss ties in with placing the attenuator near the receiver. The FOA says that for singlemode, especially analog CATV, the most important specification after the loss value is return loss, and that placing the attenuator at the receiver end attenuates any reflection on its path back to the source. The return loss lines of the documents read here are typical 60 dB with FC/APC on the EXFO FVA-3150, 55 dB or more excluding connectors on the VIAVI mVOA-C1, 60 dB on Santec, 45 dB or more with PC connectors on the Yokogawa AQ2200, and 50 dB or more for UPC and 60 dB or more for APC on FS. Copy whether connectors are included and whether the connector is UPC or APC, because return loss lines that differ in either are not comparable. Check the input power line as well. The EXFO FVA-600 prints 24 dBm and says prolonged exposure to maximum input power impairs the linearity calibration, the VIAVI mVOA-C1 prints +23 dBm (+33 dBm for the high power option) for the input to output port direction only, and FS prints 200 mW, which is about 23 dBm (a DMS conversion).
+
+Direction and power-off state are in the datasheets too. Keysight says its attenuators are reversible in attenuation-setting mode, but in power control mode the power meter coupler is at the output, so the mode does not work correctly in the reverse direction. The EXFO MOA-3800 prints a default power-off state that adds no attenuation (transparent), Agiltron lists normally transparent and normally opaque versions, and Lumentum lists normally open and normally closed versions. If the attenuator is meant to protect a receiver, check what state it takes when power is off (DMS interpretation).
+
+The AFL Noyes SVA 1 manual gives the order for a field margin test. Measure the transmitter power before attenuation with a power meter, put the attenuator between transmitter and receiver, raise the attenuation until the bit error rate exceeds the specified limit, then connect the receive jumper to the power meter and read the attenuated power. The difference between the two powers is the margin, and the manual example shows 7 dB. Because this method takes the margin from the power meter difference and not from the attenuator dial, the uncertainty and the wavelength setting of the power meter matter more to the result than the accuracy line of the dial (DMS interpretation). The manual also says the adjusted attenuation depends on wavelength, so loss levels must be confirmed when the light source changes.
+
+![Reading order for a variable optical attenuator datasheet](/images/education/optical-training/variable-optical-attenuator-datasheet-zero-setting-insertion-loss-attenuation-range-accuracy-basis-repeatability-settling-time-readout/concept-en.svg)
+
+- Copy the 0 dB loss with typical or maximum, connectors, wavelength window and display mode together
+
+- Copy accuracy and repeatability with their names, ranges and conditions, and calculate an error band for the setting
+
+- Check the step size for settling time, the calibration wavelengths and window for your wavelength, and the calibration interval with its date
+
+Some limits remain. The texts of Telcordia GR-910, GR-1209 and GR-1221 and the IEC 61300 test methods were not read, and only values printed by manufacturers and distributors were compared. The Agiltron manual attenuator PDF and the earlier Quantifi version could not be read. Some documents have no date or are distributor copies, so it was not confirmed that they are the current edition. All values are published by the manufacturer or distributor and were not tested here. The hypothetical calculations above are DMS assumptions.
+
+## Checklist
+
+- Did you copy whether the 0 dB IL of your datasheet is typical or maximum, how connectors and the wavelength window are treated, and the display mode (absolute or relative)?
+
+- Did you compare the maximum attenuation you need with the guaranteed value, not the typical one, and copy the range over which accuracy and repeatability apply (for example up to 45 dB)?
+
+- Did you copy the name and conditions of the accuracy line (wavelength window, input power, temperature, time after setting, 2σ or typical) and calculate the error band of your setting?
+
+- Did you check which step size and control method the settling time comes from and multiply it by the number of test steps to get the test time?
+
+- Did you check that your wavelength falls inside the window of the datasheet, along with return loss (connector type), maximum input, the power-off state, any direction limit and the calibration interval?
+
+## Review questions
+
+### 1. The EXFO FVA-3150 is in relative mode and the display reads 0.00 dB. Does the attenuator in the link add 0 dB of loss?
+
+Answer and explanation: No. The relative mode only shows values in reference to the 0.00 dB level, and even at the 0 dB setting 1.0 dB typical and 1.5 dB maximum of insertion loss (excluding connectors) remain in the optical path. If the link measured 18.00 dB before the attenuator was added, expect up to 19.50 dB. This is a hypothetical calculation (DMS interpretation).
+
+### 2. A 10.00 dB setting is made on an OZ Optics digital attenuator (accuracy ±0.3 dB), and the test condition is 10.00 ±0.25 dB. Does the datasheet support the condition?
+
+Answer and explanation: No. The error band of the setting is 9.70 dB to 10.30 dB, wider than the required 9.75 dB to 10.25 dB. A document printing ±0.1 dB supports the condition only when its wavelength window, input power and attenuation range conditions are met. This is a hypothetical calculation (DMS interpretation).
+
+### 3. A test raises the attenuation from 0 dB to 20 dB in 1 dB steps. Which value gives the test time, the EXFO 185 ms for a 1 dB step or the Agilent 100 ms?
+
+Answer and explanation: Only the EXFO value works, 20 steps at 185 ms, which is 3.7 s. The Agilent 100 ms is for a step below 1 dB and cannot be used for a 1 dB step, and its full range of about 6 s applies to moving across all 60 dB. This is a hypothetical calculation (DMS interpretation).
+
+## Sources and editions
+
+- [EXFO: FVA-600 spec sheet (August 2025)](https://www.exfo.com/contentassets/58ab66dda71c45b29e7b8c7f4b093ca6/fva-600-spec-sheet-en.pdf) · specifications table and notes a to i
+
+- [EXFO: FVA-3150 spec sheet, English (printed May 2015)](https://assets-us-01.kc-usercontent.com/ecb176a6-5a2e-0000-8943-84491e5fc8d1/ef83ff61-e4dd-4adc-8939-9741fb762ec0/EXFO_spec-sheet_FVA-3150-v6_en.pdf) · specifications table, notes and attenuation modes
+
+- [EXFO: FVA-3150 spec sheet, Chinese (January 2011)](https://www.exfo.com/contentassets/dd7c220ed1ea4815bd619e7aa885b44a/exfo_spec-sheet_fva-3150_chs.pdf) · settling time and note j
+
+- [EXFO: FVA-3150 user guide, appendix A (distributor-hosted, undated)](https://www.profiber.eu/files/produkty/meracia%20technika_opticke_komunikacie/utlmove_clanky/Variable_Attenuator_FVA_3150/User_Guide_FVA_3150_English_1058928.pdf) · pages 69 and 70 specifications
+
+- [EXFO: IQS-3150 spec sheet (printed April 2015)](https://www.exfo.com/contentassets/26a0cfd2cb574e1f84c7b6c3013c7284/exfo_spec-sheet_iqs-3150-v8_en.pdf) · power monitoring option lines
+
+- [EXFO: FVA-3150 discontinued product page (web, undated)](https://www.exfo.com/en/products/discontinued-products/fva-3150) · discontinued and end-of-service dates
+
+- [EXFO: MOA-3800 specifications (web, undated)](https://www.exfo.com/en/products/lab-manufacturing-testing/variable-attenuators/moa-3800/specifications) · specifications and note definitions
+
+- [EXFO: FTB-3500 variable optical attenuator user guide (March 2024 per search metadata)](http://demosample.exfo.com/3500/User%20Guide%20Variable%20Optical%20Attenuator.pdf) · control modes (no specification figures)
+
+- [VIAVI: mVOA-C1 data sheet (May 2024)](https://www.viavisolutions.com/en-us/literature/map-variable-optical-attenuator-data-sheets-en.pdf) · overview text, specifications table and notes 1 to 14
+
+- [VIAVI: mVOA-C2B data sheet (July 2026)](https://www.viavisolutions.com/en-us/literature/map-series-high-density-variable-optical-attenuators-mvoa-c2b-data-sheet-en.pdf) · pages 3 and 4 specifications
+
+- [Santec: OVA-100 datasheet (2022 copyright, file code 202610)](https://santec-inst.files.svdcdn.com/production/Files/Datasheets/OVA-100-Datasheet.pdf?dm=1791920529) · specifications table and notes 1 to 6
+
+- [Quantifi Photonics: VOA specification sheet v1.2.1 (November 2026)](https://cdn2.quantifiphotonics.com/20261117164947/QP_VOA_Spec_Sheet_v1.2.1.pdf) · pages 7 to 14 specifications and notes 1 to 8
+
+- [Agiltron: NanoSpeed dual-stage variable fiber optical attenuator (rev November 15, 2026)](https://cdn-agl.agiltron.com/dlc/specs/NVOA_dual-stage_All.pdf) · specifications table and notes 1 to 6
+
+- [OZ Optics: DTS0078 MEMS variable optical attenuators (January 2023 per search metadata)](https://www.ozoptics.com/ALLNEW_PDF/DTS0078.pdf) · specifications table and notes 1 to 6
+
+- [OZ Optics: DTS0007 digital variable attenuator (May 2015 per search metadata)](https://www.ozoptics.com/ALLNEW_PDF/DTS0007.pdf) · specifications table and notes 1 to 8
+
+- [FS: customized variable fiber optic attenuator datasheet (October 2022 per search metadata)](https://resource.fs.com/mall/resource/customized-variable-fiber-optic-attenuator-datasheet.pdf) · technical specification table
+
+- [Thorlabs: variable fiber optical attenuators, single mode (web, 2026 copyright)](https://www.thorlabs.com/variable-fiber-optical-attenuators-single-mode) · narrowband and dual-band tables
+
+- [Keysight: Variable Optical Attenuator (VOA) Technical Overview (web, undated)](https://docs.keysight.com/kkbopen/keysight-variable-optical-attenuator-voa-technical-overview-872353528.html) · performance summary table and Reversibility section
+
+- [AFL Noyes: SVA 1 single-mode variable attenuator manual (September 2005 per search metadata)](https://res.cloudinary.com/iwh/image/upload/q_auto,g_center/assets/1/26/SVA1_Manual.pdf) · sections 2 and 3, system margin test
+
+- [FOA: Using Attenuators With Fiber Optic Data Links (1999-2022 copyright line)](https://thefoa.org/tech/ref/appln/attenuators.html) · receiver overload example and return loss
+
+- [Agilent: 8156xA and 8157xA Optical Attenuators (distributor copy, 2019 per search metadata)](https://en.megatechsz.com/file/upload/spae276/2022-10/12/202210121455504579.pdf) · pages 5 to 7 specifications and notes
+
+- [Yokogawa: AQ2200 series bulletin BUAQ2200-20EN (March 2025 per search metadata)](https://web-material3.yokogawa.com/BUAQ2200-20EN.pdf) · page 9 table for AQ2200-312 and 332
+
+- [Yokogawa: AQ23332A variable optical attenuator specifications (web, undated)](https://tmi.yokogawa.com/cl/solutions/products/optical-measuring-instruments/multi-application-test-system/variable-optical-attenuator-2ch-with-monitor-aq2300) · specifications table and notes 1 to 14
+
+- [Lumentum: MATT series MEMS variable optical attenuators (2021 per search metadata, file folder 2025-11)](https://www.lumentum.com/sites/default/files/2025-11/matt_ds_cc_ae_0.pdf) · page 5 specifications
+
+## Continue with
+
+- [Optical training curriculum](/fttx-training)
+
+- [Reading Fixed Optical Attenuator Datasheets: Tolerance Basis, What the Value Includes, Wavelength Window and Return Loss](/en/education/optical-training/fixed-optical-attenuator-datasheet-tolerance-basis-wavelength-window-return-loss-readout)
+
+- [Reading Optical Power Meter Specifications: Uncertainty, Calibrated Wavelengths and Range](/en/education/optical-training/optical-power-meter-spec-uncertainty-wavelength-readout)
+
+- [Reading an OLTS Light Source Datasheet: Output, Stability and Launch Condition](/en/education/optical-training/olts-light-source-spec-output-stability-launch-readout)
+
+- [Reading PON Optical Module Datasheets: Launch Power, Receiver Sensitivity, Overload and the Measurement Basis (BER, Extinction Ratio, FEC)](/en/education/optical-training/pon-optical-module-datasheet-launch-power-sensitivity-overload-ber-basis-readout)
+
+- [Reading Fiber Test Reference Cord Datasheets: Reference-Grade Loss Basis, Verification Limit, Return Loss and Replacement Interval](/en/education/optical-training/fiber-test-reference-cord-datasheet-reference-grade-connector-loss-basis-verification-limit-return-loss-length-readout)

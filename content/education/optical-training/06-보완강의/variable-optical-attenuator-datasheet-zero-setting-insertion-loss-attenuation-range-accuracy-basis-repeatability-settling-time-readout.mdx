@@ -1,0 +1,222 @@
+---
+title: "가변 광 감쇠기 사양서의 0 dB 삽입손실·감쇠 범위·정확도 기준·반복성·정착 시간 판독"
+date: "2026-12-02"
+desc: "시험용 가변 광 감쇠기(VOA) 사양서에서 0 dB로 맞춰도 남는 삽입손실, 감쇠 범위, 정확도·불확도·선형성, 반복성, 정착 시간 줄을 읽는 10분 교안입니다. EXFO, VIAVI, Santec, Quantifi, OZ Optics, Yokogawa, Agilent, Thorlabs 등 문서를 비교해 0 dB 설정 손실이 0.9 dB 이하에서 최대 3.0 dB까지 갈리는 이유, 정확도 줄의 조건, 정착 시간이 단계 크기마다 달라지는 방식을 다루고, 설정값의 오차 범위와 시험 시간을 계산하는 방법을 보여 줍니다."
+coverImage: "/images/education/optical-training/variable-optical-attenuator-datasheet-zero-setting-insertion-loss-attenuation-range-accuracy-basis-repeatability-settling-time-readout/cover.svg"
+readTime: "10 min"
+lang: "ko"
+---
+
+가변 광 감쇠기(variable optical attenuator, VOA) 사양서의 숫자는 기기를 0 dB로 맞춰도 남는 삽입손실(insertion loss, IL), 감쇠 범위, 정확도, 반복성, 정착 시간이 각각 어떤 조건에서 나온 값인지 읽어야 비교할 수 있습니다. 이번에 읽은 문서에서 0 dB 설정의 삽입손실은 VIAVI의 0.9 dB 이하부터 EXFO FVA-3150의 최대 1.5 dB, OZ Optics 디지털 감쇠기의 최대 2.0 dB까지 갈렸고, 정확도 줄은 ±0.1 dB, ±0.3 dB, ±0.8 dB가 함께 나왔습니다. 정착 시간도 EXFO는 0.1 dB 단계에서 90 ms, 1 dB 단계에서 185 ms, 전체 범위에서 3 s로 단계 크기별로 적고, Agilent는 1 dB 미만 단계에서 100 ms, 전체 범위에서 약 6 s로 적습니다. 그래서 사양서의 이 다섯 줄과 각주의 조건을 먼저 옮기고, 쓰는 파장과 설정 범위가 그 조건 안에 드는지 확인한 뒤 오차 범위를 계산해서 씁니다.
+
+2026년 12월 2일 확인한 자료 기준입니다.
+
+## 학습 목표
+
+- 0 dB 설정의 삽입손실이 전형값인지 최대값인지, 커넥터와 파장 창이 어떻게 잡혀 있는지, 표시 모드가 절대인지 상대인지 읽고 링크 손실 계산에 반영합니다.
+
+- 감쇠 범위와 정확도·반복성이 보증되는 범위를 따로 옮기고(예: 최대 65 dB와 반복성 45 dB까지), 설정값의 오차 범위를 계산합니다.
+
+- 정착 시간의 단계 크기, 교정 파장과 교정 주기를 확인하고, 쓰는 파장이 사양서의 조건 창 안에 드는지 확인합니다.
+
+## 가변 광 감쇠기를 0 dB로 맞추면 삽입손실이 얼마나 남습니까?
+
+0 dB로 맞춰도 감쇠기 안의 광 경로에서 손실이 남으며, 이번에 읽은 단일모드 계기 문서에서는 이 줄이 VIAVI mVOA-C1의 0.9 dB 이하에서 Yokogawa AQ23332A의 3.0 dB 이하까지 갈렸습니다. 이 줄에는 세 가지 조건이 붙어 있습니다. 전형값인지 최대값인지, 커넥터가 들어 있는지, 어느 파장에서 잰 값인지입니다. EXFO FVA-3150은 전형 1.0 dB와 최대 1.5 dB를 1310 nm와 1550 nm에서 커넥터를 뺀 값으로 적고, EXFO FVA-600은 전형·최대 구분 없이 1.5 dB 이하를 1310 ±30 nm와 1550 ±40 nm 창에서 커넥터를 뺀 값으로 적습니다. VIAVI는 1550 ±15 nm와 1310 ±15 nm에서 +23/-5 °C일 때만 0.9 dB 이하이고, 커넥터는 전형 0.2 dB를 더하라고 적습니다. Agilent 81570A는 한 모델에 커넥터를 뺀 전형 0.7 dB와 커넥터를 넣은 1.6 dB 미만(전형 1.0 dB)을 함께 적고, Yokogawa AQ23332A는 커넥터를 뺀 전형 1.8 dB와 커넥터를 넣은 3.0 dB 이하를 한 줄에 적어서 전형과 최대의 커넥터 기준이 서로 다릅니다. Santec OVA-100은 1.2와 1.5 두 숫자를 적고 둘째 숫자에 1310 nm에서는 0.3 dB를 더한다는 주석을 달았는데, 표만으로는 어느 숫자가 어느 파장이나 감쇠 범위의 값인지 알 수 없습니다.
+
+| 문서 | 0 dB 설정 삽입손실 | 전형·최대 | 커넥터 | 파장·조건 |
+| --- | --- | --- | --- | --- |
+| EXFO FVA-3150 (2015년 5월 인쇄) | 1.0 dB / 1.5 dB | 전형 / 최대 | 제외 | 1310 nm와 1550 nm |
+| EXFO FVA-600 (2025년 8월) | 1.5 dB 이하 | 구분 없음 | 제외 | 1310 ±30 nm, 1550 ±40 nm |
+| VIAVI mVOA-C1 (2024년 5월) | 0.9 dB 이하 (모니터 탭 선택 시 1.5 dB 이하) | 최대 | 제외, 커넥터는 전형 0.2 dB 추가 | 1550 ±15 nm, 1310 ±15 nm, +23/-5 °C |
+| Agilent 81570A (유통사 사본) | 0.7 dB / 1.6 dB 미만 | 전형 / 최대(전형 1.0) | 제외 / 포함 | 1550 ±15 nm, 1310 nm는 전형 0.1 dB 추가 |
+| Yokogawa AQ23332A (웹) | 1.8 dB / 3.0 dB 이하 | 전형 / 최대 | 제외 / 포함 | 1550 ±15 nm |
+| Santec OVA-100 (2022년) | 1.2 / 1.5 | 구분 없음 | 제외 | 주석: 1310 nm는 0.3 dB 추가 |
+| OZ Optics DA-100 (2015년) | 1.0 dB / 2.0 dB | 전형 / 최대 | 제외 | 조건 없음 |
+| Quantifi VOA 1001 (2026년 11월) | 1310 nm 1.3 dB 미만, 그 밖 2.0 dB 미만 | 미만 | 제외 | 교정 파장별 |
+| Thorlabs VOA50 (웹) | 1.5 dB 이하 | 이하 | 구분 안 함 | 1310 ±20 nm, 1550 ±20 nm |
+
+표시 모드도 읽어야 합니다. EXFO FVA-3150은 절대 모드(삽입손실 포함), 상대 모드(0.00 dB 수준을 기준), X+B 모드(선택한 기준값 대비 표시)를 두고, FVA-600은 절대·상대·전력 모드를 둡니다. 상대 모드에서 화면이 0.00 dB여도 광 경로의 손실이 없어지는 것은 아니므로, 감쇠기를 링크에 넣고 읽은 수신 전력이 어느 기준에서 나온 값인지 표시 모드와 함께 기록합니다(DMS 해석).
+
+아래는 가상 계산입니다. 감쇠기를 넣기 전 링크 손실이 18.00 dB이고 감쇠기를 0 dB로 맞췄다면, 인쇄된 최대 삽입손실을 더한 값은 VIAVI 18.90 dB, EXFO FVA-3150 19.50 dB, OZ Optics 디지털 감쇠기 20.00 dB로 1.1 dB 차이가 납니다. 세 값 모두 커넥터를 뺀 것이어서 커넥터 손실은 따로 더합니다. 여유가 3 dB인 링크에서는 이 차이만으로 여유의 3분의 1이 넘게 달라집니다(DMS 해석).
+
+FOA(광섬유협회)의 수신기 보호 예가 이 계산을 현장 숫자로 보여 줍니다. 송신기 0 dBm, 수신기 동작 범위 -15 dBm에서 -30 dBm, 케이블 손실 10 dB이면 수신 전력이 -10 dBm으로 과부하 한계 -15 dBm를 넘어 감쇠기가 필요하고, 수신 전력을 -20 dBm 부근에 두려면 10 dB를 더하라고 설명합니다. 상대 모드로 10.00 dB를 설정했는데 0 dB 설정의 최대 삽입손실이 1.5 dB라면 실제로 더해지는 손실은 최대 11.5 dB이고 수신 전력은 약 -21.5 dBm입니다(DMS 계산, 기준 단계에 따라 달라질 수 있습니다). FOA는 감쇠기를 수신기 가까이에 두고 수신 전력을 파워미터로 직접 확인하라고 적습니다.
+
+## 감쇠 범위와 정확도·반복성은 같은 범위에서 보증합니까?
+
+아닙니다. 감쇠 범위, 정확도가 보증되는 범위, 반복성이 보증되는 범위가 서로 다른 문서가 많습니다. EXFO FVA-3150은 최대 감쇠를 1550 nm 이하에서 65 dB 이상으로 적으면서, 선형성 ±0.1 dB는 1310 nm와 1550 nm에서 단일모드 60 dB까지, 2시그마(2σ) 반복성 ±0.01 dB는 45 dB까지로 따로 적습니다. VIAVI mVOA-C1은 감쇠 범위가 70 dB이지만 상대 감쇠 불확도 ±0.1 dB와 반복성 ±0.01 dB는 0 dB에서 45 dB까지로 한정하고, 0 dB 위치를 기준으로 하며 편광도 5% 미만의 빛과 저간섭성 광원(500 MHz 초과)을 조건으로 답니다. 그래서 50 dB나 60 dB 설정값의 오차는 이 사양서만으로 알 수 없습니다(DMS 해석).
+
+범위가 0 dB에서 시작하지 않는 문서도 있습니다. OZ Optics 디지털 감쇠기는 감쇠 범위를 삽입손실에서 60 dB까지로 적고, Thorlabs 수동 감쇠기는 1064 nm 모델을 1.3 dB에서 50 dB까지, 630 nm 모델을 3.0 dB에서 50 dB까지로 적습니다. Quantifi는 감쇠 범위를 전형 46 dB 초과와 보증 40 dB 초과로 나눠 적습니다. 필요한 최대 감쇠는 전형값이 아니라 보증값과 비교해야 합니다.
+
+| 문서 | 감쇠 범위 | 정확도 줄의 이름과 값 | 값이 적용되는 범위·조건 | 반복성 |
+| --- | --- | --- | --- | --- |
+| EXFO FVA-3150 | 65 dB 이상 (1550 nm 이하) | 선형성 ±0.1 dB | 1310·1550 nm, 단일모드 60 dB까지, 비편광 광 | 2σ ±0.01 dB, 45 dB까지 |
+| EXFO FVA-600 | 65 dB | 선형성 ±0.1 dB (전형) | 1310 ±30 nm, 1550 ±40 nm | 2σ ±0.1 dB, 1550 ±40 nm |
+| VIAVI mVOA-C1 | 70 dB | 상대 감쇠 불확도 ±0.1 dB | 0–45 dB, 0 dB 위치 기준, 편광도 5% 미만 | ±0.01 dB |
+| Santec OVA-100 | 60 dB 또는 100 dB | 절대 정확도 ±0.1 dB | 조건 인쇄 없음 | ±0.01 dB |
+| Agilent 81566A | 0–60 dB | 정확도(불확도) ±0.1 dB | 1550 ±15 nm, 입력 +10 dBm 미만, 23 ±5 °C | ±0.01 dB (감쇠 설정) |
+| Yokogawa AQ2200-312 | 60 dB (단일모드) | 감쇠 정확도 ±0.1 dB 이하 | 안내서에 조건 없음 | ±0.01 dB 이하 |
+| Yokogawa AQ23332A | 40 dB | 전형 ±0.15 / ±0.20 / ±0.45 dB (0–10, 10–20, 20–40 dB) | 2σ, 설정 1분 뒤, 기준 마스터 코드 | 전형 ±0.10 (0–20 dB), ±0.15 (20–40 dB) |
+| OZ Optics DA-100 | 삽입손실–60 dB | ±0.3 / ±0.5 / ±1.0 dB (40 dB까지, 40–55, 55–60 dB) | 23 °C 시험 | ±0.03 (10 dB까지), ±0.10 (30 dB까지) |
+| FS 맞춤형 | 0–60 dB | 감쇠 정확도 ±0.8 dB | 조건 인쇄 없음 | 줄 없음 |
+| Quantifi VOA | 전형 46 dB 초과, 보증 40 dB 초과 | 감쇠기 정확도 줄 없음 | 내장 파워미터 불확도 ±0.34 dB(전형), ±0.55 dB(최대) | 줄 없음 |
+
+정확도 줄은 이름부터 다릅니다. EXFO는 선형성, VIAVI는 상대 감쇠 불확도, Santec은 절대 정확도, Agilent는 정확도(불확도), Yokogawa는 감쇠 정확도라고 적습니다. Agilent 81566A의 ±0.1 dB는 1550 ±15 nm에서 입력이 +10 dBm 미만일 때의 값이고, Yokogawa AQ23332A의 전형 ±0.15, ±0.20, ±0.45 dB는 2시그마이며 설정 1분 뒤에 기준 마스터 코드를 쓴 조건입니다. EXFO FVA-600의 선형성 ±0.1 dB는 전형값이고 2시그마 반복성 ±0.1 dB는 FVA-3150의 ±0.01 dB보다 열 배 큽니다. OZ Optics 디지털 감쇠기는 ±0.3 dB(40 dB까지), ±0.5 dB(40–55 dB), ±1.0 dB(55–60 dB)로 범위별 값을 적고, FS의 맞춤형 감쇠기는 조건 없이 0–60 dB에 ±0.8 dB를 적습니다.
+
+분해능은 정확도가 아닙니다. Agilent 81566A는 분해능 0.001 dB에 정확도 ±0.1 dB이고, Santec은 분해능 0.01 dB에 절대 정확도 ±0.1 dB입니다. Thorlabs 수동 감쇠기는 분해능을 좁은 대역형 전형 0.15 dB, 1310/1550 nm 겸용형 전형 0.1 dB로 적습니다. 표시 단계가 아니라 설정 오차를 보려면 정확도 줄을 읽습니다(DMS 해석). 가상 계산으로 10.00 dB를 설정하면 ±0.1 dB 문서는 9.90 dB에서 10.10 dB, ±0.3 dB 문서는 9.70 dB에서 10.30 dB, ±0.8 dB 문서는 9.20 dB에서 10.80 dB 사이입니다. 시험 조건의 허용 오차가 ±0.25 dB라면 조건이 맞는 첫 번째 경우만 사양서로 뒷받침됩니다(DMS 해석).
+
+반복성도 기준이 다릅니다. EXFO MOA-3800은 반복성을 100회 사이클 안에서 정의해 최대 0.1 dB로 적고, OZ Optics MEMS 소자는 100회 사이클 뒤 0.1 dB를 적으며, Yokogawa AQ23332A는 0, 10, 20, 30, 40 dB 단계 동작에서의 전형 ±0.10 dB와 ±0.15 dB를 적습니다. 반복 시험의 순서가 이 조건과 다르면 같은 반복성을 기대하기 어렵습니다(DMS 해석).
+
+![가변 광 감쇠기 문서별 정확도 줄의 표기 한계를 비교한 막대](/images/education/optical-training/variable-optical-attenuator-datasheet-zero-setting-insertion-loss-attenuation-range-accuracy-basis-repeatability-settling-time-readout/bars-ko.svg)
+
+- 막대는 문서가 인쇄한 정확도·불확도 한계(dB)이며 조건은 문서마다 다릅니다
+
+- 조건 없이 0.8 dB를 적은 문서와 0.1 dB를 적은 문서는 여덟 배 차이입니다
+
+- 문서 값이며 이번에 시험한 값이 아닙니다
+
+## 정착 시간은 어떤 단계 크기를 기준으로 적습니까?
+
+단계 크기를 같이 적은 값끼리만 비교할 수 있습니다. EXFO FVA-3150의 2011년 중국어 시트와 사용자 안내서는 명령 처리까지 포함한 전형 90 ms를 0.1 dB 단계로 적고, 각주에서 1 dB 단계는 185 ms, 전체 범위는 3 s라고 풉니다. Agilent 81566A는 전형 100 ms를 1 dB 미만 단계로 적고 전체 범위는 전형 6 s이며 전력 설정은 전형 300 ms입니다. VIAVI mVOA-C1은 55 ms 이하만 적고 단계 크기가 없으며, mVOA-C2B는 500 µs 미만을 적지만 마찬가지로 단계 크기를 적지 않습니다. 같은 FVA-3150이라도 2015년 영어 시트에는 정착 시간 줄이 없고 전환 속도 23 dB/s만 있습니다.
+
+| 문서 | 정착 시간 | 단계 크기 기준 | 전환 속도 | 비고 |
+| --- | --- | --- | --- | --- |
+| EXFO FVA-3150 (2011년 시트, 안내서) | 90 ms | 0.1 dB 단계, GPIB 명령 처리 포함 | 최대 23 dB/s | 1 dB 단계 185 ms, 전체 범위 3 s |
+| EXFO FVA-3150 (2015년 영어 시트) | 줄 없음 | 해당 없음 | 최대 23 dB/s | 같은 모델 |
+| Agilent 81566A | 전형 100 ms | 1 dB 미만 단계 | 0.1–12 dB/s (81570A) | 전체 범위 6 s, 전력 설정 300 ms |
+| VIAVI mVOA-C1 | 55 ms 이하 | 단계 크기 없음 | 25 dB/s 이상 | 단일모드 |
+| VIAVI mVOA-C2B | 500 µs 미만 | 단계 크기 없음 | 0.1–1000 dB/s | 입출력 모니터 구성의 열 |
+| Yokogawa AQ23332A | 줄 없음 | 정확도는 설정 1분 뒤 | 80–4 dB/s | 설정 속도로만 적음 |
+| OZ Optics DA-100 | 100 ms | 10 dB 설정에서 3 dB 변경 | 줄 없음 | 디지털 감쇠기 |
+| OZ Optics MEMS DTS0078 | 전형 2.0 ms (최대 5 ms) | 6.5 V 소자 | 줄 없음 | 소자 |
+| Lumentum MATT | 튜닝 속도 20 ms | 단계 크기 없음 | 줄 없음 | 소자 |
+
+전환 속도(dB/s)는 정착 시간과 다른 줄입니다. 전환 속도는 EXFO가 23 dB/s까지, VIAVI mVOA-C1이 25 dB/s 이상, Agilent가 0.1에서 12 dB/s, Yokogawa AQ23332A가 80에서 4 dB/s, VIAVI mVOA-C2B와 Quantifi가 0.1에서 1000 dB/s로 적습니다. 전환이 빠르다고 정착도 같은 속도로 끝나는 것은 아니며, Yokogawa AQ23332A는 정확도 값을 설정 1분 뒤의 조건으로 적습니다. 소자 문서는 기준이 또 다릅니다. OZ Optics MEMS 소자는 전형 응답 시간 2.0 ms(최대 5 ms), Lumentum MATT는 튜닝 속도 20 ms를 적고, OZ Optics 디지털 감쇠기는 10 dB에서 3 dB를 바꿀 때 100 ms를 적습니다.
+
+아래는 가상 계산입니다. 비트 오류율(BER) 시험에서 0 dB에서 20 dB까지 1 dB 단계로 올리면 EXFO의 1 dB 단계 값 185 ms로 20단계, 3.7 s입니다. 같은 범위를 0.1 dB 단계로 올리면 90 ms로 200단계, 18.0 s입니다. Agilent는 1 dB 단계 값이 따로 없어서 같은 계산을 할 수 없고, 전체 범위 약 6 s는 60 dB 전체를 움직일 때의 값입니다(DMS 해석). 이 시간에는 GPIB 명령 시간이 들어 있어서 다른 인터페이스로 제어하면 달라질 수 있습니다.
+
+## 같은 모델의 문서끼리도 숫자가 다릅니까?
+
+다릅니다. 이번에 읽은 EXFO FVA-3150은 2011년 중국어 시트, 2015년 영어 시트, 날짜 없는 사용자 안내서가 서로 다른 줄을 인쇄하고, VIAVI mVOA-C1은 개요 문단과 표의 정확도가 다릅니다. 어느 쪽이 맞는지는 문서만으로 알 수 없으므로 두 값과 문서 날짜를 같이 적고, 계약이나 시험 기준에는 조건 각주가 달린 표의 값과 현행 사양 확인을 근거로 씁니다(DMS 해석). EXFO는 인쇄본과 웹 판이 다르면 웹 판이 우선한다고 적습니다.
+
+| 항목 | 문서 A | 문서 B | 읽는 방법 |
+| --- | --- | --- | --- |
+| FVA-3150 다중모드 최대 감쇠 | 2015년 영어 시트: 60 dB 이상 | 2011년 중국어 시트·사용자 안내서: 65 dB | 두 값과 문서 날짜를 같이 적습니다 |
+| FVA-3150 모니터 출력 | 2015년 영어 시트·안내서: 12.8 dB | 2011년 중국어 시트: 14.5 dB | 현행 웹 사양이나 교정 성적서로 확인합니다 |
+| FVA-3150 분광 균일도 | 주요 특징: ±0.03 dB | 같은 시트의 표: ±0.05 dB (1510–1605 nm) | 조건이 붙은 표의 값을 쓰고 차이를 기록합니다 |
+| mVOA-C1 정확도·반복성 | 개요 문단: ±0.01 dB와 ±0.015 dB | 표: 불확도 ±0.1 dB, 반복성 ±0.01 dB | 각주가 달린 표를 쓰고 차이를 기록합니다 |
+| mVOA-C2B 상대 정확도 | 10–20 dB 줄에 ±0.15 dB (전형) | 10–20 dB 줄에 ±0.20 dB (전형) | 0.20 dB의 범위를 알 수 없다고 기록합니다 |
+| 교정 주기 | EXFO FVA-600·VIAVI mVOA-C1: 3년 | Agilent 2년, VIAVI mVOA-C2B 1년, Quantifi 12개월 권고 | 교정 계획에 문서 값을 옮깁니다 |
+
+단종 여부도 확인합니다. EXFO 제품 페이지는 FVA-3150의 단종일을 2017년 2월 28일, 지원 종료일을 2022년 2월 28일로 적고, 교정 서비스는 별도 안내 전까지 계속한다고 적습니다. 그래서 이 시트는 보유 장비를 점검할 때 쓰고, 새 장비를 비교할 때는 현행 모델의 시트를 쓰는 편이 안전합니다(DMS 해석). 교정 주기도 갈립니다. 같은 ±0.1 dB 수준의 정확도라도 교정 주기가 1년과 3년이면 사양값이 유지되는 기간이 다르므로, 정확도 줄을 쓰는 날짜가 교정 주기 안인지 함께 봅니다(DMS 해석).
+
+문서 안의 인쇄 문제도 있습니다. VIAVI mVOA-C2B는 개방 루프 상대 정확도를 세 줄로 적는데 둘째와 셋째 줄이 모두 10–20 dB 범위이고 값이 ±0.15 dB와 ±0.20 dB로 달라서, ±0.20 dB가 어느 범위의 값인지 알 수 없습니다. Yokogawa AQ23332A는 광 반사 감쇠량을 40 dB 이하로 적었는데, 반사 감쇠량은 클수록 좋은 값이라 인쇄 오류인지 문서만으로 알 수 없습니다. 이런 줄은 확인되지 않은 부분으로 두고 인쇄된 대로 옮깁니다.
+
+## 현장에서는 어떤 파장과 방향으로 쓰고 무엇을 먼저 확인합니까?
+
+접속과 시험에 쓰는 파장이 사양 조건 창 안에 있는지, 감쇠기를 어디에 두는지, 전원이 꺼졌을 때의 상태와 방향 제한이 있는지를 먼저 확인합니다. EXFO FVA-600의 주요 특징에는 FTTx용 표준 파장 1310, 1490, 1550, 1625 nm가 적혀 있지만 교정 파장은 1310 nm와 1550 nm이고, 삽입손실과 선형성 각주의 창은 1310 ±30 nm(1280–1340 nm)와 1550 ±40 nm(1510–1590 nm)이고, 반복성 각주의 창은 1550 ±40 nm입니다. 이 창으로 보면 1490 nm와 1625 nm는 창 밖이고 1577 nm는 창 안입니다(DMS 해석). 사양서는 창 밖 파장의 정확도를 적지 않아서 1490 nm나 1625 nm에서 쓴다면 이 시트만으로는 오차를 알 수 없습니다. Quantifi VOA 1002는 교정 파장으로 1310, 1490, 1550 nm를 적고, FS 맞춤형 감쇠기는 1490 nm와 1585 nm를 포함한 동작 파장 목록을 적습니다.
+
+반사 감쇠량은 감쇠기를 수신기 가까이에 두는 이유와 이어집니다. FOA는 단일모드, 특히 아날로그 CATV에서 감쇠 값 다음으로 중요한 사양이 반사 감쇠량이라고 적고, 감쇠기를 수신기 쪽에 두면 반사가 송신기로 가는 길에서 줄어든다고 설명합니다. 이번에 읽은 문서의 반사 감쇠량 줄은 EXFO FVA-3150이 FC/APC에서 전형 60 dB, VIAVI mVOA-C1이 커넥터를 뺀 55 dB 이상, Santec이 60 dB, Yokogawa AQ2200이 PC 커넥터에서 45 dB 이상, FS가 UPC 50 dB 이상과 APC 60 dB 이상입니다. 커넥터가 들어 있는지와 UPC인지 APC인지를 같이 옮겨야 같은 줄로 비교됩니다. 입력 전력 줄도 봅니다. EXFO FVA-600은 24 dBm이고 최대 입력에 오래 노출하면 선형성 교정이 손상된다고 적으며, VIAVI mVOA-C1은 +23 dBm(고출력 옵션 +33 dBm)을 입력에서 출력 포트 방향으로만 적고, FS는 200 mW를 적는데 약 23 dBm입니다(DMS 환산).
+
+방향과 전원 상태도 사양서에 있습니다. Keysight는 감쇠 설정 모드에서는 방향을 바꿔 써도 되지만 전력 제어 모드는 출력 쪽에 파워미터 커플러가 있어서 반대 방향으로는 제대로 동작하지 않는다고 적습니다. EXFO MOA-3800은 전원이 꺼진 기본 상태가 감쇠를 더하지 않는 투명 상태라고 적고, Agiltron은 평상시 투명형과 평상시 차단형을, Lumentum은 평상시 열림형과 닫힘형을 따로 적습니다. 수신기를 보호하려는 용도라면 전원이 꺼졌을 때의 상태를 확인합니다(DMS 해석).
+
+현장 여유 시험은 AFL Noyes SVA 1 매뉴얼이 순서를 적습니다. 송신기의 감쇠 전 전력을 파워미터로 재고, 감쇠기를 송신기와 수신기 사이에 넣어 오류율이 규정 한도를 넘을 때까지 감쇠를 올린 다음, 수신 쪽 점퍼를 파워미터에 연결해 감쇠 후 전력을 읽습니다. 두 전력의 차이가 여유이며 매뉴얼 예에서는 7 dB입니다. 이 방식은 여유를 감쇠기 다이얼이 아니라 파워미터 차이로 구하므로, 다이얼의 정확도 줄보다 파워미터의 불확도와 파장 설정이 결과를 좌우합니다(DMS 해석). 매뉴얼은 조정한 감쇠량이 파장에 따라 달라서 광원을 바꾸면 손실을 다시 확인하라고도 적습니다.
+
+![가변 광 감쇠기 사양서를 읽는 순서](/images/education/optical-training/variable-optical-attenuator-datasheet-zero-setting-insertion-loss-attenuation-range-accuracy-basis-repeatability-settling-time-readout/concept-ko.svg)
+
+- 0 dB 설정 손실은 전형·최대, 커넥터, 파장 창, 표시 모드를 함께 옮깁니다
+
+- 정확도와 반복성은 이름과 적용 범위, 조건을 옮기고 설정값의 오차 범위를 계산합니다
+
+- 정착 시간은 단계 크기, 사용 파장은 교정 파장과 창, 교정 주기는 날짜와 함께 확인합니다
+
+이번 자료의 한계도 있습니다. Telcordia GR-910, GR-1209, GR-1221과 IEC 61300 시험법 본문은 읽지 못했고 제조사와 유통사가 인쇄한 값만 비교했습니다. Agiltron 수동 감쇠기 PDF와 Quantifi의 이전 판은 읽지 못했습니다. 일부 문서는 날짜가 없거나 유통사 사본이어서 현행 판인지 확인하지 못했습니다. 모든 값은 제조사나 유통사가 공표한 값이며 이번에 시험한 값이 아닙니다. 위의 가상 계산은 DMS 가정입니다.
+
+## 업무 점검표
+
+- 쓰는 가변 광 감쇠기 사양서에서 0 dB 설정 삽입손실이 전형인지 최대인지, 커넥터와 파장 창은 어떤지, 표시 모드(절대·상대)와 함께 옮겼습니까?
+
+- 필요한 최대 감쇠를 전형값이 아니라 보증값과 비교하고, 정확도와 반복성이 적용되는 범위(예: 45 dB까지)를 옮겼습니까?
+
+- 정확도 줄의 이름과 조건(파장 창, 입력 전력, 온도, 설정 후 시간, 2시그마·전형)을 옮기고 설정값의 오차 범위를 계산했습니까?
+
+- 정착 시간이 어떤 단계 크기와 제어 방식에서 나온 값인지 확인하고 시험 단계 수를 곱해 시험 시간을 계산했습니까?
+
+- 쓰는 파장이 사양서의 창 안에 드는지, 반사 감쇠량(커넥터 종류), 최대 입력, 전원이 꺼졌을 때의 상태, 방향 제한, 교정 주기를 확인했습니까?
+
+## 확인 문제와 정답
+
+### 1. EXFO FVA-3150을 상대 모드로 두었더니 화면이 0.00 dB입니다. 링크에 들어 있는 이 감쇠기가 더하는 손실은 0 dB입니까?
+
+정답·해설: 아닙니다. 상대 모드는 0.00 dB 수준을 기준으로 값을 보여 줄 뿐이며, 0 dB 설정에서도 전형 1.0 dB, 최대 1.5 dB의 삽입손실(커넥터 제외)이 광 경로에 남습니다. 감쇠기를 넣기 전 링크 손실이 18.00 dB이면 최대 19.50 dB를 기대해야 합니다. 가상 계산(DMS 해석)입니다.
+
+### 2. OZ Optics 디지털 감쇠기(정확도 ±0.3 dB)로 10.00 dB를 설정했고, 시험 조건이 10.00 ±0.25 dB입니다. 사양서가 이 조건을 뒷받침합니까?
+
+정답·해설: 뒷받침하지 않습니다. 설정 오차 범위가 9.70 dB에서 10.30 dB로 요구 범위 9.75 dB에서 10.25 dB보다 넓습니다. ±0.1 dB를 적은 문서는 파장 창, 입력 전력, 감쇠 범위 조건이 맞을 때만 이 조건을 뒷받침합니다. 가상 계산(DMS 해석)입니다.
+
+### 3. 0 dB에서 20 dB까지 1 dB 단계로 올리는 시험입니다. EXFO의 1 dB 단계 185 ms와 Agilent의 100 ms 중 어느 값으로 시험 시간을 계산합니까?
+
+정답·해설: EXFO의 185 ms로 20단계를 곱한 3.7 s만 계산할 수 있습니다. Agilent의 100 ms는 1 dB 미만 단계의 값이어서 1 dB 단계에 쓸 수 없고, 전체 범위 약 6 s는 60 dB 전체를 움직일 때의 값입니다. 가상 계산(DMS 해석)입니다.
+
+## 출처와 판본
+
+- [EXFO: FVA-600 사양 시트 (2025년 8월)](https://www.exfo.com/contentassets/58ab66dda71c45b29e7b8c7f4b093ca6/fva-600-spec-sheet-en.pdf) · 사양 표와 각주 a–i
+
+- [EXFO: FVA-3150 사양 시트 영어판 (2015년 5월 인쇄)](https://assets-us-01.kc-usercontent.com/ecb176a6-5a2e-0000-8943-84491e5fc8d1/ef83ff61-e4dd-4adc-8939-9741fb762ec0/EXFO_spec-sheet_FVA-3150-v6_en.pdf) · 사양 표, 각주, 감쇠 모드
+
+- [EXFO: FVA-3150 사양 시트 중국어판 (2011년 1월)](https://www.exfo.com/contentassets/dd7c220ed1ea4815bd619e7aa885b44a/exfo_spec-sheet_fva-3150_chs.pdf) · 정착 시간과 각주 j
+
+- [EXFO: FVA-3150 사용자 안내서 부록 A (판매처 호스팅, 날짜 없음)](https://www.profiber.eu/files/produkty/meracia%20technika_opticke_komunikacie/utlmove_clanky/Variable_Attenuator_FVA_3150/User_Guide_FVA_3150_English_1058928.pdf) · 69–70쪽 사양
+
+- [EXFO: IQS-3150 사양 시트 (2015년 4월 인쇄)](https://www.exfo.com/contentassets/26a0cfd2cb574e1f84c7b6c3013c7284/exfo_spec-sheet_iqs-3150-v8_en.pdf) · 전력 모니터 옵션 줄
+
+- [EXFO: FVA-3150 단종 제품 안내 (웹, 날짜 없음)](https://www.exfo.com/en/products/discontinued-products/fva-3150) · 단종일과 지원 종료일
+
+- [EXFO: MOA-3800 사양 (웹, 날짜 없음)](https://www.exfo.com/en/products/lab-manufacturing-testing/variable-attenuators/moa-3800/specifications) · 사양 표와 각주 정의
+
+- [EXFO: FTB-3500 가변 감쇠기 사용자 안내서 (2024년 3월 검색 정보)](http://demosample.exfo.com/3500/User%20Guide%20Variable%20Optical%20Attenuator.pdf) · 제어 모드(사양 수치 없음)
+
+- [VIAVI: mVOA-C1 데이터 시트 (2024년 5월)](https://www.viavisolutions.com/en-us/literature/map-variable-optical-attenuator-data-sheets-en.pdf) · 개요 문단, 사양 표, 각주 1–14
+
+- [VIAVI: mVOA-C2B 데이터 시트 (2026년 7월)](https://www.viavisolutions.com/en-us/literature/map-series-high-density-variable-optical-attenuators-mvoa-c2b-data-sheet-en.pdf) · 3–4쪽 사양
+
+- [Santec: OVA-100 데이터시트 (2022년 저작권, 파일 코드 202610)](https://santec-inst.files.svdcdn.com/production/Files/Datasheets/OVA-100-Datasheet.pdf?dm=1791920529) · 사양 표와 주석 1–6
+
+- [Quantifi Photonics: VOA 사양 시트 v1.2.1 (2026년 11월)](https://cdn2.quantifiphotonics.com/20261117164947/QP_VOA_Spec_Sheet_v1.2.1.pdf) · 7–14쪽 사양과 주석 1–8
+
+- [Agiltron: NanoSpeed 이중 단 가변 광 감쇠기 (개정 2026년 11월 15일)](https://cdn-agl.agiltron.com/dlc/specs/NVOA_dual-stage_All.pdf) · 사양 표와 주석 1–6
+
+- [OZ Optics: DTS0078 MEMS 가변 광 감쇠기 (2023년 1월 검색 정보)](https://www.ozoptics.com/ALLNEW_PDF/DTS0078.pdf) · 사양 표와 주석 1–6
+
+- [OZ Optics: DTS0007 디지털 가변 감쇠기 (2015년 5월 검색 정보)](https://www.ozoptics.com/ALLNEW_PDF/DTS0007.pdf) · 사양 표와 주석 1–8
+
+- [FS: 맞춤형 가변 광 감쇠기 데이터시트 (2022년 10월 검색 정보)](https://resource.fs.com/mall/resource/customized-variable-fiber-optic-attenuator-datasheet.pdf) · 기술 사양 표
+
+- [Thorlabs: 단일모드 가변 광 감쇠기 (웹, 2026년 저작권 표기)](https://www.thorlabs.com/variable-fiber-optical-attenuators-single-mode) · 좁은 대역형과 겸용형 표
+
+- [Keysight: Variable Optical Attenuator (VOA) Technical Overview (웹, 날짜 없음)](https://docs.keysight.com/kkbopen/keysight-variable-optical-attenuator-voa-technical-overview-872353528.html) · 성능 요약 표와 방향 전환 절
+
+- [AFL Noyes: SVA 1 단일모드 가변 감쇠기 매뉴얼 (2005년 9월 검색 정보)](https://res.cloudinary.com/iwh/image/upload/q_auto,g_center/assets/1/26/SVA1_Manual.pdf) · 2·3절 시스템 여유 시험
+
+- [FOA: Using Attenuators With Fiber Optic Data Links (1999–2022 저작권 표기)](https://thefoa.org/tech/ref/appln/attenuators.html) · 수신기 과부하 예와 반사 감쇠량
+
+- [Agilent: 8156xA·8157xA Optical Attenuators (판매처 사본, 2019년 검색 정보)](https://en.megatechsz.com/file/upload/spae276/2022-10/12/202210121455504579.pdf) · 5–7쪽 사양과 주석
+
+- [Yokogawa: AQ2200 시리즈 안내서 BUAQ2200-20EN (2025년 3월 검색 정보)](https://web-material3.yokogawa.com/BUAQ2200-20EN.pdf) · 9쪽 AQ2200-312·332 표
+
+- [Yokogawa: AQ23332A 가변 광 감쇠기 사양 (웹, 날짜 없음)](https://tmi.yokogawa.com/cl/solutions/products/optical-measuring-instruments/multi-application-test-system/variable-optical-attenuator-2ch-with-monitor-aq2300) · 사양 표와 주석 1–14
+
+- [Lumentum: MATT 시리즈 MEMS 가변 광 감쇠기 (2021년 검색 정보, 파일 폴더 2025-11)](https://www.lumentum.com/sites/default/files/2025-11/matt_ds_cc_ae_0.pdf) · 5쪽 사양
+
+## 다음에 볼 교안
+
+- [광통신 교육 목차](/education/optical-training)
+
+- [고정 광 감쇠기 사양서의 감쇠 허용 오차·포함 범위·파장 창·반사 감쇠량 판독](/education/optical-training/fixed-optical-attenuator-datasheet-tolerance-basis-wavelength-window-return-loss-readout)
+
+- [광파워미터 사양서 불확도·교정 파장·범위 판독](/education/optical-training/optical-power-meter-spec-uncertainty-wavelength-readout)
+
+- [OLTS 광원 사양서 출력·안정도·발사 조건 판독](/education/optical-training/olts-light-source-spec-output-stability-launch-readout)
+
+- [PON 광모듈 사양서의 송신 출력·수신 감도·과부하와 측정 기준(BER·소광비·FEC) 판독](/education/optical-training/pon-optical-module-datasheet-launch-power-sensitivity-overload-ber-basis-readout)
+
+- [시험 기준 코드 사양서의 기준 등급 손실 기준·검증 한도·반사 감쇠량·교체 주기 판독](/education/optical-training/fiber-test-reference-cord-datasheet-reference-grade-connector-loss-basis-verification-limit-return-loss-length-readout)
