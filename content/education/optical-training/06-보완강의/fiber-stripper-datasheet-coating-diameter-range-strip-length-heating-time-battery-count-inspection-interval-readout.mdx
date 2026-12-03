@@ -1,0 +1,203 @@
+---
+title: "광섬유 스트리퍼 사양서의 피복 직경 범위·스트립 길이·가열 시간·배터리 횟수·점검 주기 판독"
+date: "2026-12-03"
+desc: "광섬유 스트리퍼 사양서에서 벗기는 피복의 직경 범위, 섬유 수, 최대 스트립 길이, 가열 시간과 온도 단계, 배터리 횟수, 기계식 구멍의 점검 주기를 읽는 10분 교안입니다. Ripley Miller, AFL, Fujikura, Sumitomo, INNO, Jonard 등 문서를 비교해 열식의 코팅 범위가 200–400 µm에서 200–900 µm까지 갈리는 이유, 레벨 번호가 같은 온도를 뜻하지 않는 사정, Miller의 25 mm 500회 점검 주기를 하루 스트립 수로 바꾸는 계산을 다룹니다."
+coverImage: "/images/education/optical-training/fiber-stripper-datasheet-coating-diameter-range-strip-length-heating-time-battery-count-inspection-interval-readout/cover.svg"
+readTime: "10 min"
+lang: "ko"
+---
+
+광섬유 스트리퍼(fiber stripper) 사양서는 벗기는 피복의 직경 범위, 한 번에 처리하는 섬유 수, 최대 스트립 길이, 가열 시간과 온도 단계, 배터리 횟수, 기계식 구멍의 점검 주기가 각각 어떤 조건에서 나온 값인지 옮겨야 비교할 수 있습니다. 이번에 읽은 문서에서 같은 열식 스트리퍼도 코팅 범위가 200–400 µm부터 200–900 µm까지, 최대 스트립 길이가 30 mm부터 35 mm까지, 한 번 충전으로 벗기는 횟수가 약 200회부터 약 600회까지 갈렸습니다. 기계식인 Ripley의 Miller FO 103은 6개월 또는 25 mm 스트립 500회 가운데 먼저 오는 쪽에 구멍을 광학 점검하라고 적습니다. 그래서 쓰는 피복에 맞는 줄을 먼저 고르고, 하루 스트립 수로 나누어 점검일과 충전 횟수를 계산해서 씁니다.
+
+2026년 12월 3일 확인한 자료 기준입니다.
+
+## 학습 목표
+
+- 스트리퍼 사양서에서 벗기는 피복의 직경 범위와 섬유 수를 쓰는 피복(250 µm, 900 µm, 리본)과 맞춰 읽습니다.
+
+- 열식은 가열 시간을 모드별로, 온도는 단계 이름이 아니라 실제 값으로 옮기고, 기계식은 구멍 지름과 점검 주기를 옮깁니다.
+
+- 배터리 횟수와 점검 주기를 하루 스트립 수로 나누어 충전과 점검 시기를 계산합니다.
+
+## 스트리퍼 사양서에서 가장 먼저 볼 줄은 무엇입니까?
+
+가장 먼저 볼 줄은 이 도구가 어떤 피복을 몇 가닥까지 벗기는지입니다. 이번에 읽은 문서는 기계식 구멍형, 날 교환형, 열식, 플라즈마식으로 나뉘고, 같은 열식이어도 적힌 피복 범위가 다릅니다. AFL RS 시리즈와 Sumitomo JR-6+는 200–400 µm, Jonard TFS-100은 단일 섬유 250–400 µm와 리본 300–400 µm, INNO TS-X는 200–900 µm, AFL Precision Strip은 900 µm에서 125 µm 유리까지로 적습니다. 그래서 250 µm 코팅을 벗기던 도구로 900 µm 타이트 버퍼를 벗겨도 된다는 근거는 사양서의 해당 줄에서만 나옵니다(DMS 해석).
+
+기계식 Miller FO 103 계열은 구멍 수로 용도가 갈립니다. FO 103S는 한 구멍으로 250 µm 코팅에서 125 µm 섬유를, FO 103-D-250은 두 구멍으로 900 µm 타이트 버퍼에서 250 µm와 250 µm에서 125 µm를, FO 103-T-250-J는 세 구멍으로 1.6–3.0 mm 재킷까지 벗깁니다. LASER COMPONENTS는 모델 이름의 첫 숫자가 닫힌 날의 지름이므로 클래딩이 그보다 작아야 하고, 둘째 숫자는 날을 연 앞쪽 구멍이므로 버퍼가 그보다 작아야 한다고 적습니다. 예를 들어 0.20/0.65는 닫힌 날 200 µm와 앞쪽 구멍 650 µm입니다.
+
+| 문서 | 방식 | 벗기는 대상 | 섬유 수 | 읽을 점 |
+| --- | --- | --- | --- | --- |
+| Miller FO 103S (Ripley) | 기계식, 한 구멍 | 250 µm 코팅에서 125 µm 섬유 | 한 가닥 | 표준품 구멍 지름은 인쇄 없음 |
+| Miller FO 103-D-250 | 기계식, 두 구멍 | 900 µm에서 250 µm, 250 µm에서 125 µm | 한 가닥 | 구멍마다 용도가 다름 |
+| Micro-Strip MS-FOK-1 | 기계식, 날 교환형 | 날 세트 80–1350 µm 섬유, 가이드 180–2360 µm 코팅 | 한 가닥 | 크기가 맞지 않으면 들어가지 않음 |
+| AFL RS03 (2025년 개정 12) | 열식 | 코팅 200–400 µm, 클래딩 125 µm | 1–16 | RS03-80은 클래딩 80 µm |
+| Fujikura HJS-02 (2016년) | 열식 | 리본 두께 250–400 µm | 1–12 | 홀더 제외 규칙 있음 |
+| Sumitomo JR-6+ (2020년) | 열식 | 200–400 µm | 단일, 2–12 리본 | 최대 30 mm |
+| INNO TS Pro (2020년) | 열식 | 200–400 µm | 표 1–12, 문구 16 | 같은 카탈로그에서 다름 |
+| INNO TS-X (2026년) | 열식 | 200–900 µm | 1–12 | 900 µm까지 적은 열식 |
+| FIS F1-9998 (2024년) | 열식 | 250·900 µm | 1–2, 리본은 별매 트레이 | 2가닥 트레이 |
+| AFL Precision Strip (2025년) | 열식 | 900 µm에서 125 µm | 한 가닥 | 5–8초 |
+| Lightel GPST-1100 (2023년) | 플라즈마 | 클래딩 80–1200 µm | 최대 5 | 비접촉, 5–100 mm |
+
+## 기계식 스트리퍼는 구멍 크기와 점검 주기를 어떻게 적습니까?
+
+기계식은 가열 줄이 없는 대신 구멍 지름과 점검 주기가 핵심입니다. Ripley의 FO 103 지침서(2015년 8월 13일 개정 9)는 이 도구가 공장에서 맞춰져 조정이나 교정을 할 수 없다고 적고, 광학 점검을 6개월마다 또는 25 mm 스트립 500회에 해당하는 사용 후, 먼저 오는 쪽으로 하라고 적습니다. 점검 기간은 해마다 검토하고, 50배–100배 광학 비교기로 구멍이 완전한 원인지, 날의 사선 면이 완전히 겹치는지 봅니다. 구멍 한계는 125 µm 구멍이 175 µm 이하, 2–3 mm 구멍이 1.70 mm 이하이고, 기준에 맞지 않으면 교체하라고 적습니다.
+
+가상 계산입니다. 하루에 40번 벗기면 500회는 12.5 근무일이고, 144심 접속함체 작업처럼 하루 150번 벗기면 3.3 근무일입니다. 바쁜 팀에게는 6개월보다 횟수가 먼저 오므로, 점검일은 달력이 아니라 스트립 수로 세는 편이 사양서와 맞습니다(DMS 해석). 다만 500회는 25 mm 스트립 기준이어서, 더 짧은 스트립을 몇 회로 세는지는 이 지침서에 없습니다.
+
+구멍 지름은 따로 확인해야 합니다. Fiber Optic Center가 옮긴 FO 103-S 표는 표준품(80355)에 구멍 지름을 적지 않고 250 µm 코팅에서 125 µm 섬유를 벗긴다고만 적으며, 맞춤형 모델은 114 µm에서 1140 µm까지 구멍 지름을 적습니다. FIS는 Miller 도구의 구멍을 0.0055인치(0.14 mm)로 적습니다. 데이터시트의 안전 구간 그림은 구멍이 너무 크면 250 µm 코팅이 남고 너무 작으면 섬유가 부러진다고 표시합니다(제조사 주장). 그래서 표준품의 실제 구멍 지름은 구매 전에 사양으로 받아 두는 편이 안전합니다(DMS 해석).
+
+관리 지침도 있습니다. 지침서는 V 모양 개구부를 99% 이소프로필알코올이나 알코올 와이프로 자주 닦지 않으면 섬유가 부러질 수 있다고 적고, 긴 길이는 짧게 여러 번 나누어 벗기며, 공장에서 정한 열림 한계를 넘겨 억지로 열지 말라고 적습니다. 활선(전기 회로)에는 쓰지 않습니다.
+
+| 문서 | 구멍·날 기준 | 점검·관리 줄 |
+| --- | --- | --- |
+| Ripley FO 103 지침서 (2015년) | 125 µm 구멍은 175 µm 이하, 2–3 mm 구멍은 1.70 mm 이하 | 6개월 또는 25 mm 500회, 50–100배 비교기, 해마다 주기 검토 |
+| Ripley FO 103 데이터시트 | 와이어 EDM 가공, 구멍 지름 표준편차 0.00015인치 | 비교 대상 0.00062인치는 업체 이름 없음, 제조사 주장 |
+| FOC FO 103-S 표 | 표준품 지름 인쇄 없음, 맞춤형 114–1140 µm | 길이 137 mm, 71 g |
+| FIS 카탈로그 | 0.0055인치(0.14 mm) 레이저 천공 구멍 | 가공 방식이 Ripley 문서와 다름 |
+| LASER COMPONENTS | 닫힌 날 지름, 날을 연 앞쪽 구멍 | 클래딩은 닫힌 날보다 작게 |
+| Micro-Strip MS-FOK-1 | 날 세트 18종, 가이드 20종 | 가이드가 크기를 정하고 날 휨을 막음 |
+
+## 열식 스트리퍼의 가열 시간·온도 단계·스트립 길이는 어떻게 비교합니까?
+
+가열 시간은 모드별로, 온도는 단계 이름이 아니라 실제 값으로, 길이는 최대값이라는 점을 옮겨야 비교할 수 있습니다. AFL RS 시리즈는 전형 3초와 Eco 모드 5초, 온도 85–140 °C, 길이 35 mm까지로 적고, Fujikura HJS-02는 일반 모드 약 3초와 절전 모드 약 8초, 길이 35 mm까지로 적습니다. INNO TS Pro는 일반 약 4초와 절전 약 5초, 길이 30 mm까지이고, Jonard TFS-100은 4–5초와 30 mm까지입니다.
+
+단계 이름은 문서마다 같은 온도를 뜻하지 않습니다. INNO TS Pro의 일반 모드는 약 80, 95, 110, 130 °C이고 절전 모드는 약 70, 80, 95, 110 °C라서, 같은 레벨 1이 일반 모드에서는 80 °C이고 절전 모드에서는 70 °C입니다. INNO TS-X의 4단계는 약 100, 120, 140, 170 °C여서 TS-X의 레벨 1(약 100 °C)은 TS Pro 일반 모드의 레벨 2(약 95 °C)와 레벨 3(약 110 °C) 사이 값입니다. Jonard TFS-100은 90, 100, 110, 120 °C이고 대부분의 단일모드 섬유에 90 °C나 100 °C를 권고하며, 모르면 아래에서 두세 번째 단계로 시작해 실패하면 한 단계 올리라고 적습니다. 그래서 작업 지침에는 레벨 번호가 아니라 섬유 종류별로 쓰는 온도 값을 적어 둡니다(DMS 해석).
+
+가상 계산입니다. 12심 리본 12개가 들어오는 케이블 두 개를 접속하면 리본 스트립이 24번입니다. 가열 대기만 곱하면 3초는 72초, 4초는 96초, 5초는 120초, 8초는 192초입니다. 홀더 장착과 청소 시간은 들어 있지 않으며, 같은 일이라도 절전 모드가 일반 모드보다 대기가 긴 문서가 많습니다(DMS 해석).
+
+| 문서 | 가열 시간 | 온도 | 최대 스트립 길이 |
+| --- | --- | --- | --- |
+| AFL RS03 (2025년) | 전형 3초, Eco 5초 | 85–140 °C | 35 mm |
+| Fujikura HJS-02 (2016년) | 일반 약 3초, 절전 약 8초 | 단계 인쇄 없음 | 35 mm |
+| Sumitomo JR-6+ (2020년) | 인쇄 없음 | 4단계 80–140 °C | 30 mm |
+| INNO TS Pro (2020년) | 일반 약 4초, 절전 약 5초 | 일반 80·95·110·130, 절전 70·80·95·110 | 30 mm |
+| INNO TS-X (2026년) | 약 5초 | 약 100·120·140·170 | 30 mm |
+| INNO TS-Plus (2016년) | 일반 4–5초, 절전 5–6초 | 일반 80–130, 절전 70–110 | 30 mm |
+| Jonard TFS-100 (2023년) | 4–5초 | 90·100·110·120 (전원 직후 60) | 30 mm |
+| FIS F1-9998 (2024년) | 인쇄 없음 | 150 (8단계 문구도 있음) | 32 mm |
+| AFL Precision Strip (2025년) | 900 µm를 5–8초 | 인쇄 없음 | 인쇄 없음 |
+
+## 배터리 횟수·홀더 호환·소모품은 어떤 조건에서 나온 값입니까?
+
+배터리 횟수는 한 번 충전으로 벗기는 횟수이며, 문서마다 섬유 수와 온도 단계, 모드가 다릅니다. AFL RS03은 Eco 모드에서 약 600회, 충전 약 2시간, 충전 수명 약 500회로 적습니다. INNO TS Pro는 12심 리본, 레벨 1, 절전 모드에서 약 500회, TS-X는 12심 리본, 레벨 4에서 약 250회, Sumitomo JR-6+는 12심, 약 100 °C에서 약 200회로 적습니다. Jonard TFS-100은 300회 이상의 사이클이라고만 적고 충전 사이클인지 스트립 횟수인지 정의하지 않습니다. 레벨 1과 레벨 4는 온도가 크게 달라서 TS Pro의 500회와 TS-X의 250회를 같은 조건의 숫자로 비교할 수 없습니다(DMS 해석).
+
+가상 계산입니다. 위의 24번 리본 스트립을 기준으로 약 500회는 접속함체 20개분, 약 600회는 25개분, 약 250회는 10개분, 약 200회는 8개분입니다. 낱개 섬유를 한 가닥씩 벗기는 일은 이 횟수에 맞는 조건이 문서에 없어서, 같은 배터리로 몇 번 벗기는지 알 수 없습니다(DMS 해석).
+
+![스트리퍼 문서별 한 번 충전 스트립 횟수와 Miller 점검 주기를 비교한 막대](/images/education/optical-training/fiber-stripper-datasheet-coating-diameter-range-strip-length-heating-time-battery-count-inspection-interval-readout/bars-ko.svg)
+
+- 막대는 문서가 인쇄한 횟수이며 섬유 수와 온도 단계 조건이 문서마다 다릅니다
+
+- Jonard의 300회는 사이클 단위가 정의되지 않았습니다
+
+- 문서 값이며 이번에 시험한 값이 아닙니다
+
+홀더 호환도 줄로 적혀 있습니다. AFL RS 시리즈와 Fujikura HJS-02는 FH-50-250과 FH-50-900을 제외한 홀더를 받는다고 적고, AFL HJS-02와 HJS-03-24는 홀더가 필요하고, 단일 섬유 어댑터 SAD-01(별매)을 달면 홀더 없이 쓴다고 적습니다. Jonard TFS-100은 홀더가 포함되지 않고 따로 사야 한다고 적으며, INNO TS-Plus는 FH-2부터 FH-12, FH-250, FH-900을 적습니다. 그래서 스트리퍼만 사서는 쓸 수 없는 경우가 있고, 쓰는 융착 접속기의 홀더와 맞는지 먼저 확인합니다.
+
+소모품은 한 줄로 따로 나옵니다. AFL Precision Strip은 날, 900 µm 중심 맞춤 부품, 가열 카트리지, 밀어내기 도구, 청소 솔을 별도 부품 번호로 적고, Sumitomo는 교체 날 JR6p-BL을, AFL HJS-02는 교체 날 S010436을 적습니다. Ripley 카탈로그에는 날을 교체할 수 있는 도구와 턱을 교체할 수 없다고 적은 도구가 함께 있어서, 기계식은 교체할 수 있는 부품이 무엇인지 모델마다 확인합니다.
+
+## 같은 문서 안에서도 숫자가 서로 다릅니까?
+
+다릅니다. 이번에 읽은 문서 안에서 서로 다른 값을 적은 줄이 여러 곳 있었고, 어느 쪽이 맞는지는 문서만으로 알 수 없습니다. 이런 줄은 두 값과 문서 날짜를 같이 옮기고, 구매나 작업 기준에는 조건이 달린 표의 값과 현행 사양 확인을 근거로 씁니다(DMS 해석).
+
+| 항목 | 한쪽 | 다른 쪽 | 읽는 방법 |
+| --- | --- | --- | --- |
+| INNO TS Pro 섬유 수 | 같은 2020년 카탈로그의 소개 문구: 단일에서 16 리본까지 | 같은 카탈로그의 사양 표: 1–12 (KWS 시트는 1–16) | 쓰는 리본 섬유 수가 12를 넘으면 현행 사양을 확인합니다 |
+| FIS F1-9998 온도 | 사양 줄: 150 °C | 기능 문구: 온도 8단계 | 단일 값인지 단계 값인지 기록합니다 |
+| Miller 구멍 가공 | Ripley: 와이어 EDM | FIS: 레이저 천공 | 가공 방식이 아니라 구멍 지름 사양을 받습니다 |
+| Micro-Strip 최대 코팅 | 첫 쪽: 2360 µm | 같은 문서의 다른 줄: 2300 µm | 큰 코팅은 가이드 크기표로 확인합니다 |
+| Ripley 250 µm 구멍 한계 | 지침서: 765 µm 이하 | 125 µm 구멍은 175 µm 이하 | 250 µm 라벨보다 큰 값이라 용도 대응이 불명확합니다 |
+| Jonard TFS-100 온도 | 전원 직후 미리 설정 60 °C | 가장 낮은 설정 90 °C | 첫 TEMP 누름 전의 값으로 읽습니다 |
+| Micro Electronics 가열 카트리지 | MS-4T-E 줄: 1인치, 30 mm, MS-3B·MS-4B용 | MS-4B-E 줄: 2인치, 60 mm, MS-3T·MS-4T용 | 모델 이름과 용도가 서로 뒤바뀐 것으로 보이며 인쇄된 대로 적습니다 |
+
+![스트리퍼 사양서를 읽는 순서](/images/education/optical-training/fiber-stripper-datasheet-coating-diameter-range-strip-length-heating-time-battery-count-inspection-interval-readout/concept-ko.svg)
+
+- 피복 직경 범위와 섬유 수를 쓰는 피복과 맞춥니다
+
+- 열식은 가열 시간, 온도 값, 길이, 기계식은 구멍 지름과 점검 주기를 옮깁니다
+
+- 배터리 횟수와 점검 주기를 하루 스트립 수로 나누어 날짜로 바꿉니다
+
+이번 자료의 한계도 있습니다. IEC 61300과 IEC 60793 시험법 본문, 융착 접속기 제조사의 스트립 길이 요구는 읽지 못했고 제조사와 유통사가 인쇄한 값만 비교했습니다. 일부 문서는 날짜가 없거나 유통사 사본이어서 현행 판인지 확인하지 못했습니다. 모든 값은 제조사나 유통사가 공표한 값이며 이번에 벗기기, 가열, 힘, 날을 시험한 값이 아닙니다. 위의 가상 계산은 DMS 가정입니다.
+
+## 업무 점검표
+
+- 쓰는 스트리퍼 사양서에서 벗기는 피복의 직경 범위와 섬유 수가 쓰는 피복(250 µm, 900 µm, 리본)과 맞는지 옮겼습니까?
+
+- 열식은 가열 시간을 일반·절전 모드별로, 온도를 단계 번호가 아니라 실제 값으로 옮기고 최대 스트립 길이를 적었습니까?
+
+- 기계식은 구멍 지름과 점검 주기(스트립 횟수와 기간)를 옮기고 하루 스트립 수로 나누어 점검일을 계산했습니까?
+
+- 배터리 횟수의 조건(섬유 수, 온도 단계, 모드)과 충전 수명을 옮기고 하루 작업량으로 충전 횟수를 계산했습니까?
+
+- 홀더 호환, 별매 부품, 교체 가능한 날과 가열 카트리지, 같은 문서 안의 불일치를 기록했습니까?
+
+## 확인 문제와 정답
+
+### 1. 하루에 40번, 25 mm씩 벗기는 팀이 Miller FO 103을 쓰고 있습니다. 구멍을 광학 점검하는 시기는 언제입니까?
+
+정답·해설: 약 12.5 근무일 안입니다. 지침서는 6개월 또는 25 mm 스트립 500회 중 먼저 오는 쪽에 점검하라고 적으며, 500 ÷ 40이 12.5이므로 횟수가 먼저 옵니다. 500회는 25 mm 기준이어서 더 짧은 스트립을 세는 방법은 지침서에 없습니다. 가상 계산(DMS 해석)입니다.
+
+### 2. 900 µm 타이트 버퍼 피그테일을 벗기려는데 AFL RS03 사양서에 코팅 200–400 µm가 적혀 있습니다. 사양서가 이 작업을 뒷받침합니까?
+
+정답·해설: 뒷받침하지 않습니다. RS03의 코팅 줄은 200–400 µm이고 홀더도 FH-50-900을 제외합니다. 900 µm까지 적은 문서는 INNO TS-X(200–900 µm), FIS F1-9998(250·900 µm), AFL Precision Strip(900 µm)입니다. 쓰는 도구의 사양 줄로 확인합니다(DMS 해석).
+
+### 3. 12심 리본 12개가 들어오는 케이블 두 개를 접속합니다. INNO TS Pro 약 500회와 TS-X 약 250회로 접속함체 몇 개분이며, 두 숫자를 바로 비교해도 됩니까?
+
+정답·해설: 리본 스트립 24번을 기준으로 TS Pro는 약 20개, TS-X는 약 10개분입니다. 그러나 TS Pro의 500회는 레벨 1과 절전 모드, TS-X의 250회는 레벨 4 조건이어서 같은 온도 조건의 비교는 아닙니다. 가상 계산(DMS 해석)입니다.
+
+## 출처와 판본
+
+- [Ripley Tools (Miller): FO 103 Series fiber optic strippers data sheet (LIT-ML-0013 rev 00) (2025-09)](https://res.cloudinary.com/iwh/image/upload/q_auto,g_center/assets/1/26/Miller_FO-103-Series-Fiber-Optic-Strippers_DataSheet_0925.pdf) · 모델 표, 와이어 EDM 설명, 표준편차 표
+
+- [Ripley Tools (Miller): FO 103 Series instruction sheet and operational maintenance guidelines (80123 rev9) (2015-08-13)](https://www.ripley-tools.com/wp-content/uploads/2022/03/FO-103-Instruction-Sheet-EN-1.pdf) · 사용법과 점검 지침
+
+- [Fiber Optic Center (Ripley Miller): FO 103-S series datasheet page (FOC last update 12/10/2025) (2025-12-10)](https://media.focenter.com/CMP1007/files/RipleyMillerFO103SFiberStripperfor125250%C2%B5mBufferCoating_FO103S_fiberopticcenter.pdf) · 구멍 지름 비교 표
+
+- [Fiber Optic Center (Ripley Miller): FO 103-D-250 operating instructions page (FOC last update 12/10/2025) (2025-12-10)](https://media.focenter.com/CMP1007/files/RipleyMillerTwoHoleFiberStripperfor250900%C2%B5mBuffer%26125250%C2%B5mCoating_FO103-D-250_OperatingInstructions_fiberopticcenter.pdf) · 유통사 쪽의 같은 점검 지침
+
+- [Fiber Optic Center (Jonard, AFL, Micro Electronics): Thermal buffer strippers catalog pages A-3 and A-4 (undated) (날짜 없음)](https://focenter.com/media/wysiwyg/docs/IIIA-3-Thermal-Buffer-Strippers-Fiber-Optic-Center.pdf) · Jonard·AFL HJS·Micro Electronics 열식 설명과 부품 목록
+
+- [Fujikura: Thermal jacket stripper HJS-02 datasheet (B-14M0083D) (2016-07-05)](https://wyomingelectronicsinc.s3.us-east-2.amazonaws.com/uploads/2023/11/Fujikura-HJS-02-Datasheet.pdf) · 사양과 홀더 표
+
+- [Fiber Instrument Sales: FIS fiber optic thermal stripper F1-9998 (Rev. A 0/2024) (2024)](https://www.fiberinstrumentsales.com/specs/Thermal%20Stripper-F19998.pdf) · 사양과 기능 줄
+
+- [AFL: RS01, RS02, RS03 and RS03-80 thermal strippers (PP-4-00103 rev 12) (2025-01-03)](https://fiberopticsupply.com/content/spec_sheet/AFL_RS03_Stripper.pdf) · 기능과 사양 표
+
+- [Jonard Industries: TFS-100 handheld thermal stripper instruction manual (2023-10-18)](https://jonard.com/download-product-file/26108) · 사양, 기능 키, 사용 순서
+
+- [INNO Instrument: TS Pro thermal stripper catalog (Ver V1.02, Europe) (2020-10)](https://innoinstrument.com/wp-content/uploads/2023/08/TS-Pro_Catalog-ver1.02-EU.pdf) · 소개 문구와 사양 표
+
+- [KWS Electronic (INNO TS-Pro): TS-Pro product sheet (2025-03)](https://www.kws-electronic.com/downloads/inno/KWS-Electronic-Product-sheet-TS-Pro-Inno-Instrument-E.pdf) · 제품 문구와 사양 표
+
+- [Sumitomo Electric Lightwave: JR-6+ heated jacket remover (distributor sheet FUS-JR6P-11252020) (2020-11-25)](https://d7rh5s3nxmpy4.cloudfront.net/CMP1007/files/SumitomoJR6ThermalStripperforupto12FiberRibbon_JR-6_fiberopticcenter.pdf) · 사양과 적용 섬유
+
+- [KWS Electronic (INNO TS-X): TS-X universal thermal fiber stripper product sheet (2026-06)](https://www.kws-electronic.com/downloads/inno/KWS-Electronic-Product-sheet-TSX-Inno-Instrument-E.pdf) · 사양 표
+
+- [Lightem (INNO TS-Plus): TS-Plus thermal stripper brochure (Ver.1.21) (2016)](https://lightem.com/wp-content/uploads/2019/05/TS-Plus.pdf) · 사양 표
+
+- [LASER COMPONENTS: Fiber strippers for the industrial market (03/26 V1) (2026-03)](https://www.lasercomponents.com/fileadmin/user_upload/home/Datasheets/lc-fiber-optics/fiberstripper-industrial.pdf) · 모델 이름 규칙과 주문 표
+
+- [AFL: Precision Strip tool (PP-4-00134 rev 3) (2025-02-13)](https://www.aflglobal.com/en/products/fusion-splicing/field-fusion-splicing-equipment/strippers/precision-strip-tool) · 기능과 주문 정보
+
+- [Micro Electronics (via Fiber Optic Center): Micro-Strip MS-FOK-1 mechanical fiber stripper kit datasheet (2025-12-10)](https://media.focenter.com/CMP1007/files/3/MicroElectronicsMicroStripMSFOK1MechanicalFiberStripperKit_MS-FOK-1_fiberopticcenter.pdf) · 도구 구성, 크기 표, 설명 문구
+
+- [Ripley Tools: Ripley catalog 2019 (strippers and accessories) (2019)](https://opttools.ru/file/Ripley_Catalog_2019_en.pdf) · 스트리퍼 쪽과 교체 부품 줄
+
+- [LASER COMPONENTS (Lightel): GPST-1100 gliding-plasma fiber coating stripper (03/23 V5) (2023-03)](https://www.lasercomponents.com/fileadmin/user_upload/home/Datasheets/lightel/gpst1100-automatic-fiber-stripper.pdf) · 기능과 사양
+
+- [Fiber Instrument Sales: Strippers catalog page (web, undated) (날짜 없음)](https://www.fiberinstrumentsales.com/catalog-strippers) · Miller 시리즈 설명
+
+## 다음에 볼 교안
+
+- [광통신 교육 목차](/education/optical-training)
+
+- [융착 접속기 사양서의 접속손실 평균 기준·접속 시간 정의·인장 시험·전극 수명·배터리 횟수 판독](/education/optical-training/fusion-splicer-datasheet-splice-loss-average-basis-time-definition-tension-test-electrode-life-battery-cycles-readout)
+
+- [광섬유 클리버 사양서의 클리브 각도 기준·블레이드 수명 계산·클리브 길이·계수기 판독](/education/optical-training/fiber-cleaver-datasheet-cleave-angle-basis-blade-life-count-unit-cleave-length-counter-readout)
+
+- [융착기 가열 프로그램과 슬리브 수축 판독](/education/optical-training/splicer-heater-program-sleeve-shrink-readout)
+
+- [융착기 V홈·클램프·렌즈 청소 점검](/education/optical-training/splicer-vgroove-lens-cleaning-checks)
+
+- [광 기계식 접속자 사양서의 삽입손실 기준·반사 감쇠량 조건·고정력 판독](/education/optical-training/mechanical-splice-datasheet-insertion-loss-basis-return-loss-cleave-condition-fiber-retention-readout)

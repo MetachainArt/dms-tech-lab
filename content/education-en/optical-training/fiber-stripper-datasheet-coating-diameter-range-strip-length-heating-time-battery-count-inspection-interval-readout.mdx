@@ -1,0 +1,203 @@
+---
+title: "Reading Fiber Stripper Datasheets: Coating Diameter Range, Strip Length, Heating Time, Battery Count and Inspection Interval"
+date: "2026-12-03"
+desc: "A 10-minute lesson on reading the lines of a fiber stripper datasheet: the coating diameter range, fiber count, maximum strip length, heating time and temperature steps, battery count and the inspection interval of a mechanical hole. It compares Ripley Miller, AFL, Fujikura, Sumitomo, INNO and Jonard documents, shows why thermal coating ranges run from 200 to 400 µm up to 200 to 900 µm, why a level number does not mean one temperature, and how to turn the Miller 500 strips of 25 mm interval into inspection dates from your daily strips."
+coverImage: "/images/education/optical-training/fiber-stripper-datasheet-coating-diameter-range-strip-length-heating-time-battery-count-inspection-interval-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+A fiber stripper datasheet can be compared only after you copy the coating diameter range it strips, the number of fibers per strip, the maximum strip length, the heating time and temperature steps, the battery count and the inspection interval of a mechanical hole, together with the conditions each of those numbers was printed under. In the documents read for this lesson, thermal strippers printed coating ranges from 200 to 400 µm up to 200 to 900 µm, maximum strip lengths from 30 mm to 35 mm and strips per charge from about 200 to about 600. The Ripley Miller FO 103 mechanical stripper asks for an optical check of its hole every 6 months or after 500 strips of 25 mm, whichever comes first. So pick the line that matches the coating you actually strip first, then divide by the strips you make per day to get inspection dates and charge counts.
+
+This lesson is based on documents checked on December 3, 2026.
+
+## Learning objectives
+
+- Read the coating diameter range and the fiber count of a stripper datasheet against the coating you actually use (250 µm, 900 µm or ribbon).
+
+- For thermal tools, copy heating time per mode and the temperature as a real value instead of a level name. For mechanical tools, copy the hole diameter and the inspection interval.
+
+- Divide battery counts and inspection intervals by your daily number of strips to get charge and inspection dates.
+
+## What is the first line to read on a stripper datasheet?
+
+The first line to read is which coating the tool strips and how many fibers it takes at once. The documents read here fall into one-hole mechanical tools, interchangeable-blade mechanical tools, thermal tools and a plasma system, and even thermal tools print different coating ranges. The AFL RS series and the Sumitomo JR-6+ print 200 to 400 µm, the Jonard TFS-100 prints 250 to 400 µm for a single fiber and 300 to 400 µm for ribbon, the INNO TS-X prints 200 to 900 µm, and the AFL Precision Strip prints 900 µm down to the 125 µm glass. Whether a tool that strips 250 µm coating may also strip a 900 µm tight buffer is answered only by the matching line of its own datasheet (DMS interpretation).
+
+The mechanical Miller FO 103 family is split by hole count. The FO 103S has one hole for 250 µm coating down to 125 µm fiber, the FO 103-D-250 has two holes for 900 µm down to 250 µm and 250 µm down to 125 µm, and the FO 103-T-250-J has three holes that also take a 1.6 to 3.0 mm jacket. LASER COMPONENTS prints a naming rule: the first number is the diameter of the closed blades, so the cladding must be smaller than it, and the second number is the front bore with the blades open, so the buffer must be smaller than it. For example, 0.20/0.65 means 200 µm closed blades and a 650 µm bore.
+
+| Document | Type | What it strips | Fibers | What to read |
+| --- | --- | --- | --- | --- |
+| Miller FO 103S (Ripley) | Mechanical, one hole | 250 µm coating down to 125 µm fiber | One | Standard hole diameter not printed |
+| Miller FO 103-D-250 | Mechanical, two holes | 900 µm to 250 µm and 250 µm to 125 µm | One | Each hole has its own job |
+| Micro-Strip MS-FOK-1 | Mechanical, interchangeable blades | Blade sets for 80 to 1350 µm fiber, guides for 180 to 2360 µm coating | One | A wrong size will not fit |
+| AFL RS03 (revision 12, 2025) | Thermal | Coating 200 to 400 µm, cladding 125 µm | 1 to 16 | RS03-80 has an 80 µm cladding |
+| Fujikura HJS-02 (2016) | Thermal | Ribbon thickness 250 to 400 µm | 1 to 12 | Holder exclusions apply |
+| Sumitomo JR-6+ (2020) | Thermal | 200 to 400 µm | Single, 2 to 12 ribbon | Up to 30 mm |
+| INNO TS Pro (2020) | Thermal | 200 to 400 µm | Table 1 to 12, text 16 | Differs in the same catalog |
+| INNO TS-X (2026) | Thermal | 200 to 900 µm | 1 to 12 | Thermal tool printing 900 µm |
+| FIS F1-9998 (2024) | Thermal | 250 and 900 µm | 1 to 2, ribbon tray optional | Two-fiber tray |
+| AFL Precision Strip (2025) | Thermal | 900 µm to 125 µm | One | 5 to 8 seconds |
+| Lightel GPST-1100 (2023) | Plasma | Cladding 80 to 1200 µm | Up to 5 | Non-contact, 5 to 100 mm |
+
+## How does a mechanical stripper print its hole size and inspection interval?
+
+A mechanical stripper has no heating line, so the hole diameter and the inspection interval carry the datasheet. The Ripley FO 103 instruction sheet (revision 9, August 13, 2015) says the tool is factory set and cannot be adjusted or calibrated. It asks for an optical evaluation at least every 6 months or after the equivalent of 500 strips of 25 mm, whichever comes first, with the test period reviewed yearly. The hole is viewed under an optical comparator at 50X to 100X, it should form a complete round circle and the diagonal cutting surfaces should overlap completely. The listed limits are 175 µm for the 125 µm opening and 1.70 mm for the 2 to 3 mm opening, and a tool that fails should be replaced.
+
+Here is a hypothetical calculation. At 40 strips a day, 500 strips take 12.5 working days, and at 150 strips a day, as on a 144-fiber closure job, they take 3.3 working days. For a busy crew the count arrives long before 6 months, so counting strips instead of calendar days matches the sheet (DMS interpretation). The 500 strips are defined at 25 mm, and the sheet does not say how shorter strips are counted.
+
+The hole diameter needs its own check. The FO 103-S table from Fiber Optic Center prints no hole diameter for the standard 80355 model and says only that it strips 250 µm coating from 125 µm fiber, while custom models list nominal holes from 114 µm to 1140 µm. FIS describes the Miller hole as 0.0055 inch (0.14 mm). The data sheet's safe-zone figure marks a hole that is too big as leaving 250 µm coating behind and a hole that is too small as breaking the fiber (manufacturer claim). So get the actual hole diameter of the standard model in writing before you buy (DMS interpretation).
+
+The sheet also gives care instructions. Clean the V opening regularly with 99 percent isopropyl alcohol or an alcohol wipe, because otherwise the fiber could break. Strip long lengths in several short strips, and do not force the tool open beyond its factory stop. Never use it on live electrical circuits.
+
+| Document | Hole or blade basis | Inspection and care lines |
+| --- | --- | --- |
+| Ripley FO 103 instruction sheet (2015) | 125 µm opening 175 µm or less, 2 to 3 mm opening 1.70 mm or less | 6 months or 500 strips of 25 mm, 50X to 100X comparator, interval reviewed yearly |
+| Ripley FO 103 data sheet | Wire EDM hole, hole diameter standard deviation 0.00015 in | The 0.00062 in comparison has no named competitor, manufacturer claim |
+| FOC FO 103-S table | Standard diameter not printed, custom 114 to 1140 µm | Length 137 mm, 71 g |
+| FIS catalog | 0.0055 in (0.14 mm) laser drilled hole | Process differs from the Ripley document |
+| LASER COMPONENTS | Closed blade diameter, bore with blades open | Cladding smaller than the closed blades |
+| Micro-Strip MS-FOK-1 | 18 blade sets, 20 guides | The guide sets the size and supports the blades |
+
+## How do you compare heating time, temperature steps and strip length on thermal strippers?
+
+Compare heating time per mode, temperature as a real value instead of a level name, and strip length as a maximum. The AFL RS series prints a typical 3 s and 5 s in Eco mode, 85 to 140 °C and up to 35 mm, and the Fujikura HJS-02 prints about 3 s in normal mode and about 8 s in power saving mode with up to 35 mm. The INNO TS Pro prints about 4 s normal and about 5 s power save with up to 30 mm, and the Jonard TFS-100 prints 4 to 5 s and up to 30 mm.
+
+Level names do not mean the same temperature across documents. The INNO TS Pro prints about 80, 95, 110 and 130 °C in normal mode and about 70, 80, 95 and 110 °C in power save mode, so level 1 is 80 °C in one mode and 70 °C in the other. The INNO TS-X prints about 100, 120, 140 and 170 °C, so its level 1 (about 100 °C) sits between level 2 (about 95 °C) and level 3 (about 110 °C) of the TS Pro normal mode. The Jonard TFS-100 prints 90, 100, 110 and 120 °C, recommends 90 or 100 °C for most singlemode fiber and says to start at the second or third lowest level and raise one level if a strip fails. Write the temperature value per fiber type into the work instruction, not a level number (DMS interpretation).
+
+As a hypothetical example, splicing two cables that each bring in twelve 12-fiber ribbons needs 24 ribbon strips. Multiplying only the heating wait gives 72 s at 3 s, 96 s at 4 s, 120 s at 5 s and 192 s at 8 s. Holder loading and cleaning are not included, and several documents make the power save mode wait longer than the normal mode (DMS interpretation).
+
+| Document | Heating time | Temperature | Maximum strip length |
+| --- | --- | --- | --- |
+| AFL RS03 (2025) | Typical 3 s, Eco 5 s | 85 to 140 °C | 35 mm |
+| Fujikura HJS-02 (2016) | About 3 s normal, about 8 s power saving | No steps printed | 35 mm |
+| Sumitomo JR-6+ (2020) | Not printed | 4 levels, 80 to 140 °C | 30 mm |
+| INNO TS Pro (2020) | About 4 s normal, about 5 s power save | Normal 80, 95, 110, 130 and power save 70, 80, 95, 110 | 30 mm |
+| INNO TS-X (2026) | About 5 s | About 100, 120, 140, 170 | 30 mm |
+| INNO TS-Plus (2016) | 4 to 5 s normal, 5 to 6 s save | Normal 80 to 130, save 70 to 110 | 30 mm |
+| Jonard TFS-100 (2023) | 4 to 5 s | 90, 100, 110, 120 (60 right after power on) | 30 mm |
+| FIS F1-9998 (2024) | Not printed | 150 (the feature text also says 8 levels) | 32 mm |
+| AFL Precision Strip (2025) | 900 µm in 5 to 8 s | Not printed | Not printed |
+
+## Under what conditions are battery counts, holder compatibility and consumables printed?
+
+A battery count is the number of strips per charge, and each document prints it under a different fiber count, temperature step and mode. The AFL RS03 prints about 600 strips in Eco mode, about 2 hours to recharge and about 500 recharge cycles of battery life. The INNO TS Pro prints about 500 at 12-fiber ribbon, level 1 and SAVE mode, the TS-X prints about 250 at 12-fiber ribbon and level 4, and the Sumitomo JR-6+ prints about 200 at 12 fibers and about 100 °C. The Jonard TFS-100 prints only 300+ cycles and does not define whether that means charge cycles or strips. Level 1 and level 4 differ a lot in temperature, so the 500 of the TS Pro and the 250 of the TS-X are not numbers under the same condition (DMS interpretation).
+
+Take a hypothetical case. On the basis of 24 ribbon strips, about 500 strips is 20 closures, about 600 is 25, about 250 is 10 and about 200 is 8. The documents give no condition for single fibers stripped one at a time, so the number of single-fiber strips per charge is unknown (DMS interpretation).
+
+![Bars comparing the strips per charge printed by each stripper document and the Miller inspection interval](/images/education/optical-training/fiber-stripper-datasheet-coating-diameter-range-strip-length-heating-time-battery-count-inspection-interval-readout/bars-en.svg)
+
+- Each bar is a count printed by the document, and fiber count and temperature step differ by document
+
+- The Jonard 300 has no defined unit for cycles
+
+- Document values, not values tested here
+
+Holder compatibility is also printed as a line. The AFL RS series and the Fujikura HJS-02 accept holders except the FH-50-250 and FH-50-900, and the AFL HJS-02 and HJS-03-24 need a fiber holder, or work without one when the optional SAD-01 single fiber adapter is fitted. The Jonard TFS-100 does not include fiber holders and says they are bought separately, and the INNO TS-Plus lists the FH-2 to FH-12, FH-250 and FH-900 holders. So some strippers cannot be used on their own, and you should first check that the holder fits the splicer you use.
+
+Consumables appear on separate lines. The AFL Precision Strip lists the blades, the 900 µm centralizer, the heater cartridge, the push-out tool and the cleaning brush as separate part numbers, Sumitomo lists the replacement blade JR6p-BL and AFL lists the HJS-02 replacement blade S010436. The Ripley catalog carries tools with replaceable blades next to tools marked as having jaws that cannot be replaced, so check which parts are replaceable model by model.
+
+## Do numbers differ even inside one document?
+
+Yes. Several lines in the documents read printed values that disagree with another line of the same document or of another edition, and the documents alone cannot say which is right. Copy both values with the document date, and base a purchase or a work rule on the table value that carries its conditions together with a check of the current specification (DMS interpretation).
+
+| Item | One side | Other side | How to read it |
+| --- | --- | --- | --- |
+| INNO TS Pro fiber count | Intro text of the same 2020 catalog: single fiber up to 16 ribbon fibers | Specification table of the same catalog: 1 to 12 (the KWS sheet prints 1 to 16) | If your ribbon has more than 12 fibers, check the current specification |
+| FIS F1-9998 temperature | Specification line: 150 °C | Feature text: 8 temperature levels | Record whether it is one value or a set of steps |
+| Miller hole process | Ripley: wire EDM | FIS: laser drilled | Ask for the hole diameter specification, not the process |
+| Micro-Strip maximum coating | First page: 2360 µm | Another line of the same document: 2300 µm | Check large coatings against the guide size chart |
+| Ripley 250 µm opening limit | Instruction sheet: 765 µm or less | 125 µm opening: 175 µm or less | A value larger than the 250 µm label, so its use is unclear |
+| Jonard TFS-100 temperature | Preset 60 °C at power on | Lowest setting 90 °C | Read it as the value before the first TEMP press |
+| Micro Electronics heater cartridge | MS-4T-E line: 1 in, 30 mm, for MS-3B and MS-4B | MS-4B-E line: 2 in, 60 mm, for MS-3T and MS-4T | The model names and uses look swapped, so record them as printed |
+
+![Order for reading a fiber stripper datasheet](/images/education/optical-training/fiber-stripper-datasheet-coating-diameter-range-strip-length-heating-time-battery-count-inspection-interval-readout/concept-en.svg)
+
+- Match the coating diameter range and fiber count to the coating you use
+
+- For thermal tools copy heating time, temperature values and length, and for mechanical tools the hole diameter and inspection interval
+
+- Divide battery counts and inspection intervals by your daily strips to get dates
+
+There are limits to this material. The IEC 61300 and IEC 60793 test method texts and the splicer makers' own stripping length requirements were not read, and only values printed by manufacturers and distributors were compared. Some documents are undated or distributor copies, so we could not confirm that they are the current edition. Every value is one the manufacturer or distributor published, not a value from a stripping, heating, force or blade test run here. The hypothetical calculations above are DMS assumptions.
+
+## Checklist
+
+- Did you copy the coating diameter range and the fiber count of your stripper datasheet and match them to the coating you use (250 µm, 900 µm, ribbon)?
+
+- For thermal tools, did you copy heating time per normal and power-save mode, the temperature as a real value instead of a level number, and the maximum strip length?
+
+- For mechanical tools, did you copy the hole diameter and the inspection interval (strip count and period) and divide by your daily strips to get the inspection date?
+
+- Did you copy the conditions of the battery count (fiber count, temperature step, mode) and the battery life, and calculate the charges from your daily workload?
+
+- Did you record holder compatibility, parts sold separately, replaceable blades and heater cartridges, and any disagreement inside the same document?
+
+## Review questions
+
+### 1. A crew strips 25 mm 40 times a day with a Miller FO 103. When should the hole be checked optically?
+
+Answer and explanation: Within about 12.5 working days. The instruction sheet says every 6 months or after 500 strips of 25 mm, whichever comes first, and 500 divided by 40 is 12.5, so the count comes first. The 500 is defined at 25 mm, and the sheet does not say how shorter strips are counted. This is a hypothetical calculation (DMS interpretation).
+
+### 2. You want to strip a 900 µm tight buffer pigtail, and the AFL RS03 datasheet prints coating 200 to 400 µm. Does the datasheet support the job?
+
+Answer and explanation: No. The RS03 coating line is 200 to 400 µm and its holder line excludes the FH-50-900. The documents that print 900 µm are the INNO TS-X (200 to 900 µm), the FIS F1-9998 (250 and 900 µm) and the AFL Precision Strip (900 µm). Confirm with the specification line of the tool you actually use (DMS interpretation).
+
+### 3. You splice two cables that each bring in twelve 12-fiber ribbons. How many closures do the INNO TS Pro, about 500 strips, and the TS-X, about 250 strips, cover, and can the two numbers be compared directly?
+
+Answer and explanation: On 24 ribbon strips the TS Pro covers about 20 closures and the TS-X about 10. The TS Pro 500 is printed at level 1 in power save mode and the TS-X 250 at level 4, so they are not a comparison at the same temperature. This is a hypothetical calculation (DMS interpretation).
+
+## Sources and editions
+
+- [Ripley Tools (Miller): FO 103 Series fiber optic strippers data sheet (LIT-ML-0013 rev 00) (2025-09)](https://res.cloudinary.com/iwh/image/upload/q_auto,g_center/assets/1/26/Miller_FO-103-Series-Fiber-Optic-Strippers_DataSheet_0925.pdf) · Model table, EDM hole claim, standard deviation table
+
+- [Ripley Tools (Miller): FO 103 Series instruction sheet and operational maintenance guidelines (80123 rev9) (2015-08-13)](https://www.ripley-tools.com/wp-content/uploads/2022/03/FO-103-Instruction-Sheet-EN-1.pdf) · Operating instructions and maintenance guidelines
+
+- [Fiber Optic Center (Ripley Miller): FO 103-S series datasheet page (FOC last update 12/10/2025) (2025-12-10)](https://media.focenter.com/CMP1007/files/RipleyMillerFO103SFiberStripperfor125250%C2%B5mBufferCoating_FO103S_fiberopticcenter.pdf) · Comparison chart of nominal tool hole diameters
+
+- [Fiber Optic Center (Ripley Miller): FO 103-D-250 operating instructions page (FOC last update 12/10/2025) (2025-12-10)](https://media.focenter.com/CMP1007/files/RipleyMillerTwoHoleFiberStripperfor250900%C2%B5mBuffer%26125250%C2%B5mCoating_FO103-D-250_OperatingInstructions_fiberopticcenter.pdf) · Same maintenance guidelines on the distributor page
+
+- [Fiber Optic Center (Jonard, AFL, Micro Electronics): Thermal buffer strippers catalog pages A-3 and A-4 (undated) (undated)](https://focenter.com/media/wysiwyg/docs/IIIA-3-Thermal-Buffer-Strippers-Fiber-Optic-Center.pdf) · Jonard TSFB-125 and TSAB-40, AFL HJS-02 and HJS-03-24, Micro Electronics Soft-Strip, accessory lists
+
+- [Fujikura: Thermal jacket stripper HJS-02 datasheet (B-14M0083D) (2016-07-05)](https://wyomingelectronicsinc.s3.us-east-2.amazonaws.com/uploads/2023/11/Fujikura-HJS-02-Datasheet.pdf) · Specifications and fiber holder table
+
+- [Fiber Instrument Sales: FIS fiber optic thermal stripper F1-9998 (Rev. A 0/2024) (2024)](https://www.fiberinstrumentsales.com/specs/Thermal%20Stripper-F19998.pdf) · Specifications and features
+
+- [AFL: RS01, RS02, RS03 and RS03-80 thermal strippers (PP-4-00103 rev 12) (2025-01-03)](https://fiberopticsupply.com/content/spec_sheet/AFL_RS03_Stripper.pdf) · Features and specification table
+
+- [Jonard Industries: TFS-100 handheld thermal stripper instruction manual (2023-10-18)](https://jonard.com/download-product-file/26108) · Specifications, function keys, operating instructions
+
+- [INNO Instrument: TS Pro thermal stripper catalog (Ver V1.02, Europe) (2020-10)](https://innoinstrument.com/wp-content/uploads/2023/08/TS-Pro_Catalog-ver1.02-EU.pdf) · Feature text and specification table
+
+- [KWS Electronic (INNO TS-Pro): TS-Pro product sheet (2025-03)](https://www.kws-electronic.com/downloads/inno/KWS-Electronic-Product-sheet-TS-Pro-Inno-Instrument-E.pdf) · Product text and specification table
+
+- [Sumitomo Electric Lightwave: JR-6+ heated jacket remover (distributor sheet FUS-JR6P-11252020) (2020-11-25)](https://d7rh5s3nxmpy4.cloudfront.net/CMP1007/files/SumitomoJR6ThermalStripperforupto12FiberRibbon_JR-6_fiberopticcenter.pdf) · Specifications and applicable fiber
+
+- [KWS Electronic (INNO TS-X): TS-X universal thermal fiber stripper product sheet (2026-06)](https://www.kws-electronic.com/downloads/inno/KWS-Electronic-Product-sheet-TSX-Inno-Instrument-E.pdf) · Specification table
+
+- [Lightem (INNO TS-Plus): TS-Plus thermal stripper brochure (Ver.1.21) (2016)](https://lightem.com/wp-content/uploads/2019/05/TS-Plus.pdf) · Specification table
+
+- [LASER COMPONENTS: Fiber strippers for the industrial market (03/26 V1) (2026-03)](https://www.lasercomponents.com/fileadmin/user_upload/home/Datasheets/lc-fiber-optics/fiberstripper-industrial.pdf) · Designation rule and ordering table
+
+- [AFL: Precision Strip tool (PP-4-00134 rev 3) (2025-02-13)](https://www.aflglobal.com/en/products/fusion-splicing/field-fusion-splicing-equipment/strippers/precision-strip-tool) · Features and ordering information
+
+- [Micro Electronics (via Fiber Optic Center): Micro-Strip MS-FOK-1 mechanical fiber stripper kit datasheet (2025-12-10)](https://media.focenter.com/CMP1007/files/3/MicroElectronicsMicroStripMSFOK1MechanicalFiberStripperKit_MS-FOK-1_fiberopticcenter.pdf) · Tool breakdown, size charts and text
+
+- [Ripley Tools: Ripley catalog 2019 (strippers and accessories) (2019)](https://opttools.ru/file/Ripley_Catalog_2019_en.pdf) · FO 103 series pages and replacement part lines
+
+- [LASER COMPONENTS (Lightel): GPST-1100 gliding-plasma fiber coating stripper (03/23 V5) (2023-03)](https://www.lasercomponents.com/fileadmin/user_upload/home/Datasheets/lightel/gpst1100-automatic-fiber-stripper.pdf) · Features and specifications
+
+- [Fiber Instrument Sales: Strippers catalog page (web, undated) (undated)](https://www.fiberinstrumentsales.com/catalog-strippers) · Miller series description
+
+## Continue with
+
+- [Optical training curriculum](/fttx-training)
+
+- [Reading Fusion Splicer Datasheets: Splice Loss Average Basis, Splice Time Definition, Tension Test, Electrode Life and Battery Cycles](/en/education/optical-training/fusion-splicer-datasheet-splice-loss-average-basis-time-definition-tension-test-electrode-life-battery-cycles-readout)
+
+- [Reading Fiber Cleaver Datasheets: Cleave Angle Basis, Blade Life Count, Cleave Length and Counter Lines](/en/education/optical-training/fiber-cleaver-datasheet-cleave-angle-basis-blade-life-count-unit-cleave-length-counter-readout)
+
+- [Reading Mechanical Splice Datasheets: Insertion Loss Basis, Return Loss Conditions and Fiber Retention](/en/education/optical-training/mechanical-splice-datasheet-insertion-loss-basis-return-loss-cleave-condition-fiber-retention-readout)
+
+- [Splicer Heater Programs and Sleeve Shrink Readout](/en/education/optical-training/splicer-heater-program-sleeve-shrink-readout)
+
+- [Cleaning Splicer V-Grooves, Clamps and Objective Lenses](/en/education/optical-training/splicer-vgroove-lens-cleaning-checks)
