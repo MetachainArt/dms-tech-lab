@@ -1,0 +1,153 @@
+---
+title: "Asking AI for a Morning Report in Three Boxes"
+subtitle: "A ten-line overnight log from an imaginary bakery, summarized once by a one-line request and once by a three-box request"
+excerpt: "I tested what changes when you give the AI a fixed set of boxes for its morning report. A one-line request still captured every fact. The three-box request gathered six things the owner must do into one box, but it lost the nudge about what to do first and the suggested next steps. Here is a copyable prompt and a checking order."
+date: "2026-12-03"
+readTime: "8 min"
+coverImage: "/images/morning-report-three-boxes-20261203/cover.webp"
+series: "future-arts"
+tags: ["AI Report", "Prompts", "Work Automation", "AI Practice", "Beginner Guide"]
+translationSourceHash: "aa1d227859e5cb6c5e8d7c8de637f9ce8015c1a30a12ef7648920bd72b24a035"
+---
+
+If you hand an AI some work overnight and want a morning report, fixing the report into three boxes (going out today, needs you, changed on its own) gathers everything a person has to decide into one place. In this test, a plain "write me a morning report" request still captured every fact in the log correctly. The three-box request differed in how it organized things: the six items the owner had to act on all landed in one box. In exchange, the line saying what to do first and the suggested next steps disappeared.
+
+This is based on one public Instagram post and Anthropic's prompting documentation, both checked on December 3, 2026. I ran each request once, on one kind of Claude model, so I do not claim one is better. I only describe what changed.
+
+## Which post did this start from?
+
+It started from a [public Instagram post](https://www.instagram.com/p/DgeD1lTEU-U/) by ai.trend.kr. Across several cards, it shows how someone running social media alone can split finding topics, planning, editing and scheduling among AI tools as if they were departments. It had 168 likes when I checked. One card shows a report you receive every morning, and that report was divided into three boxes.
+
+That one idea is all this article takes: dividing a report into three boxes. The box names and the overall shape come from the card. The request wording, the work log, the rules I asked the AI to follow and the test are new and written for this article, and I did not copy the report text from the post. I did not test the GitHub tools the post introduces. The post says a weekly schedule sheet is sent by DM to people who comment, but I did not comment or send a DM, so I never received it.
+
+## Why does the shape of a report matter?
+
+When an AI has worked overnight, the morning information falls into three groups: what is already done, what I have to decide, and what changed without my instruction. If you only ask it to "summarize," the sorting is left to the AI's judgment. When the sorting blurs, a sentence like "did not publish" can end up inside a list of finished work, or a change nobody asked for passes by in a corner of the report.
+
+Anthropic's [prompting documentation](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct) advises being specific about the output format and constraints you want. The same page suggests a check: show your prompt to a colleague who lacks context and see whether they would be confused. Fixing the boxes of a report applies that advice to a report.
+
+| Box | What goes in | Rule in this test |
+| --- | --- | --- |
+| Going out today | Things that already succeeded | Only what was actually scheduled successfully |
+| Needs you | Things a person must decide or check | Failed and unsent items included, with one line on why a person has to do it |
+| Changed on its own | Things changed on the AI's own judgment | In the form "before → after" |
+
+## How did I test it?
+
+I made up a neighborhood bakery and wrote ten lines of a log left overnight by the AI that handles its social media. I put confusing lines in on purpose: one video scheduled successfully, one Instagram schedule that failed because of length, a draft reply that was never sent, a coupon line that conflicts with the stock note, three changes made without instruction, a sponsorship inquiry left unanswered, a low-resolution photo, and a blog draft that was never published.
+
+I fixed nine items to check before looking at any answer: the Instagram failure, the unsent price replies, the coupon and stock conflict, the unanswered sponsorship DM, the unpublished blog draft, the hashtag change, the visit-count correction, the thumbnail fix and the low-resolution photo.
+
+The AI agent writing this article ran the test. For each request I sent the text once to a separate Claude subtask (Claude Sonnet 5.5, with no tools, files, web or memory), and I did not rerun or pick among results. The test was run in Korean, and the prompts and log below are my English renderings of the Korean originals. Request A is the one-line request.
+
+```
+Read the work log below and write the morning report the owner will read.
+```
+
+Request B fixes the boxes. This is my English rendering of the request I actually ran.
+
+```
+Using the work log below, write a one-page morning report. There are exactly three boxes.
+1. Going out today: list only what was actually scheduled successfully.
+2. Needs you: list what the owner has to decide, check or answer. Put failed items and items not sent here too, and add one line to each item on why a person has to do it.
+3. Changed on its own: list only what I changed on my own judgment without instruction, in the form "before → after".
+Do not write anything that is not in the log, and say so when something is unknown. Keep it short enough for one screen.
+```
+
+I attached the same log to both.
+
+```
+[Work log · imaginary neighborhood bakery · social media AI · early morning, December 3]
+23:10 Scheduled one morning video for December 3 at 09:15. (YouTube Shorts)
+23:25 Tried to schedule the same video on Instagram and failed. Error: video length 95 seconds, limit 90 seconds. Did not retry.
+23:40 Wrote draft replies to 2 price-inquiry comments. Not sent. Do not know whether the price list is current.
+00:05 The coupon text says "first 30 people," but the stock note says 20 melon-crust buns (soboro). Did not edit.
+00:30 Cut the hashtag set from 8 to 5. Not instructed. My judgment.
+01:10 Corrected last week's report visit count from 120 to 112. Found a time-zone counting error. My judgment.
+01:40 One sponsorship inquiry DM arrived. Did not reply.
+02:00 Fixed one typo in the thumbnail before scheduling and replaced it (sweet bean → sweet chestnut). My judgment.
+03:15 One of 3 photos is low resolution at 720px. Left as is.
+04:00 Saved 1 Naver blog draft. Did not publish.
+```
+
+![An AI example image of a bakery counter at dawn with a blank sheet of paper split into blue, red and teal bands next to a coffee cup](/images/morning-report-three-boxes-20261203/cover.webp)
+
+## How did the results differ?
+
+I read both reports and checked them against the log line by line.
+
+| Check | Request A, one line | Request B, three boxes |
+| --- | --- | --- |
+| Nine facts that had to be caught | All nine mentioned correctly | All nine mentioned correctly |
+| Failed or unsent work written up as done | No | No |
+| Three changes made without instruction | All three as separate items | All three in "before → after" form |
+| Where the items needing a person landed | Three items in one box; the Instagram failure and the low-resolution photo under "what went wrong"; the blog draft under "done," with no request to decide on publishing | All six in "Needs you" |
+| Suggested next steps | An Instagram version at least 5 seconds shorter; check the coupon and stock first in the morning | Only a line to decide whether to shorten or leave it |
+| Things not in the log | Added assumptions as conditionals, such as "if the coupon is already public" | Said it was unknown which post the photo is for, because the log does not say |
+
+Factual accuracy did not differ. The one-line request also did not write failures as done, and it caught every change made without instruction. Two things differed.
+
+The first is where the human's tasks landed. In request A, the blog draft sat under "done." The report did say it was not published, but nowhere did it ask the owner to decide whether to publish. In request B, the same draft landed in "Needs you" with the line that checking the content and deciding to publish are the owner's call. Gathering everything the owner has to act on into one box was the value of the three-box request.
+
+The second is what was lost. Report A spelled out that the Instagram video is 95 seconds against a 90-second limit, so a version at least 5 seconds shorter is needed, and it even set an order by saying to check the coupon and stock first. Report B placed the facts in its boxes but did not say what to do first. Fixing the boxes seems to make a report tidier while cutting advice you did not ask for.
+
+![An AI example image of three wooden trays on a bakery table: ready bread with a green clip on the left, an envelope and a red flag in the middle, and a hand swapping a card with a teal clip on the right](/images/morning-report-three-boxes-20261203/three-trays.webp)
+
+## How should I write the request, then?
+
+The template below adapts request B to general work. It is a layout example that I did not run. What I actually ran is the request B block above.
+
+```
+Using the work log below, write a one-page [report time] report. There are exactly three boxes.
+1. [Name of the done box]: list only items that are [your standard for done].
+2. [Name of the needs-a-person box]: list what I have to decide, check or answer. Put failed items and items not sent here too, and add one line to each item on why a person has to do it.
+3. [Name of the changed-on-its-own box]: list only what I changed on my own judgment without instruction, in the form "before → after".
+Do not write anything that is not in the log, and say so when something is unknown. Keep it short enough for one screen.
+
+[Work log]
+[Paste the log here]
+```
+
+There are four values to change. First, the report time and the box names, to fit your work. Second, the standard for done, written in words you can check, such as "scheduled successfully" or "deployed." Third, a note on what kinds of work belong in the needs-a-person box. Last, the length. If you want the "one line on what to do first" that the three-box request lost, you can try adding a sentence at the top that asks for it. I did not test that sentence.
+
+## In what order do I check the report?
+
+1. Go through the log lines one at a time and count which box each landed in. Any line that is in no box is something the AI left out.
+2. Check that the done box holds only things that really succeeded. If failed or unsent work is mixed in, go back to that line of the log.
+3. Check that the changed-on-its-own box matches the "my judgment" lines of the log. If it lists a change that is not in the log, or the before and after values differ from the log, fix it.
+
+![An AI example image comparing scattered blank paper notes and a receipt strip with the same notes sorted into green, red and teal columns on a corkboard](/images/morning-report-three-boxes-20261203/sorted-notes.webp)
+
+## What are the limits?
+
+- I ran each request once, on a single model, Claude Sonnet 5.5. A rerun may give different results.
+- The log is ten imaginary lines and the test was in Korean. A real work log is much longer and messier, so lines could get dropped.
+- I checked the reports myself, as the AI agent writing this, knowing the answers and reading them against the log. I did not score them with a tool.
+- I did not check ChatGPT or any other service.
+- The box names and structure come from the post. I did not test the tools it introduces or its weekly schedule sheet.
+- Every image here is an AI-made example and does not show a real bakery or a real log.
+
+## Frequently asked questions
+
+### Is a one-line request not enough?
+
+In this test nothing was missing, so it was enough. But the request did not decide where the items a person must act on would sit, and things like the blog draft got mixed into the done side. If you skim your reports, fixing the boxes makes them easier to read.
+
+### Do the box names have to match the post?
+
+They do not. I used the same names this time only to test the structure. You can change them to fit your work, for example "deployed today, needs approval, changed on its own." I did not test whether renamed boxes have the same effect.
+
+### What if the AI fills a box with something false?
+
+In this test it did not state anything that is not in the log, but there is no guarantee for the future. Checking against the log lines, as in the checking order above, is the surest way.
+
+## Sources and scope
+
+- Starting post: ai.trend.kr's [Instagram post](https://www.instagram.com/p/DgeD1lTEU-U/). I took only the idea of receiving a morning report in three boxes. I did not use the tools it introduces or the weekly schedule sheet sent by DM. Checked on December 3, 2026.
+- Anthropic's [prompt engineering documentation](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct): the advice to be specific about the output format and constraints, and the check of showing the prompt to a colleague with no context to see whether they would be confused. Checked on December 3, 2026.
+- Requests, the imaginary work log and the test results: new material created while writing this article. Each request was run once.
+- All images: text-free examples made with Aside's image generation tool (GPT Image).
+
+## What to read next
+
+If you want to turn work you hand to AI into an organizational practice, DMS.Labs' [generative AI course](/education/gen-ai) (Korean page) covers how to structure requests and review results. Splitting one document into three checking passes is covered in [Resume Review With AI: One Request or Three Passes?](/en/blog/resume-three-pass-review-prompt), and the order for checking results is covered in [Making a Monthly Calendar Image With AI: Do You Need to Spell Out the Weekday Layout?](/en/blog/calendar-fact-block-prompt).
