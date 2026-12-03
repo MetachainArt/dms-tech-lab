@@ -8,6 +8,13 @@ export interface ShowcaseWorkItem {
 
 export const SHOWCASE_WORKS: ShowcaseWorkItem[] = [
   {
+    title: "탭 하나가 게시를 막았습니다",
+    summary: "브라우저로 글을 올리는 자동화가 탭 목록을 읽다 멈췄을 때 쌓인 탭 19개를 닫아도 풀리지 않았고, 응답하지 않는 탭 하나를 닫자 풀린 리도의 혜택나침반 기록을 따라가며, 탭 수와 타깃 수가 다른 숫자라는 점, 멈춘 날 15건이 올라가지 못한 일, 자기가 연 탭만 닫는 규칙과 다섯 칸짜리 브라우저 카드를 정리한 업무 자동화 실무 가이드입니다.",
+    tags: ["Work", "업무 자동화", "AX 전환"],
+    image: "/images/works/one-silent-tab-held-up-posts/string-of-bulbs-one-dark.webp",
+    link: "/works/one-silent-tab-held-up-posts",
+  },
+  {
     title: "AI는 파일을 어디까지 읽나",
     summary: "PDF, 워드, 엑셀 파일을 AI에게 넘길 때 파일 종류마다 AI에게 닿는 부분이 어떻게 다른지 OpenAI와 Anthropic 공식 문서 세 쪽으로 확인하고, 직접 만든 PDF 두 개와 가상의 1,200행 시트로 글자가 없는 스캔형 PDF와 시트의 처음 1,000행 문제를 짚은 뒤 다섯 칸짜리 파일 점검 카드를 제안하는 업무 자동화 실무 가이드입니다.",
     tags: ["Work", "업무 자동화", "AX 전환"],

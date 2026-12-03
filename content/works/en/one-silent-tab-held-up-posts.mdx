@@ -1,0 +1,118 @@
+---
+title: "One Silent Tab Held Up the Posts"
+excerpt: "When a browser-driven posting automation stalled while reading its tab list, closing 19 piled-up tabs did not help, and closing one unresponsive tab did. This practical guide follows that run through Reedo's Benefit Compass records, explains why a tab count and a target count are different numbers, what the 15 held-up posts were, and proposes a rule that each run closes only its own tabs, plus a five-box browser card."
+date: "2026-12-03"
+readTime: "10 min"
+kind: "guide"
+tags: ["Work", "Workplace automation", "AX transformation"]
+---
+
+When a browser-driven posting automation suddenly cannot read its tab list and times out, the faster move is to test the tabs one at a time for an unresponsive one before counting how many are open. In Reedo's Benefit Compass posting automation, reading the tab list was blocked from the afternoon of November 29, 2026 for close to a day. Closing 19 leftover review tabs did not clear it, and closing one unresponsive tab cleared it at once. On November 30 that stall kept 15 posts bound for Naver, Threads and X from going out, and only the homepage posts went live.
+
+Checked on December 3, 2026, this account rests on four things. The first is the dedicated-browser instruction file for Benefit Compass, read directly while writing this piece; it was last edited on December 1 and records incidents and rules by date. The second is the Aside work records for November 29 and 30, which are reports each run wrote about itself. The third is the official Chrome DevTools Protocol documentation. The fourth is a count taken on the afternoon of December 3 by only reading the dedicated browser's target list; no tab was opened or closed. This is Reedo's own posting automation, not a customer project, and nothing was measured about how many visitors or how much revenue the stalled days cost.
+
+## What do you check first when browser automation stops?
+
+First, work out whether the blockage is the account or the connection.
+
+The work record from the afternoon of November 30 reports that the cause of that day's stall was not an account or login problem. The login was intact, and the timeout happened at the step that reads the tab list. Reading the instruction file in date order shows how that step was untangled.
+
+| When | What happened | Basis |
+|---|---|---|
+| Nov 27, 12:00 | A child task closed tabs belonging to other work after a filter error. Chrome and the logins survived, and the closed tabs were reopened by address, but temporary state such as scroll position could not be restored | Instruction file, read directly |
+| Nov 29, 15:00 | 42 page tabs and 266 targets once ad frames were counted. The tab-list call (list_pages) timed out twice | Instruction file, read directly |
+| Nov 29, 16:10 | At the user's direction, only the 19 leftover review tabs were closed. 44 targets remained and the whole-list response took 18 milliseconds | Instruction file, read directly |
+| Nov 29, 15:00 to Nov 30, 15:00 | Even so, the tab-list call kept timing out | Instruction file, read directly |
+| Nov 30, afternoon | One unresponsive tab was found and closed, and the tool answered normally within four to five seconds | Instruction file and work record |
+
+The November 27 incident has no direct link to the stall. I included it because it shows what a hand reaching for a bulk cleanup can cost, and it came first.
+
+## Was the first suspected cause right?
+
+Half right. The tabs had indeed piled up, but that was not what blocked the run.
+
+On the afternoon of November 29 the instructions said the pile seemed to come from earlier runs leaving review pages open, and added that this was not confirmed. At the user's direct instruction, only the 19 metacint article-review tabs left by Benefit Compass runs were closed, after checking that no Benefit Compass session was running. The Naver tab, a public-agency reference page and the existing tabs were left alone. The whole-list response then dropped to 18 milliseconds.
+
+The tab-list call stayed blocked anyway. The November 30 instructions correct the diagnosis: the cause was not the tab count or Chrome's memory but one unresponsive tab. It was a review tab for a public utility's billing site, left behind by the November 29 noon run.
+
+Two numbers sat side by side on the same day. The whole list came back in 18 milliseconds while the tab-list call timed out. The records do not explain why those two can differ, and neither can I. I also have no evidence that the piled-up tabs did no harm. What is established is narrower. Closing 19 tabs did not clear the stall, and closing one unresponsive tab did.
+
+![A string of small glass bulbs lies along a wooden shelf by a window, warm and lit except for one dark, clear bulb in the middle](/images/works/one-silent-tab-held-up-posts/string-of-bulbs-one-dark.webp)
+
+## How was the unresponsive tab found?
+
+By calling each tab separately.
+
+According to the work record from the afternoon of November 30, the run connected to every tab of the dedicated browser one by one. Only one tab failed to answer, for four seconds, while the other 22 answered within 40 milliseconds. Closing just that tab brought the official tool back. Restarting Chrome was not needed. The instruction file says a Chrome restart can disturb login sessions, so it should come only after this method has failed and the user has agreed.
+
+Here is what three methods told the team in this case.
+
+| Method | What it tells you | In this case |
+|---|---|---|
+| Counting tabs | How many are open | Dropped from 42 to 23, the stall stayed |
+| Response time of the whole list | Whether the list can be produced | A normal 18 milliseconds while the tab call stayed blocked |
+| Testing tabs one at a time | Which tab is stuck | One tab silent for 4 seconds, 22 others within 40 milliseconds |
+
+I did not rerun this diagnosis for this piece. The tab was already closed, and sending probe commands to other people's tabs was not necessary for writing this. The four seconds and 40 milliseconds are values taken from the work record.
+
+## How is a tab count different from a target count?
+
+Chrome's debugging list does not count only tabs. Ad frames, worker processes and the browser's own interface elements appear in the same list.
+
+The [official Chrome DevTools Protocol documentation](https://chromedevtools.github.io/devtools-protocol/) says the list address (/json/list) returns every inspectable target, such as pages, background pages and service workers. That structure is why the 266 targets on November 29 were 42 page tabs plus ad frames and other items. Reading 266 as 266 open tabs would be wrong.
+
+When the same list was read, and only read, at about 2 p.m. on December 3, it held 35 entries: 22 ordinary pages, 10 browser interface elements, 2 frames and 1 worker. The report threshold in the instructions is more than 30 pages or 60 frames, so that day's values were below it. The records give no basis for why the numbers are 30 and 60, though. And a list that came back quickly does not mean no tab is unresponsive; that was not tested this time.
+
+## What went out and what was held up on the stalled days?
+
+The homepage posts went live. The posts bound for Naver, Threads and X stopped.
+
+The November 30 work record says the posts for the 8:00, 10:00, 12:00, 13:30 and 15:00 runs, 15 in all across Naver, Threads and X, ended as blocked. That is five runs across three channels, and only the homepage was published. On November 29, a 13:30 subscription-benefit run and the 15:00 posting also stopped on the same tab-list timeout. How many people the unposted items would have reached was not measured.
+
+Stalled posts were not revived automatically. Around 15:30 on November 30 the user approved posting the 15 blocked items right away, and the record says the approval applies only to that day's runs. How far that catch-up actually got was not checked for this piece. The December 2 work record says the setup changed so that the tool is not used when the tab-list call times out. Whether the runs since then are healthy was not checked either.
+
+## What rules came out of this?
+
+Each run closes only the tabs it opened, counts at the start, and tests one by one when stuck. The table below is what I read directly in the instruction file.
+
+| Rule | Content | What prompted it |
+|---|---|---|
+| Close only your own tabs | Close only the page IDs this run opened, one at a time. No filters by name, address or number range, and no "everything else" | The Nov 27 bulk-cleanup incident |
+| Close before finishing and verify | After closing its own review pages, confirm in the list that they are gone. If it could not close one, write the remaining page ID in the completion record so the next run can close it | The Nov 29 pile-up |
+| Start-of-run check | Count the targets in the list at the start. If pages exceed 30 or frames exceed 60, report to the parent task before opening a new page | Nov 29 |
+| A stalled list | If the tab-list call times out, do not restart Chrome. Test tabs one by one, close only the unresponsive one and tell the parent | Nov 30 |
+| Other runs' tabs | Bulk cleanup of tabs that seem left by other runs only when the user instructs it | Nov 29 |
+
+These rules each grew by one line after an incident. A rule written earlier did not prevent the next incident. The November 27 rule said not to close other people's tabs, and the opposite problem, leaving tabs open, showed up two days later.
+
+![A small sunlit workroom with a wooden table and four chairs, and at one end an open notebook with a pencil and a half-finished ceramic mug, left as if the people had just gone](/images/works/one-silent-tab-held-up-posts/notebook-and-mug-left-on-table.webp)
+
+## What does this look like as a card for your own work?
+
+For every automation that uses a browser, write the five boxes below on one sheet. The right-hand column shows what this case did and did not establish.
+
+| Box | What to write | In the Reedo case |
+|---|---|---|
+| Tab owner | A mark of the run or person who opened the tab | A rule to close only page IDs the run itself opened. The piled-up tabs of November 29 are only described as seeming to come from earlier runs, and that was not confirmed |
+| When to close | Close before finishing, and how closure is verified | Close, then check the list; if it cannot be closed, pass the ID to the next run |
+| Start-of-run check | The number to count at the start and what to do above it | Report above 30 pages or 60 frames; the basis is not in the records |
+| Order when stuck | What to try before a restart | Test tabs one by one and close only the silent one |
+| Cleanup authority | Who may close other people's tabs | Only on the user's instruction |
+
+This card is a DMS.Labs proposal and not a template proven in a customer project. Here is a worked example, assumed. A seven-person trading office uses an automation that, every morning in Chrome on a shared PC, downloads shipment-status tables from three partner portals and merges them into one document. This is not a real customer case.
+
+The tab owner is one tab per portal named "morning shipment automation." The time to close is right after the merge finishes, and closure is checked by whether that name is gone from the open-tab list. The start-of-run check tells the person in charge if more than ten tabs are open before the automation runs. The number ten is an assumed value. When it stalls, someone clicks each tab to see if it responds before closing Chrome, and closes only the one that does not. Cleanup authority belongs only to the person who manages the shared PC. How to name that person is covered in [When the Person Behind the Automation Is Away](/en/works/automation-owner-card).
+
+## What can this record not tell you?
+
+This is about two days or so in one project. The records do not say why that tab stopped responding, or why the November 29 noon run did not close it. Whether the piled-up tabs contributed to the stall was not separated out. The visitors or revenue lost on the 15 held-up posts, and the final result of the catch-up posting, were not measured.
+
+What was checked directly is the content and last-edited time of the instruction file, the description of the list in the Chrome DevTools Protocol documentation, and the list counts from the afternoon of December 3. The four seconds and 40 milliseconds from November 30, the 15 posts, the judgment that it was not an account problem, and the catch-up approval are reports left by each run. The official documentation reflects the version read on December 3, 2026.
+
+## Where to go next
+
+To design, task by task, the tab owner, the time to close and the order to follow when stuck for work that relies on a browser, the existing [DMS.Labs work automation](/automation) page gives an overview. That page is currently presented in Korean. If you want to talk it through, there is the [contact page](/en/contact). This account covers Reedo's own posting records and public documentation, and it does not promise implementation costs, time savings, or effects on inquiries or revenue.
+
+The design that stops when a login expires is in [Stop When the Login Expires](/en/works/stop-when-login-expires). Watching for a signal that never came is covered in [Who Notices the Day It Didn't Run?](/en/works/automation-missed-run-check), and reading results back from outside is covered in [Read It Back After Success](/en/works/read-back-after-success).
+
+The two images were newly generated to illustrate the topic. They are not photographs of a real working screen or a customer site.
