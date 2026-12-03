@@ -1,3 +1,4 @@
+import { hearingItAgainEssayEn } from "@/lib/ideas-essay-repeat";
 import { makingItYourselfEssayEn } from "@/lib/ideas-essay-ikea";
 import { howManyOptionsEssayEn } from "@/lib/ideas-essay-options";
 import { tickingBoxEssayEn } from "@/lib/ideas-essay-checkbox";
@@ -39,10 +40,11 @@ export default function EnglishIdeasPage() {
         eyebrow="Ideas / Reedo" lead="Images &" accent="words." variant="insights"
         title="Ideas"
         description="Notes and essays written alongside the work. Earlier pieces are still available in Korean, and new ones are being added in English."
-        note={<><span>20 English editions</span><span>A space where images and words meet</span></>}
+        note={<><span>21 English editions</span><span>A space where images and words meet</span></>}
       >
         <Link href="/gallery">Earlier pieces in Korean ↗</Link>
       </FiberPageHeader>
+      <div className={styles.essay}><EssayPiece essay={hearingItAgainEssayEn} locale="en" /></div>
       <div className={styles.essay}><EssayPiece essay={makingItYourselfEssayEn} locale="en" /></div>
       <div className={styles.essay}><EssayPiece essay={howManyOptionsEssayEn} locale="en" /></div>
       <div className={styles.essay}><EssayPiece essay={tickingBoxEssayEn} locale="en" /></div>
