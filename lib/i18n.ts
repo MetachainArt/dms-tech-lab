@@ -69,6 +69,7 @@ export function hasEnglishVersion(pathname: string): boolean {
     || path === "/education/optical-training/fiber-test-reference-cord-datasheet-reference-grade-connector-loss-basis-verification-limit-return-loss-length-readout"
     || path === "/education/optical-training/variable-optical-attenuator-datasheet-zero-setting-insertion-loss-attenuation-range-accuracy-basis-repeatability-settling-time-readout"
     || path === "/education/optical-training/fiber-stripper-datasheet-coating-diameter-range-strip-length-heating-time-battery-count-inspection-interval-readout"
+    || path === "/education/optical-training/mid-span-access-tool-datasheet-tube-diameter-range-groove-boundaries-cut-depth-blade-life-readout"
     || path === "/education/optical-training/01-fiber-types-link-design"
     || path === "/education/optical-training/02-fiber-market-infrastructure"
     || path === "/education/optical-training/01-rf-over-fiber-lecture"

@@ -1,0 +1,210 @@
+---
+title: "Reading Mid-Span Access Tool Datasheets: Tube Diameter Range, Groove Boundaries, Cut Depth and Blade Life"
+date: "2026-12-04"
+desc: "A 10-minute lesson on reading a mid-span access tool datasheet: the action (slit, shave, ring), whether the range is a tube or a cable diameter, groove and slot diameter ranges and their boundary values, cut depth, the blade life count and the replacement blade part. It compares Ripley Miller MSAT family and Jonard MS series documents, shows why the 3.0 mm slot of one three-channel tool is printed as 2.8 to 3.2 mm and as 2.9 to 3.1 mm, why a boundary value belongs to two grooves, and how to turn a 5,000-cut blade life into days from your cuts per day."
+coverImage: "/images/education/optical-training/mid-span-access-tool-datasheet-tube-diameter-range-groove-boundaries-cut-depth-blade-life-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+A mid-span access tool datasheet first says what the tool does to the tube: split it lengthwise (slit), shave a window into it (shave) or cut around it (ring). Only then does it print the target diameter range, the groove sizes, the blade depth and the replacement blades. In the documents read for this lesson, the same three-channel tool printed its 3.0 mm slot as 2.8 to 3.2 mm in the operating sheet and 2.9 to 3.1 mm on the manufacturer web page, the six grooves of the Jonard MS-6 printed 1.5, 1.8, 2.1, 2.5 and 2.9 mm as the shared edge of two neighbouring grooves, and only one tool printed a blade life count (5,000). So measure the outside diameter of the tube you will open to 0.1 mm, test it against the printed range and the boundary values, and record which edition you followed.
+
+This lesson is based on documents checked on December 4, 2026.
+
+## Learning objectives
+
+- Read a mid-span access tool datasheet for the action (slit, shave, ring) and for whether the diameter range is a tube diameter or a cable diameter.
+
+- Copy the groove and slot ranges including the boundary values, and place the measured tube diameter into the groove it fits.
+
+- Copy the blade depth, the blade life count and the replacement blade part, and turn the cuts per day into a replacement date.
+
+## What is the first line to read on a mid-span access tool datasheet?
+
+The first line to read is what the tool does. The Ripley MSAT (three channels) cuts two lines into the tube 180 degrees apart, the MSAT 5 and MSAT 16 shave a window into the tube, and the MSAT-X shaves jacketed cable to reach the fiber. The Jonard MS-6 only slits lengthwise, while the MS-306 and MS-836 slit with one side and ring (cut around the circumference) with the other. The Ripley MB06 also does slit and ring in one tool. Two tools with the same diameter range leave a different tube behind once opened, so copy the action line first (DMS interpretation).
+
+The second line to read is whether the diameter range is a tube diameter or a cable diameter. The Ripley MSAT, MSAT 5 and MSAT 16 print a buffer tube diameter, and the MSAT-X prints a cable outer diameter of 1.9 to 5.0 mm. Jonard lists outer jackets and loose buffer tubes together in its cable type row, so one range serves both targets. Whether a range applies to the tube or to the jacket is therefore decided only by the matching line of that tool's own document (DMS interpretation).
+
+| Document | Action | Diameter range as printed | Grooves or channels | What to read |
+| --- | --- | --- | --- | --- |
+| Ripley MSAT 3-channel (sheet 2012, web 2022) | Slit, two cuts 180 degrees apart | 1.8 to 3.2 mm (sheet), 1.9 to 3.1 mm (web) | 3 | Tube OD basis, range differs by edition |
+| Ripley MSAT 5 | Shave a window | 1.9 to 3.0 mm | 5 | Locking mechanism, start from the smallest channel |
+| Ripley MSAT 16 | Shave | 1.0 to 3.0 mm (web), chart 1.1 to 3.0 mm | 16 | Set by scale, spring-loaded |
+| Ripley MSAT-X | Shave | Cable 1.9 to 5.0 mm | 2 (shallow, deep) | PVC jacket types, two blade depths |
+| Ripley MB06 | Slit and ring | 1.2 to 6.4 mm | 2 ring channels, 2 V grooves | Adjustable blade depth |
+| Jonard MS-6 (2023) | Slit | 1.2 to 3.3 mm | 6 | No ring grooves |
+| Jonard MS-600 (2023) | Shave | 1.0 to 3.3 mm | 6 | First groove 1.0 to 1.4 mm |
+| Jonard MS-26 (2016) | Slit | 2.9 to 6.8 mm | 5 | Thickness limit per groove |
+| Jonard MS-306 | Slit and ring | 1.2 to 3.3 mm | 6 and 6 | Six separate ring grooves |
+| Jonard MS-836 | Slit and ring | 11.6 to 22.6 mm | 4 and 4 | For Corning RocketRibbon |
+| Jonard JIC-4377 | Slit and ring | 1/8 to 3/8 in (3.2 to 9.6 mm) | Guides instead of grooves | Two ring depths |
+
+## How do you read groove and slot ranges at the boundary values?
+
+Some documents print groove ranges that share their end values with the next groove, and some leave gaps between them. The six grooves of the Jonard MS-6 are printed as 1.2 to 1.5, 1.5 to 1.8, 1.8 to 2.1, 2.1 to 2.5, 2.5 to 2.9 and 2.9 to 3.3 mm, so 1.5, 1.8, 2.1, 2.5 and 2.9 mm belong to two grooves, and the data sheet (March 13, 2023) does not say which groove to use at those values. The Jonard MS-600 has a first groove of 1.0 to 1.4 mm, so a 1.5 mm tube fits only the 1.4 to 1.8 mm groove there, and the groove for one outside diameter changes from tool to tool (DMS interpretation).
+
+The Ripley MSAT (three channels) is printed as 1.8 to 2.2, 2.3 to 2.8 and 2.8 to 3.2 mm in the operating sheet and as 1.9 to 2.1, 2.4 to 2.6 and 2.9 to 3.1 mm on the manufacturer web page. On the sheet lines a 2.8 mm tube fits both the 2.5 slot and the 3.0 slot and only 2.2 to 2.3 mm is empty, while on the web lines the bands 2.1 to 2.4 mm and 2.6 to 2.9 mm belong to no slot. The sheet says the closer the tube is to the nominal size of the slot, the better the result. So measure the tube with a caliper, choose the slot whose nominal size is closest, and open a spare piece of tube first when the value sits on a boundary (DMS interpretation).
+
+The MSAT 5 sheet tells you to start with the smallest channel (number 5) and find the first slot the tube seats into fully. The MSAT 16 chart prints twenty tube diameter values from 1.1 to 3.0 mm in 0.1 mm steps under the sixteen setting columns, so some columns carry two values. The column-by-column values can only be read from a scanned picture, so this lesson does not transcribe them.
+
+| Document | Groove or slot range (mm) | Boundary | How to read it |
+| --- | --- | --- | --- |
+| Ripley MSAT sheet (2012) | 1.8-2.2, 2.3-2.8, 2.8-3.2 | 2.8 shared, 2.2-2.3 empty | Slot nearest nominal 2.0, 2.5, 3.0 |
+| Ripley MSAT web (2022) | 1.9-2.1, 2.4-2.6, 2.9-3.1 | Gaps between slots | Check the sheet for the gaps |
+| Jonard MS-6 (2023) | 1.2-1.5, 1.5-1.8, 1.8-2.1, 2.1-2.5, 2.5-2.9, 2.9-3.3 | 5 values shared | Confirm shared values with a test cut |
+| Jonard MS-600 (2023) | 1.0-1.4, 1.4-1.8, 1.8-2.1, 2.1-2.5, 2.5-2.9, 2.9-3.3 | 5 values shared | First groove differs from the MS-6 |
+| Jonard MS-26 (2016) | 2.9-3.6, 3.6-4.4, 4.4-5.2, 5.2-6.0, 6.0-6.8 | 4 values shared | Thickness limit differs per groove |
+| Jonard MS-836 | 11.6-12.0, 14.5-14.9, 16.8-17.2, 22.2-22.6 | Large gaps | Supports only sizes near those printed |
+| Ripley MB06 | Ring channels 1.2-3.2 and 3.2-6.4, V grooves under and over 3.2 | 3.2 in both channels | Small groove is for cables under 3.2 mm |
+
+## How are cut depth and blade life printed?
+
+Cut depth is mostly printed as a condition, not a value. The Jonard MS-26 data sheet (November 17, 2016) says the grooves 2.9 to 3.6, 3.6 to 4.4, 5.2 to 6.0 and 6.0 to 6.8 mm slit tubes and jackets up to 1.3 mm thick, and the 4.4 to 5.2 mm groove up to 1.75 mm. The Ripley MSAT-X has a shallow (green) and a deep (red) channel and tells you to start in the shallow one, draw it a few inches and switch to the deep one if the buffered fibers are not exposed. The sale sheet says cables up to 5 mm can be cut without a sizing gauge, but the instruction sheet says it applies to PVC jacket types, so confirm jacket material and thickness on the instruction line (DMS interpretation). The ringing blade of the Jonard JIC-4377 adjusts for jackets 0.018 in (0.457 mm) or 0.031 in (0.787 mm) thick, and the Ripley MB06 has adjustable blade depth but prints no depth value.
+
+Only one tool prints its blade life as a count. The Jonard MS-836 says its blades last for 5,000 slits or rings. At 20 cuts a day that is 250 working days, and at 60 cuts a day it is 83.3 working days (hypothetical calculation, DMS interpretation). The other documents read here print no count and list only a replacement blade part number, and even the MS-836 document does not say how a partly finished cut is counted.
+
+Replacement blades differ in part number and pack. The Ripley MSAT uses 80794 with two blades and a 1/16 in hex wrench, the MSAT 5 uses the 5-pack 80935, the MSAT 16 uses MB01-7500, the MSAT-X uses MB10-7500 and the MB06 uses MB06-7500. Jonard gives each tool its own blade set (MSB-1533 for the MS-6, MSB-2968 for the MS-26, MS-306RB for the MS-306, MS-836RB for the MS-836) and prints a lifetime warranty. The Ripley warranty is one year in the MSAT sheet (revision 1, 2012) and two years in the MSAT 5, MSAT-X and MB06 documents. The MSAT sheet warns that over-tightening the blade set screw can damage the blade, and the MSAT 16 blade replacement sheet is a six-step picture sequence with no text that shows only a right and a wrong blade position.
+
+| Document | Depth or thickness line | Blade life | Replacement blade | Warranty |
+| --- | --- | --- | --- | --- |
+| Ripley MSAT (2012) | Not printed | Not printed | 80794, two blades and a hex wrench | 1 year |
+| Ripley MSAT 5 | Not printed | Not printed | 80935, 5-pack | 2 years |
+| Ripley MSAT 16 | Not printed | Not printed | MB01-7500 | Not in the documents read |
+| Ripley MSAT-X | Shallow and deep blade, PVC jackets | Not printed | MB10-7500 | 2 years |
+| Ripley MB06 | Adjustable, no value printed | Not printed | MB06-7500 | 2 years |
+| Jonard MS-26 (2016) | 1.3 mm, groove 4.4-5.2 up to 1.75 mm | Not printed | MSB-2968 | Lifetime |
+| Jonard MS-836 | Not printed | 5,000 slits or rings | MS-836RB | Lifetime |
+| Jonard JIC-4377 | Ring depth 0.018 and 0.031 in | Not printed | RB-2060/6, RB-2878/6 | Lifetime |
+
+## How do you match the tube or cable diameter to a tool?
+
+Measure the diameter of what you will open at the access point first, then overlay it on the tool ranges. The bars below put the diameter ranges printed by each document on one line. Tubes in the 1 mm range are covered by the Ripley MSAT 16 and MSAT 5 and the Jonard MS-6, MS-306 and MS-600, above 3.3 mm the ranges of the Jonard MS-6 and MS-306 end, so you move to the MS-26 (2.9 to 6.8 mm) or the MSAT-X (cable 1.9 to 5.0 mm). Jackets thicker than 6.8 mm have to be found among the slit and ring tools from the Jonard MS-326 (5 to 10 mm) up to the MS-526 (up to 18.2 mm) or the Ripley MB08 (shaving, 5 to 14 mm).
+
+![Bars putting the diameter range of each mid-span access tool document on one line](/images/education/optical-training/mid-span-access-tool-datasheet-tube-diameter-range-groove-boundaries-cut-depth-blade-life-readout/bars-en.svg)
+
+- Each bar is the diameter range printed by the document, and whether it is a tube or a cable diameter differs by document
+
+- Between 2.9 and 3.3 mm the Ripley MSAT family and the Jonard MS-6, MS-26 and MS-306 overlap
+
+- Values come from documents and were not tested here
+
+Where ranges overlap, choose by action and by access position. The FOA guide notes that backbone cables of 144 to 288 fibers are common and drops are often 2 to 12 fibers, and it describes opening only the tube that holds the needed fibers so that only those fibers are spliced. It uses the reversal point of the tube helix as the centre of the opening and tells you to count the fibers carefully after taking them out. A tool datasheet fixes the range for only one step of that sequence, opening the tube, so check the cable maker's access procedure as well.
+
+How many tools to bring to one access point depends on the cable type you work on. The product selector in the Ripley catalog marks the tools that suit premises, microduct, ribbon, loose tube ADSS, armored, central tube, air-blown and FTTH drop cables, and the Jonard table names cables such as Corning Altos with FastAccess, AFL MicroCore LMHD and MiniXtend HD 288 and 432. In the extracted text, however, the cable type row of the Jonard table has five entries for seven tool columns, so the cables could not be matched to the tools.
+
+## Do documents for the same tool disagree?
+
+Yes. In the documents read here, lines about the same tool printed different values in several places, and the documents alone cannot say which is current. Copy both values with the document dates, and base purchase and work decisions on the conditioned line and on a check of the current specification of the tool you use (DMS interpretation).
+
+| Item | One side | Other side | How to read it |
+| --- | --- | --- | --- |
+| Ripley MSAT slots and total range | Sheet (2012 revision 1): 1.8-2.2, 2.3-2.8, 2.8-3.2, total 1.8-3.2 mm | Manufacturer web: 1.9-2.1, 2.4-2.6, 2.9-3.1, total 1.9-3.1 mm | Record the edition of your tool and choose by measured diameter |
+| Ripley MSAT 16 lower limit | Sale sheet and web: 1 mm | Chart values: from 1.1 mm | Test the setting on 1.0 to 1.1 mm tubes |
+| Ripley MSAT-X sizing gauge | Sale sheet: up to 5 mm without a gauge | Instruction sheet: PVC jacket types, shallow channel first | Confirm jacket material and thickness |
+| Jonard MS-26 weight | Data sheet (2016): 0.14 lb (63.5 g) | Web table: 0.1 lb (47.2 g) | Do not use weight as a selection basis |
+| Jonard MS-836 weight | Web text: under 0.69 lb (311 g) | Web table: 0.1 lb (45.4 g) | They differ within the same page |
+| Jonard MS-526 range | 2021 sheet: 10.2 to 18.2 mm | 2023 sheet: 9.8 to 18.2 mm | Copy it with the sheet date |
+| Jonard JIC-4377 diameter | 1/8 to 3/8 in printed as 3.2 to 9.6 mm | 3/8 in computes to 9.525 mm | Read it as rounding (DMS interpretation) |
+| Jonard MS-6 dimensions | Web table: 2 in x 0 in x 1 in | Thickness printed as 0 in | Looks like a printing error, copy as printed |
+
+![Order for reading a mid-span access tool datasheet](/images/education/optical-training/mid-span-access-tool-datasheet-tube-diameter-range-groove-boundaries-cut-depth-blade-life-readout/concept-en.svg)
+
+- Copy the action (slit, shave, ring) and the target (tube, jacket) first
+
+- Copy the groove ranges, boundary values and edition date, and match them to the diameter measured with a caliper
+
+- Copy depth, blade life and replacement blades, and calculate the replacement date from cuts per day
+
+This material has limits. The IEC 60794 and IEC 61300 test method texts and the cable makers' access procedures were not read, and only values printed by manufacturers and distributors were compared. Some documents are undated or distributor copies, so whether they are the current edition was not confirmed. The Ripley MSAT 16 chart is a scanned picture, so its column-by-column values were not transcribed. Every value is one the manufacturer or distributor published, not a value from a slitting, shaving, ringing or blade life test run here. The hypothetical calculations above are DMS assumptions.
+
+## Checklist
+
+- Did you copy the action (slit, shave, ring) of your tool datasheet and whether the diameter range is a tube diameter or a cable diameter?
+
+- Did you copy the groove and slot ranges with their boundary values, measure the tube to 0.1 mm with a caliper to pick the groove, and record the edition date of the document?
+
+- Did you copy the blade depth and jacket thickness lines, the material condition (PVC and so on) and any ring depth setting?
+
+- Did you check whether a blade life count is printed, and if not, record the replacement blade part number and your replacement rule, and calculate the replacement date from cuts per day?
+
+- Did you record where the sheet, web page and catalog for the same tool disagree, and the warranty period?
+
+## Review questions
+
+### 1. You want to put a 2.8 mm tube into a three-channel tool that follows the web page lines. Is there a slot that fits?
+
+Answer and explanation: No. The web lines are 1.9 to 2.1, 2.4 to 2.6 and 2.9 to 3.1 mm, so 2.6 to 2.9 mm belongs to no slot. On the operating sheet lines (1.8 to 2.2, 2.3 to 2.8 and 2.8 to 3.2 mm) a 2.8 mm tube fits both the 2.5 and the 3.0 slot. Check the edition of your tool and choose the slot nearest its nominal size. This is a hypothetical tube (DMS interpretation).
+
+### 2. If the Jonard MS-836 blades last 5,000 cuts, how many days is that at 20 and at 60 cuts a day, and may you apply the count to the blades of other tools?
+
+Answer and explanation: 5,000 divided by 20 is 250 working days and 5,000 divided by 60 is 83.3 working days. The 5,000 is printed only in the MS-836 document, counting one slit or one ring as one cut, and the other tool documents read here print no count, so it cannot be applied to them. This is a hypothetical calculation (DMS interpretation).
+
+### 3. Which groove do you use to open a 1.8 mm tube with the Jonard MS-6?
+
+Answer and explanation: Both the 1.5 to 1.8 mm groove and the 1.8 to 2.1 mm groove include 1.8 mm, and the data sheet does not say which to use at a boundary value. Measure the tube diameter again to 0.1 mm, test both grooves on a spare piece, and record the result and the groove you used (DMS interpretation).
+
+## Sources and editions
+
+- [Ripley Tools (Miller): MSAT 16 Series product page (16-channel mid-span fiber access tool) (2022-06)](https://www.ripley-tools.com/product/msat-16) · Overview, compatibility and specifications
+
+- [Ripley Tools (Miller): MSAT Series product page (3-channel mid-span fiber access tool) (2022-04)](https://ripley-tools.com/product/msat) · Overview, compatibility, specifications
+
+- [Ripley Tools (Miller): MSAT 5 Series product page (2022-03)](https://ripley-tools.com/product/msat-5) · Overview, compatibility, specifications
+
+- [Ripley Tools (Miller): MSAT-X dual channel fiber access tool product page (2022-07)](https://www.ripley-tools.com/product/msat-x) · Overview, compatibility, specifications
+
+- [Fiber Optic Center (Ripley Miller): MSAT operating instructions page (sheet 80793 rev1 12-01-12; FOC last update 12/17/2025) (2012-12-01)](https://media.focenter.com/CMP1007/files/RipleyMillerMSAT3ChannelMidSpanFiberBufferTubeSlitter2.0mm3.0mm_MSAT_OperatingInstructions_fiberopticcenter.pdf) · Slot size table, slitting and blade replacement steps, warranty
+
+- [Fiber Optic Center (Ripley Miller): MSAT 5 operating instructions page (FOC last update 12/17/2025) (2025-12-17)](https://media.focenter.com/CMP1007/files/RipleyMillerMSAT5ChannelMidSpanFiberBufferTubeSlitter1.9mm-3.0mm_MSAT-5_OperatingInstructions_fiberopticcenter.pdf) · Overview, steps, blade replacement, warranty
+
+- [Fiber Optic Center (Ripley Miller): MSAT 16 distributor page (undated)](https://focenter.com/miller-msat-16-mid-span-access-tool-1-0-3-0mm-38638) · Description and compatibility
+
+- [Fiber Optic Center (Ripley Miller): MSAT 3-channel distributor page (undated)](https://focenter.com/miller-msat-mid-span-access-tool-2-0-3-0mm-34357) · Slot diameter list
+
+- [Fiber Optic Center (Ripley Miller): MSAT 5 distributor page (undated)](https://focenter.com/miller-msat-5-mid-span-access-tool-1-9-3-0mm-36692) · Description, compatibility, specifications
+
+- [Ripley Tools: MSAT 16 sale sheet (LIT-ML-0001 REV. D) (2022-01)](https://www.ripley-tools.com/wp-content/uploads/2022/01/MSAT-16-Sale-Sheet-EN.pdf) · Features, ordering and kit lines
+
+- [Ripley Tools (Miller): MSAT 16 tool operating instructions (scanned sheet) (2022-01)](https://www.ripley-tools.com/wp-content/uploads/2022/01/MSAT-16-Instruction-Sheet-EN.pdf) · Setting chart image
+
+- [Ripley Tools (Miller): MSAT 16 blade replacement instructions (MB01-6004) (2022-01)](https://www.ripley-tools.com/wp-content/uploads/2022/01/MSAT-16-Blade-Replacement-Instruction-Sheet-EN.pdf) · Six step picture sequence
+
+- [Ripley Tools: MSAT-X sale sheet (2022-03)](https://www.ripley-tools.com/wp-content/uploads/2022/03/MSAT-X-Sale-Sheet-EN.pdf) · Features and specification table
+
+- [Ripley Tools (Miller): MSAT-X MB10 operating instructions (MB10-6000) (2021-10-12)](https://www.ripley-tools.com/wp-content/uploads/2022/03/MSAT-X-Instruction-Sheet-EN.pdf) · Overview and operating steps
+
+- [Ripley Tools (Miller): MB06 adjustable slit and ring tool instruction sheet (MB06-6000) (2020-10-27)](https://www.ripley-tools.com/wp-content/uploads/2022/03/MB06-Instruction-Sheet-EN.pdf) · Overview, ring cut and longitudinal cut steps
+
+- [Ripley Tools: Broadband catalog 2023-24 (stripper, slitter and shaver pages) (2023-11)](https://www.ripley-tools.com/wp-content/uploads/2023/11/Ripley-Broadband-Catalogue-2023-24.pdf) · Buffer tube shaver pages and product selector
+
+- [Jonard Industries: MS-26 large mid span slitter data sheet (2016-11-17)](https://jonard.com/download-product-file/1939) · Description, slot thickness limits, specification table
+
+- [Jonard Industries: Mid span slit and ring tools data sheet (file 29) (2023-03-13)](https://jonard.com/sites/default/files/product_files/Data%20Sheet%20-%20Mid%20Span%20Slit%20%26%20Ring%20Tools_29.pdf) · Specification tables for MS-526, 446, 426, 336, 326, 316, 306, MS-6, MS-26 and MS-600, replacement cartridges, instructions
+
+- [Jonard Industries: Mid span slit and ring tools data sheet (file 18) (2021-01-27)](https://jonard.com/sites/default/files/product_files/Data%20Sheet%20-%20Mid%20Span%20Slit%20%26%20Ring%20Tools_18.pdf) · Older specification table and instructions
+
+- [Jonard Industries: MS-26 mid span slitter product page (undated)](https://jonard.com/fiber-optic-tools-mid-span-slitter?v=335) · Description and specification list
+
+- [Jonard Industries: MS-306 mid span slit and ring tool product page (undated)](https://jonard.com/fiber-optic-tools-mid-span-slitter?v=336) · Description and specification list
+
+- [Jonard Industries: MS-6 mid span slitter product page (undated)](https://jonard.com/fiber-optic-tools-mid-span-slitter?v=342) · Description and specification list
+
+- [Jonard Industries: MS-836 slit and ring tool for RocketRibbon cable product page (undated)](https://jonard.com/fiber-optic-tools-mid-span-slitter?v=1234) · Description and specification list
+
+- [Jonard Industries: JIC-4377 fiber jacket slit and ring tool product page (undated)](https://jonard.com/fiber-optic-tools-fiber-optic-slitting?v=235) · Description and specification list
+
+- [The Fiber Optic Association: Installing fiber optic cable: midspan access (FOA Reference Guide) (2020)](https://www.thefoa.org/tech/ref/install/midspan_access.html) · Process description
+
+## Continue with
+
+- [Optical training curriculum](/fttx-training)
+
+- [Closure Cable Preparation and Tray Securing](/en/education/optical-training/closure-cable-preparation-tray-reentry)
+
+- [Reading Outdoor Loose Tube Cable Datasheets: Tensile Load, Minimum Bend Radius and Installation Temperature](/en/education/optical-training/outdoor-loose-tube-cable-datasheet-tensile-load-bend-radius-installation-temperature-readout)
+
+- [Reading Splice Closure Datasheets: Splice Capacity, Tray Count and Cable Port Diameter](/en/education/optical-training/splice-closure-datasheet-splice-capacity-tray-count-cable-port-readout)
+
+- [Reading Fiber Stripper Datasheets: Coating Diameter Range, Strip Length, Heating Time, Battery Count and Inspection Interval](/en/education/optical-training/fiber-stripper-datasheet-coating-diameter-range-strip-length-heating-time-battery-count-inspection-interval-readout)
+
+- [Reading Ribbon Cable Datasheets: Tensile Load, Bend Radius and Installation Temperature by Fiber Count](/en/education/optical-training/ribbon-cable-datasheet-fiber-count-tensile-bend-radius-installation-temperature-readout)
