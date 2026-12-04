@@ -1,0 +1,131 @@
+---
+title: "Alerts That Say What To Do"
+excerpt: "A practical guide to writing the alerts an automation sends so the person who receives one knows what to do the moment they open it, based on the Google SRE book, Google Cloud's alert documentation and Atlassian's alert fatigue guide, with two imaginary alerts I ran through a blank-field check function and a five-box alert wording card."
+date: "2026-12-04"
+readTime: "9 min"
+kind: "guide"
+tags: ["Work", "Workplace automation", "AX transformation"]
+---
+
+An automation alert should show the person receiving it what to do now before it shows what went wrong. The Google SRE book says that when you create an alert you should first ask whether the person receiving it can act on it, and whether that action is urgent or can wait until morning. Only after you answer those questions does the wording matter, and the wording needs four things: the target, the effect, the task and the owner.
+
+This account is as of December 4, 2026, and rests on three pages: [chapter 6 of the Google SRE book](https://sre.google/sre-book/monitoring-distributed-systems/), [Google Cloud's guide to documenting alerting policies](https://cloud.google.com/monitoring/alerts/doc-variables) and [Atlassian's guide to alert fatigue](https://www.atlassian.com/incident-management/on-call/alert-fatigue). It also uses the result of running two imaginary alerts that I wrote through a small check function. I did not measure how people respond when alert wording changes, and this is not a customer case. The card and the imaginary company below are DMS.Labs proposals.
+
+## What should an alert message contain?
+
+Before opening it, the reader should be able to tell five things: which automation and what happened, which run and which item, what is not working right now, whether there is a task for them, and who is looking.
+
+The SRE book defines an alert as a notification intended to be read by a human, and sorts alerts by where they land into tickets, email alerts and pages. A page is the kind that wakes a person up. Among the questions the book suggests asking when you write an alert rule, three apply here. Can I take action in response to this alert? Is that action urgent, or could it wait until morning? Could the action be safely automated? The book says every page should be actionable, and that a page that merely calls for a robotic response should not be a page.
+
+Atlassian's guide points the same way. It says a vague alert takes more focus and time than a specific, actionable one, and it notes that in an aircraft cockpit each kind of alert has a matching checklist. Cockpit alerts come in three levels, warnings, cautions and advisories, and an advisory means no action is required but the pilot should know something happened. The same split between "just so you know" and "do this now" works for automation alerts.
+
+The table below is my adaptation of both sources to workplace automation alerts. The two sources do not describe the same five boxes.
+
+| Box | What the reader asks | If it is empty |
+| --- | --- | --- |
+| Subject | Which automation, and what happened? | It cannot be told apart in the alert list, so nobody knows how urgent it is before opening it |
+| Target | Which run, which item? | The reader does not know where to look |
+| Effect | What is not working right now? | The reader cannot judge how urgent it is |
+| Task | Is there something I should do now? | The reader opens it, then goes looking for a person to ask |
+| Owner | Who is watching, and who covers if they are away? | Each person assumes the other has seen it |
+
+## If alerts come too often, does better wording still help?
+
+Sometimes you have to doubt the frequency before you polish the words. The SRE book says that when pages come too often, people second-guess, skim and even ignore incoming alerts, sometimes missing a real page that the noise has masked. It also says the number of times a day you can react with urgency is small before fatigue sets in. A footnote says email alerts are sometimes called "alert spam" because they are rarely read or acted on.
+
+![A wooden desk by a window in the morning with a smartphone lying face down, a small brass hand bell, a half-finished cup of tea and a closed notebook.](/images/works/automation-alert-wording/phone-face-down-and-brass-bell.webp)
+
+Atlassian cites a study that found clinicians were 30 percent less likely to accept an alert with each reminder of the same alert. I did not read that study, and it comes from a hospital setting, so I have no basis for saying it carries over to workplace automation. The direction, though, matches the SRE book: a repeated alert is not read with the weight of the first one.
+
+That leaves two things you can do in the wording. Do not send repeated alerts for the same cause; fold them into one and say which occurrence it is. And if the same alert arrives on a third day, treat it as something to fix in the automation instead of polishing the text further. The second is my adaptation of the SRE book's warning that pages with rote, algorithmic responses should be a red flag.
+
+## Does a person fill in the alert, or a tool?
+
+Both do, which is why you need to know who fills which box if you want to prevent blanks.
+
+Google Cloud Monitoring's documentation splits the text attached to an alert into a subject, content and links. The subject becomes the subject line of the notification and can be up to 255 characters. The content appears in email, PagerDuty, Pub/Sub, Slack and webhook notifications, and the page recommends writing it so responders can see remediation steps and alert information in the notification.
+
+Inside the content you can write variables such as `${resource.label.instance_id}`, and when the notification is sent that spot is replaced with a real value. The documentation also describes when a variable comes out empty. If the alerting policy aggregates across several time series, the labels you did not use for grouping are dropped, and a variable that refers to one of them renders as `null`. The person who wrote the message may believe the target box is filled in, while a setting means the reader receives an empty target.
+
+The page lists where variables are replaced with values: email, Google Chat, Slack, Pub/Sub, webhooks and PagerDuty (the last three with JSON schema version 1.2), plus the alert details view in the console. It does not say how variables look in channels outside that list, so I do not know. This is one Google Cloud service's documentation, and I did not read how n8n, Make or a script you wrote yourself builds its alerts. Still, checking the alert that actually arrived rather than the template you wrote is my suggestion whatever the tool.
+
+## How many links and instructions go in one alert?
+
+The documentation allows up to three links, and where they appear depends on the channel that receives the alert.
+
+I read two lists on that page. Links added through the API's link field are said to appear in email (in a quick links area), PagerDuty, Pub/Sub and webhook notifications, and Slack is not on that list. Links written into the documentation body in the console appear with the body in email, PagerDuty, Pub/Sub, Slack and webhooks. Putting the two lists side by side suggests that a team receiving alerts in Slack is safer writing links inside the body. That is my reading of the two lists, and I did not test it in a real Slack workspace.
+
+The documentation also says how to call out an owner. In Slack, `@` can mention a user, and if you put a user ID in the documentation text, Slack sends an additional message to that person. Mentions cannot use names. That is a reason not to stop at writing a person's name in the owner box and instead to write it in a form the channel understands.
+
+Everything up to here is what the documentation says; what follows is my suggestion. Cut the links to two, one for the run record and one for a single page on what to do. Keep the task to three lines, and if the work is longer, put only the first step in the alert and send the rest to that page.
+
+## How does an alert change when you rewrite it?
+
+Here is one imaginary scene. A nine-person printing company runs an automation that copies quote request emails into a table at 7 a.m. every day. One day, 7 of the 12 emails are copied and 5 stop with error code 429 (a response meaning too many requests). This is an assumption, not a real customer case.
+
+The first alert arrives like this.
+
+```text
+[Automation] An error occurred (429)
+Target: ${resource.label.mailbox}
+Effect:
+Owner: null
+```
+
+The target is an unresolved variable, the effect is empty and the owner is `null`. The reader has to start by working out which automation it is. The rewritten alert looks like this.
+
+```text
+[Quote table copy] 5 of today's 12 emails were not copied
+Target: December 4, 7:00 run, 7 of 12 quote request emails done
+Effect: the 5 waiting emails are not in the table, so anyone looking only at the table will miss them
+Task: copy the 5 waiting emails under the 'Quotes' label in the inbox into the table by hand
+Owner: Team Lead Park, with Assistant Manager Lee covering when absent
+```
+
+I ran both alerts through the function below. It only checks whether a variable was left unresolved, whether `null` or `undefined` shows as a value, and whether each required line exists and is not empty. I tested a Korean version of this function on Korean versions of the same two alerts and this English version on the alerts above, and the results were the same.
+
+```js
+const requiredBoxes = ["Target", "Effect", "Task", "Owner"];
+
+function checkAlert(text) {
+  const problems = [];
+  if (/\$\{[^}]*\}|\{\{[^}]*\}\}/.test(text)) problems.push("an unresolved variable is left");
+  if (/\b(null|undefined|NaN)\b/i.test(text)) problems.push("null or undefined shows as a value");
+  for (const box of requiredBoxes) {
+    const line = text.split("\n").find((l) => l.startsWith(box + ":"));
+    if (!line) problems.push(`the '${box}' line is missing`);
+    else if (line.slice(box.length + 1).trim() === "") problems.push(`the '${box}' line is empty`);
+  }
+  return problems;
+}
+```
+
+The first alert produced four problems: an unresolved variable, a `null` value, an empty effect line and a missing task line. The rewritten alert produced none. The function checks only that the boxes exist and are not blank. It cannot tell whether the task is actually right or the sentence reads well, so a person still has to read an alert that was sent as a test.
+
+## What should you write down before you send it?
+
+I suggest filling in one five-box card for each alert. The right-hand column uses the imaginary printing company above.
+
+![A light wooden desk with a blank cream card that has five empty drawn rectangles along its left edge, a fountain pen and a paper clip beside it, and a blurred second card and a small potted plant behind.](/images/works/automation-alert-wording/blank-card-with-five-empty-boxes.webp)
+
+| Box | What to write | Imaginary example |
+| --- | --- | --- |
+| Why this alert exists | Whether the reader has a task, or only needs to know | If 5 emails are missing from the table, sales will miss them, so this alert has a task |
+| The five boxes of the text | Subject, target, effect, task, owner | The rewritten alert above |
+| Who fills what | Which boxes a tool fills and which a person writes | The counts and time come from the tool; the task is written by a person |
+| Test send | The day you sent it through the real channel and checked for blanks | Write down the date you checked the screen that actually arrived |
+| If it repeats | What happens when the same alert continues for days | On the third day it goes up as something to fix in the automation, not as wording |
+
+With this card there is a step that checks whether the screen of the person who wrote the text and the screen of the person who receives it are the same. For catching the day no alert arrives at all, see [Who Notices the Day It Didn't Run?](/en/works/automation-missed-run-check), and for who covers when the owner is away, see [When the Person Behind the Automation Is Away](/en/works/automation-owner-card). When to set a spend alert is in [Setting a Monthly Spend Cap for AI Automations](/en/works/ai-automation-spend-cap), and the one-line run record you can attach to an alert is in [One Line for Every Automation Run](/en/works/automation-run-record).
+
+## What can't this guide tell you?
+
+I did not measure whether people act faster or more accurately when the alert wording changes. The SRE book was written about large-scale on-call systems, so I do not know how well it fits a nine-person company. The 30 percent figure Atlassian cites comes from a study I did not read, and it was set in a hospital. The Google Cloud documentation covers that one service, and I did not read the alert rules of other automation tools or messaging apps.
+
+The check function looks only for the presence of boxes and for blanks. The two imaginary alerts are ones I wrote, not a real company's alerts. The three documents are web pages and can change, and what is described above is the version I read on December 4, 2026.
+
+## What to read next
+
+To design the wording, owner and channel of the alerts your workplace automation sends, you can look at the [DMS.Labs Workplace Automation](/automation) page (provided in Korean only). If you need advice, you can reach out through the [contact page](/en/contact). This guide covers three public documents and a small test of my own, and it does not promise implementation costs, time saved, or any effect on inquiries or revenue.
+
+The two images in this text are scenes newly generated for illustration. They are not photographs of real work screens or customer sites.

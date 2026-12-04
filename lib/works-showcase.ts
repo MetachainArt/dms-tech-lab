@@ -8,6 +8,13 @@ export interface ShowcaseWorkItem {
 
 export const SHOWCASE_WORKS: ShowcaseWorkItem[] = [
   {
+    title: "알림 문구, 할 일부터 씁니다",
+    summary: "자동화가 보내는 알림을 받는 사람이 열자마자 무엇을 해야 하는지 알 수 있게 쓰는 법을 Google SRE 책, Google Cloud 알림 문서, Atlassian의 알림 피로 안내 세 곳으로 확인하고, 직접 만든 가상 알림 두 개를 빈칸 점검 함수에 넣어 본 결과를 보여 준 뒤 다섯 칸짜리 알림 문구 카드를 제안하는 업무 자동화 실무 가이드입니다.",
+    tags: ["Work", "업무 자동화", "AX 전환"],
+    image: "/images/works/automation-alert-wording/phone-face-down-and-brass-bell.webp",
+    link: "/works/automation-alert-wording",
+  },
+  {
     title: "탭 하나가 게시를 막았습니다",
     summary: "브라우저로 글을 올리는 자동화가 탭 목록을 읽다 멈췄을 때 쌓인 탭 19개를 닫아도 풀리지 않았고, 응답하지 않는 탭 하나를 닫자 풀린 리도의 혜택나침반 기록을 따라가며, 탭 수와 타깃 수가 다른 숫자라는 점, 멈춘 날 15건이 올라가지 못한 일, 자기가 연 탭만 닫는 규칙과 다섯 칸짜리 브라우저 카드를 정리한 업무 자동화 실무 가이드입니다.",
     tags: ["Work", "업무 자동화", "AX 전환"],
