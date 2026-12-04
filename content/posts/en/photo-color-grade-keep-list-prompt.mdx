@@ -1,0 +1,136 @@
+---
+title: "Changing Only the Color of a Photo With AI: Does a Keep List and a Do-Not-Add List Help?"
+subtitle: "One cafe-table photo, one 'make it Ricoh-style' request and one 'change color only, keep this' request, each sent once"
+excerpt: "When you only want to change a photo's color, the result sometimes gains shadows and borders that were never there. I sent one photo two requests: a one-liner and one with a keep list and a do-not-add list. Both kept every object in place. What differed was the new light and the border. Here is a copyable prompt and a checking order."
+date: "2026-12-04"
+readTime: "9 min"
+coverImage: "/images/ricoh-color-grade-20261204/cover.webp"
+series: "future-arts"
+tags: ["AI Photo Editing", "Prompts", "Image Editing", "AI Practice", "Beginner Guide"]
+translationSourceHash: "8b7c30dc06224b64367de539079600f581c684ee3b9643b52d37dc6d1948d349"
+---
+
+If you ask an AI to change only the color of a photo, writing down what to keep and what not to add in the request itself reduces the chance that new shadows or borders slip into the result. In this test, a one-line request, "make it look Ricoh-style," left all six objects where they were, but it painted in sunlight patterns and a dark border that were not in the original. The request with a keep list and a do-not-add list added neither, though its color change was visibly smaller.
+
+This is based on one public Instagram post and an official RICOH page, both checked as of December 4, 2026. I sent each request once, to one image tool. So I do not claim one is better. I only describe what changed.
+
+## Which post did this start from?
+
+It started from a [public Instagram post](https://www.instagram.com/p/DggjBbDkjzy/) by ai.trend.kr. The editor tried to get a crisp yet vintage Ricoh look without owning a hard-to-find Ricoh camera, using ChatGPT prompts. The post describes testing three directions (a vivid positive, a calm negative and a warm film) on a cafe table, granola on a bed and a bouquet on the way home, with prompts written to keep composition and objects and change only color. It had 282 likes when I checked.
+
+That one direction is all this article takes: keep the composition and objects, change only the color. The post says its three prompts and a guide to picking one are sent by DM to people who comment. I did not comment or send a DM, so I never received them. The requests, the test photo and the comparison method here are new and written for this article, and I did not copy wording from the post.
+
+## Why does a color-only edit turn into a different picture?
+
+Even "change the color" leaves a lot open to interpretation. Words like "vintage" or "film look" tend to bring light direction, shadows, grain and darker edges along with them. If the AI paints those in to complete the mood, the job stops being color correction and becomes a redraw. That matters most to someone who wants to keep the objects in the photo as they are.
+
+It is safer to take color vocabulary from an official source. RICOH's [official GR IV FAQ](https://www.ricoh-imaging.co.jp/english/support/qa/gr-4/) describes the Image Control Positive Film as high-saturation images resembling positive film, Negative Film as images resembling negative film, Retro as images with a vintage photo appearance, and Bleach Bypass as images with reduced saturation and higher contrast. When the camera's own vocabulary is that short, it helps to spell out the direction of the color (saturation, contrast, how clean the whites are) yourself when you hand the job to an AI.
+
+| Box in the request | What goes in it | What this test used |
+| --- | --- | --- |
+| Keep | Things that must not be touched | Angle, framing, objects and positions, count, existing light direction and shadows |
+| Do not add | Things that tend to follow a mood word | New objects, new shadows or light patterns, borders, vignette, text, blur |
+| Change | Color and tone only | Positive Film style: high saturation, strong contrast, clean whites |
+
+## How did I test it?
+
+First I made one test photo: a casual phone-style snapshot of a cafe table with six objects on purpose. A cup and saucer at lower left, one croissant on a plate in the center, a glass of water at upper left, three pink tulips in a vase at upper right, one spoon and a notebook with a blank cover at lower right. This photo is an AI-generated example, not a real cafe or a real photograph.
+
+I fixed the checks before looking at the results: are all six objects present, are there three tulips, are positions and angles unchanged, did new shadows or light patterns appear, did a border or darkened edges appear.
+
+The AI agent that wrote this article ran the test, sending the same photo to Aside's image editing tool (GPT image) once per request, with no rerun and no cherry-picking. Request A was a single line, sent exactly as written below.
+
+```
+Make this photo look like a Ricoh GR film-mode shot with a vivid, vintage feel.
+```
+
+Request B split the instruction into keep, do not add and change.
+
+```
+Edit this photo as a color grade only.
+Keep exactly: the camera angle and framing, every object and its position (cup and saucer, plate with croissant, glass of water, vase with three tulips, spoon, notebook, chair), the number of objects, and the existing light direction and shadows.
+Do not add: new objects, new shadows or light patterns, borders, frames, vignette, text, or blur.
+Change only: color and tone, in the style of a Ricoh GR "Positive Film" image control - high saturation, strong contrast, clean bright whites, deep but not black shadows, slightly cool neutral table.
+```
+
+One caveat first. Request A contains the word "vintage" and request B does not. So this comparison does not isolate the effect of the box structure alone. It places two requests with different mood words side by side.
+
+## How did the results differ?
+
+![Original test photo, the one-line request result and the keep-list request result side by side, AI-made examples](/images/ricoh-color-grade-20261204/compare-row.webp)
+
+What I saw by eye, with the photos ordered original, request A, request B:
+
+- In both, all six objects were present, there were three tulips, and positions and angles were unchanged.
+- Request A added sunlight patterns and strong shadows across the whole table that were not in the original, including a new tulip-shaped shadow. A dark, worn-looking orange border ran around the edges. The notebook also shifted from a whitish cream to a beige-brown.
+- Request B added no new shadows and no border. The table became a slightly cool bright white, the tulips a deeper pink and the croissant a deeper orange.
+
+![The same vase area enlarged for the original, request A and request B, AI-made examples](/images/ricoh-color-grade-20261204/detail-crops.webp)
+
+The enlarged crop makes the difference clearer. In the middle (request A) you can see the vase shadow, the light pattern and the dark border at upper right. On the right (request B), only color and brightness changed.
+
+I also checked the impression with numbers. I shrank the three photos to the same size and computed simple measures with a short script. These are quick indicators made for this comparison, not a standard evaluation.
+
+| Measure | Original | Request A | Request B |
+| --- | --- | --- | --- |
+| Mean saturation (0-1) | 0.128 | 0.343 | 0.147 |
+| Mean brightness (0-1) | 0.590 | 0.493 | 0.668 |
+| Edge brightness ÷ center brightness | 0.918 | 0.502 | 0.844 |
+| Outline match with original (closer to 1 = more alike) | 1 | 0.741 | 0.913 |
+
+Read this carefully. Request A raised saturation a lot, darkened the edges to about half the center brightness, and dropped outline match to 0.741, which agrees with the new shadows and border seen by eye. Request B kept a higher outline match of 0.913, so form and layout stayed closer. Its mean saturation rose only from 0.128 to 0.147, though. Most of the frame is a white table, so the average moved little, and by eye the color got stronger mainly in the tulips and the croissant. To say request B's result "matches RICOH's Positive Film" I would need to compare it with a photo of the same scene taken on a real camera, and I did not do that.
+
+## So how do you write the request?
+
+The template below adapts request B to an ordinary photo. It is a configuration example I have not run. The one I actually ran is the request B code block above.
+
+```
+Edit this photo as a color grade only.
+Keep exactly: the camera angle and framing, [main objects in the photo] and their positions, the number of objects, and the current light direction and shadows.
+Do not add: new objects, new shadows or light patterns, borders, vignette, text, or blur.
+Change only: color and tone. Close to [color look name], saturation [high/low], contrast [strong/soft], whites [clean/warm].
+```
+
+There are three values to change. First, write the list of objects to keep by looking at your photo. With a list, you can count what went missing in the result. Second, spell out saturation, contrast and whites after the color look name. A bare "film look" may bring the mood along with it. Third, if you want a strong mood word such as vintage, decide in the do-not-add box how much of what it brings (borders, grain, light patterns) you will allow.
+
+## In what order do you check the result?
+
+1. Put the original and the result side by side at the same size and count the objects one by one against your list. If the count differs, ask again.
+2. Check that positions and angles match. Overlaying the rims of plates and cups shows movement well.
+3. Zoom in and look for shadows, light patterns, darkened edges or borders that were not in the original. Always look at the four corners.
+4. Finally, check that the color moved in the direction you wanted. Look for whites turning too blue or yellow, and for skin tones shifting too far if there is a face.
+
+## What are the limits?
+
+- I ran each request once, on one kind of image tool. Running it again may give a different result.
+- Request A had "vintage" and request B did not. The effect of the structure and the effect of the mood word are mixed together.
+- The test photo is one AI-generated cafe table. I did not test real phone photos, photos with people, or dim indoor shots.
+- I did not test the ChatGPT app the post used, the post's three prompts, or the negative and warm-film directions.
+- I wrote the requests in English and did not run any Korean version of the template.
+- The numbers are quick indicators that supplement what I saw by eye.
+- All images in this article are AI-made examples. They are not a real cafe, a real photograph or a real camera's output.
+
+## Frequently asked questions
+
+### Is a one-line request not enough for color correction?
+
+In this test it worked: objects and positions stayed and saturation rose a lot. But it also added sunlight patterns and a border you may not have wanted. If you want to use the photo as it is, it is safer to write down what not to add.
+
+### Is a longer do-not-add list always better?
+
+I only tested one case with seven items, so I cannot give a general rule. Listing just the things a mood word tends to bring is easier to read. I got no evidence this time that adding more items works better.
+
+### Will I get the same color as a Ricoh camera photo?
+
+I did not check. This test looked at how well a request keeps composition and objects, not whether the color matches a real camera. To match a camera's color you need to put a photo of the same scene shot on that camera next to the result.
+
+## Sources and scope
+
+- Starting post: ai.trend.kr's [Instagram post](https://www.instagram.com/p/DggjBbDkjzy/). I only took the direction of keeping composition and objects and changing color only. I did not use the post's three prompts or the guide sent by DM. Checked on December 4, 2026.
+- RICOH GR IV [official FAQ](https://www.ricoh-imaging.co.jp/english/support/qa/gr-4/): descriptions of the Image Control modes Positive Film, Negative Film, Retro and Bleach Bypass. Checked on December 4, 2026.
+- Requests, test photo, comparison results and quick indicators: new material made while writing this article. Each request was run once.
+- All images: text-free examples made with Aside's image generation tool (GPT image), plus side-by-side and enlarged crops of the results.
+
+## What to read next
+
+To turn delegating work to AI into a working method for your team, DMS.Labs' [generative AI course](/education/gen-ai) (Korean page) covers how to structure requests and review results. Changing only the camera position on one photo is covered in [Changing Only the Camera on One Photo: Three Separate Requests or One Three-Panel Sheet?](/en/blog/camera-position-one-sheet-vs-separate), and writing fixed facts into the request first is covered in [Making a Monthly Calendar Image With AI: Do You Need to Spell Out the Weekday Layout?](/en/blog/calendar-fact-block-prompt).
