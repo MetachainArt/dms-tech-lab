@@ -1,0 +1,82 @@
+---
+title: "Receiving Spare Fiber"
+subtitle: "What separates an empty port from a strand you can put into service"
+excerpt: "Check the endpoints, test coverage, and approval separately when accepting spare fiber. Three strands in one cable show what to record and when to hold off."
+date: "2026-12-05"
+readTime: "8 min"
+coverImage: "/images/posts/optical-spare-fiber-handover/capped-fiber-panel.webp"
+series: "optical-communications"
+chapter: "06"
+translationSourceHash: "5b6f71bf20800eda9dbe32965250bac062057c4b5b64fd0075d55be77258d836"
+tags:
+  - Fiber Optics
+  - Spare Fiber
+  - As-Built Records
+  - FTTx
+---
+
+When you accept spare fiber, check where it ends, what part of the route was tested, and who can approve its use. An empty port doesn't tell you whether the fiber reaches the far end. Give each strand separate entries for its physical path, test evidence, and assignment in the as-built register.
+
+This article uses public documents checked as of December 5, 2026. The New York State Department of Transportation specification is an example from one procurement. The register and decision steps below are a DMS.Labs proposal. We did not use them on installed equipment or measure optical loss.
+
+![Staged image of a capped fiber panel and a coiled yellow patch cord on a workbench](/images/posts/optical-spare-fiber-handover/capped-fiber-panel.webp)
+
+## Does an empty port count as spare fiber?
+
+Treat an empty port as a candidate. There may be a fiber behind an adapter with no patch cord in front. There may also be nothing behind the adapter. Even if the fiber is terminated at the rear, it might stop at a splice closure or run somewhere other than the far-end port on the drawing.
+
+Say port 09 is empty in Building A, and the drawing pairs it with port 09 in Building B. Does each building ID pick out one rack and panel? If several panels have a port 09, the number alone won't tell the next crew where to go. Record the rack, panel, and port at each end, along with the cable and strand IDs. Where the record names a color without a strand number, see [Before You Memorize the 12 Fiber Colors](/en/blog/fiber-color-code-check) for the cable markings to check.
+
+The Fiber Optic Association's (FOA) guide to outside plant installation recommends documenting the path each strand actually takes, including intermediate connections and connector types. Keep the planned route separate from the route you checked. If you can't confirm what happens beyond the splice closure, write down the last point you verified and what remains to be checked. The matching port number can stay on the drawing as a lead.
+
+## Does continuity stand in for a loss test?
+
+Continuity shows that light gets through; insertion loss measures how much optical power is lost along the path. A strand can have continuity and still exceed the allowed loss. If the acceptance report only contains a continuity result, keep it and mark the loss result as missing.
+
+The FOA insertion loss guide distinguishes a continuity check on the reel before installation from segment and end-to-end loss tests after installation and termination. For an end-to-end test, compare the result with the loss budget set during design. Open the report at the page that lists its endpoints. A test from Building A to an intermediate point doesn't cover the path to the Building B port, even if the strand number matches. Record how the reference was set too. [Before the Loss Number: Making a Fiber Test Result Trustworthy](/en/blog/optical-testing-before-the-number) explains why measurement conditions belong beside the result.
+
+Some contracts also require testing strands that aren't in service. The New York State Department of Transportation's 24-fiber aerial cable item `683.923024OD` calls for testing both used and unused strands in both directions at 1310 nm and 1550 nm. That clause applies to the cited item. For other jobs, take the wavelengths, directions, and test method from the contract and approved test plan. The example below doesn't adopt the New York requirements or set a universal pass limit.
+
+## What do you record for three strands in one cable?
+
+Give each strand a row with separate fields for its actual terminations, test evidence, and assignment. Here are strands 09 through 11 in a fictitious cable, `F-17`, between two buildings. In `A/P1/09`, P1 is the panel in Building A's designated rack, and 09 is the port. At a site with several racks, add a rack ID. The numbers identify example strands and ports; the table contains no loss readings.
+
+| Strand | Verified terminations | Test evidence | Assignment and handover decision |
+| --- | --- | --- | --- |
+| F-17 / 09 | A/P1/09, B/P2/09 | Acceptance loss report for these endpoints | Reserved for emergency restoration. Keep it out of other service assignments |
+| F-17 / 10 | A/P1/10, B/P2/10 | Continuity only. No loss report | Unassigned. Keep it on hold until the test record is complete |
+| F-17 / 11 | Unterminated at the A panel; B/P2/11 at the far end | No end-to-end record for this pair | Unassigned. Request termination and testing as separate work |
+
+Strand 09 has the fullest record, but it is the one you take off the list for routine work. Strand 10 reaches both endpoints and has no assignment; it stays under review until the agreed testing is complete and the report matches the current route. Strand 11 needs a different work order because it hasn't been brought onto the A panel. The capacity discussed in [Adding Trays Does Not Turn a 144-Fiber Closure into a 288-Fiber Closure](/en/blog/closure-capacity-144-to-288) is a separate question. Room for another splice doesn't tell you whether the strand reaches both panels today.
+
+![Staged overhead image of a blank grid on a clipboard beside a pencil and a yellow patch cord](/images/posts/optical-spare-fiber-handover/blank-fiber-register.webp)
+
+Check what the report covers before attaching it to the register. A file marked `F-17 / 10` without the Building B panel ID leaves the far endpoint open. Keep the file reference, but mark the test coverage as unverified. Ask the team that ran the test for the original test ID and both endpoints. If nobody can document the agreed test span, arrange an approved retest with the operator. The arrival of a file alone does not change the handover decision.
+
+If the meeting minutes say only that the handover included three spare strands, the next crew may assume two of them can be assigned today. The same table counts three unused strands, two with both terminations verified, and zero that should be approved for routine use on this record. These counts answer different questions. State what each total includes in the minutes. If a job needs two strands, ask the operator which pair meets the route and test requirements and can be assigned together. If the far-end drawing is missing, keep candidate strands on the list, but leave them out of verified inventory. Name the person who will check the far end and where the result will be filed.
+
+Put the check date and the location of the supporting file on the same sheet. If you have the original report and a retest, don't substitute the latest file based on its name alone. Find out whether a repair changed the route and check the endpoints in the new report against today's register. The FOA restoration guide recommends recording changes and new test results after repairs, then comparing the results with pre-restoration data where possible. Keep the old result but point the register to the report that describes the current path. If several rows link to one report, note the page or result row for each strand so the next reader can find it without paging through the file.
+
+## Can you look into a connector marked spare?
+
+No. A spare label doesn't establish that the fiber is dark. Never look into a fiber or connector end. As the FOA safety guide explains, communications systems can use light you can't see. A qualified technician must follow the operator's approval and optical safety procedures and check with a suitable optical power meter before working on the fiber. Don't unplug a port or inject test light to identify it while its status is unresolved.
+
+A power check won't tell you who can use the strand. Look up whether the operator has reserved it for a restoration route or assigned it to another job. Stop if field findings and the register disagree, and have the operator reconcile the assignment before any work. Once the operator approves an assignment, link the work order or approval record to the strand. When the work is done, update the row with any changed endpoints and the new use.
+
+## What belongs in the handover register?
+
+Leave enough for the next technician to locate both ends and open the test and assignment records. DMS.Labs recommends keeping the cable and strand IDs, both endpoints, intermediate route, test evidence, and assignment in one row. The drawing can hold the route, and the test folder can hold original results. A file name or link is enough in the register as long as the IDs and endpoints on the test record match the row.
+
+If a record is still missing at handover, mark it as unverified and name who will do the remaining check. For strand 10, ask for the loss report or an approved retest. For strand 11, request termination at Building A, followed by testing. Link strand 09 to the restoration reservation. On the next work order, the person reading those rows should be able to see whose answer they're waiting for and for which strand.
+
+## Next
+
+[FTTx training](/fttx-training) covers installation, measurement, and documentation for fiber networks.
+
+## References
+
+- FOA, [Outside plant fiber optic cable plant installation: testing and documentation](https://www.thefoa.org/tech/ref/OSP/install.html)
+- FOA, [Insertion loss testing for installed fiber cable plants](https://www.thefoa.org/tech/ref/testing/test/OFSTP-14.html)
+- New York State Department of Transportation, [24-fiber aerial cable item 683.923024OD, testing clause (PDF page 14)](https://bn.dot.ny.gov/portal/page/portal/spec-repository-local/683.923024OD.pdf#page=14)
+- FOA, [Fiber optic restoration and documentation updates](https://www.thefoa.org/tech/ref/restoration/rest.html)
+- FOA, [Safety in fiber optic installation](https://www.thefoa.org/tech/ref/safety/safe.html)
