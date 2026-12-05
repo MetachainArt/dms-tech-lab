@@ -1,0 +1,191 @@
+---
+title: "Reading PON Power Meter Datasheets: Pass-Through Loss, Burst Range, Uncertainty Reference Level and Threshold Set"
+date: "2026-12-05"
+desc: "A 10-minute lesson on reading a PON power meter datasheet: pass-through versus terminated meters, wavelengths and layers, the 1310 nm burst range against the continuous range, pass-through insertion loss, the input level at which the 0.5 dB uncertainty holds and the edition of the threshold set. It compares EXFO, VIAVI, AFL, VeEX, Kingfisher and FS documents, showing 1.5 dB against 1.7 dB loss, burst floors from -28 to -35 dBm, reference levels from +2 to -23 dBm and how to calculate the margin around a pass limit."
+coverImage: "/images/education/optical-training/pon-power-meter-datasheet-pass-through-insertion-loss-burst-range-uncertainty-reference-level-threshold-set-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+A PON power meter datasheet first says whether the instrument sits in the line (pass-through) or ends it, which wavelengths and PON layers it reads, and only then gives the range per wavelength, the pass-through insertion loss, the uncertainty and the threshold sets. In the documents read for this lesson the pass-through loss is printed as 1.5 dB (EXFO, VIAVI, Kingfisher, FS) and 1.7 dB typical (AFL), and the bottom of the 1310 nm burst range runs from -28 dBm (AFL) to -35 dBm (VIAVI). The input level at which the 0.5 dB uncertainty holds also differs: +2 dBm, 0 dBm, -7 dBm, -10 dBm and -23 dBm, while an ONT receives a downstream signal near -8 to -30 dBm. So copy the layer set and the ranges of the model you use, check how far the uncertainty reference level is from the level you actually read, and leave a margin around every pass limit.
+
+Based on documents checked on 5 December 2026.
+
+## Learning objectives
+
+- Read whether a PON power meter is pass-through or terminated, which wavelengths and layers it reads, and how continuous and burst measurement differ.
+
+- Copy the range per wavelength, passband, maximum input and pass-through loss, and compare them with the weak signal on the ONT side.
+
+- Copy the reference level of the uncertainty and the edition of the threshold set, then calculate the margin to a pass limit.
+
+## What is the first line to read on a PON power meter datasheet?
+
+The first line to read is what the instrument measures and how. A pass-through model reads the downstream signal from the OLT and the upstream signal from the ONT at the same time without interrupting service. The EXFO PPM-350D sheet divides the model into four options: single layer with RF overlay (SR), dual layer (D), dual layer with RF (DR) and triple layer (T), and marks 25G PON (upstream 1286 nm, downstream 1358 nm) for the T model only. The VIAVI OLP-88 has separate versions for 1310/1490 nm, 1310/1490/1550 nm and 1270/1310/1490/1577 nm, the 1577 nm channel needs the XGS-PON option and RF video at 1550 nm exists only in some versions. The same product name therefore needs the ordering code copied before a range line can be used (DMS interpretation).
+
+A terminated meter is different. The VeEX FX41xT reads only downstream 1490 nm and 1577 nm, its sheet has no pass-through insertion loss line and its ordering text calls it a Terminated power meter. Such an instrument watches the downstream level at the end of the line and is not meant for the upstream ONT burst (DMS interpretation). The FS FOPM-206 document describes selective 1490 nm and 1577 nm reading but no upstream burst measurement, while the FOPM-207 document of the same family says it reads the 1270 nm and 1310 nm upstream burst.
+
+| Document | Type | Wavelengths and layers | What to note |
+| --- | --- | --- | --- |
+| EXFO PPM-350D (Sept 2026 edition) | Pass-through | Upstream burst 1270, 1286, 1310, 1524-1544, 1550, 1610 nm. Downstream 1358, 1490, 1550, 1577-1578, 1596-1603, 1610 nm | Four models SR, D, DR, T. The 1286 and 1358 nm lines are absent from the Aug 2025 sheet |
+| EXFO PPM-350C (Aug 2025 edition) | Pass-through | 1310, 1490, 1550 nm | Continuous range and burst range printed separately |
+| VIAVI OLP-88 (Nov 2020 edition) | Pass-through | 1270, 1310, 1490, 1550, 1577 nm | Content differs by version and 1577 needs an option |
+| VIAVI OLP-4057 (2015 edition) | Through mode | 1310, 1490, 1550 nm | The file name says discontinued data sheets |
+| VeEX FX41xT (June 2026 edition) | Terminated | Downstream 1490, 1577 nm | No pass-through loss line, continuous measurement |
+| AFL FlowScout TPPM-XG | Pass-through | Upstream 1270, 1310 nm. Downstream 1490, 1550, 1577 nm | Typical insertion loss 1.7 dB |
+| Kingfisher KI6106 | Pass-through | Upstream 1270, 1310 nm. Downstream 1490, 1577 nm | No 1550 nm line |
+
+## How does the 1310 nm burst range differ from the continuous range?
+
+The upstream signal from an ONT is not continuous light but short bursts, so the instrument must catch the burst, and its range is often printed narrower than the continuous range. The EXFO PPM-350C prints the 1310 nm continuous range as 8 to -40 dBm and the burst range as 8 to -30 dBm (typical). The VIAVI OLP-88 prints the 1310 nm continuous range as -40 to +13 dBm and a footnote gives burst as -35 to +13 dBm. The EXFO PPM-350D user guide says burst measurement assumes ONTs that respect the burst durations of the known standards and tells you to turn on the ONT CW option for continuous test light. So decide first whether the signal is a standard burst or a test signal, then use the matching range line (DMS interpretation).
+
+| Document | 1310 nm upstream range (dBm) | Passband (nm) | What to note |
+| --- | --- | --- | --- |
+| EXFO PPM-350D (Sept 2026 edition) | -30 to 13 (typical) | 1290 to 1330 | The 1270 nm line is -10 to 13, a much higher floor |
+| EXFO PPM-350C (Aug 2025 edition) | Burst -30 to 8 (typical), continuous -40 to 8 | 1260 to 1360 | Continuous and burst differ |
+| VIAVI OLP-88 (Nov 2020 edition) | Burst -35 to +13, continuous -40 to +13 | 1290 to 1330, 1250 to 1330 for the 1270/1310 version | The footnote puts the burst floor 5 dB higher |
+| VIAVI OLP-4057 (2015 edition) | Burst +13 to -35 | 1260 to 1360 | Maximum input +17 dBm |
+| AFL FlowScout TPPM-XG | -28 to +13 | No line found | Same range at 1270 and 1310 nm |
+| Kingfisher KI6106 | -30 to 10 | 1290 to 1330 | 1270 nm passband is 1260 to 1280 |
+| FS FOPM-207 | One range -50 to +20 | No line found | No separate wavelength or burst lines |
+
+Hypothetical calculation (DMS assumption). If the ONT burst reaches the meter input at -32 dBm, it is outside the document range of the EXFO PPM-350D (-30 dBm typical) and the AFL (-28 dBm) and inside that of the VIAVI OLP-88 (-35 dBm). Being inside the range does not guarantee the uncertainty at that level.
+
+## How do you read pass-through loss and the uncertainty reference level?
+
+Putting a pass-through meter in the line reduces the downstream signal that reaches the ONT. The pass-through loss is printed as 1.5 dB typical (23 ± 3 °C, SC/APC) for the EXFO PPM-350D and 350C, below 1.5 dB for the VIAVI OLP-88 and OLP-4057, 1.5 dB or less for Kingfisher and FS FOPM-207, and 1.7 dB typical for AFL. Some documents do not separate typical from maximum, so copy the condition lines too (temperature, connector, input level). Hypothetical calculation (DMS assumption). If an ONT receives -27.2 dBm without a meter, a 1.5 dB meter in the line leaves -28.7 dBm at the ONT input, below the -28 dBm B+ ONU receive floor of the G.984.2 table shown below.
+
+The 0.5 dB uncertainty is printed almost identically, but the input level at which it holds is not. The EXFO PPM-350D states it at an input of 2 dBm CW, AFL at 0 dBm, the VIAVI OLP-88 and EXFO PPM-350C near -7 dBm, the VeEX FX41xT under -10 dBm calibration conditions, and the Indian TEC meter requirement asks for ±0.5 dB and ±0.1 dB linearity at -23 dBm. An ONT downstream level for Class B+ is -28 to -8 dBm, so the document reference level (+2 to -23 dBm) can sit far from the level you actually read. The uncertainty at weak levels is often not printed and needs checking (DMS interpretation).
+
+| Document | Pass-through loss | Uncertainty and reference condition | Calibration, warranty |
+| --- | --- | --- | --- |
+| EXFO PPM-350D (Sept 2026 edition) | 1.5 dB (typical) | ±0.5 dB at 2 dBm CW, calibrated wavelength. ORL 60 dB | Warranty 1 year |
+| EXFO PPM-350C (Aug 2025 edition) | 1.5 dB (typical) | ±0.5 dB, CW near -7 dBm. ORL 55 dB | Calibration 3 years, warranty 1 year |
+| VIAVI OLP-88 | Below 1.5 dB | ±0.5 dB, 23 ± 3 °C, -7 dBm. ORL above 60 dB | Not found in the file |
+| VIAVI OLP-4057 (2015 edition) | Below 1.5 dB | PON ports ±0.5 dB (-7 dBm, input connector excluded), broadband port ±0.20 dB | Suggested calibration 3 years |
+| AFL FlowScout | 1.7 dB (typical) | ±0.50 dB at 0 dBm. ORL 55 dB typical | Not found in the file |
+| Kingfisher KI6106 | Below 1.5 dB | 0.5 dB at calibration conditions. ORL 50 dB | Calibration 3 years, warranty 1 year |
+| FS FOPM-207 | 1.5 dB or less | ±0.5 dB, linearity ±0.2 dB | Not found in the file |
+| VeEX FX41xT (June 2026 edition) | No line (terminated) | ±0.5 dB, -10 dBm calibration condition, typical. Return loss 40 dB | Not found in the file |
+
+## Which edition of the standard does the threshold set follow?
+
+A PON power meter holds pass limits (thresholds) or uses limits you enter. The EXFO PPM-350C lets you configure ten threshold sets and judges with pass, warning and fail indicators, and the PPM-350D says it detects the PON type automatically and adjusts the limits. The appendix of the VeEX FX41xT manual contains a G.984.2 (August 2019) class table. Class B+ is OLT output +1.5 to +5 dBm, ONU receive -28 to -8 dBm, ONT output +0.5 to +5 dBm, OLT receive -27 to -8 dBm and optical path loss 13 to 28 dB. The FX80 manual of the same company (May 2019) prints the Class B ONU receive at 2.48 Gbit/s downstream as -21 to -7 dBm, against -28 to -7 dBm in the FX41xT table. The two tables do not carry the same edition label, and the standard text was not read here, so the correct one could not be confirmed. Copy the edition and class the meter uses instead of trusting the built-in limits (DMS interpretation).
+
+Hypothetical calculation (DMS assumption). If the B+ ONU receive floor is -28.0 dBm and the meter reads -27.7 dBm, the margin is 0.3 dB, inside the ±0.5 dB uncertainty, so you cannot call it a pass. If the uncertainty holds at that level, a reading of -27.5 dBm or higher can be treated as a pass. In the same way, when the optical path loss is close to the B+ maximum of 28 dB, add the 1.5 dB that a pass-through meter contributes and calculate again.
+
+## Where do you check maximum input and overlapping passbands?
+
+The maximum input line decides whether the meter may be attached directly to an OLT output. The EXFO PPM-350D prints the maximum safe power as 16 dBm at 1270 and 1310 nm, 17 dBm at 1490 nm (20 dBm for the T model), 27 dBm at 1550 nm and 20 dBm from 1577 nm up, and the VIAVI OLP-88 prints +17 dBm at 1310 nm, +9 dBm at 1490 nm, +15 dBm at 1577 nm and +27 dBm at 1550 nm. In the FX41xT table the OLT output of the extended Class D is up to +10 dBm, so a document with a 1490 nm maximum input of +9 dBm needs its value rechecked before the meter is attached straight to an OLT of that class (DMS interpretation).
+
+Read the passband as well. The 1577 nm line of the EXFO PPM-350D has a passband of 1573 to 1630 nm and the DR model excludes 1555 ± 5 nm. The 1577 nm line of the VIAVI OLP-88 has a passband of 1528 to 1610 nm, and a footnote of the same sheet says 1577 nm exists only in the /37 version and RF 1550 nm only in the /36 version, so the two do not overlap in one unit. A wide passband can let neighboring wavelengths in, so copy the isolation lines too (VIAVI OLP-4057 above 45 dB, Kingfisher 30 to 40 dB, FS FOPM-206 above 35 dB).
+
+![Meter ranges and uncertainty reference levels on one axis](/images/education/optical-training/pon-power-meter-datasheet-pass-through-insertion-loss-burst-range-uncertainty-reference-level-threshold-set-readout/bars-en.svg)
+
+- Bars are the ranges the documents print and dots are the input levels at which the 0.5 dB uncertainty is stated
+
+- Only VeEX (-10 dBm) and the TEC requirement (-23 dBm) place the reference level inside the ONU receive range (-28 to -8 dBm), the others sit outside it
+
+- These are document values and nothing was tested here
+
+## Do documents for the same family disagree?
+
+They do. Several documents that share a name print different values, and the document alone does not tell which is current. Copy both values and the document dates, and base a purchase or a work standard on a check of the current specification of the instrument you use (DMS interpretation).
+
+| Item | One side | Other side | How to read it |
+| --- | --- | --- | --- |
+| EXFO PPM-350D wavelengths | Sept 2026 sheet: 1358 nm line and upstream 1286 nm line present | Aug 2025 sheet: both lines absent | Check the document edition for 25G PON support |
+| EXFO PPM-350D simultaneous wavelengths | FTTx mode introduction in the guide: up to 4 wavelengths | Threshold section of the same guide: two or three wavelengths (in the Dec 2023 edition and the earlier one) | Both depend on the model configuration, so settle it from the layer count of your model |
+| Joinwit JW3213 family, 1310 nm range | Product page: -35 to +10 dBm | JW3213B sheet: +13 to -40, JW3213N: +10 to -35 | Copy each model suffix separately |
+| Joinwit family, 1490 nm range | Product page: -35 to +10 dBm | JW3213B: +13 to -50, JW3213N: +12 to -40 | The same number carries different sheets |
+| Jonard XGS-1577 | Wavelength lines list upstream 1270, 1310 nm | Range lines label 1490, 1550, 1577 nm as upstream and 1270, 1310 nm as downstream | The direction labels look swapped, copy as printed |
+| FS FOPM-206 and FOPM-207 | FOPM-206: -40 to +10 dBm, uncertainty written as ±0.5 dBm | The FOPM-207 table has FOPM-206 in the part number cell, range -50 to +20 dBm | Check units and the model number |
+| VIAVI OLP-4057 footnotes | Footnote 3: DIN connector range +15 to -30 dBm | Footnote 4 reads for power above 40 dBm | Looks like a print error, copy as printed |
+
+![Order for reading a PON power meter datasheet](/images/education/optical-training/pon-power-meter-datasheet-pass-through-insertion-loss-burst-range-uncertainty-reference-level-threshold-set-readout/concept-en.svg)
+
+- Copy pass-through or terminated, the wavelengths and layers and continuous versus burst first
+
+- Copy the range per wavelength, passband, maximum input and pass-through loss and compare them with the weak ONT-side signal
+
+- Copy the reference level of the uncertainty and the threshold set edition, then calculate the margin to the pass limit
+
+This material has limits. The text of ITU-T G.984.2, G.9807.1 and IEEE 802.3 was not read, and only values printed by manufacturers and distributors and tables inside instrument manuals were compared. Some documents are undated or distributor copies, so the current edition could not be confirmed. Every value is a figure published by a manufacturer or distributor and not a range, insertion loss or uncertainty tested here. The hypothetical calculations above are DMS assumptions.
+
+## Checklist
+
+- Did you copy the model and ordering code of your PON power meter and match pass-through or terminated, wavelengths and layers to the datasheet?
+
+- Did you copy the 1310 nm burst range and the continuous range separately and decide whether the ONT signal is a standard burst or test light?
+
+- Did you copy whether the pass-through loss is typical or maximum, with its condition, and use it in the ONT input floor calculation?
+
+- Did you copy the input level at which the 0.5 dB uncertainty holds and write down its distance from the level you read?
+
+- Did you copy the threshold set name, the standard edition (G.984.2 date) and the class, calculate the margin around the pass limit and match the maximum input to the OLT output class?
+
+## Review questions
+
+### 1. An ONT burst reaches the meter input at -32 dBm. By document range alone, which can read it: the EXFO PPM-350D or the VIAVI OLP-88?
+
+Answer and explanation: The VIAVI OLP-88. It prints a 1310 nm burst floor of -35 dBm, while the EXFO PPM-350D prints -30 dBm (typical), so -32 dBm is outside it. Being inside the range does not guarantee the uncertainty at that level, so check the uncertainty reference level too. Hypothetical signal (DMS interpretation).
+
+### 2. The B+ ONU receive floor is -28.0 dBm and the meter reads -27.7 dBm with ±0.5 dB uncertainty. Can you call it a pass?
+
+Answer and explanation: No. The margin of 0.3 dB is smaller than the 0.5 dB uncertainty, so the true value may be below the floor. If the uncertainty holds at that level, treat -27.5 dBm or higher as a pass. Hypothetical calculation (DMS interpretation).
+
+### 3. Can a VeEX FX41xT placed in the line in front of the ONT read the upstream burst?
+
+Answer and explanation: No. It is a terminated meter that reads only downstream 1490 and 1577 nm continuously, and its sheet has no pass-through insertion loss line. To see the upstream burst, check the 1270 and 1310 nm burst lines on the datasheet of a pass-through model (DMS interpretation).
+
+## Sources and editions
+
+- [EXFO: PPM-350D PON power meter spec sheet (PPM350D.8EN) (2026-09)](https://www.exfo.com/contentassets/1000f6bc913b4dfb879399872d1f119c/ppm-350d-spec-sheet-en.pdf) · models SR/D/DR/T, FTTx range table, pass-through loss, uncertainty
+
+- [EXFO (distributor copy): PPM-350D PON power meter spec sheet (earlier edition) (2025-08)](https://www.opt-ron.com/wp-content/uploads/2021/09/ppm-350d-spec-sheet-en2.pdf) · earlier edition range table without 1286 and 1358 nm lines
+
+- [EXFO: PPM-350D user guide (2023-12)](https://www.exfo.com/contentassets/6c65cc01558d4a919ff59448d73bbf24/ppm-350d-user-guide-en.pdf) · FTTx mode, burst assumption, ONT CW option, threshold sets
+
+- [EXFO: PPM-350D user guide (earlier edition) (undated)](https://exfoprodstorage.blob.core.windows.net/media/7647/user_guide_ppm-350d_-english-_1072347.pdf) · wavelength count wording and threshold sets
+
+- [EXFO: PPM-350C PON power meter spec sheet (PPM350C.10EN) (2025-08)](https://www.exfo.com/contentassets/aeb41cc4784d47388ecf36f5565936fb/ppm-350c-spec-sheet-en2.pdf) · continuous and burst ranges, ten threshold sets, calibration interval
+
+- [EXFO (distributor copy): PPM1 spec sheet (undated)](https://maybo.az/wp-content/uploads/2023/05/exfo_spec-sheet_ppm1_v1_en.pdf) · downstream-only PON mode range and uncertainty
+
+- [VIAVI: OLP-4057 PON selective power meter module data sheet (2015-08)](https://www.viavisolutions.com/en-us/literature/olp-4057-pon-selective-power-meter-module-t-berd-mts-2000-4000-platforms-discontinue-data-sheets.pdf) · through mode, burst range, isolation, footnotes
+
+- [VIAVI: SmartClass Fiber OLP-88/-88P TruePON datasheet (2020-11)](https://cdn-storage-product-mdm-dam-prod-eastus-01.azureedge.net/pdf/D12000153777833.pdf) · versions, ranges, passbands, maximum input, footnotes
+
+- [FS: FOPM-207 PON optical power meter datasheet (2022-06)](https://resource.fs.com/mall/resource/fopm-207-pon-optical-power-meter-datasheet.pdf) · specification table with part number and range
+
+- [FS: FOPM-206 PON optical power meter datasheet (2022-06)](https://resource.fs.com/mall/resource/fopm-206-pon-optical-power-meter-datasheet.pdf) · selective 1490/1577 nm reading, isolation, accuracy wording
+
+- [Kingfisher: KI6106 XGPON meter product brochure (2025-02)](https://www.kingfisherfiber.com/media/h1sn1fjb/brochure_ki6106.pdf) · optical specifications per wavelength, calibration cycle
+
+- [VeEX: FX41xT specification sheet (PON-T) (2026-06)](https://download.veexinc.com/FX41xT/Specification-Sheet/11029/D05-00-208P_Specification_Sheet_FX41xT.pdf) · terminated downstream meter specifications
+
+- [VeEX: FX41xT PON optical power meter user manual (2023-01)](https://www.veexinc.com/assets/uploads/Documents/FX41xT%20User%20Manual.pdf) · appendix with G.984.2 class thresholds and optical path loss
+
+- [VeEX: FX80 PON optical power meter user manual (D07-00-115P rev B01) (2019-05)](https://download.veexinc.com/FX80/User-Manual/7480/D07-00-115P_RevB01_FX80_User_Manual.pdf) · G.984.2 pass/fail threshold tables
+
+- [AFL: FlowScout PON optical power meter product page (2026-09)](https://www.aflglobal.com/en/emea/products/test-and-inspection/optical-loss-testing/optical-power-meters/flowscout-pon-optical-power-meter) · TPPM-XG specifications
+
+- [LASER COMPONENTS (AFL datasheet): PON/FTTX optical power meter FlowScout datasheet (2026-03)](https://www.lasercomponents.com/fileadmin/user_upload/home/Datasheets/afl/flowscout-optical-power-meter.pdf) · TPPM-XG and upcoming TPPM-GP specifications
+
+- [Jonard (Mouser copy): XGS-1577 passive optical network power meter instruction manual (2025-05)](https://www.mouser.com/pdfDocs/XGS-1577InstructionManual.pdf) · specification table with upstream and downstream labels, threshold keys
+
+- [Joinwit: JW3213 PON optical power meter product page (undated)](https://english.joinwit.com/product-info/JW3213.html) · range per wavelength, uncertainty, isolation
+
+- [Joinwit: JW3213N PON optical power meter product page (undated)](https://english.joinwit.com/product-info/JW3213N.html) · range per wavelength for the N model
+
+- [Joinwit (distributor copy): JW3213B PON optical power meter specification (2025-04)](http://5mrorwxhpkmmiik.ldycdn.com/JW3213B+PON+Optical+Power+Meter+1310nm1490nm1550nm+with+Color+LCD+Screen-aidijBpqKolRilSqrnqklljj.pdf) · range per wavelength for the B model
+
+- [TEC India: Generic requirements for PON power meter TEC/GR/TX/OPM-003/01 Apr-10 (2010-04)](https://www.tec.gov.in/pdf/GRFN/TEC-GR-TX-OPM-003-01-APR-10.pdf) · required range, accuracy at -23 dBm, linearity, pass-through loss
+
+## Continue with
+
+- [Reading optical power meter specifications: uncertainty and wavelength](/en/education/optical-training/optical-power-meter-spec-uncertainty-wavelength-readout)
+
+- [Reading PON optical module datasheets: launch power, sensitivity and overload](/en/education/optical-training/pon-optical-module-datasheet-launch-power-sensitivity-overload-ber-basis-readout)
+
+- [Optical field training course overview](/fttx-training)

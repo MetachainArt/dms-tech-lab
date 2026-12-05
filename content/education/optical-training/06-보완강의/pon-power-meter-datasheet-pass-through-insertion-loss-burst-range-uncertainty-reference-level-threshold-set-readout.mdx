@@ -1,0 +1,191 @@
+---
+title: "PON 전력계 사양서의 통과 삽입손실·버스트 범위·불확도 기준 레벨·임계값 세트 판독"
+date: "2026-12-05"
+desc: "PON 전력계 사양서에서 통과형과 종단형, 읽는 파장과 층 구성, 1310 nm 버스트 범위와 연속 범위, 통과 삽입손실, 불확도 ±0.5 dB의 기준 입력 레벨, 임계값 세트의 표준 판을 읽는 10분 교안입니다. EXFO, VIAVI, AFL, VeEX, Kingfisher, FS 문서를 비교해 통과 삽입손실 1.5 dB와 1.7 dB, 버스트 하한 -28에서 -35 dBm, 기준 레벨 +2에서 -23 dBm의 차이와 판정 한도 앞뒤 여유 계산을 다룹니다."
+coverImage: "/images/education/optical-training/pon-power-meter-datasheet-pass-through-insertion-loss-burst-range-uncertainty-reference-level-threshold-set-readout/cover.svg"
+readTime: "10 min"
+lang: "ko"
+---
+
+PON 전력계(PON power meter) 사양서는 이 계측기를 광선로 중간에 끼워 쓰는 통과형인지, 파장을 몇 개와 어떤 층(layer)까지 읽는지부터 적고, 그다음에 파장별 측정 범위, 통과 삽입손실, 불확도, 임계값 세트를 적습니다. 이번에 읽은 문서에서 통과 삽입손실은 1.5 dB(EXFO, VIAVI, Kingfisher, FS)와 1.7 dB 전형(AFL)으로 갈렸고, 1310 nm 버스트(burst) 측정의 아래쪽 끝은 -28 dBm(AFL)에서 -35 dBm(VIAVI)까지 갈렸습니다. 불확도 ±0.5 dB가 성립하는 입력 레벨도 문서마다 +2 dBm, 0 dBm, -7 dBm, -10 dBm, -23 dBm으로 달랐고, ONT가 실제로 받는 하향 신호는 이보다 낮은 -8에서 -30 dBm 부근입니다. 그래서 쓰는 모델의 층 구성과 범위를 옮기고, 불확도 기준 레벨이 실제 측정 레벨과 얼마나 먼지 확인한 뒤 판정 한도 앞뒤에 여유를 둡니다.
+
+2026년 12월 5일 확인한 자료 기준입니다.
+
+## 학습 목표
+
+- PON 전력계 사양서에서 통과형인지 종단형인지, 읽는 파장과 층 구성, 연속 측정과 버스트 측정을 구분해 읽습니다.
+
+- 파장별 측정 범위, 통과대역, 최대 입력과 통과 삽입손실을 옮기고 ONT 쪽 약한 신호가 범위 안인지 맞춰 봅니다.
+
+- 불확도의 기준 레벨과 임계값 세트의 표준 판을 옮기고 판정 한도 앞뒤 여유를 계산합니다.
+
+## PON 전력계 사양서에서 가장 먼저 볼 줄은 무엇입니까?
+
+가장 먼저 볼 줄은 이 계측기가 무엇을 어떤 방식으로 읽는가입니다. 통과형(pass-through) 모델은 OLT에서 ONT로 가는 하향 신호와 ONT에서 OLT로 가는 상향 신호를 서비스를 끊지 않고 동시에 읽습니다. EXFO PPM-350D의 사양서는 모델을 단일 층과 RF 오버레이(SR), 이중 층(D), 이중 층과 RF(DR), 삼중 층(T) 네 가지로 나누고, 25G PON(상향 1286 nm, 하향 1358 nm)은 T 모델에만 표시합니다. VIAVI OLP-88은 버전 번호별로 1310/1490 nm, 1310/1490/1550 nm, 1270/1310/1490/1577 nm 구성이 따로 있고, 1577 nm는 XGS-PON 옵션이 필요하며 RF 비디오 1550 nm는 일부 버전에만 있습니다. 같은 모델 이름이라도 어떤 구성인지 주문 코드까지 옮겨야 사양서의 범위 줄을 쓸 수 있습니다(DMS 해석).
+
+종단형은 다릅니다. VeEX FX41xT는 하향 1490 nm와 1577 nm만 읽는 선택형 계측기이고, 사양서에 통과 삽입손실 줄이 없으며 제품 이름에도 종단(Terminated)이라고 적혀 있습니다. 이런 계측기는 선로 끝에서 하향 레벨만 보며 ONT 상향 버스트를 읽는 용도가 아닙니다(DMS 해석). FS FOPM-206 문서는 1490 nm와 1577 nm를 따로 읽는 선택형이라고 설명하지만 상향 버스트 측정은 적지 않았고, 같은 계열의 FOPM-207 문서는 1270 nm와 1310 nm 상향 버스트를 읽는다고 적습니다.
+
+| 문서 | 방식 | 읽는 파장과 층 | 읽을 점 |
+| --- | --- | --- | --- |
+| EXFO PPM-350D (2026년 9월 판) | 통과형 | 상향 1270, 1286, 1310, 1524–1544, 1550, 1610 nm 버스트. 하향 1358, 1490, 1550, 1577–1578, 1596–1603, 1610 nm | 모델 SR, D, DR, T 네 가지. 1286과 1358 nm는 2025년 8월 판 사양서에 없음 |
+| EXFO PPM-350C (2025년 8월 판) | 통과형 | 1310, 1490, 1550 nm | 연속 측정 범위와 버스트 범위를 따로 적음 |
+| VIAVI OLP-88 (2020년 11월 판) | 통과형 | 1270, 1310, 1490, 1550, 1577 nm | 버전별로 구성이 다르고 1577은 옵션 필요 |
+| VIAVI OLP-4057 (2015년 판) | 통과 모드 | 1310, 1490, 1550 nm | 파일 이름에 단종(discontinue) 데이터시트라고 적힘 |
+| VeEX FX41xT (2026년 6월 판) | 종단형 | 하향 1490, 1577 nm | 통과 삽입손실 줄 없음, 연속 측정 |
+| AFL FlowScout TPPM-XG | 통과형 | 상향 1270, 1310 nm. 하향 1490, 1550, 1577 nm | 전형 삽입손실 1.7 dB |
+| Kingfisher KI6106 | 통과형 | 상향 1270, 1310 nm. 하향 1490, 1577 nm | 1550 nm 줄 없음 |
+
+## 1310 nm 버스트 범위는 연속 범위와 어떻게 다릅니까?
+
+ONT의 상향 신호는 연속광이 아니라 짧게 끊어 보내는 버스트여서, 계측기가 버스트를 잡아야 하고 그 범위는 연속 범위보다 좁게 적히는 경우가 많습니다. EXFO PPM-350C는 1310 nm 연속 범위를 8에서 -40 dBm로, 버스트 범위를 8에서 -30 dBm(전형)으로 따로 적습니다. VIAVI OLP-88은 1310 nm 연속 범위를 -40에서 +13 dBm로 적고 각주에서 버스트는 -35에서 +13 dBm이라고 적습니다. EXFO PPM-350D 사용자 안내서는 버스트 측정이 알려진 표준의 지속 시간을 지키는 ONT를 전제로 하며, 연속광 시험은 ONT CW 옵션을 켜야 한다고 적습니다. 그래서 ONT가 보내는 신호가 표준 버스트인지, 아니면 시험 신호인지 먼저 정하고 그에 맞는 범위 줄을 씁니다(DMS 해석).
+
+| 문서 | 1310 nm 상향 범위(dBm) | 통과대역(nm) | 읽을 점 |
+| --- | --- | --- | --- |
+| EXFO PPM-350D (2026년 9월 판) | -30에서 13(전형) | 1290–1330 | 1270 nm 줄은 -10에서 13이라 하한이 훨씬 높음 |
+| EXFO PPM-350C (2025년 8월 판) | 버스트 -30에서 8(전형), 연속 -40에서 8 | 1260–1360 | 연속과 버스트가 다름 |
+| VIAVI OLP-88 (2020년 11월 판) | 버스트 -35에서 +13, 연속 -40에서 +13 | 1290–1330, 1270/1310 겸용 버전은 1250–1330 | 각주에 따라 버스트 하한이 5 dB 높음 |
+| VIAVI OLP-4057 (2015년 판) | 버스트 +13에서 -35 | 1260–1360 | 최대 입력 +17 dBm |
+| AFL FlowScout TPPM-XG | -28에서 +13 | 확인한 줄 없음 | 1270과 1310 nm 같은 범위 |
+| Kingfisher KI6106 | -30에서 10 | 1290–1330 | 1270 nm는 1260–1280 |
+| FS FOPM-207 | 전체 -50에서 +20 | 확인한 줄 없음 | 파장별 줄과 버스트 줄이 따로 없음 |
+
+가상 계산입니다(DMS 가정). ONT 버스트 신호가 계측기 입력에서 -32 dBm이라면 EXFO PPM-350D(-30 dBm 전형)와 AFL(-28 dBm)의 문서 범위 밖이고, VIAVI OLP-88(-35 dBm)은 범위 안입니다. 다만 범위 안이라는 것이 그 레벨에서의 불확도를 보장하는 것은 아닙니다.
+
+## 통과 삽입손실과 불확도 기준 레벨은 어떻게 읽습니까?
+
+통과형 계측기를 선로에 끼우면 ONT로 가는 하향 신호가 그만큼 줄어듭니다. 통과 삽입손실은 EXFO PPM-350D와 350C가 1.5 dB(전형, 23 ± 3 °C, SC/APC), VIAVI OLP-88과 OLP-4057이 1.5 dB 미만, Kingfisher와 FS FOPM-207이 1.5 dB 이하, AFL이 1.7 dB 전형이라고 적습니다. 전형과 최대를 구분하지 않은 문서도 있어서, 사양서의 조건 줄(온도, 커넥터, 입력 레벨)을 함께 옮깁니다. 가상 계산입니다(DMS 가정). ONT가 계측기 없이 -27.2 dBm을 받는 선로에 1.5 dB 계측기를 끼우면 ONT 입구는 -28.7 dBm이 되어, 아래의 G.984.2 B+ ONU 수신 하한 -28 dBm을 넘어갑니다.
+
+불확도 ±0.5 dB는 거의 모든 문서가 같은 값으로 적지만 그 값이 성립하는 입력 레벨은 다릅니다. EXFO PPM-350D는 입력 2 dBm 연속광, AFL은 0 dBm, VIAVI OLP-88과 EXFO PPM-350C는 -7 dBm 근처, VeEX FX41xT는 -10 dBm 교정 조건, 인도 TEC(통신공학센터)의 계측기 요구 기준은 -23 dBm에서 ±0.5 dB와 선형성 ±0.1 dB를 요구합니다. ONT 하향 수신은 B+ 등급에서 -28에서 -8 dBm 범위이므로, 문서 기준 레벨(+2에서 -23 dBm)과 실제 측정 레벨이 크게 떨어질 수 있습니다. 약한 신호에서의 불확도는 사양서에 인쇄돼 있지 않은 경우가 많아서 확인이 필요합니다(DMS 해석).
+
+| 문서 | 통과 삽입손실 | 불확도와 기준 조건 | 교정 주기, 보증 |
+| --- | --- | --- | --- |
+| EXFO PPM-350D (2026년 9월 판) | 1.5 dB(전형) | ±0.5 dB, 입력 2 dBm 연속광, 교정 파장. 반사 감쇠 60 dB | 보증 1년 |
+| EXFO PPM-350C (2025년 8월 판) | 1.5 dB(전형) | ±0.5 dB, -7 dBm 근처 연속광. 반사 감쇠 55 dB | 교정 3년, 보증 1년 |
+| VIAVI OLP-88 | 1.5 dB 미만 | ±0.5 dB, 23 ± 3 °C, -7 dBm. 반사 감쇠 60 dB 초과 | 인쇄 확인 못 함 |
+| VIAVI OLP-4057 (2015년 판) | 1.5 dB 미만 | PON 포트 ±0.5 dB(-7 dBm, 입력 커넥터 불확도 제외), 광대역 포트 ±0.20 dB | 권장 교정 3년 |
+| AFL FlowScout | 1.7 dB(전형) | ±0.50 dB, 0 dBm. 반사 감쇠 55 dB 전형 | 인쇄 확인 못 함 |
+| Kingfisher KI6106 | 1.5 dB 미만 | 0.5 dB, 교정 조건. 반사 감쇠 50 dB | 교정 3년, 보증 1년 |
+| FS FOPM-207 | 1.5 dB 이하 | ±0.5 dB, 선형성 ±0.2 dB | 인쇄 확인 못 함 |
+| VeEX FX41xT (2026년 6월 판) | 줄 없음(종단형) | ±0.5 dB, -10 dBm 교정 조건, 전형. 반사 감쇠 40 dB | 인쇄 확인 못 함 |
+
+## 임계값 세트는 어느 표준 판을 따릅니까?
+
+PON 전력계는 판정 한도(임계값)를 내장하거나 사용자가 정한 값으로 판정합니다. EXFO PPM-350C는 한도 세트 10개를 설정하고 통과, 경고, 불합격 표시등으로 판정하며, PPM-350D는 PON 종류를 자동 감지해 한도를 맞춘다고 적습니다. VeEX FX41xT 설명서의 부록은 G.984.2(2019년 8월) 등급 표를 담고 있습니다. B+ 등급은 OLT 출력 +1.5에서 +5 dBm, ONU 수신 -28에서 -8 dBm, ONT 출력 +0.5에서 +5 dBm, OLT 수신 -27에서 -8 dBm, 광 경로 손실 13에서 28 dB입니다. 같은 회사의 FX80 설명서(2019년 5월)는 2.48 Gbit/s 하향 표에서 B 등급 ONU 수신을 -21에서 -7 dBm으로 적어, FX41xT 표의 -28에서 -7 dBm과 다릅니다. 두 표의 표준 판 표기가 같지 않아서 어느 쪽이 맞는지는 표준 본문을 읽지 못해 확인하지 못했습니다. 그래서 계측기에 들어 있는 한도를 그대로 믿지 않고 쓰는 판과 등급을 옮겨 둡니다(DMS 해석).
+
+가상 계산입니다(DMS 가정). B+ 등급 ONU 수신 하한이 -28.0 dBm이고 계측기가 -27.7 dBm을 읽었다면 여유는 0.3 dB이며, 불확도 ±0.5 dB 안이라 통과로 단정할 수 없습니다. 불확도가 그 레벨에서도 성립한다고 가정하면 -27.5 dBm 이상일 때부터 통과로 볼 수 있습니다. 같은 방식으로 광 경로 손실이 B+의 최대 28 dB에 가까우면 통과형 계측기가 더하는 1.5 dB까지 합쳐 다시 계산합니다.
+
+## 최대 입력과 파장 겹침은 어디서 확인합니까?
+
+최대 입력 줄은 계측기를 OLT 출력에 직접 붙여도 되는지를 정합니다. EXFO PPM-350D는 최대 안전 전력을 1270과 1310 nm 16 dBm, 1490 nm 17 dBm(T 모델은 20 dBm), 1550 nm 27 dBm, 1577 nm 이상 20 dBm으로 적고, VIAVI OLP-88은 1310 nm +17, 1490 nm +9, 1577 nm +15, 1550 nm +27 dBm으로 적습니다. FX41xT 설명서 표에서 확장 D 등급의 OLT 출력은 최대 +10 dBm이므로, 1490 nm 최대 입력이 +9 dBm인 문서는 그 등급의 OLT 앞에 직접 붙이기 전에 값을 다시 확인해야 합니다(DMS 해석).
+
+통과대역도 같이 봅니다. EXFO PPM-350D의 1577 nm 줄은 통과대역이 1573에서 1630 nm이고 DR 모델은 1555 ± 5 nm를 제외한다고 적습니다. VIAVI OLP-88의 1577 nm 줄은 통과대역이 1528에서 1610 nm이고, 같은 사양서의 각주는 1577 nm가 /37 버전에만, RF 1550 nm가 /36 버전에만 있다고 적어 한 장비에서 둘이 겹치지 않게 했습니다. 통과대역이 넓으면 인접 파장이 섞일 수 있어서, 격리도(isolation) 줄(VIAVI OLP-4057 45 dB 초과, Kingfisher 30에서 40 dB, FS FOPM-206 35 dB 초과)을 같이 옮깁니다.
+
+![PON 전력계 문서의 범위와 불확도 기준 레벨을 한 축에 놓은 그림](/images/education/optical-training/pon-power-meter-datasheet-pass-through-insertion-loss-burst-range-uncertainty-reference-level-threshold-set-readout/bars-ko.svg)
+
+- 막대는 문서가 인쇄한 범위이고 점은 불확도 ±0.5 dB가 성립한다고 적은 입력 레벨입니다
+
+- ONU 수신 범위(-28에서 -8 dBm) 안에 기준 레벨이 있는 것은 VeEX(-10 dBm)와 TEC 요구 기준(-23 dBm)뿐이고 나머지는 범위 밖입니다
+
+- 문서 값이며 이번에 시험한 값이 아닙니다
+
+## 같은 계열의 문서끼리 값이 다릅니까?
+
+다릅니다. 같은 이름을 쓰는 문서가 서로 다른 값을 적은 곳이 여러 개 있었고, 어느 쪽이 현행인지는 문서만으로 알 수 없습니다. 이런 줄은 두 값과 문서 날짜를 함께 옮기고, 구매와 작업 기준에는 쓰는 계측기의 현행 사양 확인을 근거로 씁니다(DMS 해석).
+
+| 항목 | 한쪽 | 다른 쪽 | 읽는 방법 |
+| --- | --- | --- | --- |
+| EXFO PPM-350D 하향 파장 | 2026년 9월 판: 1358 nm 줄과 상향 1286 nm 줄 있음 | 2025년 8월 판: 두 줄 없음 | 25G PON 지원은 문서 판을 확인합니다 |
+| EXFO PPM-350D 동시 측정 | 안내서의 FTTx 모드 소개: 최대 4개 파장 | 같은 안내서의 임계값 절: 두세 개 파장(2023년 12월 판과 이전 판 모두) | 모델 구성에 따라 다르다는 단서가 붙어 있어 쓰는 모델의 층 수로 정합니다 |
+| Joinwit JW3213 계열 1310 nm 범위 | 제품 페이지: -35에서 +10 dBm | JW3213B 사양서: +13에서 -40, JW3213N: +10에서 -35 | 모델 접미사별로 따로 옮깁니다 |
+| Joinwit 계열 1490 nm 범위 | 제품 페이지: -35에서 +10 dBm | JW3213B: +13에서 -50, JW3213N: +12에서 -40 | 같은 번호라도 사양서가 다릅니다 |
+| Jonard XGS-1577 | 상향 파장 줄에 1270, 1310 nm | 범위 줄은 상향이 1490, 1550, 1577 nm, 하향이 1270, 1310 nm로 표기 | 상하향 표기가 뒤바뀐 것으로 보이며 인쇄된 대로 옮깁니다 |
+| FS FOPM-206과 FOPM-207 | FOPM-206: -40에서 +10 dBm, 불확도 ±0.5 dBm 표기 | FOPM-207 표의 부품 번호 칸이 FOPM-206, 범위 -50에서 +20 dBm | 단위와 모델 번호를 확인합니다 |
+| VIAVI OLP-4057 각주 | 각주 3: DIN 커넥터 범위 +15에서 -30 dBm | 각주 4: 40 dBm 초과 전력이라고 적힘 | 인쇄 오류로 보이며 인쇄된 대로 적습니다 |
+
+![PON 전력계 사양서를 읽는 순서](/images/education/optical-training/pon-power-meter-datasheet-pass-through-insertion-loss-burst-range-uncertainty-reference-level-threshold-set-readout/concept-ko.svg)
+
+- 통과형인지 종단형인지, 파장과 층 구성, 연속 측정과 버스트를 먼저 옮깁니다
+
+- 파장별 범위, 통과대역, 최대 입력과 통과 삽입손실을 옮기고 ONT 쪽 약한 신호와 맞춥니다
+
+- 불확도의 기준 레벨과 임계값 세트의 표준 판을 옮기고 판정 한도 앞뒤 여유를 계산합니다
+
+이번 자료의 한계도 있습니다. ITU-T G.984.2, G.9807.1, IEEE 802.3의 표준 본문은 읽지 못했고 제조사와 유통사가 인쇄한 값, 계측기 설명서에 담긴 표만 비교했습니다. 일부 문서는 날짜가 없거나 유통사 사본이어서 현행 판인지 확인하지 못했습니다. 모든 값은 제조사나 유통사가 공표한 값이며 이번에 계측기로 범위, 삽입손실, 불확도를 시험한 값이 아닙니다. 위의 가상 계산은 DMS 가정입니다.
+
+## 업무 점검표
+
+- 쓰는 PON 전력계의 모델과 주문 코드를 옮기고, 통과형인지 종단형인지와 읽는 파장·층 구성을 사양서와 맞췄습니까?
+
+- 1310 nm 버스트 범위와 연속 범위를 따로 옮기고, ONT 신호가 표준 버스트인지 시험 연속광인지 정했습니까?
+
+- 통과 삽입손실이 전형인지 최대인지와 조건을 옮기고, 이 값을 ONT 입구 수신 하한 계산에 넣었습니까?
+
+- 불확도 ±0.5 dB의 기준 입력 레벨을 옮기고, 실제로 읽는 레벨과의 거리를 적었습니까?
+
+- 임계값 세트의 이름과 표준 판(G.984.2 날짜), 등급을 옮기고 판정 한도 앞뒤 여유를 계산했으며, 최대 입력과 OLT 출력 등급을 맞춰 봤습니까?
+
+## 확인 문제와 정답
+
+### 1. ONT 버스트 신호가 계측기 입력에서 -32 dBm입니다. 문서 범위만 보면 EXFO PPM-350D와 VIAVI OLP-88 중 어느 쪽이 읽을 수 있습니까?
+
+정답·해설: VIAVI OLP-88입니다. OLP-88은 1310 nm 버스트 하한을 -35 dBm로 적고, EXFO PPM-350D는 -30 dBm(전형)으로 적어 -32 dBm이 범위 밖입니다. 범위 안이라는 것이 그 레벨의 불확도를 보장하지는 않으므로 불확도 기준 레벨도 확인합니다. 가상 신호 기준(DMS 해석)입니다.
+
+### 2. B+ 등급 ONU 수신 하한이 -28.0 dBm이고 계측기가 -27.7 dBm을 읽었습니다. 불확도는 ±0.5 dB입니다. 통과로 판정할 수 있습니까?
+
+정답·해설: 판정할 수 없습니다. 여유가 0.3 dB로 불확도 0.5 dB보다 작아서 실제 값이 하한 아래일 수 있습니다. 불확도가 그 레벨에서 성립한다고 가정하면 -27.5 dBm 이상부터 통과로 봅니다. 가상 계산(DMS 해석)입니다.
+
+### 3. VeEX FX41xT를 ONT 앞 선로에 끼워 상향 버스트를 읽을 수 있습니까?
+
+정답·해설: 읽을 수 없습니다. 이 계측기는 하향 1490, 1577 nm만 연속으로 읽는 종단형이고 사양서에 통과 삽입손실 줄이 없습니다. 상향 버스트를 보려면 통과형 모델의 사양서에서 1270, 1310 nm 버스트 줄을 확인합니다(DMS 해석).
+
+## 출처와 판본
+
+- [EXFO: PPM-350D PON power meter spec sheet (PPM350D.8EN) (2026-09)](https://www.exfo.com/contentassets/1000f6bc913b4dfb879399872d1f119c/ppm-350d-spec-sheet-en.pdf) · 모델 네 가지, FTTx 범위 표, 통과 삽입손실, 불확도
+
+- [EXFO (distributor copy): PPM-350D PON power meter spec sheet (earlier edition) (2025-08)](https://www.opt-ron.com/wp-content/uploads/2021/09/ppm-350d-spec-sheet-en2.pdf) · 1286, 1358 nm 줄이 없는 이전 판 범위 표
+
+- [EXFO: PPM-350D user guide (2023-12)](https://www.exfo.com/contentassets/6c65cc01558d4a919ff59448d73bbf24/ppm-350d-user-guide-en.pdf) · FTTx 모드, 버스트 전제, ONT CW 옵션, 임계값 세트
+
+- [EXFO: PPM-350D user guide (earlier edition) (날짜 없음)](https://exfoprodstorage.blob.core.windows.net/media/7647/user_guide_ppm-350d_-english-_1072347.pdf) · 동시 측정 파장 수 문구와 임계값 세트
+
+- [EXFO: PPM-350C PON power meter spec sheet (PPM350C.10EN) (2025-08)](https://www.exfo.com/contentassets/aeb41cc4784d47388ecf36f5565936fb/ppm-350c-spec-sheet-en2.pdf) · 연속·버스트 범위, 임계값 세트 10개, 교정 주기
+
+- [EXFO (distributor copy): PPM1 spec sheet (날짜 없음)](https://maybo.az/wp-content/uploads/2023/05/exfo_spec-sheet_ppm1_v1_en.pdf) · 하향 PON 모드 범위와 불확도
+
+- [VIAVI: OLP-4057 PON selective power meter module data sheet (2015-08)](https://www.viavisolutions.com/en-us/literature/olp-4057-pon-selective-power-meter-module-t-berd-mts-2000-4000-platforms-discontinue-data-sheets.pdf) · 통과 모드, 버스트 범위, 격리도, 각주
+
+- [VIAVI: SmartClass Fiber OLP-88/-88P TruePON datasheet (2020-11)](https://cdn-storage-product-mdm-dam-prod-eastus-01.azureedge.net/pdf/D12000153777833.pdf) · 버전별 구성, 범위, 통과대역, 최대 입력, 각주
+
+- [FS: FOPM-207 PON optical power meter datasheet (2022-06)](https://resource.fs.com/mall/resource/fopm-207-pon-optical-power-meter-datasheet.pdf) · 사양 표의 부품 번호 칸과 범위
+
+- [FS: FOPM-206 PON optical power meter datasheet (2022-06)](https://resource.fs.com/mall/resource/fopm-206-pon-optical-power-meter-datasheet.pdf) · 1490/1577 nm 선택 측정, 격리도, 정확도 표기
+
+- [Kingfisher: KI6106 XGPON meter product brochure (2025-02)](https://www.kingfisherfiber.com/media/h1sn1fjb/brochure_ki6106.pdf) · 파장별 광학 사양, 교정 주기
+
+- [VeEX: FX41xT specification sheet (PON-T) (2026-06)](https://download.veexinc.com/FX41xT/Specification-Sheet/11029/D05-00-208P_Specification_Sheet_FX41xT.pdf) · 종단형 하향 계측기 사양
+
+- [VeEX: FX41xT PON optical power meter user manual (2023-01)](https://www.veexinc.com/assets/uploads/Documents/FX41xT%20User%20Manual.pdf) · 부록의 G.984.2 등급 임계값과 광 경로 손실
+
+- [VeEX: FX80 PON optical power meter user manual (D07-00-115P rev B01) (2019-05)](https://download.veexinc.com/FX80/User-Manual/7480/D07-00-115P_RevB01_FX80_User_Manual.pdf) · G.984.2 판정 한도 표
+
+- [AFL: FlowScout PON optical power meter product page (2026-09)](https://www.aflglobal.com/en/emea/products/test-and-inspection/optical-loss-testing/optical-power-meters/flowscout-pon-optical-power-meter) · TPPM-XG 사양
+
+- [LASER COMPONENTS (AFL datasheet): PON/FTTX optical power meter FlowScout datasheet (2026-03)](https://www.lasercomponents.com/fileadmin/user_upload/home/Datasheets/afl/flowscout-optical-power-meter.pdf) · TPPM-XG, 예정된 TPPM-GP 사양
+
+- [Jonard (Mouser copy): XGS-1577 passive optical network power meter instruction manual (2025-05)](https://www.mouser.com/pdfDocs/XGS-1577InstructionManual.pdf) · 상하향 표기가 있는 사양 표, 임계값 키
+
+- [Joinwit: JW3213 PON optical power meter product page (날짜 없음)](https://english.joinwit.com/product-info/JW3213.html) · 파장별 범위, 불확도, 격리도
+
+- [Joinwit: JW3213N PON optical power meter product page (날짜 없음)](https://english.joinwit.com/product-info/JW3213N.html) · N 모델 파장별 범위
+
+- [Joinwit (distributor copy): JW3213B PON optical power meter specification (2025-04)](http://5mrorwxhpkmmiik.ldycdn.com/JW3213B+PON+Optical+Power+Meter+1310nm1490nm1550nm+with+Color+LCD+Screen-aidijBpqKolRilSqrnqklljj.pdf) · B 모델 파장별 범위
+
+- [TEC India: Generic requirements for PON power meter TEC/GR/TX/OPM-003/01 Apr-10 (2010-04)](https://www.tec.gov.in/pdf/GRFN/TEC-GR-TX-OPM-003-01-APR-10.pdf) · 요구 범위, -23 dBm 정확도, 선형성, 통과 손실
+
+## 다음에 볼 교안
+
+- [광파워미터 사양서의 불확도와 파장 보정 판독](/education/optical-training/optical-power-meter-spec-uncertainty-wavelength-readout)
+
+- [PON 광모듈 사양서의 발광 출력·수신 감도·과부하 판독](/education/optical-training/pon-optical-module-datasheet-launch-power-sensitivity-overload-ber-basis-readout)
+
+- [광통신 현장 교육 과정 안내](/education/optical-training)
