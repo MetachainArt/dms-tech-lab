@@ -1,0 +1,176 @@
+---
+title: "Reading Fiber Cable Pulling Grip and Break-Away Swivel Datasheets: Diameter Range, Breaking Strength, Working Load and Break Tolerance"
+date: "2026-12-06"
+desc: "A 10-minute lesson on reading a fiber cable pulling grip datasheet for diameter range, mesh length and the safety factor basis of breaking strength and working load, and a break-away swivel datasheet for rated break load and tolerance. It compares Kellems, Lewis, Condux, GMP, OCC and Panduit documents, showing working loads of one fifth against about one third of breaking strength, swivel tolerances of plus or minus 10% against 5%, and how to fit the swivel rating under the maximum installation tension of the cable."
+coverImage: "/images/education/optical-training/fiber-cable-pulling-grip-break-away-swivel-datasheet-diameter-range-breaking-strength-working-load-break-tolerance-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+A pulling grip datasheet prints the cable diameter range the grip fits, its breaking strength and its working load, and a break-away swivel datasheet prints a rated break load and a tolerance around it. In the documents read for this lesson, Kellems sets the working load at one fifth of the breaking strength, while the Lewis fiber optic grips come out at about one third. Condux's web page gives the swivel tolerance as ±10%, while the same company's catalog page and the GMP document give ±5%. So work backward from the maximum installation tension on the cable datasheet to choose the swivel rating, check that the grip working load is higher than the tension you expect, and copy the document edition and unit conditions with every value.
+
+Based on documents checked on December 6, 2026.
+
+## Learning objectives
+
+- Copy the diameter range, breaking strength, working load, mesh length and eye type from a pulling grip datasheet, and tell apart the different safety factor bases that documents use.
+
+- Copy the rating and tolerance of a break-away swivel and calculate the tension band in which it can actually separate.
+
+- Put the maximum installation tension from the cable datasheet, the grip working load and the swivel rating on one line, and decide which part reaches its limit first.
+
+## Which line of a pulling grip datasheet should you read first?
+
+Read first the cable outside diameter the grip is made for. The Kellems fiber optic grip documents say that each grip works only on a specific range of cable diameters, and they tell you to measure the cable, then pick the size whose range contains that diameter. Use a closed mesh that goes over the cable end whenever possible, and use a split mesh only when the cable end is not available. The next lines are breaking strength and working load. Kellems calls its breaking strength an approximate average from direct tension tests, and the working load is the maximum recommended tension derived from it. Copy the eye style (flexible eye, swivel eye, low profile) and the mesh length as well.
+
+| Document | Diameter range (in) | Breaking strength (lb) | Working load (lb) | What to notice |
+| --- | --- | --- | --- | --- |
+| Kellems flexible eye (2011 catalog) | 0.10–0.22 to 0.64–0.87, six sizes | 1,000 to 4,700 | no column | This edition has no working load column, so the one-fifth value has to be calculated |
+| Kellems low profile (2018 catalog) | 0.10–0.22 to 0.75–1.00, seven sizes | 900 to 4,200 | 180 to 840 | Every row is exactly one fifth of the breaking strength |
+| Kellems slack pulling grip (split mesh) | 0.25–0.37 to 0.62–0.74, four sizes | 300 to 1,200 | 60 to 240 | Working load is far below the closed mesh grips |
+| Kellems OPTISOK (non-metallic, for pre-terminated indoor cable) | 0.125–0.562 to 0.750–1.750, three sizes | no column | 30 to 50 | The document prints only a maximum work load, one order of magnitude below the metal grips |
+| Kellems PFOLT312 (loose tube cable) | 0.312–0.625 | 3,000 | 600 | The weave takes both the jacket diameter and the stripped aramid diameter |
+| Lewis X-FO (2022 document) | 0.10–0.25 to 1.25–1.50, nine sizes | 1,500 to 2,200 | 500 or 750 | Working load is about one third of the breaking strength (DMS calculation) |
+
+## What if the diameter ranges overlap?
+
+The printed ranges overlap with the neighboring size. On the Kellems low profile grips, the 0.53–0.74 in grip (033291197) and the 0.64–0.87 in grip (033291198) overlap from 0.64 to 0.74 in, so a 0.70 in cable fits both. Their working loads differ, 600 lb against 840 lb. At Lewis, X-25-FO covers 0.25–0.37 in (working load 500 lb) and X-37-FO covers 0.25–0.50 in (working load 750 lb), so a 0.30 in cable falls on both lines. The part number 37 does not match the printed 0.50 in upper end, and since the document prints it that way, copy it as printed. The range alone cannot choose the grip, so also read the size the manufacturer recommends, the mesh length and the cable maker's preparation procedure (DMS interpretation).
+
+Mesh length is a condition too. The Panduit installation procedure for ribbon central loose tube cable says to put the entire length of the mesh, 24 in minimum, over the jacket so that the pulling load, 600 lb maximum, is coupled to the two strength rods under the jacket. Kellems prints a mesh length of 23 in for the 0.53–0.74 in low profile grip and 25 in for the 0.64–0.87 in grip, at nominal diameter, and 24 in for the 0.53–0.74 in flexible eye grip. Putting the two documents side by side, the 0.53–0.74 in low profile grip is 1 in short of 24 in (DMS interpretation). Panduit also tells you to pick the grip size as the grip manufacturer specifies, so keep this comparison as an item to confirm with the manufacturer before buying.
+
+## What fraction of the breaking strength is the working load?
+
+It depends on the document. The Kellems safety document says the recommended safety factor under normal conditions is five for pulling grips and ten for support grips, and it gives an example of a grip with 2,500 lb breaking strength and a maximum recommended load of 500 lb. The same document says to use a greater factor when conditions are not well defined or when people or property are at risk, and that the published breaking strengths apply only to new, unused grips. The Kellems catalog posted on Farnell prints in its caution list: never use grips at their approximated rated breaking strength, and a safety factor of 5 is recommended for pulling grips.
+
+The Lewis fiber optic grips print the working load and breaking strength as 500 against 1,500 lb and 750 against 2,200 lb, a ratio of about 3 to 1. The column heads are only WL and ABS and the document does not define a safety factor in words, so the ratio is a DMS calculation. The overhead line multi-weave grips (X-MW) in the same document have a working load of exactly one half of the breaking strength. So do not compare working loads of grips from different makers on the same basis. Hypothetical comparison (DMS assumption): for a 0.53–0.74 in cable, the Kellems low profile grip has a working load of 600 lb and a breaking strength of 3,000 lb, and the Lewis X-53-FO has a working load of 750 lb and a breaking strength of 2,200 lb. Lewis shows the larger working load, but Kellems shows the larger breaking strength.
+
+| Document | Working load against breaking strength | Basis the document states | What to notice |
+| --- | --- | --- | --- |
+| Kellems pulling grips | one fifth | recommended safety factor 5, user decides | The split mesh grips are one fifth as well |
+| Kellems support grips | one tenth | recommended safety factor 10 | These are for supporting cable, not pulling |
+| Lewis X-FO, XIE-FO | about one third | no safety factor line | The ratio is a DMS calculation |
+| Lewis X-MW overhead line grips | one half | no safety factor line | The 0.50–0.74 in size is 3,500 against 7,000 lb, far above the fiber optic grips |
+| Leviton L8642-100 (general purpose multi-weave) | no line | break load 10,500 lb | Same 0.5–0.75 in range as the fiber optic grips with much higher strength |
+
+## How do you read the rating and tolerance of a break-away swivel?
+
+A swivel datasheet prints a rated break load and how far from that value the swivel separates. The Condux web page says its swivels, rated from 150 to 1,800 lb (667 to 8,006 N), are designed to separate at ±10% of their rated break load, and that when the load exceeds the rating the interior break pin fractures and the cable is left undamaged. Page 28 of the same company's catalog, the spec sheet, prints the same sentence with ±5%, and a box on the drawing adds that the 10% break tolerance zone for pins in 5/8 in and 7/8 in swivels is ±5% of the nominal break load. The reseller Utility Pipe Supply prints ±5% and the Netceed store prints ±10%. The GMP document says its bolt separates when the pulling load reaches ±5%.
+
+So the separation band of a 600 lb pin reads 540 to 660 lb at ±10% and 570 to 630 lb at ±5%. This is a DMS calculation. Which description is right differs between documents of the same company, so confirm the current specification of the pin you buy (DMS interpretation). The ratings differ as well. Condux 5/8 in swivels are 200, 250, 450, 600, 650 and 750 lb, and its 7/8 in swivels run from 150 to 1,800 lb in 25 steps. GMP lists 5/8 in steel from 200 to 700 lb and 7/8 in aluminum from 300 to 1,200 lb. GMP states that the bolts of the 5/8 in swivel and the 7/8 in swivel cannot be exchanged.
+
+| Document | Tolerance as printed | Rating range | What to notice |
+| --- | --- | --- | --- |
+| Condux web page | ±10% | 5/8 in 200–750 lb, 7/8 in 150–1,800 lb | It does not say whether this is a one-sided deviation or the width of the zone |
+| Condux catalog page 28 spec sheet | ±5%, the 10% zone is ±5% | same | A note says the whole zone is 10% wide |
+| Utility Pipe Supply (sells Condux) | ±5% | same | The value differs from the Condux web page |
+| Netceed (sells Condux) | ±10% | same | The pin ships at the rated break load and is color coded |
+| GMP document | ±5% | 5/8 in 200–700 lb, 7/8 in 300–1,200 lb | Bolts are color coded and the page advises ordering spare bolts |
+
+## How do you fit the swivel under the cable's maximum tension?
+
+The maximum installation tension on the cable datasheet is the upper limit for the swivel rating. The installation procedure of the cable maker OCC recommends a break-away swivel on every pulling grip, even when the grip has a swivel eye. The swivel must be rated no more than the maximum installation tensile load of the cable, and after the pull you should remove the grip and cut off at least 3 ft of the cable end where the grip was attached. Panduit also says to always use a break-away swivel and to monitor tension so that the rated load of the cable is not exceeded. GMP writes that 600 lb has been the industry standard for the maximum load tension when placing fiber optic cable.
+
+Hypothetical calculation (DMS assumption). Say the cable datasheet gives a maximum installation tension of 600 lbf and the expected pulling tension is 380 lbf. A pin rated at 600 lb may hold up to 630 lb at ±5% or 660 lb at ±10%, which is above the cable limit. For the upper end to stay at or below 600 lbf, keep the rating at or below 571 lb (600 divided by 1.05) at ±5% and at or below 545 lb (600 divided by 1.10) at ±10%. A Condux 7/8 in 500 lb pin separates between 475 and 525 lb at ±5% and between 450 and 550 lb at ±10%, so it stays under 600 lbf under both readings and above the expected 380 lbf. A 550 lb pin passes at ±5% with an upper end of 577.5 lb but at ±10% reaches 605 lb and exceeds the limit. GMP offers a 570 lb bolt whose ±5% upper end is 598.5 lb. Balance this against the fact that a lower rating also raises the risk of a false separation during the pull (DMS interpretation).
+
+![Swivel separation bands and grip working loads placed beside a 600 lbf line](/images/education/optical-training/fiber-cable-pulling-grip-break-away-swivel-datasheet-diameter-range-breaking-strength-working-load-break-tolerance-readout/bars-en.svg)
+
+- Bars are the separation bands calculated from the rating and tolerance, and diamonds are grip working loads
+
+- The 600 lbf line is a hypothetical maximum installation tension for the cable
+
+- Values are calculated from the documents and were not tested here
+
+## Do documents of the same family disagree?
+
+Yes. Documents of the same company differ from each other in places, or lines inside one document do not agree, and the documents alone cannot tell which is current. For such lines, copy both values with the document dates, and for purchase and work standards rely on a check of the current specification of the product you use (DMS interpretation).
+
+| Item | One side | Other side | How to read it |
+| --- | --- | --- | --- |
+| Condux swivel tolerance | web page ±10% | catalog spec sheet ±5% | Confirm the current specification of the pin you use |
+| GMP 7/8 in swivel | text says six ratings, 340 to 1,200 lb | table has eight rows starting at 300 lb | Copy the table through the 300 lb row |
+| GMP 5/8 in swivel | text says eleven ratings | table has twelve rows, 200 to 700 lb | Copy the table and do not use the count in the text |
+| Kellems safety factor sentence | 2011 catalog general caution: never use grips at rated breaking strength, safety factor 5 for pulling grips | the PFOLT312 page sentence in the same catalog is garbled, and the 2018 PFOLT312 page has the same sentence | Take the safety factor 5 from the intact caution and the safety document |
+| Kellems PFOLT312 working load | 2011 catalog: only maximum breaking strength 3,000 lb | 2018 catalog: a working load column of 600 lb added | Copy the edition date with the column |
+| Hubbell (Kellems) 033291010 datasheet | cable specification field: UL Listed Circuit Wire | the catalog files it as a fiber optic grip | Copy as printed and settle the use from the catalog |
+| Hubbell (Kellems) 033291010 load capacity | value 560, no unit line | one fifth of the 2,800 lb breaking strength | Read it as the working load and confirm the unit |
+| Lewis X-37-FO | part number 37 | range 0.25–0.50 in | Copy the range line, not the number |
+
+![Order for reading pulling grip and swivel datasheets](/images/education/optical-training/fiber-cable-pulling-grip-break-away-swivel-datasheet-diameter-range-breaking-strength-working-load-break-tolerance-readout/concept-en.svg)
+
+- Copy the maximum installation tension and the outside diameter from the cable datasheet first
+
+- Copy the grip diameter range, mesh length, and the basis of breaking strength and working load
+
+- Calculate the separation band from the swivel rating and tolerance and fit it under the cable limit
+
+This material has limits too. The cable makers' installation tension values and the body text of the ICEA, IEC and TIA documents were not read here, and two Corning grip installation procedures were blocked and were not used. Some documents are undated or distributor copies, so I could not confirm that they are the current edition. Every value is a figure published by the manufacturer or distributor, and no grip break test or swivel separation test was run here. The hypothetical calculations above are DMS assumptions.
+
+## Checklist
+
+- Did you copy the maximum installation tension (lbf or N) and the outside diameter from the cable datasheet?
+
+- Did you copy the grip diameter range, mesh length, breaking strength and working load, and write down what fraction of the breaking strength the working load is?
+
+- If the outside diameter falls in two grip ranges, did you check the size the manufacturer recommends?
+
+- Did you copy the swivel rating and tolerance notation (±5% or ±10%) with the document date and calculate the upper end of the separation band?
+
+- Is the upper end of the band at or below the maximum installation tension, and is the lower end above the expected pulling tension?
+
+## Review questions
+
+### 1. A cable has an outside diameter of 0.70 in. Which Kellems low profile grip sizes fit it?
+
+Answer and explanation: Both the 0.53–0.74 in grip (033291197) and the 0.64–0.87 in grip (033291198) fit, because the two ranges overlap from 0.64 to 0.74 in. Their working loads differ, 600 lb and 840 lb, so do not decide by range alone and check the size the manufacturer recommends (DMS interpretation).
+
+### 2. The cable's maximum installation tension is 600 lbf. May you use a break-away swivel rated 600 lb?
+
+Answer and explanation: By the documents' tolerances it is safer not to. The separation band is 570 to 630 lb at ±5% and 540 to 660 lb at ±10%, so it can exceed the cable limit. For the upper end to stay at or below 600 lbf, keep the rating at or below 571 lb (±5%) or 545 lb (±10%). Hypothetical calculation (DMS interpretation).
+
+### 3. The Lewis X-53-FO shows a working load of 750 lb and the Kellems low profile grip shows 600 lb. Is the Lewis grip stronger?
+
+Answer and explanation: The numbers alone do not tell. The breaking strength is 2,200 lb for Lewis and 3,000 lb for Kellems, and the basis for the working load differs, about one third at Lewis and one fifth at Kellems. Working load columns use each maker's own safety factor, so do not compare them on the same basis (DMS interpretation).
+
+## Sources and editions
+
+- [Hubbell Kellems: Safety and working load factors for wire mesh grips (catalog page Y-44) (undated)](https://hubbellcdn.com/catalogpage/WDK_Y-44_CatalogPage.pdf) · safety factor 5 for pulling grips and 10 for support grips, selection steps
+
+- [Hubbell Kellems: Fiber optic pulling grips, low profile and slack grips (catalog page X-42) (2018-05)](https://d14aeh40s5zf9b.cloudfront.net/userfiles/productdocuments/HUWI033291016/54490654_Catalog.pdf) · diameter range, breaking strength, working load, mesh length
+
+- [Hubbell Kellems: Pulling grip for loose tube fiber optic cable PFOLT312 (catalog page X-40) (2018-05)](https://d1ooohe1jqfe9s.cloudfront.net/userfiles/images/products/documents/wiring_device_kellems_pfolt312_catalog.pdf) · range, breaking strength, working load, application notes
+
+- [Hubbell Kellems: PFOLT312 specification sheet with safety information (2015-08)](https://cdn-storage-product-mdm-dam-prod-eastus-01.azureedge.net/pdf/D120001277611899.pdf) · maximum breaking strength and safety information page
+
+- [Hubbell Kellems: 033291009 swivel eye grip specification sheet (2021-07)](https://d1ooohe1jqfe9s.cloudfront.net/userfiles/images/products/documents/wiring_device-kellems_33291009_specification_sheet.pdf) · ordering information and fiber optic grip safety information
+
+- [Hubbell Kellems (Farnell copy): Kellems wire management products catalog, fiber optic grips (pages T-49 to T-57) (2011-12)](https://www.farnell.com/datasheets/1816388.pdf) · flexible eye and swivel eye tables, OPTISOK, PFOLT312, caution list
+
+- [Hubbell Kellems: 033291010 fiber optic pulling grip, swivel eye, specification (rev 5/2026) (2026-05)](https://assets-44f2fe218b.cdn.insitecloud.net/50a88f749e5f5bf/8800024269.pdf) · breaking strength, load capacity and cable specification fields
+
+- [Condux: Break-Away Swivel product page (2026)](https://condux.com/product/break-away-swivel) · break load range, tolerance wording, ordering table
+
+- [Condux: Break-Away Swivels category page (2026)](https://condux.com/swivels/break-away-swivels) · tolerance wording and replaceable break pins
+
+- [Condux (spec sheet via Utility Pipe Supply): Break-Away Swivels catalog page 28 spec sheet (undated)](https://utilitypipesupply.com/cdn/shop/files/Break-Away_Swivels.pdf) · tolerance note and dimension table (read as an image)
+
+- [Utility Pipe Supply: Condux break-away swivel 150–1,800 lb product page (undated)](https://utilitypipesupply.com/products/break-away-swivel-fiber-coaxial-pulling) · reseller wording of the tolerance and rating options
+
+- [Netceed: Breakaway swivels (Condux) store page (undated)](https://us-store.netceed.com/cable-pulling/swivels/breakaway-swivels) · reseller wording of the tolerance, color-coded pins
+
+- [GMP General Machine Products: Breakaway swivels product page (2026)](https://www.gmptools.com/product/baswivel) · bolt ratings, tolerance, 600 lb statement, spare bolts
+
+- [Optical Cable Corporation: Application engineering note Proc. 004, pulling grip installation for breakout and subgrouping cables (rev 1) (2008-04)](https://www.occfiber.com/wp-content/uploads/2017/06/1384377443_AE_004_Breakout_and_Subgrouping_Cable_Pulling_Grip_Installation_Procedure_Rev._1-1.pdf) · break-away swivel rating rule, grip model table, cut-back after pulling
+
+- [Panduit: Instructions for wire mesh pulling grips on outside plant and indoor/outdoor fiber optic cable (FS080) (2014-07)](https://www.panduit.com/content/dam/panduit/en/products/media/0/70/870/9870/100269870.pdf) · grip placement, 24 in mesh for ribbon cable, break-away swivel note
+
+- [Lewis Manufacturing: Fiber optics pulling grips X-FO, XIE-FO and X-MW (LEWPG2130B) (2022-01)](https://lewismfg.com/wp-content/uploads/Fiber-Optics-LEWPG2130B.pdf) · range, working load (WL) and breaking strength (ABS) tables
+
+- [Leviton: L8642-100 pulling grip product page (2024-08)](https://leviton.com/products/l8642-100) · general purpose multi-weave grip break load
+
+## Continue with
+
+- [Reading outdoor loose tube cable datasheets: tensile load and bend radius](/en/education/optical-training/outdoor-loose-tube-cable-datasheet-tensile-load-bend-radius-installation-temperature-readout)
+
+- [Reading ribbon cable datasheets: tensile load and bend radius](/en/education/optical-training/ribbon-cable-datasheet-fiber-count-tensile-bend-radius-installation-temperature-readout)
+
+- [Optical field training course overview](/fttx-training)

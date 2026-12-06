@@ -1,0 +1,176 @@
+---
+title: "광케이블 풀링 그립·브레이크어웨이 스위벨 사양서의 직경 범위·파단 강도·작업 하중·허용 오차 판독"
+date: "2026-12-06"
+desc: "광케이블 풀링 그립 사양서에서 직경 범위, 그물 길이, 파단 강도와 작업 하중의 안전율 기준을 읽고, 브레이크어웨이 스위벨 사양서에서 정격 파단 하중과 허용 오차를 읽는 10분 교안입니다. Kellems, Lewis, Condux, GMP, OCC, Panduit 문서를 비교해 작업 하중이 파단 강도의 5분의 1과 약 3분의 1로 갈리는 점, 스위벨 허용 오차 ±10%와 ±5%의 차이, 케이블 최대 포설 장력 아래에 스위벨 정격을 맞추는 계산을 다룹니다."
+coverImage: "/images/education/optical-training/fiber-cable-pulling-grip-break-away-swivel-datasheet-diameter-range-breaking-strength-working-load-break-tolerance-readout/cover.svg"
+readTime: "10 min"
+lang: "ko"
+---
+
+풀링 그립(pulling grip) 사양서는 케이블 바깥지름이 들어가는 직경 범위, 파단 강도(breaking strength), 작업 하중(working load)을 한 줄에 적고, 브레이크어웨이 스위벨(break-away swivel) 사양서는 정격 파단 하중과 허용 오차를 적습니다. 이번에 읽은 문서에서 Kellems는 작업 하중을 파단 강도의 5분의 1로 잡았고, Lewis의 광케이블용 그립은 약 3분의 1이었습니다. 스위벨 허용 오차는 Condux 웹 페이지가 ±10%, 같은 회사 카탈로그와 GMP 문서가 ±5%로 적었습니다. 그래서 케이블 사양서의 최대 포설 장력에서 거꾸로 계산해 스위벨 정격을 고르고, 그립의 작업 하중이 그 장력보다 큰지 확인하며, 문서의 판과 단위 조건을 함께 옮깁니다.
+
+2026년 12월 6일 확인한 자료 기준입니다.
+
+## 학습 목표
+
+- 풀링 그립 사양서에서 직경 범위, 파단 강도, 작업 하중, 그물 길이, 눈(eye) 종류를 옮기고 안전율의 기준이 문서마다 다른 점을 구분합니다.
+
+- 브레이크어웨이 스위벨의 정격과 허용 오차를 옮겨 실제로 분리될 수 있는 장력 구간을 계산합니다.
+
+- 케이블 사양서의 최대 포설 장력, 그립의 작업 하중, 스위벨 정격을 한 줄에 놓고 어느 부품이 먼저 한계에 닿는지 판단합니다.
+
+## 풀링 그립 사양서에서 가장 먼저 볼 줄은 무엇입니까?
+
+가장 먼저 볼 줄은 그립이 어느 케이블 바깥지름에 맞는가입니다. Kellems의 광케이블용 그립 문서는 모든 그립이 정해진 직경 범위에서만 작동한다고 적고, 먼저 케이블 바깥지름을 재서 그 범위를 포함하는 크기를 고르라고 안내합니다. 가능하면 케이블 끝에 씌우는 닫힌 그물(closed mesh)을 쓰고, 케이블 끝을 쓸 수 없을 때만 갈라진 그물(split mesh)을 쓰라고 합니다. 그다음 줄은 파단 강도와 작업 하중입니다. 파단 강도는 새 제품을 시험한 평균에서 나온 근삿값이고, 작업 하중은 그 값에서 정한 최대 권장 장력입니다. 눈 종류(유연한 눈, 회전하는 눈, 낮은 단면)와 그물 길이도 함께 옮깁니다.
+
+| 문서 | 직경 범위(in) | 파단 강도(lb) | 작업 하중(lb) | 읽을 점 |
+| --- | --- | --- | --- | --- |
+| Kellems 유연한 눈 (2011년 카탈로그) | 0.10–0.22에서 0.64–0.87, 여섯 단계 | 1,000에서 4,700 | 줄 없음 | 이 판에는 작업 하중 열이 없어 5분의 1로 계산해야 합니다 |
+| Kellems 낮은 단면 (2018년 카탈로그) | 0.10–0.22에서 0.75–1.00, 일곱 단계 | 900에서 4,200 | 180에서 840 | 모든 줄이 파단 강도의 정확히 5분의 1입니다 |
+| Kellems 슬랙 풀링 그립(갈라진 그물) | 0.25–0.37에서 0.62–0.74, 네 단계 | 300에서 1,200 | 60에서 240 | 닫힌 그물보다 작업 하중이 훨씬 낮습니다 |
+| Kellems OPTISOK (비금속, 커넥터를 단 실내 케이블용) | 0.125–0.562에서 0.750–1.750, 세 단계 | 줄 없음 | 30에서 50 | 문서가 최대 작업 하중만 적고 금속 그립보다 한 자릿수 낮습니다 |
+| Kellems PFOLT312 (느슨한 튜브형) | 0.312–0.625 | 3,000 | 600 | 피복 지름과 벗긴 아라미드 지름을 함께 잡는 직조입니다 |
+| Lewis X-FO (2022년 문서) | 0.10–0.25에서 1.25–1.50, 아홉 단계 | 1,500에서 2,200 | 500 또는 750 | 작업 하중이 파단 강도의 약 3분의 1입니다(DMS 계산) |
+
+## 직경 범위가 겹치면 어느 그립을 고릅니까?
+
+문서의 직경 범위는 인접한 크기와 겹칩니다. Kellems 낮은 단면 그립에서 0.53–0.74 in 그립(033291197)과 0.64–0.87 in 그립(033291198)은 0.64에서 0.74 in 구간이 겹치고, 0.70 in 케이블은 두 그립에 모두 들어갑니다. 두 그립의 작업 하중은 600 lb와 840 lb로 다릅니다. Lewis는 부품 번호 X-25-FO가 0.25–0.37 in(작업 하중 500 lb), X-37-FO가 0.25–0.50 in(작업 하중 750 lb)이라 0.30 in 케이블이 두 줄에 모두 걸립니다. 부품 번호 37과 범위 0.50이 맞지 않는 점은 문서가 그렇게 인쇄했기 때문에 인쇄된 대로 옮깁니다. 범위만으로 고를 수 없으므로 제조사가 권하는 크기와 그물 길이, 케이블 제조사의 준비 절차를 함께 봅니다(DMS 해석).
+
+그물 길이도 조건입니다. Panduit의 설치 절차는 리본 중앙 느슨한 튜브 케이블에서 그물 24 in 이상을 피복 전체에 씌워 600 lb 한도의 장력을 피복 아래 두 강화 로드에 전달시키라고 적습니다. Kellems 낮은 단면 그립은 0.53–0.74 in이 그물 길이 23 in, 0.64–0.87 in이 25 in로 인쇄돼 있고(공칭 지름 기준), 유연한 눈 그립은 0.53–0.74 in이 24 in입니다. 두 문서의 값을 나란히 놓으면 0.53–0.74 in 낮은 단면 그립은 24 in에 1 in 모자랍니다(DMS 해석). Panduit는 같은 문서에서 그립 크기를 제조사 지정대로 고르라고 하므로, 이 비교는 구매 전에 제조사에 확인할 항목으로 남깁니다.
+
+## 작업 하중은 파단 강도의 몇 분의 일입니까?
+
+문서마다 다릅니다. Kellems의 안전 문서는 일반 조건에서 권장 안전율이 풀링 그립 5, 지지 그립(support grip) 10이라고 적고, 파단 강도 2,500 lb 그립의 최대 권장 장력을 500 lb로 예시합니다. 같은 문서가 조건이 불명확하거나 사람과 재산의 위험이 있으면 더 큰 안전율을 쓰라고 하고, 게시된 파단 강도는 새 제품에만 해당한다고 적습니다. Farnell에 올라온 Kellems 카탈로그는 경고문에 "파단 강도에서 쓰지 말 것, 풀링 그립은 안전율 5를 권장한다"라고 적습니다.
+
+Lewis의 광케이블 그립은 작업 하중과 파단 강도를 500 대 1,500 lb, 750 대 2,200 lb로 적어 비율이 약 3 대 1입니다. 이 문서의 열 이름은 WL과 ABS로만 적혀 있고 안전율을 말로 정의하지 않아서, 비율은 DMS 계산입니다. 같은 문서의 가공선용 다중 직조 그립(X-MW)은 작업 하중이 파단 강도의 정확히 2분의 1입니다. 그래서 서로 다른 제조사 그립의 작업 하중을 같은 기준으로 비교하면 안 됩니다. 가상 비교입니다(DMS 가정). 0.53–0.74 in 케이블용으로 Kellems 낮은 단면 그립은 작업 하중 600 lb, 파단 강도 3,000 lb이고 Lewis X-53-FO는 작업 하중 750 lb, 파단 강도 2,200 lb입니다. 작업 하중 숫자는 Lewis가 크지만 파단 강도는 Kellems가 큽니다.
+
+| 문서 | 파단 강도 대비 작업 하중 | 문서가 밝힌 기준 | 읽을 점 |
+| --- | --- | --- | --- |
+| Kellems 풀링 그립 | 5분의 1 | 권장 안전율 5, 사용자가 판단 | 갈라진 그물도 5분의 1입니다 |
+| Kellems 지지 그립 | 10분의 1 | 권장 안전율 10 | 지지용이라 풀링에 쓰지 않습니다 |
+| Lewis X-FO, XIE-FO | 약 3분의 1 | 안전율 정의 줄 없음 | 비율은 DMS 계산입니다 |
+| Lewis X-MW 가공선용 | 2분의 1 | 안전율 정의 줄 없음 | 0.50–0.74 in은 3,500 대 7,000 lb로 광케이블용보다 훨씬 큽니다 |
+| Leviton L8642-100 (범용 다중 직조) | 줄 없음 | 파단 하중 10,500 lb | 0.5–0.75 in로 광케이블 그립과 범위가 같고 강도는 훨씬 큽니다 |
+
+## 브레이크어웨이 스위벨의 정격과 허용 오차는 어떻게 읽습니까?
+
+스위벨 사양서는 정격 파단 하중(break load)과 그 값에서 얼마나 벗어나 끊어지는지를 적습니다. Condux 웹 페이지는 150에서 1,800 lb(667에서 8,006 N) 정격의 스위벨이 정격 파단 하중의 ±10%에서 분리되도록 설계됐다고 적고, 하중이 정격을 넘으면 안쪽 파단 핀이 부러져 케이블이 손상되지 않는다고 설명합니다. 같은 회사 카탈로그 28쪽의 사양 시트는 같은 문장을 ±5%로 적고, 그림 상자에 5/8 in와 7/8 in 스위벨용 핀의 10% 허용 구간이 공칭 파단 하중의 ±5%라고 덧붙입니다. 유통사 Utility Pipe Supply는 ±5%를, Netceed 매장은 ±10%를 적었습니다. GMP 문서는 볼트가 하중이 ±5%에 이를 때 분리된다고 적습니다.
+
+그래서 600 lb 핀의 분리 구간은 ±10%로 읽으면 540에서 660 lb이고 ±5%로 읽으면 570에서 630 lb입니다. 이 계산은 DMS 계산입니다. 어느 쪽 설명이 맞는지는 같은 회사 안에서도 문서가 다르므로 구매할 때 쓰는 핀의 현행 사양을 확인해야 합니다(DMS 해석). 정격 종류도 다릅니다. Condux는 5/8 in 스위벨이 200, 250, 450, 600, 650, 750 lb이고 7/8 in 스위벨이 150에서 1,800 lb(25단계)입니다. GMP는 5/8 in 강철이 200에서 700 lb, 7/8 in 알루미늄이 300에서 1,200 lb입니다. GMP는 5/8 in 스위벨의 볼트와 7/8 in 스위벨의 볼트가 서로 바꿀 수 없다고 적습니다.
+
+| 문서 | 허용 오차 표기 | 정격 범위 | 읽을 점 |
+| --- | --- | --- | --- |
+| Condux 웹 페이지 | ±10% | 5/8 in 200–750 lb, 7/8 in 150–1,800 lb | 표기가 한쪽 편차인지 구간 전체인지 적지 않습니다 |
+| Condux 카탈로그 28쪽 사양 시트 | ±5%, 10% 허용 구간은 ±5% | 같음 | 구간 전체 폭이 10%라는 설명이 있습니다 |
+| Utility Pipe Supply (Condux 판매) | ±5% | 같음 | 웹 페이지와 값이 다릅니다 |
+| Netceed (Condux 판매) | ±10% | 같음 | 핀은 정격 파단 하중으로 출하되고 색으로 구분합니다 |
+| GMP 문서 | ±5% | 5/8 in 200–700 lb, 7/8 in 300–1,200 lb | 볼트는 색으로 구분하고 교체 볼트를 함께 주문하라고 안내합니다 |
+
+## 케이블 한계 장력 아래에 스위벨을 어떻게 맞춥니까?
+
+케이블 사양서의 최대 포설 장력이 스위벨 정격의 상한입니다. 광케이블 제조사 OCC의 설치 절차는 모든 풀링 그립에 브레이크어웨이 스위벨을 쓰라고 권하며, 그립에 회전 눈이 있어도 같다고 적습니다. 스위벨의 정격은 케이블의 최대 설치 인장 하중을 넘지 않아야 하고, 포설이 끝나면 그립을 풀고 그립이 있던 쪽 케이블을 3 ft 이상 잘라내라고 안내합니다. Panduit도 스위벨을 항상 쓰고 장력을 감시해 케이블의 정격 하중을 넘기지 말라고 적습니다. GMP는 광케이블을 깔 때 최대 하중 장력으로 600 lb가 업계 표준이었다고 적습니다.
+
+가상 계산입니다(DMS 가정). 케이블 사양서의 최대 포설 장력이 600 lbf이고 예상 견인 장력이 380 lbf라고 하겠습니다. 정격이 600 lb인 핀을 ±5%로 읽으면 630 lb까지, ±10%로 읽으면 660 lb까지 끊기지 않을 수 있어 케이블 한계를 넘습니다. 상한이 600 lbf 이하이려면 정격을 600을 1.05로 나눈 571 lb 이하(±5%), 600을 1.10으로 나눈 545 lb 이하(±10%)로 잡습니다. Condux 7/8 in 500 lb 핀은 ±5%에서 475에서 525 lb, ±10%에서 450에서 550 lb라 두 해석 모두 600 lbf 아래이고 예상 장력 380 lbf보다 높습니다. 550 lb 핀은 ±5%에서 상한 577.5 lb로 통과하지만 ±10%에서는 605 lb라 넘습니다. GMP에는 570 lb 볼트가 있고 ±5% 상한이 598.5 lb입니다. 이 계산은 정격이 낮을수록 견인 도중에 잘못 끊길 위험도 커진다는 점과 함께 균형을 맞춥니다(DMS 해석).
+
+![스위벨 분리 구간과 그립 작업 하중을 600 lbf 선 옆에 놓은 그림](/images/education/optical-training/fiber-cable-pulling-grip-break-away-swivel-datasheet-diameter-range-breaking-strength-working-load-break-tolerance-readout/bars-ko.svg)
+
+- 막대는 정격과 허용 오차에서 계산한 분리 구간이고 마름모는 그립의 작업 하중입니다
+
+- 600 lbf 선은 가상의 케이블 최대 포설 장력입니다
+
+- 문서 값에서 계산한 값이며 이번에 시험한 값이 아닙니다
+
+## 같은 계열의 문서끼리 값이 다릅니까?
+
+다릅니다. 같은 회사의 문서가 서로 다르거나 같은 문서 안에서 줄이 맞지 않는 곳이 있었고, 어느 쪽이 현행인지는 문서만으로 알 수 없습니다. 이런 줄은 두 값과 문서 날짜를 함께 옮기고, 구매와 작업 기준에는 쓰는 제품의 현행 사양 확인을 근거로 씁니다(DMS 해석).
+
+| 항목 | 한쪽 | 다른 쪽 | 읽는 방법 |
+| --- | --- | --- | --- |
+| Condux 스위벨 허용 오차 | 웹 페이지 ±10% | 카탈로그 사양 시트 ±5% | 쓰는 핀의 현행 사양을 확인합니다 |
+| GMP 7/8 in 스위벨 | 본문 설명 여섯 가지 정격, 340에서 1,200 lb | 표 여덟 줄, 300 lb부터 | 표의 300 lb 줄까지 옮깁니다 |
+| GMP 5/8 in 스위벨 | 본문 설명 열한 가지 정격 | 표 열두 줄, 200에서 700 lb | 표를 옮기고 본문 개수는 쓰지 않습니다 |
+| Kellems 경고문의 안전율 문장 | 2011년 카탈로그 일반 경고문: 파단 강도에서 쓰지 말 것, 풀링 그립은 안전율 5 | 같은 카탈로그의 PFOLT312 쪽 문장은 깨져 있고 2018년 PFOLT312 쪽도 같은 문장 | 안전율 5의 근거는 온전한 경고문과 안전 문서에서 가져옵니다 |
+| Kellems PFOLT312 작업 하중 | 2011년 카탈로그: 최대 파단 강도 3,000 lb만 있음 | 2018년 카탈로그: 작업 하중 600 lb 열이 추가됨 | 판에 따라 열이 다르니 판 날짜를 함께 옮깁니다 |
+| Hubbell(Kellems) 033291010 사양서 | 케이블 사양 칸에 UL 등재 회로 전선 | 카탈로그는 광케이블용 그립으로 분류 | 인쇄된 대로 옮기고 용도는 카탈로그로 정합니다 |
+| Hubbell(Kellems) 033291010 부하 용량 | 값 560, 단위 줄 없음 | 파단 강도 2,800 lb의 5분의 1 | 작업 하중으로 읽되 단위는 확인합니다 |
+| Lewis X-37-FO | 부품 번호는 37 | 범위는 0.25–0.50 in | 번호가 아니라 범위 줄을 옮깁니다 |
+
+![풀링 그립과 스위벨 사양서를 읽는 순서](/images/education/optical-training/fiber-cable-pulling-grip-break-away-swivel-datasheet-diameter-range-breaking-strength-working-load-break-tolerance-readout/concept-ko.svg)
+
+- 케이블 사양서의 최대 포설 장력과 바깥지름을 먼저 옮깁니다
+
+- 그립의 직경 범위, 그물 길이, 파단 강도와 작업 하중의 기준을 옮깁니다
+
+- 스위벨의 정격과 허용 오차에서 분리 구간을 계산해 케이블 한계 아래에 맞춥니다
+
+이번 자료의 한계도 있습니다. 케이블 제조사의 포설 장력 값과 ICEA, IEC, TIA 문서의 본문은 읽지 못했고, Corning의 그립 설치 절차서 2건은 접근이 막혀 쓰지 않았습니다. 일부 문서는 날짜가 없거나 유통사 사본이어서 현행 판인지 확인하지 못했습니다. 모든 값은 제조사나 유통사가 공표한 값이며 이번에 그립의 파단 시험이나 스위벨 분리 시험을 한 것이 아닙니다. 위의 가상 계산은 DMS 가정입니다.
+
+## 업무 점검표
+
+- 케이블 사양서에서 최대 포설 장력(lbf 또는 N)과 바깥지름을 옮겼습니까?
+
+- 그립 사양서에서 직경 범위, 그물 길이, 파단 강도, 작업 하중을 옮기고 작업 하중이 파단 강도의 몇 분의 일인지 적었습니까?
+
+- 바깥지름이 두 그립의 범위에 걸치면 제조사가 권하는 크기를 확인했습니까?
+
+- 스위벨의 정격과 허용 오차 표기(±5% 또는 ±10%)를 문서 날짜와 함께 옮기고 분리 구간의 상한을 계산했습니까?
+
+- 분리 구간의 상한이 케이블 최대 포설 장력 이하이고, 하한이 예상 견인 장력보다 높은지 확인했습니까?
+
+## 확인 문제와 정답
+
+### 1. 케이블 바깥지름이 0.70 in입니다. Kellems 낮은 단면 그립은 어느 크기가 들어갑니까?
+
+정답·해설: 0.53–0.74 in 그립(033291197)과 0.64–0.87 in 그립(033291198)이 모두 들어갑니다. 두 범위가 0.64에서 0.74 in에서 겹치기 때문입니다. 두 그립의 작업 하중은 600 lb와 840 lb로 다르므로 범위만으로 정하지 않고 제조사가 권하는 크기를 확인합니다(DMS 해석).
+
+### 2. 케이블의 최대 포설 장력이 600 lbf입니다. 정격 600 lb 브레이크어웨이 스위벨을 써도 됩니까?
+
+정답·해설: 문서의 허용 오차로 계산하면 쓰지 않는 것이 안전합니다. ±5%이면 분리 구간이 570에서 630 lb, ±10%이면 540에서 660 lb라서 케이블 한계를 넘을 수 있습니다. 상한이 600 lbf 이하이려면 정격을 571 lb 이하(±5%) 또는 545 lb 이하(±10%)로 잡습니다. 가상 계산(DMS 해석)입니다.
+
+### 3. Lewis X-53-FO의 작업 하중은 750 lb이고 Kellems 낮은 단면 그립은 600 lb입니다. Lewis가 더 강합니까?
+
+정답·해설: 숫자만으로는 알 수 없습니다. 파단 강도는 Lewis가 2,200 lb, Kellems가 3,000 lb이고, 작업 하중을 정하는 기준이 Lewis는 약 3분의 1, Kellems는 5분의 1로 다릅니다. 작업 하중 열은 제조사별 안전율이 다르므로 같은 기준으로 비교하지 않습니다(DMS 해석).
+
+## 출처와 판본
+
+- [Hubbell Kellems: Safety and working load factors for wire mesh grips (catalog page Y-44) (날짜 없음)](https://hubbellcdn.com/catalogpage/WDK_Y-44_CatalogPage.pdf) · 풀링 그립 안전율 5, 지지 그립 10, 선택 순서
+
+- [Hubbell Kellems: Fiber optic pulling grips, low profile and slack grips (catalog page X-42) (2018-05)](https://d14aeh40s5zf9b.cloudfront.net/userfiles/productdocuments/HUWI033291016/54490654_Catalog.pdf) · 직경 범위, 파단 강도, 작업 하중, 그물 길이
+
+- [Hubbell Kellems: Pulling grip for loose tube fiber optic cable PFOLT312 (catalog page X-40) (2018-05)](https://d1ooohe1jqfe9s.cloudfront.net/userfiles/images/products/documents/wiring_device_kellems_pfolt312_catalog.pdf) · 범위, 파단 강도, 작업 하중, 적용 안내
+
+- [Hubbell Kellems: PFOLT312 specification sheet with safety information (2015-08)](https://cdn-storage-product-mdm-dam-prod-eastus-01.azureedge.net/pdf/D120001277611899.pdf) · 최대 파단 강도와 안전 정보
+
+- [Hubbell Kellems: 033291009 swivel eye grip specification sheet (2021-07)](https://d1ooohe1jqfe9s.cloudfront.net/userfiles/images/products/documents/wiring_device-kellems_33291009_specification_sheet.pdf) · 주문 정보와 광케이블 그립 안전 정보
+
+- [Hubbell Kellems (Farnell copy): Kellems wire management products catalog, fiber optic grips (pages T-49 to T-57) (2011-12)](https://www.farnell.com/datasheets/1816388.pdf) · 유연한 눈·회전 눈 표, OPTISOK, PFOLT312, 경고문
+
+- [Hubbell Kellems: 033291010 fiber optic pulling grip, swivel eye, specification (rev 5/2026) (2026-05)](https://assets-44f2fe218b.cdn.insitecloud.net/50a88f749e5f5bf/8800024269.pdf) · 파단 강도, 부하 용량, 케이블 사양 칸
+
+- [Condux: Break-Away Swivel product page (2026)](https://condux.com/product/break-away-swivel) · 파단 하중 범위, 허용 오차 문구, 주문 표
+
+- [Condux: Break-Away Swivels category page (2026)](https://condux.com/swivels/break-away-swivels) · 허용 오차 문구와 교체 핀
+
+- [Condux (spec sheet via Utility Pipe Supply): Break-Away Swivels catalog page 28 spec sheet (날짜 없음)](https://utilitypipesupply.com/cdn/shop/files/Break-Away_Swivels.pdf) · 허용 오차 설명 상자와 치수 표(그림으로 확인)
+
+- [Utility Pipe Supply: Condux break-away swivel 150–1,800 lb product page (날짜 없음)](https://utilitypipesupply.com/products/break-away-swivel-fiber-coaxial-pulling) · 판매 페이지의 허용 오차 문구와 정격 목록
+
+- [Netceed: Breakaway swivels (Condux) store page (날짜 없음)](https://us-store.netceed.com/cable-pulling/swivels/breakaway-swivels) · 판매 페이지의 허용 오차 문구와 색 구분 핀
+
+- [GMP General Machine Products: Breakaway swivels product page (2026)](https://www.gmptools.com/product/baswivel) · 볼트 정격, 허용 오차, 600 lb 문구, 교체 볼트
+
+- [Optical Cable Corporation: Application engineering note Proc. 004, pulling grip installation for breakout and subgrouping cables (rev 1) (2008-04)](https://www.occfiber.com/wp-content/uploads/2017/06/1384377443_AE_004_Breakout_and_Subgrouping_Cable_Pulling_Grip_Installation_Procedure_Rev._1-1.pdf) · 스위벨 정격 규칙, 그립 모델 표, 포설 후 절단
+
+- [Panduit: Instructions for wire mesh pulling grips on outside plant and indoor/outdoor fiber optic cable (FS080) (2014-07)](https://www.panduit.com/content/dam/panduit/en/products/media/0/70/870/9870/100269870.pdf) · 그립 위치, 리본 케이블 24 in 그물, 스위벨 안내
+
+- [Lewis Manufacturing: Fiber optics pulling grips X-FO, XIE-FO and X-MW (LEWPG2130B) (2022-01)](https://lewismfg.com/wp-content/uploads/Fiber-Optics-LEWPG2130B.pdf) · 범위, 작업 하중(WL)과 파단 강도(ABS) 표
+
+- [Leviton: L8642-100 pulling grip product page (2024-08)](https://leviton.com/products/l8642-100) · 범용 다중 직조 그립 파단 하중
+
+## 다음에 볼 교안
+
+- [옥외 느슨한 튜브 케이블 사양서의 인장 하중과 굽힘 반경 판독](/education/optical-training/outdoor-loose-tube-cable-datasheet-tensile-load-bend-radius-installation-temperature-readout)
+
+- [리본 케이블 사양서의 인장 하중과 굽힘 반경 판독](/education/optical-training/ribbon-cable-datasheet-fiber-count-tensile-bend-radius-installation-temperature-readout)
+
+- [광통신 현장 교육 과정 안내](/education/optical-training)
