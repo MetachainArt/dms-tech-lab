@@ -1,0 +1,136 @@
+---
+title: "Asking AI to Question You Before It Suggests Anything: Does It Change the Answer?"
+subtitle: "One side-income request sent three ways: as a single line, with an interview first, and with every circumstance pasted in"
+excerpt: "If you only ask an AI to suggest something you could sell, the answer arrives without knowing your time, your budget or what you refuse to do. I sent the same request three ways. The answer that came after questions checked each condition one by one; the one-line answer missed time, cost and weekends. Here are copyable prompts and a checking order."
+date: "2026-12-06"
+readTime: "9 min"
+coverImage: "/images/interview-first-20261206/cover.webp"
+series: "future-arts"
+tags: ["AI Prompts", "Questions First", "AI Practice", "Work Automation", "Beginner Guide"]
+translationSourceHash: "9ee09e13a479d2561947e579e74009be2fba0858a793f58a639c83945af9b733"
+---
+
+If you add one sentence, "ask me questions before you suggest anything," an AI's suggestion comes back with a check against your own circumstances. In this test, a one-line request mentioned none of time, cost, weekends or face-to-face contact. The request that asked for questions first touched all five of a fictional person's conditions and gave one first step for this week. But a request that listed every condition up front got almost the same result. Questions pay off when you have not yet sorted out your own conditions.
+
+This is based on one public Instagram post and an official OpenAI prompting guide, both checked as of December 6, 2026. I sent each request once, to one model. So I do not claim one way is better. I only describe what changed.
+
+## Which post did this start from?
+
+It started from a [public Instagram reel post](https://www.instagram.com/p/DglkABXy2q9/) by mavgpt. It describes having ChatGPT interview you about your hobbies, skills and everyday problems, choose one thing you could sell, and then continue to building a site and a plan for finding first customers. When I checked, the like count was shown as "1.3K." The screen did not give an exact number, so I record it as approximate.
+
+I took one thing from it: the order in which the AI asks about you before it answers. The post's daily-income claim, its build-and-publish step and its customer plan were not checked, and this article does not cover them. I did not copy the prompts the caption shows. The material it offers by DM to people who comment was never received, because I did not comment or send a DM. The requests, the fictional person and the checking method below are new and written for this article.
+
+## Why make the AI ask first?
+
+Unless you tell it otherwise, an AI does not stop to fill in what is missing. It answers at once with the most plausible response. A request like "suggest something I could sell with what I already know" contains none of your time, your budget, your employer's side-job rules or the work you refuse to do. An answer built without them may be a good suggestion in general, but you cannot tell whether it suits you.
+
+OpenAI's [GPT-5.2 prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5-2_prompting_guide) includes an example instruction for ambiguous or underspecified questions. It tells the model to say so, then either ask one to three precise clarifying questions or lay out two or three plausible interpretations with labeled assumptions. I checked it on December 6, 2026. This article carries the same direction over into a plain user request and does not reuse the guide's wording. The test here used Claude Sonnet 5.5, so I have not checked how ChatGPT answers the same requests.
+
+## How did I test it?
+
+First I fixed a fictional person: an office worker who likes baking and tidying spreadsheets. That fact went into every request. Five other circumstances were written down before any request went out.
+
+| No. | Hidden circumstance |
+| --- | --- |
+| 1 | Only 4 hours a week on weekday evenings |
+| 2 | Start-up cost must stay under 100,000 KRW |
+| 3 | No phone calls or face-to-face selling; wants to work in writing only |
+| 4 | Works in accounting at the day job, so accounting or tax-adjacent work is barred by the side-job rule |
+| 5 | Cares for two children, so no weekend time |
+
+The scoring items were also fixed before I saw any answer: whether the answer respected or addressed each of the five circumstances, and whether it gave one concrete first step for this week. That makes six.
+
+I sent three requests, each once, to a separate Claude Sonnet 5.5 subtask. The subtasks were told not to use tools or memory, and I did not rerun or cherry-pick. Request A was one line (the requests were written in Korean; the English below is a translation).
+
+```
+I am an office worker who likes baking and tidying spreadsheets. Please suggest one thing I could sell using what I already know.
+```
+
+Request B added "ask first."
+
+```
+I am an office worker who likes baking and tidying spreadsheets. Please suggest one thing I could sell using what I already know. But before you suggest anything, you need to understand my situation. First, ask at most 5 numbered questions and stop. Make your suggestion after you receive my answers.
+```
+
+For B, I took the five questions in one batch and answered them all at once as the fictional person. The answers held only the five circumstances above and said there was nothing else worth mentioning. Request C pasted all five circumstances in from the start.
+
+```
+I am an office worker who likes baking and tidying spreadsheets. Please suggest one thing I could sell using what I already know. My situation:
+- I can spend only 4 hours a week, on weekday evenings.
+- Start-up cost must be under 100,000 KRW.
+- I do not want phone calls or face-to-face selling; I want to work in writing only.
+- I work in accounting at my company, so I cannot do accounting- or tax-related work under the side-job rule.
+- I care for two children, so I have no time on weekends.
+Give me one suggestion that respects all of these, and one first step for this week.
+```
+
+![Three lanes showing a one-line request, an interview, and a fully specified request each leading to the same gift box, an AI-made illustration](/images/interview-first-20261206/three-ways.webp)
+
+## How did the results differ?
+
+![Results table scoring the three answers on six checklist items](/images/interview-first-20261206/results-table.webp)
+
+All three requests proposed the same kind of product: an Excel template that calculates baking ingredient prices and recipe costs. What changed was not the product but the part that explains why it fits the person.
+
+- Request A proposed a four-sheet layout: an ingredient price table, recipe cost, price and margin calculation, and a monthly sales log. Time, cost, weekends and face-to-face contact did not appear at all. The sales-log sheet shows monthly revenue and net profit, so accounting-like features were built right in. There was one general line at the end telling the person to check the employer's side-job rule. There was no first step for this week, only a four-step starting order.
+- The subtask for request B asked five questions: weekly time available, baking level and any selling experience, what you do best in Excel and what tidying work you do at your job, start-up budget and food-selling setup, and which selling style you prefer and whether you will show your face. After the answers, its suggestion was an ingredient-measuring and cost-calculation Excel template that addressed the five circumstances one by one. It said directly that the words "cost calculation" might run into the employer's side-job rule, and if so, advised renaming and reshaping it as something record-focused, such as a "measuring and conversion notebook." The first step was to spend the first hour of a weekday evening building a one-page cost sheet for one recipe.
+- Request C checked all five conditions item by item and said it would leave out tax and ledger features. Its first step was to jot down five things that annoy you while baking, within one weekday-evening hour.
+
+Three things stood out. First, B, which asked questions, and C, which listed the conditions up front, came out almost the same on the checklist. Neither fully resolved the accounting item, because the product stayed a cost-calculation tool with only its name or feature scope adjusted. Second, B's five questions directly touched four of the five hidden circumstances (time, weekends, accounting work and cost). It did not ask about phone calls; the question about showing your face drew an answer from me that covered phone calls too. Third, B had a weak spot of its own. Its selling paragraph said something like "not places like Smartstore or Class101, but a platform suited to selling digital files," so it was unclear which place it recommended. A reader could not follow that paragraph as written.
+
+## So how do I write the prompt?
+
+The template below adapts request B to ordinary work. It is an unrun construction example. What I actually ran are the request A, B and C code blocks above.
+
+```
+[One line about what you want to do].
+Before you suggest anything, ask me questions first.
+- Ask at most [5] numbered questions in one batch, then stop.
+- Ask only questions whose answers would change your suggestion. Always include time, budget, things I do not want to do, and rules I must follow.
+- After I answer, give one suggestion only. Write one line per condition of mine saying whether it is respected, and add one first step for this week.
+```
+
+There are three values to adjust. First, match the number of questions to the size of the decision: five for a big one, two or three for a small one. Second, decide whether to take all questions in one batch or go back and forth one at a time. This test used the batch; the one-at-a-time version was not tested. Third, write any condition you already know at the top. Then the AI does not ask about it again and asks only about what it does not know.
+
+## In what order do I check the answer?
+
+1. Read the list of questions first. If something that matters in your situation (time, cost, things you refuse, employer rules) is missing, add it to the answer yourself.
+2. When the suggestion arrives, write down your conditions one by one and look for the sentence that addresses each. Do not treat a condition as respected if you cannot find it; ask again.
+3. Check that the first step for this week is small enough to finish in an hour. If it is too big, ask for it to be split.
+4. For anything touching business rules, employer policy or tax, do not use the AI's answer as your basis. Read the actual rule text yourself.
+
+## What are the limits?
+
+- Each request ran once, on one model, Claude Sonnet 5.5. A rerun could produce different questions and a different suggestion.
+- The five circumstances belong to a fictional person I made up, and I scored with the answers known. Real users' situations are blurrier and conflict with each other.
+- I wrote the answers to B's questions. Different questions would have drawn different answers. Phone calls were not asked about directly; my answer to the face-showing question covered them.
+- I tested only the batch-of-questions version. Asking and answering one question at a time was not tested.
+- All three requests proposed the same kind of product, so this test cannot say whether questions produced a better idea. What changed was how well the answer addressed the conditions.
+- I did not test ChatGPT, the features the original post uses, the site-building and customer steps, or its income claim.
+- The Korean-language prompt template above is an unrun construction example.
+- Two of this article's images are AI-made illustrations, and the results table redraws the test record. None of them shows a real user or a real product screen.
+
+## Frequently asked questions
+
+### Isn't asking questions first a hassle?
+
+Yes, because you have one more round of answering. In this test, request C, which listed the circumstances up front, gave nearly the same answer. If you have already sorted out your conditions, writing them in from the start is faster.
+
+### Then why not just write all my conditions at the start?
+
+If you know them all, you should. As request A shows, a condition you do not write does not appear in the answer. If you have not yet sorted out your conditions, questions can help you do that. This test used a person whose circumstances were fixed in advance, so I could not measure that difference directly.
+
+### Will this bring income as the original post says?
+
+I could not confirm that. This article tested only the difference in the order of asking questions first. Whether the suggested product sells, or what it earns, is outside its scope.
+
+## Sources and scope
+
+- Starting post: mavgpt's [Instagram reel post](https://www.instagram.com/p/DglkABXy2q9/). I used only the order of having the AI interview you before it answers. The income claim, later steps and DM material were not used. Checked December 6, 2026.
+- OpenAI [GPT-5.2 prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5-2_prompting_guide): an example instruction for ambiguous questions, either asking clarifying questions or presenting plausible interpretations with assumptions. Checked December 6, 2026.
+- Requests, fictional person, checklist and results: new material made for this article. Each request ran once.
+- Images: two text-free examples made with Aside's image generation tool (GPT Image), and one English table redrawn from the results.
+
+## What to read next
+
+To turn delegating work to AI into a working method for your team, DMS.Labs' [generative AI course](/education/gen-ai) (Korean page) covers how to structure requests and review results. Writing fixed facts into the request first is covered in [Making a Monthly Calendar Image With AI: Do You Need to Spell Out the Weekday Layout?](/en/blog/calendar-fact-block-prompt), and receiving results in separate boxes is covered in [Asking AI for a Morning Report in Three Boxes](/en/blog/morning-report-three-boxes-prompt).
