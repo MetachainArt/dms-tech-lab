@@ -6,7 +6,7 @@ export type EssayBlock =
   | { type: "p"; text: string; links?: { label: string; href: string }[] }
   | { type: "h"; text: string }
   | { type: "motto"; text: string }
-  | { type: "figure"; src: string; alt: string; caption: string; width: number; height: number };
+  | { type: "figure"; src: string; alt: string; caption: string; width: number; height: number; unoptimized?: boolean };
 
 export interface IdeasEssay {
   id: string;

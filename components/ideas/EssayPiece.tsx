@@ -35,7 +35,7 @@ export default function EssayPiece({ essay, locale }: { essay: IdeasEssay; local
           {part.figure && (
             <figure className={partIndex % 2 === 0 ? styles.imageRight : styles.imageLeft}>
               <Image src={part.figure.src} alt={part.figure.alt}
-                width={part.figure.width} height={part.figure.height}
+                width={part.figure.width} height={part.figure.height} unoptimized={part.figure.unoptimized}
                 className={styles.image} sizes="(max-width: 1024px) 88vw, 43vw" loading="lazy" />
               <figcaption className={styles.caption}>
                 <span>{part.figure.caption}</span>

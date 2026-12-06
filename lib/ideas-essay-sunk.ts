@@ -26,7 +26,8 @@ export const timeAlreadySpentEssayKo: IdeasEssay = {
       "alt": "창가 작업실의 낡은 작업대 위에 연한 소나무 선반 틀이 죔쇠에 물려 서 있다. 양쪽 옆판과 선반 하나는 끼워져 있고, 두 번째 판자는 왼쪽에 따로 놓여 있다. 연필, 접이식 나무 자, 톱밥 약간이 작업대 위에 있고 왼쪽 창가에는 화분이 보인다. 읽을 수 있는 글자는 없다.",
       "caption": "생성 이미지. 설명을 위한 작업대 장면이며 실제 실험이나 현장의 기록이 아닙니다.",
       "width": 1440,
-      "height": 960
+      "height": 960,
+      "unoptimized": true
     },
     {
       "type": "h",
@@ -58,7 +59,8 @@ export const timeAlreadySpentEssayKo: IdeasEssay = {
       "alt": "창가의 나무 책상 위에 작은 유리 모래시계가 서 있고 모래가 대부분 아래쪽에 내려와 있다. 옆에는 덮인 린넨 표지 공책 위에 연필 한 자루가 놓여 있고, 뒤쪽에 얼룩무늬 도자기 머그잔이 있다. 프레임 가장자리에 초록 잎이 꽂힌 꽃병이 보인다. 읽을 수 있는 글자는 없다.",
       "caption": "생성 이미지. 설명을 위한 책상 장면이며 실제 실험이나 현장의 기록이 아닙니다.",
       "width": 1440,
-      "height": 960
+      "height": 960,
+      "unoptimized": true
     },
     {
       "type": "h",
@@ -211,7 +213,8 @@ export const timeAlreadySpentEssayEn: IdeasEssay = {
       "alt": "A half-built shelf unit of pale pine stands clamped on a worn workbench: two side boards and one fitted shelf, with a second plank lying loose on the left. A pencil, a folding wooden ruler and a small pile of sawdust sit on the bench. A window with a potted plant is at left, and planks lean against the wall. There is no readable writing.",
       "caption": "Generated image. A workbench scene for illustration, not a record of an actual experiment or workplace.",
       "width": 1440,
-      "height": 960
+      "height": 960,
+      "unoptimized": true
     },
     {
       "type": "h",
@@ -243,7 +246,8 @@ export const timeAlreadySpentEssayEn: IdeasEssay = {
       "alt": "A small glass hourglass with most of its sand already in the lower bulb stands on a wooden desk by a window. Beside it a closed linen-covered notebook has a plain pencil lying across it, and a speckled ceramic mug sits behind. A vase with green leaves is at the edge of the frame. There is no readable writing.",
       "caption": "Generated image. A desk scene for illustration, not a record of an actual experiment or workplace.",
       "width": 1440,
-      "height": 960
+      "height": 960,
+      "unoptimized": true
     },
     {
       "type": "h",
