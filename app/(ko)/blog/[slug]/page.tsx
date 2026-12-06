@@ -139,6 +139,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
                   alt={String(post.frontMatter.title)}
                   fill
                   priority
+                  unoptimized={String(post.frontMatter.date) >= "2026-12-06"}
                   sizes="(max-width: 767px) 100vw, 78vw"
                 />
               </div>
