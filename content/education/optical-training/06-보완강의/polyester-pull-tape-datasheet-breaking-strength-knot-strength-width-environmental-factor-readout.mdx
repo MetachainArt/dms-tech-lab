@@ -1,0 +1,211 @@
+---
+title: "풀 테이프 사양서의 파단 강도·매듭 강도·폭·환경계수 판독"
+date: "2026-12-07"
+desc: "풀 테이프 사양서에서 파단 강도의 기준(최소, 평균, 전형), 폭, 매듭 강도, 환경계수(EF)를 읽는 10분 교안입니다. NEPTCO, Southwire, Dura-Line, Greenlee, Condux, Erin Rope 문서를 비교해 보라인 매듭이 제품 강도의 46%에서 61%만 남기는 점, 같은 강도 등급인데 폭이 문서마다 다른 점, 환경계수로 나눈 허용 장력을 케이블의 최대 포설 장력과 비교하는 계산을 다룹니다."
+coverImage: "/images/education/optical-training/polyester-pull-tape-datasheet-breaking-strength-knot-strength-width-environmental-factor-readout/cover.svg"
+readTime: "10 min"
+lang: "ko"
+---
+
+풀 테이프(pull tape) 사양서는 테이프의 파단 강도와 폭, 릴 길이를 적고, 제조사에 따라 매듭을 묶은 뒤의 강도와 환경계수(EF)를 함께 적습니다. 이번에 읽은 NEPTCO 문서에서 WP1800P의 제품 강도는 1,800 lb인데 전형적인 보라인(bowline) 매듭 강도는 830 lb, MULEKNOT 매듭 강도는 1,400 lb였습니다. 같은 1,800 lb 등급이라도 폭은 NEPTCO의 두 문서가 5/8 in와 0.500 in로 서로 달랐고, Southwire의 2026년 사양서는 2,500 lb 테이프의 폭을 1,800 lb와 같은 0.625 in로 적었습니다. 그래서 사양서의 강도 숫자를 그대로 허용 장력으로 쓰지 않고, 강도의 기준(최소, 평균, 전형), 매듭 종류, 환경계수를 한 줄에 옮겨 계산한 값을 케이블의 최대 포설 장력과 비교합니다.
+
+2026년 12월 7일 확인한 자료 기준입니다.
+
+## 학습 목표
+
+- 풀 테이프 사양서에서 파단 강도의 기준(최소, 평균, 전형), 폭, 길이, 윤활과 길이 표시 여부를 옮기고 문서마다 줄 이름이 다른 점을 구분합니다.
+
+- 매듭 종류에 따라 쓸 수 있는 강도가 제품 강도의 몇 퍼센트로 줄어드는지 문서 값으로 계산합니다.
+
+- 최소 파단 하중을 환경계수로 나눈 허용 장력과 매듭 강도, 케이블의 최대 포설 장력을 한 줄에 놓고 어느 부품이 먼저 한계에 닿는지 판단합니다.
+
+## 풀 테이프 사양서에서 가장 먼저 볼 줄은 무엇입니까?
+
+가장 먼저 볼 줄은 강도 숫자가 어떤 기준의 값인가입니다. NEPTCO의 선정 안내서는 이 줄을 최소 파단 하중(Min Brk Load)이라고 부르고 이 값을 환경계수로 나눕니다. 같은 회사의 주문 정보 문서는 제품 강도(Product Strength)에 기준 표기를 붙이지 않고, 보라인과 MULEKNOT 강도에는 전형값(typical)이라고 적습니다. Greenlee 사양서와 Southwire QWIKtape 시트는 평균 파단 강도(average breaking strength)라고 적고, Southwire 2026년 사양서, Dura-Line, Erin Rope는 인장 강도(tensile strength)만, Condux 카탈로그는 파단 강도(break strength)만 적습니다. 최소인지 평균인지 문서에 없는 줄은 개별 릴이 그 값보다 낮을 수 있다고 보고 읽습니다(DMS 해석).
+
+다음 줄은 폭, 릴 길이, 윤활 여부, 길이 표시입니다. NEPTCO, Dura-Line, Condux의 직조 테이프는 윤활된 제품으로 소개되고, NEPTCO, Southwire, Dura-Line은 연속 피트 표시가 인쇄된다고 적습니다. Condux의 1,130 lb 직조 테이프는 인쇄본이 없다고 적고, 폴리프로필렌 로프를 대신하는 제품으로 소개합니다. NEPTCO는 이 테이프를 케이블 포설에만 쓰고 물건을 묶거나 들어 올리는 데 쓰지 말라고 경고합니다.
+
+| 문서 | 강도 줄 이름 | 값의 기준 | 읽을 점 |
+| --- | --- | --- | --- |
+| NEPTCO 선정 안내서 | Min Brk Load | 최소 | 환경계수로 나누는 값이 이 줄입니다 |
+| NEPTCO 주문 정보 | Product Strength, Typical Bowline, Typical MULEKNOT | 제품 강도는 표기 없음, 매듭은 전형 | 매듭 강도가 제품 강도와 같은 표에 있습니다 |
+| Greenlee 4436, 4437, Southwire QWIKtape | Average Breaking Strength | 평균 | 개별 릴은 평균보다 낮을 수 있습니다 |
+| Southwire 87275, Dura-Line, Erin Rope | Tensile Strength | 표기 없음 | 최소인지 평균인지 문서에 없습니다 |
+| Condux 카탈로그 | Break Strength | 표기 없음 | 매듭 강도 줄이 없습니다 |
+| Chase 시방 33 70 00 | Pull Strength, Bowline Strength, Muleknot Strength | 시방 문구 | Tensile Strength 줄은 표준 절을 가리키고 값은 Pull Strength 줄에 있습니다 |
+
+## 같은 파단 강도 등급인데 폭이 같습니까?
+
+같지 않습니다. 1,250 lb, 1,800 lb, 2,500 lb 등급은 대부분의 문서가 1/2 in, 5/8 in, 3/4 in로 적지만, NEPTCO의 선정 안내서는 같은 등급을 0.438 in, 0.500 in, 0.688 in로 적어서 NEPTCO 주문 정보와 맞지 않습니다. 선정 안내서는 이 줄을 공칭 폭(Nom Width), 주문 정보는 대략 폭(Approx. Width)이라고 부르지만, 어느 쪽이 실제 치수인지는 문서에 없습니다. Southwire의 2018년 QWIKtape 시트는 2,500 lb 테이프를 3/4 in로 적었는데, 2026년 7월에 갱신된 사양서는 2,500 lb 테이프를 0.625 in로 적고 1,800 lb 테이프와 같은 폭으로 나란히 놓았습니다. 4,000 lb와 6,000 lb 등급은 폭의 차이가 더 큽니다.
+
+| 강도 등급(lb) | NEPTCO 주문 정보 | NEPTCO 선정 안내서 | Dura-Line | Southwire 2026 | 다른 문서 |
+| --- | --- | --- | --- | --- | --- |
+| 1,250 | 1/2 in | 0.438 in | 1/2 in | 0.5 in | Condux, Erin, Dottie 1/2 in |
+| 1,800 | 5/8 in | 0.500 in | 5/8 in | 0.625 in | Greenlee, Condux 5/8 in |
+| 2,500 | 3/4 in | 0.688 in | 3/4 in | 0.625 in | Greenlee, Erin 3/4 in, Southwire 2018 3/4 in |
+| 4,000 | 5/8 in | 0.625 in | 7/8 in | 줄 없음 | Erin 5/8 in |
+| 6,000 | 3/4 in | 0.750 in | 1 1/8 in | 줄 없음 | Erin 1 in |
+
+1,130 lb 등급도 같습니다. Southwire는 폭을 0.4375 in로, Condux는 1/2 in로 적습니다. 재질이 다르면 폭은 더 크게 달라집니다. Greenlee의 케블라(Kevlar) 측정 테이프는 같은 강도를 1,250 lb 1/4 in, 1,800 lb 3/8 in, 2,500 lb 1/2 in로 적어 폴리에스터 테이프보다 폭이 좁습니다. 한 판매 페이지(EECOL)는 2,500 lb 테이프 한 줄에 지름 7/8 in와 폭 3/4 in를 함께 적어서, 평평한 테이프의 지름이 무엇을 뜻하는지 문서에 없습니다. 그래서 폭으로 강도를 짐작하지 않고, 폭은 관로(conduit)와 스위벨의 눈을 통과하는지 확인하는 용도로 문서 이름과 판 날짜를 함께 옮깁니다(DMS 해석).
+
+## 매듭을 묶으면 쓸 수 있는 강도는 얼마입니까?
+
+NEPTCO의 전형값으로 계산하면 보라인은 제품 강도의 46%에서 61%, MULEKNOT은 72%에서 88%입니다(DMS 계산). 테이프를 케이블 쪽 스위벨의 눈이나 다른 테이프에 연결하려면 매듭을 묶어야 하는데, 매듭 부분이 가장 먼저 약해집니다. 예를 들어 WP1800P는 제품 강도 1,800 lb가 보라인에서 830 lb(46%), MULEKNOT에서 1,400 lb(78%)로 줄어듭니다. NEPTCO의 선정 안내서는 환경계수 표에서 매듭 종류를 조건으로 구분하고 계산 때 보통 묶는 매듭을 고려하라고 적습니다.
+
+| 테이프 | 제품 강도(lb) | 보라인(lb) | 보라인 비율 | MULEKNOT(lb) | MULEKNOT 비율 |
+| --- | --- | --- | --- | --- | --- |
+| WP400P | 400 | 190 | 47.5% | 300 | 75.0% |
+| WP600P | 600 | 360 | 60.0% | 468 | 78.0% |
+| WP900P | 900 | 480 | 53.3% | 770 | 85.6% |
+| WP1250P | 1,250 | 760 | 60.8% | 900 | 72.0% |
+| WP1800P | 1,800 | 830 | 46.1% | 1,400 | 77.8% |
+| WP2500P | 2,500 | 1,300 | 52.0% | 1,800 | 72.0% |
+| RP3300P | 3,300 | 1,900 | 57.6% | 2,900 | 87.9% |
+| RP4000P | 4,000 | 2,300 | 57.5% | 3,500 | 87.5% |
+| RP6000P | 6,000 | 3,080 | 51.3% | 5,000 | 83.3% |
+
+Dura-Line은 Bull-Knot이라는 연결 방법을 여섯 단계로 적고, 시험실과 현장에서 보라인보다 안정적이라고 설명하지만 매듭 강도 숫자는 적지 않습니다(제조사 주장). Chase의 시방 문서는 보라인 강도와 MULEKNOT 강도를 성능 요구로 적고, WP400, WP1250, WP1800, WP2500 줄의 숫자는 NEPTCO 주문 정보와 같습니다. 전형값은 개별 매듭이 그보다 낮을 수 있다는 뜻이므로, 이 비율은 상한에 가까운 값으로 읽습니다(DMS 해석).
+
+![풀 테이프 종류별 매듭 강도 비율을 제품 강도에 대해 나란히 놓은 그림](/images/education/optical-training/polyester-pull-tape-datasheet-breaking-strength-knot-strength-width-environmental-factor-readout/bars-ko.svg)
+
+- 막대는 제품 강도를 100%로 둔 NEPTCO 전형 매듭 강도의 비율입니다
+
+- 진한 막대는 보라인, 밝은 막대는 MULEKNOT입니다
+
+- 문서 값에서 계산한 값이며 이번에 매듭 시험을 한 것이 아닙니다
+
+## 환경계수로 허용 장력을 어떻게 정합니까?
+
+NEPTCO는 최소 파단 하중을 환경계수 1.5에서 4.0으로 나눈 값을 허용 장력 후보로 표에 적습니다. WP-1800P는 환경계수 2.0이면 900 lb입니다. 조건별 환경계수 구간은 점으로 표시되는데, 이 표시는 글자 층에 없어서 그림으로 읽었습니다. HDPE 관로에 윤활하고 점유율이 낮고 MULEKNOT을 쓰는 조건은 1.5에서 2.0 사이에 권장값 1.6이 있고, 같은 조건에서 다른 매듭을 쓰면 1.6에서 2.5 사이에 권장값 2.0이 있습니다. 점유율이 중간이거나 HDPE가 아닌 관로는 권장값이 2.5이고, 부하를 정확히 모르거나 하중이 반복될 수 있는 경우, 굽힘 각도 합계가 큰 경우, 윤활이 안 됐거나 마모와 거친 면이 있는 경우는 3.0입니다. 모래나 진흙까지 겹친 여러 문제가 있으면 권장값이 4.0입니다. 같은 용도에서 이전에 문제가 있었다면 환경계수를 올리거나 더 높은 강도의 테이프를 고르라고 합니다. 표의 숫자는 몫을 반올림한 값이라 2,500을 1.5로 나눈 1,667은 1,670으로 적혀 있습니다(DMS 확인 계산).
+
+| 테이프 | 최소 파단 하중(lb) | 환경계수 1.5 | 환경계수 2.0 | 환경계수 3.0 | 환경계수 4.0 |
+| --- | --- | --- | --- | --- | --- |
+| WP-1250P | 1,250 | 830 | 630 | 420 | 310 |
+| WP-1800P | 1,800 | 1,200 | 900 | 600 | 450 |
+| WP-2500P | 2,500 | 1,670 | 1,250 | 830 | 630 |
+| RP3300P | 3,300 | 2,200 | 1,650 | 1,100 | 830 |
+| RP4000P | 4,000 | 2,670 | 2,000 | 1,330 | 1,000 |
+| RP6000P | 6,000 | 4,000 | 3,000 | 2,000 | 1,500 |
+
+이 표는 매듭 강도를 숫자로 적지 않고 매듭 종류를 환경계수 조건에 넣을 뿐이며, 표의 다른 매듭(Other Knot)이 보라인을 뜻하는지는 문서에 없습니다(추가 검증 필요). 그래서 환경계수로 나눈 허용 장력과 매듭 강도를 따로 확인합니다. WP-1800P를 환경계수 2.0으로 쓰면 허용 장력은 900 lb이고 MULEKNOT 전형 강도는 1,400 lb라 매듭이 더 강하지만, 보라인으로 묶는다면 전형 강도 830 lb가 900 lb보다 낮습니다(DMS 계산).
+
+NEPTCO는 예상 장력을 계산하는 양식도 줍니다. 항력은 케이블 무게에 마찰 계수를 곱하는데 케이블 한 가닥이면 0.35, 여러 가닥이면 0.5입니다. 구간마다 굽힘 계수를 곱하고, 단일 케이블의 굽힘 계수는 0도 1.00, 15도 1.11, 30도 1.23, 45도 1.37, 60도 1.52, 75도 1.69, 90도 1.87입니다. 양식은 이전 구간의 장력에 굽힘 계수와 구간 길이와 항력을 곱한 값을 더하고, 반대쪽 끝에서도 다시 계산해 낮은 쪽을 보라고 적습니다. 가상 계산입니다(DMS 가정). 케이블이 NEPTCO 표의 리본 108–216심(전체 유전체) 180 lb/MFT라면 항력은 0.35 곱하기 0.18로 0.063 lb/ft입니다. 직선 1,000 ft는 63.0 lb, 90도 구간 800 ft는 0.063 곱하기 1.87 곱하기 800으로 94.2 lb, 30도 구간 1,200 ft는 0.063 곱하기 1.23 곱하기 1,200으로 93.0 lb라서 합계가 약 250 lb입니다. 이 값은 WP-1250P의 환경계수 4.0 허용 장력 310 lb보다 낮지만, NEPTCO의 케이블별 권장 표는 이 케이블에 WP1800P를 지정합니다. 표는 포설 길이를 말하지 않으므로 계산 결과와 표의 권장이 어긋날 수 있고, 둘 중 높은 강도를 따르는 쪽이 안전합니다(DMS 해석).
+
+| 케이블 | 무게 lb/MFT(전체 유전체, 아머드) | 지름 in(전체 유전체, 아머드) | 권장 테이프 |
+| --- | --- | --- | --- |
+| 느슨한 튜브 2–24심 | 70, 124 | 0.39, 0.51 | WP900P |
+| 느슨한 튜브 25–96심 | 130, 197 | 0.58, 0.66 | WP1250P |
+| 느슨한 튜브 97–288심 | 200, 325 | 0.79, 0.89 | WP1800P |
+| 리본 12–96심 | 115, 150 | 0.59, 0.59 | WP1250P |
+| 리본 108–216심 | 180, 200 | 0.69, 0.69 | WP1800P |
+| 리본 288–432심 | 280, 363 | 0.96, 0.98 | WP1800P |
+| 리본 864심 | 290, 431 | 1.05, 1.10 | WP2500P |
+
+L.H. Dottie 문서는 리본 케이블 줄의 같은 무게와 지름을 테이프 폭(1/2 in, 5/8 in, 3/4 in)으로 묶어 적고, 두 문서 모두 케이블 단면적을 이너덕트 단면적으로 나눈 값이 0.50 이하여야 한다고 적습니다.
+
+## 풀 테이프, 풀링 로프, 스위벨 중 어느 부품이 먼저 한계에 닿습니까?
+
+매듭을 포함한 사슬에서 가장 약한 부품이 먼저 한계에 닿습니다. 테이프 앞뒤에 로프와 스위벨이 이어지는 경우가 많고, Greenlee 카탈로그는 케블라 테이프로 작은 케이블을 당기거나 큰 케이블용 로프를 먼저 깔 수 있다고 적습니다. 로프는 강도 표기도 다릅니다. Condux 이중 편조 로프 표는 표준 인장 강도와 5:1 작업 하중을 따로 적는데, 5:1 줄이 인장 강도의 5분의 1이 아니라 약 17%(약 5.9분의 1)입니다. 문서가 이유를 적지 않아서 이 차이는 인쇄된 대로 옮깁니다. 지난 교안에서 다룬 [풀링 그립·브레이크어웨이 스위벨 사양서 판독](/education/optical-training/fiber-cable-pulling-grip-break-away-swivel-datasheet-diameter-range-breaking-strength-working-load-break-tolerance-readout)과 이어서 읽습니다.
+
+| 부품 | 문서 | 강도와 기준 | 읽을 점 |
+| --- | --- | --- | --- |
+| Condux 직조 풀링 테이프 1/2 in | Condux 카탈로그 | 파단 강도 1,130 lb | 신율이 10% 미만이고 폴리프로필렌 로프는 25% 이상이라고 적습니다 |
+| Greenlee Multiplex 로프 3/8 in | Greenlee 카탈로그 74쪽 | 평균 파단 강도 3,700 lb, 풀러 용량 800 lb | 풀러 용량에 대한 비가 약 4.6입니다(DMS 계산) |
+| Condux 이중 편조 로프 0.50 in | Condux 카탈로그 | 표준 인장 10,400 lb, 5:1 작업 하중 1,760 lb | 1,760은 인장 강도의 약 17%입니다 |
+| Condux 이중 편조 로프 0.63 in, 0.88 in | Condux 카탈로그 | 16,300 lb와 2,780 lb, 29,900 lb와 5,080 lb | 비율이 같은 약 17%입니다 |
+| Southwire QWIKrope 9/16 in, 이중 편조 복합 로프 9/16 in | Southwire QWIK 시트 | 평균 파단 32,000 lb(UHMWPE), 16,000 lb | 같은 9/16 in라도 재질에 따라 두 배 차이가 납니다 |
+
+가상 계산입니다(DMS 가정). 테이프를 정격 500 lb의 Condux 핀을 쓰는 스위벨에 연결하고 허용 오차를 ±10%로 읽으면 분리 구간의 상한이 550 lb입니다. WP1250P의 전형적인 보라인 강도는 760 lb라 스위벨이 먼저 분리되지만, WP900P의 보라인 강도는 480 lb라서 스위벨보다 매듭이 먼저 끊어질 수 있습니다. 같은 스위벨이라도 어느 테이프에 어떤 매듭으로 연결하느냐에 따라 먼저 끊어지는 부품이 바뀝니다.
+
+## 같은 계열의 문서끼리 값이 다릅니까?
+
+다릅니다. 같은 회사의 문서끼리도 폭과 강도 줄이 맞지 않는 곳이 있었고, 어느 쪽이 현행인지는 문서만으로 알 수 없습니다. 이런 줄은 두 값과 문서 날짜를 함께 옮기고, 구매와 작업 기준에는 쓰는 제품의 현행 사양 확인을 근거로 씁니다(DMS 해석).
+
+| 항목 | 한쪽 | 다른 쪽 | 읽는 방법 |
+| --- | --- | --- | --- |
+| NEPTCO 폭 | 주문 정보 1/2, 5/8, 3/4 in | 선정 안내서 0.438, 0.500, 0.688 in | 문서 이름과 판을 함께 옮깁니다 |
+| Southwire 2,500 lb 폭 | 2018년 QWIKtape 3/4 in | 2026년 사양서 0.625 in | 두 판의 날짜를 함께 옮깁니다 |
+| 4,000, 6,000 lb 폭 | NEPTCO 5/8, 3/4 in, Erin 5/8, 1 in | Dura-Line 7/8, 1 1/8 in | 등급 이름이 같아도 폭이 다릅니다 |
+| 1,130 lb 폭 | Southwire 0.4375 in | Condux 1/2 in | 강도가 같아도 제품이 다릅니다 |
+| Chase 시방 RP6000 줄 | 제품 이름은 RP 6000 | 설명 문장은 인장 강도 4,000 lbs | 제품 이름과 NEPTCO 주문 정보의 6,000 lb를 따릅니다 |
+| Chase 시방 신율 줄 | GR-356-CORE 5.3.4.1 또는 ASTM D426 참조 | 같은 문서 참조 목록은 5.3.4.1을 휨 탄성률, D426을 미술 재료 위험 표시 지침으로 적음 | 신율 값이 시방에 없습니다 |
+| 신율 값 | Condux만 10% 미만 | NEPTCO, Greenlee, Southwire, Dura-Line, Encoma는 낮다고만 표기 | 신율은 숫자가 있는 문서만 비교합니다 |
+| EECOL 판매 페이지 | 지름 7/8 in | 폭 3/4 in | 평평한 테이프의 지름 뜻이 문서에 없습니다 |
+
+![풀 테이프 사양서를 읽는 순서](/images/education/optical-training/polyester-pull-tape-datasheet-breaking-strength-knot-strength-width-environmental-factor-readout/concept-ko.svg)
+
+- 케이블 사양서의 최대 포설 장력과 케이블 무게를 먼저 옮깁니다
+
+- 테이프의 강도 기준, 매듭 종류와 매듭 강도, 환경계수를 옮겨 허용 장력을 계산합니다
+
+- 스위벨과 로프의 정격까지 한 사슬로 놓고 가장 약한 부품을 확인합니다
+
+이번 자료의 한계도 있습니다. GR-356-CORE와 ASTM 표준의 본문은 읽지 못했고, 시방 문서가 표준 번호를 어떻게 인용했는지만 비교했습니다. 일부 문서는 날짜가 없거나 유통사 사본이어서 현행 판인지 확인하지 못했습니다. Greenlee의 두 문서는 글자 층이 없거나 표가 깨져 그림으로 읽었습니다. 모든 값은 제조사나 유통사가 공표한 값이며 이번에 테이프의 인장 시험이나 매듭 시험을 한 것이 아닙니다. 위의 가상 계산은 DMS 가정입니다.
+
+## 업무 점검표
+
+- 사용 중인 풀 테이프 사양서에서 강도 줄이 최소, 평균, 전형 중 무엇인지 적고, 폭과 릴 길이를 옮겼습니까?
+
+- 연결에 쓰는 매듭 종류와 그 매듭의 전형 강도를 제품 강도에 대한 비율로 계산했습니까?
+
+- 케이블 한 가닥인지 여러 가닥인지 정하고 항력과 굽힘 계수로 예상 장력을 계산했습니까?
+
+- 환경계수로 나눈 허용 장력과 매듭 강도 중 낮은 값이 예상 장력보다 높습니까?
+
+- 스위벨과 로프의 정격을 같은 줄에 놓고 가장 먼저 끊어질 부품을 정했습니까?
+
+## 확인 문제와 정답
+
+### 1. WP1800P를 보라인으로 묶으면 NEPTCO의 전형 강도는 몇 lb이고 제품 강도의 몇 퍼센트입니까?
+
+정답·해설: 830 lb이며 제품 강도 1,800 lb의 약 46%입니다. MULEKNOT은 1,400 lb로 약 78%입니다. 전형값이라 개별 매듭은 이보다 낮을 수 있습니다(DMS 해석).
+
+### 2. 최소 파단 하중 1,250 lb인 WP-1250P를 환경계수 3.0으로 쓰면 허용 장력은 얼마입니까?
+
+정답·해설: 1,250을 3.0으로 나눈 약 417 lb이고 NEPTCO 표는 반올림한 420 lb로 적습니다. 표가 매듭 종류를 환경계수 조건에 넣지만 감소 폭을 숫자로 적지 않으므로 매듭 강도도 따로 확인합니다(DMS 해석).
+
+### 3. 정격 500 lb 스위벨 핀(허용 오차 ±10%)과 WP900P 보라인 강도 480 lb 중 어느 쪽이 먼저 끊어질 수 있습니까?
+
+정답·해설: 스위벨의 상한은 550 lb이고 WP900P의 보라인 전형 강도는 480 lb라서 매듭이 먼저 끊어질 수 있습니다. 가상 계산(DMS 해석)이며 MULEKNOT을 쓰면 770 lb라 스위벨이 먼저 분리됩니다.
+
+## 출처와 판본
+
+- [NEPTCO (Chase Corporation): Polyester MULETAPE selection guide, environmental factor table and pulling force worksheet (날짜 없음)](https://cdnresources.chasecorp.com/7RYJKHTS/as/5tx88stbgxvwvmwrmk2pjv8t/Muletape_DS_SelectionGuidelines_R1) · 최소 파단 하중을 환경계수로 나눈 표, 공칭 폭, 마찰·굽힘 계수 계산 양식
+
+- [NEPTCO: Polyester MULETAPE product ordering information (data sheet) (2010-07)](https://www.accu-tech.com/hubfs/docs/muletape.pdf) · 제품 강도, 전형적인 보라인·MULEKNOT 강도, 대략 폭, 케이블별 권장 테이프
+
+- [NEPTCO (Chase Corporation): Polyester MULETAPE data sheet (2017 edition) (2017-02)](https://cdnresources.chasecorp.com/7RYJKHTS/as/jsg389p456cznp9p64fc3xc6/Polyester-MULETAPE-) · WP200P를 포함한 강도·보라인·MULEKNOT 표
+
+- [Chase Corporation: Specification section 33 70 00, Muletape WP and RP tapes (날짜 없음)](https://cdnresources.chasecorp.com/7RYJKHTS/at/h3gk5c4tm86bkm9khfxr4s/33_70_00chc_1.pdf) · 테이프별 성능 요구, 표준 참조, 릴 길이
+
+- [Southwire: Pull tape specification 87275 (updated July 2026) (2026-07)](https://cabletechsupport.southwire.com/en/cablespec/download_spec?country=US&spec=87275) · 인장 강도, 대략 폭, 스풀 길이와 무게 표
+
+- [Southwire: QWIKtape pull tape, QWIKrope pulling rope and QWIKline poly line specification sheet (2018-05)](https://d14aeh40s5zf9b.cloudfront.net/userfiles/productdocuments/SWIR58305701/SPEC_55772342_SpecificationSheet.pdf) · 테이프 폭과 평균 파단 강도, 로프 정격
+
+- [Dura-Line: Bull-Line pull tape woven polyester fiber (edition DL.PULLTAPE.4.2021) (2021-04)](https://res.cloudinary.com/wholesale-plumbing/image/upload/Documents2/dura_line_20000068_Specification_Sheet.pdf) · 인장 강도·폭·피트당 무게 표, Bull-Knot 연결 순서
+
+- [Dura-Line: Bull-Line pull tape woven polyester fiber (edition PULLTAPE-6.25) (2025-06)](https://www.duraline.com/-/ods/Resource/176/2223/Original/DL_Polyester%20Pull%20Tape%206.25.pdf?version=1751401628) · 현행 재고 표와 보관 안내
+
+- [Erin Rope Corporation: Woven polyester pulling tape cut sheet (2024-12)](https://erinrope.com/wp-content/uploads/2025/01/Woven-Polyester-Pulling-Tape-Cut-Sheet_8.5x11_12_12_24.pdf) · 4,000·6,000 lb를 포함한 인장 강도와 대략 폭
+
+- [Greenlee (Textron): Tape, measuring 1800 lb polyester, specification sheet 4436 (날짜 없음)](https://media.cityelectricsupply.com/media/documents/greenlee_datasheet_1101758.pdf) · 평균 파단 강도, 폭, 무게(그림으로 확인)
+
+- [Greenlee (Textron): Tape, measuring 2500 lb polyester, specification sheet 4437 (날짜 없음)](https://d35yacua9reot7.cloudfront.net/userfiles/ad/documents/greenlee_4437_specification_sheet.pdf) · 평균 파단 강도, 폭, 무게
+
+- [Greenlee (Textron): Multiplex cable pulling rope, poly line and Kevlar conduit measuring tape (catalog page 74) (날짜 없음)](https://cdn-storage-product-mdm-dam-prod-eastus-01.azureedge.net/pdf/D12000156840329.pdf) · 로프 파단 강도와 풀러 용량, 케블라 테이프 폭과 강도(그림으로 확인)
+
+- [Condux (catalog pages 42 and 43, via Amace): Pulling rope and pulling tape, measuring tape stands (날짜 없음)](https://amace.ca/files/products/pulling-ropes-pull-tapes.pdf) · 직조 테이프 강도와 폭, 신율 설명, 로프 표준 인장 강도와 5:1 작업 하중
+
+- [L.H. Dottie: Technical data sheet 6010, polyester pull line measuring tape (날짜 없음)](https://axjajfi6s7ed.objectstorage.us-phoenix-1.oci.customer-oci.com/p/GErcQA5fiECdu1FFc-U2mTY4wqjfsz5LctKiDPhxcB0pBfgP4Jsw2lB6qNKPIySv/n/axjajfi6s7ed/b/Magento/o/TechnicalDataSheets%2F6010_Polyester_Pull-Line_Measuring-Tape.pdf) · 테이프 폭, 강도, 케이블 표와 관로 점유율 주석
+
+- [EECOL (DCD Design and Manufacturing, Arnco Bull-Line): Pull tape 3000 ft 2500 lb product page (날짜 없음)](https://www.eecol.com/en/ca/products/eecol-dcd-58500-730) · 판매 페이지의 지름·폭 칸 표기
+
+- [Encoma: Polyester pull tape product page (날짜 없음)](https://encoma.com/polyester-pull-tape) · 판매 페이지의 강도와 폭, 신율은 낮다고만 표기
+
+## 다음에 볼 교안
+
+- [풀링 그립·브레이크어웨이 스위벨 사양서 판독](/education/optical-training/fiber-cable-pulling-grip-break-away-swivel-datasheet-diameter-range-breaking-strength-working-load-break-tolerance-readout)
+
+- [에어블로잉 마이크로 케이블·마이크로덕트 사양서 판독](/education/optical-training/air-blown-micro-cable-microduct-datasheet-fill-ratio-definition-duct-id-pressure-tension-bend-readout)
+
+- [광통신 현장 교육 과정 안내](/education/optical-training)
