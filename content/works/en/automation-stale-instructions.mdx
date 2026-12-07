@@ -1,0 +1,129 @@
+---
+title: "Instructions Go Stale When You Only Add"
+excerpt: "A practical guide to the instructions you give an automation: what happens when you only add new lines at the bottom, checked against OpenAI's GPT-4.1 prompting guide and prompt engineering guide, the IFScale paper and Arize's 2026 re-run of it, and Keep a Changelog, with ten time-word sentences I read in Reedo's daily posting instructions, a small check I ran on an imaginary school's instructions, and a five-box card for changing instructions."
+date: "2026-12-07"
+readTime: "10 min"
+kind: "guide"
+tags: ["Work", "Workplace automation", "AX transformation"]
+---
+
+When you only add new lines to the instructions you give an automation, the old lines that stopped being true stay in place and keep reading like current rules. Which side a model follows when a new line and an old line collide can differ from model to model, so every time you change the instructions, delete the old line or mark it "replaced", and leave one line with the date and the reason.
+
+This account is as of December 7, 2026. It rests on five pages: [OpenAI's GPT-4.1 prompting guide](https://cookbook.openai.com/examples/gpt4-1_prompting_guide), [OpenAI's prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering), the [IFScale paper](https://arxiv.org/abs/2507.11538), the [Arize post](https://arize.com/blog/llm-instruction-following-benchmark-2026/) that re-ran it on 2026 models, and [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). It also uses the instruction file Reedo gives the automation that posts to DMS.Labs every day, which I opened and read, and the result of running a small check function that I wrote. I did not measure which side a model actually follows when instructions collide, and this is not a customer case. The card and the imaginary school below are DMS.Labs proposals.
+
+## What is left when you only add lines to the instructions?
+
+I opened the instruction file Reedo gives the automation that posts to DMS.Labs every day and counted. It has 9,937 characters including spaces, on 55 lines. There are six dated additions, running from September 28 to November 26, 2026, and three lines that say a new instruction takes priority over earlier wording. The automation that publishes this guide reads the same file.
+
+The additions mostly pile up downward in date order. For a file that grows whenever a new need appears, that is a natural shape. But among the piled-up sentences, some describe "now". One of them says the site's English Ideas list does not exist yet, and tells the reader to build an English list and a language switch. As of December 7 the English gallery address opens (HTTP 200), and the repository has an English gallery file. A sentence that was probably true when it was written has stopped being true on the day it is read.
+
+I found no record of this sentence causing a problem. Still, a sentence in a file the automation reads every day that no longer matches the facts is something to check.
+
+## Which side wins when a new instruction and an old one collide?
+
+It depends on the model and the task. OpenAI's GPT-4.1 prompting guide says that when instructions conflict, GPT-4.1 tends to follow the one closer to the end of the prompt. The same guide tells you, when behavior differs from what you expected, to look first for conflicting, underspecified or wrong instructions and examples. That statement is about GPT-4.1, so it cannot be carried over to other models as it stands.
+
+The IFScale paper points the other way. It tested 20 models with instructions that ran from 10 up to 500, and its analysis reports a bias toward earlier instructions. But the instructions in that test were keyword-inclusion instructions, such as "use this word in the report". They were not instructions that contradict each other.
+
+The two documents do not answer the same question. What they say together is one thing: where an instruction sits affects the result, and which side wins differs by model. "I'll write the new line at the bottom and it will win" is a hope, not a rule.
+
+## Is the problem the number of instructions?
+
+Not only. The IFScale paper tested 20 models from seven providers, and reports that even the best models reached only 68 percent accuracy at 500 instructions. On May 12, 2026, Arize published a blog post that re-ran the same test on 2026 models. A year earlier, models began missing instructions somewhere between 200 and 300, and by the post's account that line has moved close to 2,000 depending on the model. It is one company's blog re-test, so it is not independent verification.
+
+What I take from these numbers is that when the model changes, the numbers change. Both tests also used keyword-inclusion tasks in which the instructions never contradict each other.
+
+Reedo's instruction file has six dated additions and 55 lines, which I judge to be far from 500 instructions. At this size, the first worry is less that the model cannot keep up with the count and more that a person can no longer tell which sentences are still valid.
+
+## How does software keep track of changes?
+
+It leaves one dated line per change. Keep a Changelog says a changelog is for humans, not machines, and that the latest entry should come first with its date. It recommends dates in the form 2017-07-17, year then month then day. It sorts changes into added, changed, deprecated, removed and fixed, and says that if you do nothing else you should list deprecations, removals and breaking changes. It also warns that a changelog that mentions only some of the changes can be as dangerous as having none, because readers take it as the single source of truth.
+
+OpenAI's prompt engineering guide points the same way. It says to keep production prompts in code so that changes go through code review, tests and your normal deployment process, and to add representative fixtures, tests and evaluation checks before changing a production prompt. For staged rollouts it mentions feature flags or configuration. It also recommends pinning applications to specific model snapshots, because even different snapshots in one model family can produce different results.
+
+That process is heavy for a small office with no development team. Cut down, it leaves four things: the date, what changed, why, and what was removed. This is my shortened adaptation of the two documents, and it is a proposal. For re-running the same inputs when a tool or model changes, see [Before you ask AI to do the job, write the one-page job sheet](/en/works/ai-skill-job-sheet), and for splitting your test material, see [Acceptance Tests for an AI Skill](/en/works/ai-skill-acceptance-tests).
+
+## How do you find the stale lines?
+
+No tool finds them all for you. A machine can only pull out candidates. The check function I wrote does two things: it collects sentences that contain words pointing at "now", such as "currently", "still" or "previously", and it looks for groups of sentences that open the same way but carry different numbers. The version below is the English form of the logic; on the Korean file I used a list of Korean time words.
+
+```js
+const timeWords = ["currently", "now", "still", "for now", "previously", "formerly", "old"];
+
+function splitSentences(text) {
+  return text.split(/(?<=[.!?])\s+|\n+/).map((s) => s.trim()).filter(Boolean);
+}
+
+// 1) Find sentences that talk about "now"
+function timeWordSentences(text) {
+  return splitSentences(text).filter((s) =>
+    timeWords.some((w) => new RegExp(`\\b${w}\\b`, "i").test(s)));
+}
+
+// 2) Find sentences with the same opening words but different numbers
+function sameOpeningDifferentNumbers(text) {
+  const groups = new Map();
+  for (const s of splitSentences(text)) {
+    if (!/\d/.test(s)) continue;
+    const opening = s.split(/\s+/).slice(0, 2).join(" ");
+    const numbers = (s.match(/\d+/g) || []).join(",");
+    if (!groups.has(opening)) groups.set(opening, new Map());
+    groups.get(opening).set(numbers, s);
+  }
+  return [...groups].filter(([, byNumbers]) => byNumbers.size > 1);
+}
+```
+
+I tried it first on the instructions of an imaginary school. Suppose a school of seven staff has AI draft replies to consultation inquiries. Two lines were written in March, and one line was added in September and one in November. This is not a real school's instructions.
+
+```text
+Consultation hours are weekdays from 2 pm to 6 pm.
+Tell the customer we reply within 2 business days.
+Consultation hours change to weekdays from 3 pm to 7 pm. This instruction takes priority over the one above.
+Currently, Saturday consultations are not offered.
+```
+
+The function split this into five sentences. It found one time-word sentence ("Currently, Saturday consultations are not offered.") and one group of sentences with the same opening and different numbers (the 2 to 6 and 3 to 7 consultation hours). The March line was never removed, so the instructions now give consultation hours twice. The Saturday line starts with "currently" and says nothing about from when to when it holds.
+
+I then ran the Korean version on Reedo's daily-post instructions.
+
+| Target | Sentences | Time-word sentences | Groups with same opening, different numbers |
+| --- | --- | --- | --- |
+| Imaginary school's instructions | 5 | 1 | 1 |
+| Reedo's daily-post instructions | 161 | 10 | 0 |
+
+When I read the ten time-word sentences myself, seven were deliberate. Two were declarations that a new instruction outranks older wording, one described something that had happened, one was a warning with its base date stated, and three used words like "oldest series" or "earlier post" inside a rule. The other three needed checking. One recorded that the working folder could not be read in a past session; the same folder opened on December 7, so it has to be read as a record of the past. One described the access rights of the site's admin screen, which I did not check today. And the sentence saying the English Ideas list did not exist was, as seen above, no longer true.
+
+The groups with the same opening and different numbers came to zero in this file. That does not mean no value is written twice in different ways. It means this method only looks at sentences that open with the same words. The sentence splitting is also crude, so 161 is an approximation. What the function finds are candidates, and whether a sentence is still true has to be checked by a person. This time too, I opened the folder myself and opened the English gallery address myself.
+
+## What should you write down each time you change instructions?
+
+I suggest filling in five boxes every time you change the instructions. The right-hand column is the imaginary school above.
+
+![A wooden desk by a window with a stack of paper sheets, the lower ones aged yellow, small colored index tabs sticking out of the right edge, a pencil lying on the top sheet and a green houseplant blurred in the background.](/images/works/automation-stale-instructions/stack-of-tabbed-sheets-on-desk.webp)
+
+| Box | What to write | Imaginary example |
+| --- | --- | --- |
+| Date and reason | When you changed it and why | 2026-09-02, consultation hours moved to 3 pm to 7 pm |
+| New line and removed line | Write the new line, and delete the old one or mark it "replaced" | Remove the March consultation-hours line |
+| Words that point at "now" | Use a date and a condition instead of "currently" or "still" | From 2026-11-01, Saturday consultations are not offered |
+| Re-test with the same inputs | Run the same five cases before and after and compare | Check that five inquiries now show the new hours |
+| A way back | Keep a dated copy of the whole file from before the change | Keep the 2026-09-02 pre-change file |
+
+The third box is the part that stood out most in the check above. "Currently, Saturday consultations are not offered" reads differently depending on what day the reader thinks it is. With a date attached, both a person and a check function can tell when it expires. Writing down the removed line separately in the second box matches Keep a Changelog's advice to list what was removed. If a record of what was deleted survives, someone can later ask why.
+
+![An open ruled notebook on a wooden desk with faint, illegible pencil lines, one of them half rubbed out to a pale smudge, a short pencil and a beige eraser beside it, and a green sprig in a small cup at the upper right.](/images/works/automation-stale-instructions/half-erased-line-with-eraser.webp)
+
+When the person who edits the instructions and the person responsible for the automation are not the same, keep the owner card from [When the Person Behind the Automation Is Away](/en/works/automation-owner-card) next to it. For recording what the automation actually did after a change, see [One Line for Every Automation Run](/en/works/automation-run-record).
+
+## What can't this guide tell you?
+
+I did not measure what a model actually does when instructions collide. The statement about following the line nearer the end of the prompt is OpenAI's, about GPT-4.1, and the finding about earlier instructions comes from a keyword-inclusion task. The Arize post is a company's re-test and has not been independently verified.
+
+The look at Reedo's instructions is one file read once, and sorting the ten time-word sentences into seven and three is my own judgment. The sentence count is an approximation made by splitting on full stops and line breaks. I did not check today the sentence about the admin screen's access rights. The school is a scene I made up, and I did not test whether the five-box card reduces mistakes in real work. The five documents are web pages and can change; what is described above is the version I read on December 7, 2026.
+
+## What to read next
+
+To design the instructions your workplace automation runs on, along with the checks, the owner and the records, you can look at the [DMS.Labs Workplace Automation](/automation) page (provided in Korean only). If you need advice, you can reach out through the [contact page](/en/contact). This guide covers five public documents and a small test of my own, and it does not promise implementation costs, time saved, or any effect on inquiries or sales.
+
+The two images in this text are scenes newly generated for illustration. They are not photographs of real work screens or customer sites.

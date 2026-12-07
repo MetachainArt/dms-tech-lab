@@ -8,6 +8,13 @@ export interface ShowcaseWorkItem {
 
 export const SHOWCASE_WORKS: ShowcaseWorkItem[] = [
   {
+    title: "지시문, 덧붙이기만 하면 낡습니다",
+    summary: "자동화에 주는 지시문에 새 지시를 덧붙이기만 하면 낡은 문장이 지금의 규칙처럼 남는다는 점을 OpenAI의 GPT-4.1 프롬프트 안내서와 프롬프트 관리 안내, IFScale 논문과 이를 다시 돌린 Arize 글, Keep a Changelog 다섯 곳으로 확인하고, 리도의 매일 글 자동화 지시문에서 시간 표현 문장 열 개를 찾아 읽어 본 결과와 가상 학원 지시문 점검 시험을 보여 준 뒤 다섯 칸짜리 지시문 고침 카드를 제안하는 업무 자동화 실무 가이드입니다.",
+    tags: ["Work", "업무 자동화", "AX 전환"],
+    image: "/images/works/automation-stale-instructions/stack-of-tabbed-sheets-on-desk.webp",
+    link: "/works/automation-stale-instructions",
+  },
+  {
     title: "알림 문구, 할 일부터 씁니다",
     summary: "자동화가 보내는 알림을 받는 사람이 열자마자 무엇을 해야 하는지 알 수 있게 쓰는 법을 Google SRE 책, Google Cloud 알림 문서, Atlassian의 알림 피로 안내 세 곳으로 확인하고, 직접 만든 가상 알림 두 개를 빈칸 점검 함수에 넣어 본 결과를 보여 준 뒤 다섯 칸짜리 알림 문구 카드를 제안하는 업무 자동화 실무 가이드입니다.",
     tags: ["Work", "업무 자동화", "AX 전환"],
