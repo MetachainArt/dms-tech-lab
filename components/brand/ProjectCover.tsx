@@ -18,6 +18,9 @@ const materials: Record<string, { image: string; label: string; caption: string;
   "https://storylens.dmssolution.co.kr/": { image: "/images/web-optimized/097-storylens-camera-6d82a74f9a6b.webp", label: "STORYLENS / OPTICAL STORIES", caption: "렌즈에서 이야기로 · 콘셉트 아트워크", treatment: "workflow" },
 };
 
+// New cover images are served directly while the image optimizer is over its limit (it answers 402 for images it has not cached yet).
+const directImageLinks = new Set(["/works/automation-stale-instructions"]);
+
 function NetworkDiagram({ locale }: { locale: Locale }) {
   return <svg viewBox="0 0 600 260" className={styles.diagram} role="img" aria-label={locale === "en" ? "Optical network diagram connecting OLT, FDF, splitter and ONU" : "광통신 교재의 OLT, FDF, 광 분배기, ONU 연결 경로를 요약한 도식"}>
     <g fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -55,7 +58,7 @@ export default function ProjectCover({ work, index, locale = "ko" }: { work: Sho
     : network ? "광통신 교재 기반 개념도" : ax ? "AX 플레이북 내용 시각화" : material?.caption || work.title;
   return <figure className={`${styles.cover} ${network ? styles.network : ax ? styles.ax : styles[material?.treatment || "artwork"]}`}>
     <div className={styles.coverMeta}><span>{String(index + 1).padStart(2,"0")} / {label}</span><span>DMS.LABS</span></div>
-    {network ? <><p className={styles.networkTitle}>One signal.<br /><em>Many connections.</em></p><NetworkDiagram locale={locale} /></> : ax ? <AxDiagram locale={locale} /> : <div className={styles.mount}><Image src={material?.image || work.image} alt={caption} fill sizes="(max-width: 767px) 90vw, 45vw" /></div>}
+    {network ? <><p className={styles.networkTitle}>One signal.<br /><em>Many connections.</em></p><NetworkDiagram locale={locale} /></> : ax ? <AxDiagram locale={locale} /> : <div className={styles.mount}><Image src={material?.image || work.image} alt={caption} fill unoptimized={directImageLinks.has(work.link || "")} sizes="(max-width: 767px) 90vw, 45vw" /></div>}
     <figcaption className={styles.caption}>{caption}<span aria-hidden="true">↗</span></figcaption>
   </figure>;
 }
