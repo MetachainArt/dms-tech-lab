@@ -1,0 +1,116 @@
+---
+title: "Will Agents Follow Rules Written in Plain English?"
+subtitle: "What AWS Greenlight can and cannot prove, and how to write rules for an agent"
+excerpt: "AWS released Greenlight in preview on December 1. It turns rules written in plain language into policies that can be checked, then tests each tool call an agent makes. I read the documentation, including its limits, and propose a three-box way to write automation rules at the level of tool calls."
+date: "2026-12-08"
+readTime: "11 min"
+coverImage: "/images/posts/aws-greenlight-agent-rules/service-window-stamp-desk.webp"
+series: "ai-tech-trends"
+chapter: "30"
+translationSourceHash: "eac5777fda6a1eddd3742b4ec25cd68b28221e69dd67a57b09ae2fd2aa74e04b"
+tags: ["AI Agents", "Agent Rules", "AWS Greenlight", "Workflow Automation", "Automated Reasoning"]
+---
+
+On December 1, 2026, AWS released a service called Greenlight in preview. A company writes its rules in plain language, Greenlight turns them into policies, and every time an agent calls a tool the call is checked against those policies. A call that breaks a rule is blocked. The rules are enforced outside the agent, and they cover only what can be checked at the level of a tool call. So anyone handing work to an automation can write rules the same way, sorting each one into three boxes: calls to block, calls that must come first, and judgments left to a person.
+
+This reflects public sources as of December 8, 2026. I read AWS's announcement, the introduction and limitations pages of the Greenlight user guide, AWS's machine learning blog post "Trust in Depth," The Next Web's December 1 report, and Fortune's December 1 interview with an AWS executive. The documentation is a preview and may change. I have not used Greenlight, and I did not check pricing or which regions offer it. This is not legal advice and describes no particular customer. The sorting of twelve rules, the three-box checklist and the imagined online shop later on are DMS.Labs proposals built from these sources. Neither AWS nor any other body requires them.
+
+![A wooden office counter with a brass bell, a wooden-handled stamp and an empty ink pad in front of a clear acrylic partition, with one blank sheet of paper pushed halfway through the slot](/images/posts/aws-greenlight-agent-rules/service-window-stamp-desk.webp)
+
+## What does AWS Greenlight actually do?
+
+It checks an agent's tool calls against company rules before they go through. The user guide says Greenlight turns business rules into policies that control which tool calls an agent can make, then uses automated reasoning to verify that the policies do what you intended before you turn them on. You can hand it your written procedures or describe the rules in plain English, and it also learns from calls the agent has already made.
+
+The guide's example is a refund. If a refund procedure requires a manager's approval for any refund over USD 500, Greenlight writes a policy that denies a larger refund until the approval call has happened. It replays last week's calls to show which refunds the policy would have stopped. Then it verifies that no sequence of calls in a session lets a refund over USD 500 through without that approval.
+
+Greenlight does not enforce the policies itself. They are written in Dogwood, an open source policy language for agents. An Amazon Bedrock AgentCore gateway's policy engine, or Strands Box, an open source agent sandbox, enforces them. According to the guide, Greenlight is used only to write and check policies, so the agent keeps working if the Greenlight service is unavailable. It also says Greenlight changes nothing on the gateway or the box until you approve a policy set and confirm the change. Developers can use it inside Kiro or as a plugin for Claude Code and Codex.
+
+AWS says Delta Air Lines and the mortgage software company LoanLogics plan to use it. Delta's stated aim is to check that its agents stay within airline policy so it can hand them parts of the trip. How that works out in practice is not known yet.
+
+## Why do tests and human review fall short, according to AWS?
+
+AWS gives two reasons. Tests only cover the cases someone thought to write, and an agent can call tools in an order nobody expected. And having a person check every step does not scale. This is AWS's account, and I have not tested it myself.
+
+In the Fortune interview, AWS vice president Shawn Bice points to compounding error. An agent that is right 99.9 percent of the time at each step gets through 1,000 steps without a single mistake only about 37 percent of the time. Multiplying 0.999 by itself 1,000 times gives about 0.37, so the arithmetic holds. It says nothing about how accurate any real agent is per step. The same article cites a Gartner survey of 360 IT application leaders in which 15 percent were considering, piloting or deploying fully autonomous agents, and 19 percent had high or complete trust in their vendor's ability to guard against hallucinations. These are Fortune's figures, and I did not read the survey.
+
+The doubt about human review shows up in AWS's own blog too. "Trust in Depth" says approvals pile up, review fatigue sets in, and people asked to check everything stop catching the things that matter. Its answer is to let the agent act on its own when the action can be verified, and to keep human judgment for the decisions that need it.
+
+## How far can the word "proof" be trusted?
+
+As far as the stated assumptions reach. The guide sorts check results into six kinds. Verified means the property holds for every sequence of calls the policies allow. Verified, assuming means it holds as long as a call that returned did what it was supposed to. Two more mark cases where a replay could not confirm the call, or where a rule holds only for the spellings a policy tests. Not verified means it does not hold, and Greenlight shows a sequence of calls that breaks it. Inconclusive means the check could not be settled, for example because of a time limit or a policy too complex to analyze. The guide says that is neither a pass nor a failure.
+
+The limitations page is more specific. The analyzer sees only the policies, the schema of the agent's tools, and its assumptions about how the platform records calls. It does not know what the agent will actually send, so it treats an amount field as any number. It knows only the users the schema declares. It does not know what a tool really returns, and the guide's example is an identity-check tool answering "verified" for a user it would never verify. Controls outside the policies, such as a gateway's authorizer or checks inside the tool, are not seen either. So the page says a trace shows that your policies do not stop a sequence, not that the sequence will happen.
+
+One more gap concerns session history. A Strands Box saves its call history in batches, about once a second. If the box crashes, the latest calls are lost and later calls are decided without them. A policy that depends on earlier calls, such as a limit on how many times a tool runs, can then let a call through. Greenlight lists this among the policy's assumptions.
+
+Bice told Fortune that "there is no silver bullet in anything that I'm saying right now." In his account, Greenlight covers one layer, which is setting bounds.
+
+## Can every rule written in words be proven?
+
+No. "Trust in Depth" separates rules that can be stated precisely from rules that need judgment. "Only a manager can approve access" can be proven, it says, and "keep a friendly tone" cannot. Where proof does not apply, it recommends limiting what the agent can access and do, evaluating its behavior, and sending real ambiguity to a person. The same post notes that a proof is only as good as the rules and assumptions behind it, which is why it calls the hardest work the work done before the agent runs.
+
+## What should you watch for when writing a number into a rule?
+
+How the limit is written. According to the guide, an AgentCore gateway rounds the amounts in the call it is deciding to four decimal places before comparing them. A condition meant to block anything over 500, written as "more than 500.0," lets 500.00004 through. To close the gap, write the condition as "500.0 or more," or use a whole-number field such as an amount in cents. A Strands Box reads amounts as 64-bit floating-point numbers and does not round them, and a very large limit cannot be checked exactly, so Greenlight does not report it as verified. None of this is visible when you write the rule in words. It shows up only when you read the check results.
+
+## How many of our own rules can become tool-call rules?
+
+Six of the twelve rules I sorted could be written as conditions on a tool call. I took them from the instruction file for DMS.Labs's own daily article automation and sorted them by hand. I picked them as I read, so the sample may be skewed, and this automation does not run on AgentCore or Strands Box, so I have never attached Greenlight to it. The only question was whether a rule can be written as a condition on a tool call.
+
+| Rule (summarized) | Can it be a tool-call condition? | Why |
+| --- | --- | --- |
+| Do not overwrite or discard existing uncommitted changes | Yes | A condition that blocks commands which revert or delete changes |
+| Edit only inside the designated repository folder | Yes | A check that the file path is inside the allowed range |
+| Do not edit or republish articles already public | Yes | Blocks calls that change paths outside the new article's files |
+| Commit and push only this article's files | Yes | Checks that the staged list is inside an allowed list before pushing |
+| Advance the rotation only after both languages are confirmed public | Yes | An ordering rule: the record call is allowed only after two confirmation calls |
+| Do not change other sites or existing routines | Yes | Blocks calls whose target address or routine ID is out of range |
+| Do not get around an admin screen you have no access to | Partly | A call to that address can be blocked, but the intent to get around it does not show up in a call |
+| Korean body of at least 3,000 characters | Partly | Code can count characters and gate the push, but whether text was repeated to fill space needs a reader |
+| Do not invent clients, results or field experience | No | Whether a sentence is true cannot be read off call values |
+| Cut stock phrasing and keep the prose natural | No | Style is a judgment |
+| Photo descriptions match the actual image | No | A person has to look at both |
+| Verify technical facts against reliable primary sources | No | Which source is reliable is a judgment |
+
+In the table, six rows are yes, two are partly and four are no, and those four stayed with a person. Every rule that could be written had one of two shapes: "do not do this" or "this must come first." The four that stayed with a person were about reading the result, such as whether the content is true or the style is natural. This sorting is my reading, and someone else could sort differently.
+
+## What happens if you write rules in three boxes?
+
+I suggest deciding which box each rule belongs to before writing it. The table below is a DMS.Labs checklist built from this article's sources, not an AWS method.
+
+| Box | Question | Evidence in this article's sources | Suggestion if the box is empty |
+| --- | --- | --- | --- |
+| Call to block | Should this tool be blocked when called with these values? | It can be written as an amount and a condition, as in the guide's refund example | Write a limit as "or more" rather than "over," or use whole-number units (for an AgentCore gateway) |
+| Call that must come first | Is there a call that must have happened before this one? | Dogwood policies can express that an approval or identity check must precede an action | If a tool's earlier calls are not recorded, do not rely on an ordering rule, and add a human check |
+| Judgment left to a person | Is anything unknowable from the call values alone? | "Trust in Depth" says tone cannot be proven | Name a reviewer and keep a step where someone reads the result |
+
+The first two boxes can be written at the level of a tool call, and the third sits outside the call. The checklist in [When Text the Agent Reads Becomes an Order](/en/blog/agent-rule-of-two) covers the text an agent reads and the ways out of the system. This table covers each tool the agent calls. Against the read, draft, act ladder in [Giving AI automation permission in three steps](/en/works/automation-permission-ladder), the first two boxes hold rules that matter at the act step.
+
+![A wooden desk with a clipboard holding a sheet of empty checkboxes and ruled lines, a wooden ruler, a pencil and a paperclip, and a loose sheet with only a pencil curve drawn on it](/images/posts/aws-greenlight-agent-rules/blank-checklist-and-ruler.webp)
+
+## What would you write for a refund agent at a nine-person online shop?
+
+Suppose a nine-person online shop wants an agent to handle refund requests. This is an imagined scene, not a real customer or case. Its instructions say "refunds of 100,000 won or more are processed only after a manager approves" and "write to customers in a polite tone."
+
+In three boxes, the call to block is the refund tool. Amounts come in as whole won, and the limit is written as "100,000 won or more." The call that must come first is a manager's approval for the same order, and a refund call is allowed only in a session where that approval was already recorded. The judgment left to a person is the tone of the message sent to the customer, which a staff member reads before it goes out.
+
+Written this way, you still have to check separately that the refund tool leaves a call record and that the approval tool can only be used by the manager. As the limitations page says, a policy does not replace authentication or the checks inside a tool. I have not tested how much this would reduce refund mistakes. The scene is only meant to show how the checklist is used.
+
+## How does this connect to United's block on agents?
+
+They point in opposite directions. In [Should an AI Agent Hold Your Login?](/en/blog/ai-tech-trends-ch29-united-ai-agent-ban), United Airlines said that as the operator of a service, it will block unauthorized agents. Greenlight is a tool for the side that runs an agent, to put rules around its own agent. Within the same industry, one airline blocks outside agents while another says it plans to use its own agents under rules. The sources do not say whether the two moves are aimed at each other, and that comparison is my reading.
+
+## What to read next
+
+How far to let an agent go with each tool is a question DMS.Labs covers on its workflow automation page, which is provided in Korean only. Keeping one line per automation run makes it possible to compare later against the rules, and the method is in [One Line for Every Automation Run](/en/works/automation-run-record). The order of checks before connecting an outside tool is in [Five Checks Before Connecting an MCP Server](/en/blog/mcp-connection-checks). If you are setting rules for an agent, please send your situation through the [contact page](/en/contact).
+
+## Sources
+
+Checked on December 8, 2026. The preview documentation may change. The two photos in this article are AI-generated illustrations and are not records of a real workplace.
+
+- Amazon, announcement of AWS Greenlight (AWS re:Invent 2026): [web page](https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents)
+- AWS documentation, What is AWS Greenlight for Agents (preview): [web page](https://docs.aws.amazon.com/greenlight/latest/userguide/what-is-greenlight.html)
+- AWS documentation, Limitations of AWS Greenlight for Agents (preview): [web page](https://docs.aws.amazon.com/greenlight/latest/userguide/limitations.html)
+- AWS Machine Learning Blog, Trust in Depth: Giving agents more autonomy without losing control: [web page](https://aws.amazon.com/blogs/machine-learning/trust-in-depth-giving-agents-more-autonomy-without-losing-control/)
+- The Next Web, AWS Greenlight uses maths to stop AI agents breaking company rules (December 1, 2026): [web page](http://thenextweb.com/news/aws-greenlight-automated-reasoning-ai-agents)
+- Fortune, interview with AWS's Shawn Bice about Greenlight (December 1, 2026): [web page](https://fortune.com/2026/12/01/aws-greenlight-automated-reasoning-ai-agents-shawn-bice-doctor-strange/)
