@@ -1,0 +1,214 @@
+---
+title: "Reading Cable Pulling Lubricant Datasheets: Friction Test Basis, Jacket Compatibility, Temperature Range and Quantity Formula"
+date: "2026-12-08"
+desc: "A 10-minute lesson on reading a cable pulling lubricant datasheet: the test conditions behind a friction coefficient (jacket, conduit, back tension or normal load), the subject and duration of the jacket compatibility test, the use temperature range and winter grades, and the variable D in the quantity formula. It compares Polywater, 3M, Dura-Line, Everkem, IDEAL, Prysmian and Belden documents, showing that equal friction numbers cannot be compared when the tests differ, that cable makers disagree on wax based lubricants, and that in formulas of the same shape D is the conduit inner diameter in some documents and the cable diameter in another."
+coverImage: "/images/education/optical-training/fiber-cable-pulling-lubricant-datasheet-friction-test-basis-jacket-compatibility-temperature-range-quantity-formula-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+A cable pulling lubricant datasheet prints a friction coefficient, a use temperature range, jacket compatibility tests and a quantity formula. In the documents read for this lesson, the same words "friction coefficient" produced 0.10 for Polywater F, 0.05 for Polywater NN (LLDPE jacket on HDPE conduit) and below 0.11 for 3M WL, but the test setups differ, so the numbers cannot be ranked side by side. The quantity formulas also look alike, yet the variable D is the conduit inner diameter in some documents and the cable diameter in another. So copy the friction coefficient together with its jacket, conduit and load conditions, and put the compatibility test subject and duration, the kind of temperature range and the definition of the formula variable on the same line before you judge a product.
+
+Based on documents checked on December 8, 2026.
+
+## Learning objectives
+
+- Copy the friction coefficient of a lubricant datasheet split by jacket material, conduit material, back tension or normal load, dynamic or static friction, and initial or dried value.
+
+- Separate the name, subject jackets and duration of the compatibility test, and the kind of use range (application temperature or storage stability), then judge whether the product fits your cable and winter work.
+
+- Check the definition of each quantity formula variable to calculate the recommended amount for the same pull, and recalculate in each section how a lower friction coefficient changes tension at bends.
+
+## What should you read together with the friction coefficient on a lubricant datasheet?
+
+Compare friction coefficients only between lines that state the jacket material, the conduit material, the back tension or normal load, whether the value is dynamic or static, and whether the lubricant is fresh or dried. The Polywater F, CPL and FTTx documents use a test they describe as the Telcordia GR-356-CORE section 4.2.5 method. HDPE innerduct is wrapped 420 degrees around a cylinder 3 ft in diameter, a back tension (weight) is hung on the cable, the cable is pulled at 65 ft/min, and the coefficient is calculated from the ratio of pulling force to back tension. Even with the same method, the back tension differs: F prints one line at 15 lb, CPL prints 14 lb and 25 lb, and FTTx prints 8 lbf and 25 lbf. The NN document prints a table of five jackets and four conduit types at a normal load of 200 lb/ft (2.91 kN/m), and says the values are averages of materials from several manufacturers. The 3M documents also use 200 lb/ft, but test PVC or XLP jacketed cable in PVC and EMT conduit and print dynamic and static friction separately.
+
+So the 0.05 of NN for an LLDPE jacket on HDPE conduit and the 0.10 of F for an MDPE jacket on HDPE innerduct differ in both jacket and test method, and you cannot say which is more slippery (DMS interpretation). The Polywater FAQ page likewise says the friction coefficient depends on lubricant, jacket and conduit together, and that no standard friction test exists for cable in conduit (manufacturer claim).
+
+Look at the dried value separately. The CPL document prints, at 14 lb, no lubricant above 0.30, initial 0.10 and dried 0.12, and at 25 lb above 0.30, 0.09 and 0.11. Warm air ran through the conduit for about an hour until the volatiles had evaporated, and the dried value is said to be within 30% of the initial value. The dried values are 20% and 22% higher than the initial ones, which is inside that range (DMS calculation). The Prelube 2000 document says the change after drying is below 20% and that it was tested 6 months after application. The 3M WL document prints the friction of the dried residue as a separate line, and in EMT conduit the dried value (dynamic below 0.13) is lower than the wet value (below 0.18). Copy this line too if a long pull may let the lubricant dry.
+
+Also match the model specification wording to the table values. The model specification of F asks for a friction coefficient below 0.15 (MDPE jacket, HDPE innerduct), and its table value is 0.10. The CPL model specification asks for below 0.10 and, dried, below 0.12, while the table values at 14 lb are 0.10 initial and 0.12 dried, which equal the limits if read strictly. The document does not say whether the values are rounded to two decimals (further verification needed).
+
+| Document | Test setup | Load | Jacket and conduit | Value |
+| --- | --- | --- | --- | --- |
+| Polywater F (2025) | GR-356-CORE 4.2.5 method, 420 degrees, 65 ft/min | Back tension 15 lb | MDPE, PVDF jacket / HDPE innerduct | 0.10, 0.10 |
+| Polywater CPL | Same method, with a dried test | Back tension 14, 25 lb | MDPE jacket / HDPE innerduct | No lube above 0.30, initial 0.10 and 0.09, dried 0.12 and 0.11 |
+| Polywater FTTx | Same method, dynamic coefficient | Back tension 8, 25 lbf | MDPE jacket / HDPE innerduct | Wipe 0.09 and 0.08, spray 0.09 and 0.07 |
+| Polywater NN | Own friction table test (2019 white paper) | Normal load 200 lb/ft | LLDPE jacket / HDPE, PVC, steel, FRP | 0.05, 0.11, 0.13, 0.14 |
+| 3M WL (2021) | Normal load 200 lb/ft | Dynamic and static friction | PVC or XLP jacket / PVC and EMT conduit | PVC conduit below 0.11 and below 0.13, EMT conduit below 0.18 and below 0.20 |
+| 3M Lub-P | Normal load 2.91 kN/m | Dynamic and static friction | PE jacket / PVC and EMT conduit | PVC conduit 0.11 and 0.14, EMT conduit 0.16 and 0.16 |
+
+## Which test supports jacket compatibility, and do all documents reach the same conclusion?
+
+The test name, duration and subject jackets differ by document, and even cable makers disagree on whether wax based products are allowed. Check first that the jacket material of your cable is on the test list. Polywater F says that ASTM D1693 (environmental stress cracking of ethylene plastics) specimens of LDPE, LLDPE, MDPE and HDPE resins and of MDPE cable jacket showed no failure after 500 hours of immersion. CPL, FTTx and Prelube 2000 ran the same test for 168 hours on MDPE jacket (CPL and FTTx add one polyethylene resin). All conclude no stress cracking, but the test duration differs by about a factor of three and F is the only one of these documents that lists LDPE (DMS interpretation).
+
+The NN document cites IEEE Std 1210-2004 for tensile and elongation retention of LLDPE, HDPE, PP, XLPE, CPE and PVC jackets, stress cracking of LLDPE, MDPE and HDPE, and volume resistivity of XLPE and EPR semiconducting materials. 3M Lub-I says it passed IEEE 1210 testing, and 3M WL says no polyethylene stress cracking (ASTM D1693). Everkem EZ Pull says it is safe for rubber, neoprene, nylon, PVC, PE and semiconducting jackets but prints no test duration. F, CPL, FTTx and Prelube 2000 also say polycarbonate bars showed no crazing after 48 hours, and the cited document for that test is TR-NWT-002811 section 8.2. This matters only when polycarbonate parts are in the cable path.
+
+On wax, the documents disagree. IDEAL Yellow 77 is wax based and safe with most cable jackets, but not to be used with low density polyethylene (LDPE) or semiconducting jackets. The 2016 underground installation guideline of Prysmian says to use only lubricants designed for fiber optic cable, not to use bentonite or wax based lubricants, and not to use liquid detergent. The 2020 installation guideline of Belden, by contrast, says lubricants include greases, waxes, clay slurries and water based gels, and that fiber optic jacket materials are compatible with most of them. Because two cable makers say opposite things, this lesson does not decide which is right; follow the installation guideline of the maker of your cable (DMS interpretation). Silicone statements also differ. The F model specification says no waxes, greases or silicones, the CPL model specification calls it a silicone enhanced liquid, NN has silicone in its name while stating no wax or grease, and 3M states no wax, grease or silicone.
+
+| Document | Compatibility basis | Subject and condition | What to read |
+| --- | --- | --- | --- |
+| Polywater F (2025) | ASTM D1693 | LDPE, LLDPE, MDPE, HDPE resins and MDPE jacket, 500 hours | Widest subject list and longest time |
+| Polywater CPL, FTTx | ASTM D1693 | Polyethylene resin and MDPE jacket, 168 hours | No LDPE entry |
+| Polywater Prelube 2000 | ASTM D1693 | MDPE jacket, 168 hours | For lubricating duct before blowing |
+| Polywater NN | IEEE 1210-2004 | LLDPE, HDPE, PP, XLPE, CPE, PVC and semiconducting materials | Also prints tensile, elongation and volume resistivity |
+| 3M WL, Lub-P, Lub-I | ASTM D1693, IEEE 1210 | No polyethylene stress cracking, semiconducting jacket compatible | No test duration printed |
+| Everkem EZ Pull (2021) | Meets ASTM D1693 | Rubber, neoprene, nylon, PVC, PE, semiconducting jackets | No test duration |
+| IDEAL Yellow 77 | Maker use restriction | Wax based, not for LDPE and semiconducting jackets | Does not address fiber optic jackets separately |
+| Prysmian underground guideline (2016) | Cable maker guideline | No bentonite, wax or liquid detergent | Also says to ask the innerduct maker |
+| Belden installation guideline (2020) | Cable maker guideline | Compatible with most of greases, waxes, clay slurries, water based gels | Opposite of Prysmian |
+
+## Which temperature line should you read?
+
+The application temperature (use range) and the storage or viscosity stability range are different lines, and for winter work you check the winter grade part number and its lower limit. Polywater F is 20°F to 140°F (-5°C to 60°C) and the winter grade WF is -20°F to 140°F (-30°C to 60°C). CPL is 20°F to 120°F and the winter grade WCPL is -20°F to 140°F, NN is 20°F to 120°F and WNN is -20°F to 120°F, and FTTx and Prelube 2000 are 20°F to 140°F. FTTx lists no winter grade, and the Prelube 2000 winter grade WP is -20°F to 140°F. 3M WL is 20°F to 110°F, while Lub-I of the same family is -5°C to 45°C and Lub-P is -7°C to 44°C, so even within a family the range differs by document. Everkem EZ Pull prints a service temperature of 30°F to 120°F and an application temperature of 32°F to 120°F separately. IDEAL Yellow 77 has an application range of 40°F to 100°F and a stable range of 32°F to 130°F.
+
+The Celsius values are rounded in conversion. 20°F is -6.7°C, but the Polywater documents print -5°C, which puts the lower limit 1.7°C on the warmer side, and 120°F is 48.9°C but printed as 50°C, which puts the upper limit 1.1°C higher. The winter -20°F is -28.9°C but printed as -30°C, which puts the lower limit 1.1°C on the colder side (DMS calculation). The documents do not say whether Fahrenheit or Celsius was the test basis (further verification needed), so for work near a limit keep the margin against the Fahrenheit value. Dura-Line Hydralube is 20°F to 140°F in summer grade, 0°F to 140°F in winter grade and -20°F to 140°F in Canadian winter grade (F-150i only). Winter grades also have a higher volatile organic compound (VOC) content: F goes from 60 g/L to 260 g/L, CPL from 0 to 300 g/L, NN from 10 to 200 g/L and Prelube 2000 from 0 to 278 g/L. When you use a winter grade, check the local VOC rules and ventilation separately.
+
+| Product | Use range of the regular grade | Winter grade | Stability line |
+| --- | --- | --- | --- |
+| Polywater F, WF | 20 to 140°F (-5 to 60°C) | -20 to 140°F (-30 to 60°C) | Viscosity change within 20% (40 to 100°F), 5 freeze/thaw cycles |
+| Polywater CPL, WCPL | 20 to 120°F (-5 to 50°C) | -20 to 140°F (-30 to 60°C) | Viscosity change within 20%, 5 freeze/thaw cycles |
+| Polywater NN, WNN | 20 to 120°F (-5 to 50°C) | -20 to 120°F (-30 to 50°C) | 5 freeze/thaw cycles, 5 days at 120°F |
+| Polywater FTTx | 20 to 140°F (-5 to 60°C) | Not listed | Freeze/thaw stable |
+| Polywater Prelube 2000, WP | 20 to 140°F (-5 to 60°C) | -20 to 140°F (-30 to 60°C) | Freeze/thaw stable |
+| Dura-Line Hydralube F-150i | 20 to 140°F (-7 to 60°C) | 0 to 140°F, Canadian winter -20 to 140°F | Range line only |
+| 3M WL (2021) | 20 to 110°F | Not listed | Viscosity change within 10% (40 to 100°F) |
+| 3M Lub-I (2018) | -5 to 45°C | Not listed | 5 freeze/thaw cycles, 24 hours at 50°C |
+| Everkem EZ Pull | Application 32 to 120°F | Not listed | Service 30 to 120°F |
+| IDEAL Yellow 77 | Application 40 to 100°F | Not listed | Stable 32 to 130°F |
+
+## What is D in the recommended quantity formula?
+
+D is defined differently by document. In Polywater F, CPL and NN and in 3M WL, Q = 0.0015 times L times D, where D is the inner diameter of the conduit in inches, Q is in gallons and L is in feet. Dura-Line Hydralube also multiplies a coefficient of 0.0014 by the conduit inner diameter. Polywater FTTx instead uses Q = 0.0003 times L times D with D as the cable diameter. If you read D as the conduit inner diameter in a formula of the same shape and use the FTTx coefficient, you get several times the amount you get with the cable diameter. The metric coefficients are rounded too. 0.0015 gallons per foot and inch becomes 0.000733 liters per meter and millimeter, but the Polywater documents print 0.0008, about 9% higher, and the FTTx 0.0003 becomes 0.000147 but 0.0002 is printed, about 36% higher (DMS calculation). 3M Lub-I prints liters = 0.0075 times meters times centimeters, which matches the gallon formula.
+
+The usage table of Dura-Line has a conduit size column of nominal sizes, but says the calculation used SDR 11 average inner diameters. Solving the 5,000 ft value of 25.4 gal in the 4 in row back through the formula gives an inner diameter of about 3.63 in (DMS calculation). The same document prints the amount for a theoretical wet film 1 mil thick as 0.00016 times D times L, and the table coefficient 0.0014 is 8.75 times that. Polywater says the recommended amount may vary by 50% with the complexity of the pull, and the Prysmian guideline gives a rule of thumb of at least 1 gal per 1,000 ft of pull. Blowing (air assisted installation) is different. Prelube 2000 prints 4 fl oz per 1,000 ft for a 32/26 mm duct and 5 fl oz for a 1.25 in class duct, Belden prints about 0.25 L for 2,000 m of duct, and Polywater says a pulling lubricant is usually not used for blowing (manufacturer claim).
+
+The calculation below is hypothetical (DMS assumption): pull length 1,500 ft, conduit inner diameter 1.25 in, cable diameter 0.5 in. The Polywater F and 3M WL formula gives 2.81 gal (10.6 L), Dura-Line gives 2.63 gal (9.9 L), the Prysmian minimum rule of thumb gives 1.5 gal (5.7 L), the FTTx formula gives 0.225 gal (0.85 L) and Prelube 2000 gives about 7.5 fl oz (0.22 L). The Polywater F formula amount is about 12.5 times the FTTx formula amount and about 48 times the Prelube 2000 amount. A thin film lubricant and a blowing lubricant are used differently, so this does not mean one is better than another for the same job.
+
+| Source | Formula | Hypothetical result | Job |
+| --- | --- | --- | --- |
+| Polywater F, CPL, NN | 0.0015 times L (ft) times conduit inner diameter (in) | 2.81 gal (10.6 L) | Pulling |
+| 3M WL | 0.0015 times L (ft) times conduit diameter (in) | 2.81 gal (10.6 L) | Pulling |
+| 3M Lub-I | 0.0075 times L (m) times conduit diameter (cm) | 10.9 L | Pulling |
+| Dura-Line Hydralube | 0.0014 times L (ft) times inner diameter (in) | 2.63 gal (9.9 L) | Pulling |
+| Prysmian guideline | At least 1 gal per 1,000 ft | 1.5 gal (5.7 L) | Pulling |
+| Dura-Line theoretical 1 mil film | 0.00016 times L times D | 0.30 gal (1.1 L) | Basis of calculation |
+| Polywater FTTx | 0.0003 times L (ft) times cable diameter (in) | 0.225 gal (0.85 L) | Thin film pulling |
+| Polywater Prelube 2000 | 5 fl oz per 1,000 ft (1.25 in class duct) | About 7.5 fl oz (0.22 L) | Duct lubrication before blowing |
+
+![Hypothetical recommended lubricant amounts from each quantity formula, shown as a share of the Polywater F formula amount](/images/education/optical-training/fiber-cable-pulling-lubricant-datasheet-friction-test-basis-jacket-compatibility-temperature-range-quantity-formula-readout/bars-en.svg)
+
+- The bars show each amount as a share of the Polywater F formula amount, which is 100%
+
+- The hypothetical conditions are a 1,500 ft pull, a 1.25 in conduit inner diameter and a 0.5 in cable diameter
+
+- The values are calculated from document formulas; no installation or test was done here
+
+## If the friction coefficient is halved, how much does the pulling tension fall?
+
+In a straight section tension falls by the same share as the friction coefficient, but in a bend the coefficient sits inside an exponent, so the reduction depends strongly on the starting coefficient. The Polywater FAQ page says that in straight duct the pulling tension is proportional to the coefficient, so a 50% reduction in the coefficient means a 50% reduction in tension, and that in bends the coefficient is an exponential factor multiplying the incoming tension, so a 50% reduction in the coefficient can mean a 90% reduction in tension in 180 degrees of bend. It also says typical friction coefficients for plastic and rubber jackets vary from 0.1 to 1.5 (manufacturer claim).
+
+If you calculate the tension multiplier of a bend with the simplified formula, e raised to the power of the friction coefficient times the bend angle in radians, that 90% holds when the starting coefficient is about 1.5. Lowering the coefficient from 0.30 to 0.10 (a hypothetical use of the CPL no lubricant lower bound and its lubricated value) cuts the multiplier by 27% for a 90 degree bend, from 1.60 to 1.17, and by 47% for a 180 degree bend, from 2.57 to 1.37 (DMS calculation). The no lubricant value is printed only as above 0.30, so the document numbers alone do not give the real reduction. The FTTx document says that a data cable pulled through 100 ft of EMT conduit with two 90 degree bends and 14 lb back tension went from 0.33 without lubricant to 0.10, a 70% reduction, but this is a copper data cable test and not a fiber cable value. The Prysmian guideline says proper lubrication can reduce pulling tension by 50% or more (manufacturer claim).
+
+The formula leaves out cable weight and stiffness at bends, so confirm real tension with the maximum installation tension on the cable datasheet and a section by section calculation. Put the friction coefficient from the lubricant document into the drag and bend factor worksheet from the previous lesson, [Reading pull tape datasheets](/en/education/optical-training/polyester-pull-tape-datasheet-breaking-strength-knot-strength-width-environmental-factor-readout), and recalculate the expected tension the same way.
+
+| Assumption (DMS) | Bend | Multiplier before | Multiplier after | Reduction |
+| --- | --- | --- | --- | --- |
+| Coefficient 0.30 to 0.10 | Straight section | Proportional to coefficient | Proportional to coefficient | About 67% |
+| Coefficient 0.30 to 0.10 | 90 degrees | 1.60 | 1.17 | 27% |
+| Coefficient 0.30 to 0.10 | 180 degrees | 2.57 | 1.37 | 47% |
+| Coefficient 0.50 to 0.25 | 180 degrees | 4.81 | 2.19 | 54% |
+| Coefficient 1.5 to 0.75 | 180 degrees | 111 | 10.6 | 90% |
+
+## What changes when a product datasheet is revised?
+
+A revision changes the test table and the cited documents, so copy the revision number and date together with each value. For Polywater F, both the 2015 edition (LIT-FTECH/REV001) and the 2025 edition (LIT-FTECHSPEC/REV002) were read. The friction table of the 2015 edition printed MDPE, HDPE and PVDF jackets at back tensions of 8, 14 and 25 lbf, but the 2025 edition prints one line at 15 lb with MDPE and PVDF only, so the HDPE jacket column (0.12, 0.12, 0.11) is gone. The cited test document changed from TR-NWT-002811 sections 4.1.3 and 4.1.4 to GR-356-CORE section 4.2.5 (Issue 2, June 2009), yet the polycarbonate test in the same 2025 edition still cites TR-NWT-002811 section 8.2. Shelf life changed from one year to 18 months, and the liquid is described as stringy instead of thick. The text of the two Telcordia documents was not read; only the way they are cited was compared.
+
+Test conditions also differ between documents of the same company. The wetting test uses a 0.5 in PE jacketed cable with 100% coverage for F, a 1 in PE jacketed cable with 80% for CPL and a 1 in PVC jacketed cable with 100% for FTTx, and the string length is more than 8 in (20 cm) for F and more than 6 in (150 mm) for CPL. The nonvolatile solids left after drying are below 5% for F, 2.0% for CPL, 3% for FTTx, 3.5% for NN and 6% for Prelube 2000, and 2.5% to 3.5% for 3M WL. To compare documents on one line, copy these test conditions as well.
+
+| Item | 2015 edition | 2025 edition | How to read it |
+| --- | --- | --- | --- |
+| Friction table | Back tension 8, 14, 25 lbf, MDPE, HDPE, PVDF | Back tension 15 lb, MDPE, PVDF | HDPE jacket values exist only in the older edition |
+| Friction test citation | TR-NWT-002811 4.1.3, 4.1.4 | GR-356-CORE 4.2.5 | The text of both documents was not read |
+| Polycarbonate test citation | TR-NWT-002811 8.2 | TR-NWT-002811 8.2 | One document cites two Telcordia documents |
+| Shelf life | 1 year | 18 months | Check the manufacturing date of the container you bought |
+| Model specification citation | TR-NWT-002811 | GR-356-CORE | The required wording changed |
+| Liquid description | Thick liquid | Stringy liquid | The viscosity value (1,000 to 3,000 cps) is the same |
+
+![Order for reading a lubricant datasheet](/images/education/optical-training/fiber-cable-pulling-lubricant-datasheet-friction-test-basis-jacket-compatibility-temperature-range-quantity-formula-readout/concept-en.svg)
+
+- Copy the jacket material and the forbidden lubricants from the cable maker's installation guideline first
+
+- Copy the test conditions, compatibility test, use temperature and formula variable from the lubricant document
+
+- Put the revision number and date, the quantity and the expected tension on one line, and fill any gap from the maker's current specification
+
+This material has limits. The text of GR-356-CORE, TR-NWT-002811, ASTM D1693 and IEEE 1210 was not read, and only the way the documents cite them was compared. Direct download of the 3M documents was blocked and they were read through the browser, and the installation guidelines of OFS and Corning could not be read because access was blocked. Some documents are undated or are distributor copies, so it is not known whether they are the current edition. All values are published by manufacturers or distributors, and no friction, compatibility or temperature test was done for this lesson. The hypothetical calculations above are DMS assumptions.
+
+## Checklist
+
+- Did you copy the jacket material of your cable and the forbidden lubricants (wax, detergent and so on) from the cable maker's installation guideline?
+
+- From the friction line of the lubricant document, did you copy the jacket, conduit, back tension or normal load, dynamic or static friction, and initial or dried value?
+
+- Did you copy the name, subject jackets and duration of the compatibility test, and check that your jacket is on the list?
+
+- Is the temperature on the work day inside the use range of the part number, and for a winter grade did you check the VOC conditions?
+
+- Did you check whether D in the formula is the conduit inner diameter or the cable diameter, and calculate the amount for the pull length?
+
+## Review questions
+
+### 1. In the Polywater CPL document the initial friction coefficient at 14 lb back tension is 0.10 and the dried value is 0.12. By what percent does the dried value rise?
+
+Answer and explanation: Dividing 0.12 by 0.10 and subtracting 1 gives a 20% increase. The document says the dried value is within 30% of the initial value, so it is inside the range. The 25 lb line, 0.11 against 0.09, is about 22% (DMS calculation).
+
+### 2. For a 1,500 ft pull in a conduit with a 1.25 in inner diameter, what amount does the Polywater F formula recommend?
+
+Answer and explanation: 0.0015 times 1,500 times 1.25 is about 2.81 gal (about 10.6 L). The document says the amount may vary by 50% with the complexity of the pull. In the FTTx formula D is the cable diameter, so for a 0.5 in cable under the same conditions the amount is 0.225 gal (DMS assumption).
+
+### 3. If the friction coefficient is lowered from 0.30 to 0.10, how does the tension multiplier of a 180 degree bend change?
+
+Answer and explanation: It falls from about 2.57 to about 1.37, a reduction of about 47%. A straight section falls by about 67%. This is a hypothetical simplified calculation that ignores weight and stiffness at the bend (DMS interpretation).
+
+## Sources and editions
+
+- [American Polywater: Polywater F communications lubricant technical data sheet (LIT-FTECHSPEC/REV002) (2025)](https://www.polywater.com/wp-content/uploads/2025/06/Polywater_F_TDS.pdf) · friction table at 15 lb back tension, ASTM D1693 test on LDPE, LLDPE, MDPE, HDPE for 500 hours, temperature ranges, quantity formula, model specification
+
+- [American Polywater (distributor copy): Polywater F lubricant technical data sheet (LIT-FTECH/REV001, copyright 2015) (2015)](https://d35yacua9reot7.cloudfront.net/userfiles/ad/documents/idw_document_bd8e82fa54eea16a443f8d69714629f1f11a62035ccd4a8587504f7396c18b1b.pdf) · older friction table at 8, 14, 25 lbf with HDPE jacket column, TR-NWT-002811 citation, one year shelf life
+
+- [American Polywater: Polywater CPL communications lubricant technical data sheet (LIT-CPLTECHSPEC/REV003) (2025)](https://www.polywater.com/wp-content/uploads/2025/06/Polywater_CPL_TDS.pdf) · no lube, initial and dried friction at 14 and 25 lb, 168 hour stress cracking test, model specification below 0.10
+
+- [American Polywater: Polywater FTTx spray lubricant technical data sheet (LIT-FTTxTECHSPEC/REV003) (2025)](https://www.polywater.com/wp-content/uploads/2025/06/Polywater_FTTX_TDS.pdf) · friction at 8 and 25 lbf, quantity formula with cable diameter D, copper data cable test, wetting test
+
+- [American Polywater: Polywater plus Silicone NN lubricant technical data sheet (LIT-NNTECHSPEC/REV003) (2025)](https://www.polywater.com/wp-content/uploads/2025/06/Polywater_NN_TDS.pdf) · friction table at 200 lb/ft for five jackets and four conduit types, IEEE 1210-2004 compatibility, temperature ranges
+
+- [American Polywater: Polywater Prelube 2000 technical data sheet (LITPRELUBE2000TDS/REV000) (2025)](https://www.polywater.com/wp-content/uploads/2025/06/Polywater_Prelube_2000_TDS.pdf) · blowing duct lubricant, quantity per 1,000 ft by duct size, drying and 6 month test, temperature ranges
+
+- [American Polywater: Polywater LZ lubricant product page (undated)](https://www.polywater.com/en/product/polywater-lz-lubricant/) · LSZH, CPE, CSPE jacket use, IEEE 1210 and no stress cracking statement, winter grade to -30 C
+
+- [American Polywater: Frequently asked questions: cable pulling, lubrication and tension (undated)](https://www.polywater.com/en/knowledge-hub/frequently-asked-questions-cable-pulling-lubrication-and-tension) · friction coefficient range 0.1 to 1.5, 50 percent reduction statement for straight and 180 degree bends, pulling versus blowing lubricant, no standard friction test
+
+- [3M: 3M WL wire pulling lubricant data sheet (October 2021) (2021-10)](https://multimedia.3m.com/mws/media/2851296O/3m-wl-wire-pulling-lubricant-data-sheet.pdf?fn=3m-wl-wire-pulling-lubricant-data-sheet-78-8125-9334-7-b.pdf) · lubricity at 200 lb/ft on PVC and EMT conduit, dried residue, 20 to 110 F, quantity formula 0.0015
+
+- [3M: 3M Lub-P series wire pulling lubricant data sheet (undated)](https://multimedia.3m.com/mws/media/950368O/wire-pulling-lubricant-p-ds.pdf) · lubricity at 2.91 kN/m for polyethylene and PVC jackets, -7 to 44 C
+
+- [3M: 3M Lub-I series wire pulling lubricant technical data sheet (2018-05-09) (2018-05)](https://multimedia.3m.com/mws/media/2583619O/3m-wire-pulling-lubricant-lub-i-series-tds-en-eu.pdf?fn=3M-Wire-Pulling-Lubricant-Lub-I-Series-TDS-EN-EU.pdf) · IEEE 1210 pass statement, -5 to 45 C, litre quantity formula 0.0075
+
+- [Dura-Line: Hydralube lubricants comparison, usage guide and temperature ranges (DL.LUBRICANT.2.2025) (2025-02)](https://www.duraline.com/-/ods/Resource/199/1230/Original/DL_Lubricant%202.25.pdf?version=1739475676) · quantity formula 0.0014 and usage table on SDR 11 average inner diameters, theoretical 1 mil film, summer and winter grade ranges
+
+- [Everkem Diversified Products: EZ Pull wire pulling lubricant technical data sheet (revised 5/2021) (2021-05)](https://everkemproducts.com/wp-content/uploads/2021/06/EZPull_Wire-Pulling-Lubricant_Technical-Data-Sheet_5.2021.pdf) · ASTM D1693 statement, jackets listed, service and application temperature, VOC, shelf life
+
+- [IDEAL Industries: Yellow 77 wire pulling lubricant sell sheet (form P-6079, 11/23) (2023-11)](https://res.cloudinary.com/wholesale-plumbing/image/upload/Documents1/IDEAL_31_357_Specification_Sheet.pdf) · wax based, not for LDPE or semiconducting jackets, application and stable temperature ranges
+
+- [Prysmian (Sherman and Reilly): Underground cable installation practices, install 05 issue 3 (2016-08)](https://na.prysmian.com/sites/na.prysmian.com/files/media/documents/Install%2005%20Underground%20Cable%20Installation%20Practices%20Iss%203.pdf) · no bentonite, wax or liquid detergent, at least 1 gal per 1,000 ft, lubrication can cut tension 50 percent or more, ask innerduct maker
+
+- [Belden: Optical fiber cable installation guideline (2020-10) (2020-10)](https://catalog.belden.com/prodimgs/AllAssets-approved/std.lang.all/20/09/Fiber_Cable_Installation_Guide_202009.pdf) · lubricant types including greases, waxes, clay slurries and water based gels, blowing lubrication and 0.25 L per 2,000 m duct
+
+## Continue with
+
+- [Reading pulling grip and break-away swivel datasheets](/en/education/optical-training/fiber-cable-pulling-grip-break-away-swivel-datasheet-diameter-range-breaking-strength-working-load-break-tolerance-readout)
+
+- [Reading air-blown micro cable and microduct datasheets](/en/education/optical-training/air-blown-micro-cable-microduct-datasheet-fill-ratio-definition-duct-id-pressure-tension-bend-readout)
+
+- [Optical fiber field training course overview](/fttx-training)

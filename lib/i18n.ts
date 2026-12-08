@@ -73,6 +73,7 @@ export function hasEnglishVersion(pathname: string): boolean {
     || path === "/education/optical-training/pon-power-meter-datasheet-pass-through-insertion-loss-burst-range-uncertainty-reference-level-threshold-set-readout"
     || path === "/education/optical-training/fiber-cable-pulling-grip-break-away-swivel-datasheet-diameter-range-breaking-strength-working-load-break-tolerance-readout"
     || path === "/education/optical-training/polyester-pull-tape-datasheet-breaking-strength-knot-strength-width-environmental-factor-readout"
+    || path === "/education/optical-training/fiber-cable-pulling-lubricant-datasheet-friction-test-basis-jacket-compatibility-temperature-range-quantity-formula-readout"
     || path === "/education/optical-training/01-fiber-types-link-design"
     || path === "/education/optical-training/02-fiber-market-infrastructure"
     || path === "/education/optical-training/01-rf-over-fiber-lecture"
