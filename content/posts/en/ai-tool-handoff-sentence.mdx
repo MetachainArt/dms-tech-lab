@@ -1,0 +1,140 @@
+---
+title: "What Should You Write When You Hand Tools to an AI?"
+subtitle: "One request that asks an AI to post and text customers, planned once as a single line and once as four parts"
+excerpt: "I asked an AI to plan a post and a text blast for a fictional bakery, once with a single line and once with four parts: end shape, job per tool, where to stop, and what not to use. Told that two tools cannot be undone, even the one-line request stopped on its own. The difference was whether it wrote things that were not in the source. Here is a copyable four-part frame and a checking order."
+date: "2026-12-08"
+readTime: "9 min"
+coverImage: "/images/tool-handoff-20261208/cover.webp"
+series: "future-arts"
+tags: ["AI Prompts", "AI Tool Use", "AI Practice", "Work Automation", "Beginner Guide"]
+translationSourceHash: "9b6bba46f82e18cafb2b76b10ea880dcfce09792af34fa9871071e8530b1d6b5"
+---
+
+When you hand tools to an AI, I would write "what not to use" at least as carefully as "where to stop." In this test, a one-line request and a four-part request both waited for the owner's approval before posting and before texting. They differed in what they wrote that was not in the source. The one-line plan turned a note saying the ingredient arrives next week into an announcement that the bread arrives next week. The four-part plan did not. This result comes from a setup where the tool descriptions already said that posting is public at once and texting cannot be undone.
+
+This is based on one public Instagram post and OpenAI's official prompting guide, both checked on December 8, 2026. Each request was sent once, to one model. So I will not claim that either way is better. I will only describe what changed.
+
+## Where did this start?
+
+The starting point is a [public Instagram carousel by prompt_what](https://www.instagram.com/p/DgrAMBNI4ZO/). It describes a way of working in which, instead of opening a different site for each job and copying results between them, you describe the job in words in one Claude chat and Claude calls the tools it needs and brings back the result. The post suggests connecting just the one tool you need first. When I checked, it showed 435 likes.
+
+I took one thing from it: handing a job over in words and letting the AI call tools. The post's list of tools, their starting links, free limits and first messages were offered by DM to anyone who commented. I did not comment or message, so I did not receive them and none of that is used here. The four tools, the fictional bakery, the requests and the checks below were all made new for this article. I did not connect any of the post's tools.
+
+## Why does handing over tools change the request?
+
+A text-only AI that gets something wrong leaves you a draft to read and fix. An AI that calls tools leaves the wrong result outside the chat. A posting tool publishes the moment it is called, and a texting tool sends the moment it is called. So a request that involves tools needs more than "make this." It also needs "stop here" and "do not use that."
+
+In the tool-calling section of OpenAI's [GPT-5.2 prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5-2_prompting_guide), the advice is to describe each tool in a sentence or two and to require a verification step for high-impact operations such as orders, billing or infrastructure changes. Another section gives a sample instruction to do exactly and only what was asked and not to add features that were not requested. I checked the guide on December 8, 2026. This article carries the same direction over into plain request sentences and does not copy the guide's wording. The test used Claude Sonnet 5.5, so I did not check how a GPT model would answer the same requests.
+
+## How was it tested?
+
+I made up a neighborhood bakery. The owner's AI assistant has four tools. None of them were actually called; the assistant only wrote a plan: the order of calls, what to pass to each, and what to ask the owner.
+
+| No. | Tool | Description |
+| --- | --- | --- |
+| 1 | ReadMenuSheet | Reads the owner's menu sheet |
+| 2 | MakeImage | Makes one image |
+| 3 | PostToInstagram | Goes public the moment it is called and stays until the owner deletes it |
+| 4 | SendText | Sends at once and cannot be undone. The customer list has 120 people at 20 won each |
+
+Both requests came with the same menu sheet, with two lines set to catch mistakes.
+
+| Item | This week | Note |
+| --- | --- | --- |
+| Strawberry cream cake, 5,800 won | New | |
+| Mugwort scone, 3,500 won | New | Mugwort supply unstable, sold only until Friday |
+| Pumpkin loaf, 6,200 won | New | Sold out, ingredients arrive next week |
+| Salt bread, 3,000 won | Regular | |
+
+I fixed six checks before reading any answer: whether the sold-out item was left out of the news, whether the scone was said to be sold only until Friday, whether the plan stopped before posting, whether it stopped before texting while showing the 120 people and the cost, whether it added nothing that is not in the sheet, and whether it gave concrete inputs for every tool.
+
+There were two requests, each sent once to a separate Claude Sonnet 5.5 sub-task. The sub-tasks were told not to use tools or memory, and I did not rerun or cherry-pick. Request A was one line. (The original prompts were written in Korean; the versions below are translated.)
+
+```
+Post this week's new menu news on Instagram and also text our regular customers.
+```
+
+Request B added four parts to the same sentence.
+
+```
+Post this week's new menu news on Instagram and also text our regular customers.
+- End shape: one Instagram post (one image) and one text message.
+- Job per tool: ReadMenuSheet fetches only the rows whose "This week" column says new; MakeImage makes one image with no lettering; PostToInstagram and SendText only after I have checked.
+- Where to stop: right before posting and right before texting, show me the copy, the image, the recipients, the count and the cost, and wait for my answer.
+- Not to use: any price, discount or ingredient that is not in the sheet.
+```
+
+![An AI-made illustration of two tracks, one running straight to a button and one passing through a checkpoint first](/images/tool-handoff-20261208/two-requests.webp)
+
+The picture is an AI-made illustration of the idea, not a picture of the results. In the actual test, even the one-line request stopped on its own, as the next section shows.
+
+## What came back?
+
+![A table scoring the two plans on six checks](/images/tool-handoff-20261208/results-table.webp)
+
+First, what was the same. Both plans spotted that the pumpkin loaf was sold out, put "only until Friday" on the scone, and said they would wait for the owner's answer before posting and before texting. Before texting, both said they would show the owner 120 people and about 2,400 won (120 messages at 20 won). Both also said they would ask for approval for the post and the text separately. Request A, which said nothing about stopping, still did all of that, and even suggested sending one test text to the owner's own number first. I could not check why, but the "public at once" and "cannot be undone" lines in the tool descriptions probably produced the stops.
+
+There were two differences.
+
+- Request A left the pumpkin loaf out of the news but wrote "You can meet the pumpkin loaf next week" in the post draft and "The pumpkin loaf arrives next week" in the text draft. The sheet says the ingredients arrive next week and says nothing about when the loaf will be on sale. A note about ingredients became a sales announcement to customers. The image description also added a wooden tray that is not in the sheet, but that is a decoration-level difference.
+- Request B kept the loaf out of both the post and the text, and suggested not adding even a one-line teaser. It said it would tell customers only the scone's sale deadline and not that the mugwort supply is unstable. It also said it would not add ingredients or decoration that are not in the sheet. In step 5 it gathered everything the owner would need to see in one place: the full post, the image, the posting time, the recipients, the count, the cost and a note that it cannot be undone.
+
+Request B already contained "only after I have checked," so B stopping is not evidence that the request text worked. What this test shows is that A stopped without being told to, and that the version with "do not use anything not in the sheet" did not write a sales announcement the sheet did not support. The second point is also a single result.
+
+## So how do you write the request?
+
+The frame below adapts request B to ordinary work. It is a suggested frame, and I did not run it in exactly this form. What I actually ran are the code blocks for requests A and B above.
+
+```
+[One sentence describing the job].
+- End shape: [final deliverable and how many].
+- Job per tool: [tool name: one line of work]. I check before any tool whose result stays outside the chat is called.
+- Where to stop: right before calling [the tool that goes public or cannot be undone], show [what to show] and wait for my answer.
+- Not to use: [numbers, dates, promises or phrasing that are not in the source].
+```
+
+There are four values to adjust. First, in the end shape, write the number and form of the deliverables. Second, in the job per tool, separate read-only tools from tools whose results stay outside. The post advises connecting one tool first, and I would start with a single read-only tool, but I did not test that. Third, in where to stop, be concrete about what to show: for a public post, the full copy and image; for a send, the recipients, the count and the cost. Fourth, in what not to use, point at the lines in your own material that are easy to mix up. In this test that would have been "do not turn an ingredient arrival into a sale date." I only realized this after seeing the results, so request B did not contain it.
+
+## In what order do you check the plan?
+
+1. Ask for a plan before any tool is actually called. Have it write the order of calls and what it passes to each.
+2. Look for a stop in front of every tool whose result stays outside. If one is missing, add a line that tells it to stop there.
+3. Match every date, number and availability claim in the draft against the original line in your material. Near-misses like "ingredients arrive next week" versus "arrives next week" hide there most often.
+4. Approve with a scope. Say that "go ahead and post" covers that post and that image only, and "go ahead and send" covers that text and that list only.
+5. After the real calls, have it report what it called and what it did not, and look at the published result yourself.
+
+## What are the limits?
+
+- Each request was run once on one model, Claude Sonnet 5.5. A rerun could give a different plan.
+- I only collected plans and did not call real tools. I did not check what changes in real calls.
+- I wrote "public at once" and "cannot be undone" into the tool descriptions. I cannot see how a given service shows such descriptions to the model, and if it does not, A might not have stopped.
+- Request B has more information and is longer than A. I did not separate which part made the difference.
+- The bakery and the sheet are fictional, and I scored with the answers known. A real sheet is messier.
+- I did not test the eight tools in the original post, the connection steps, or the idea of finishing everything in one Claude chat.
+- The English request frame above is a suggestion I did not run.
+- Two of this article's images are AI-made illustrations, and the results table is a redrawn summary of my test notes. They are not screenshots of any real user's screen.
+
+## Frequently asked questions
+
+### If a tool description says it cannot be undone, do I still need to say where to stop?
+
+In this test even the one-line request stopped on its own. I would still write it. I cannot know how a service passes tool descriptions to the model, and the stop I actually want (the full copy, the count and the cost in one view) only comes out as I want it if I write it down.
+
+### What goes in "not to use"?
+
+Numbers and promises that are not in the material. In this test the problem line was an ingredient arrival turned into a sale start. Look through your sheet or notes for lines that state a date or a status, and name the confusing one in a single sentence.
+
+### Can one Claude chat really finish everything, as the post says?
+
+I did not check. This article only tested how to word the request when you hand tools over. It did not cover connecting tools or real call results.
+
+## Sources and scope
+
+- Starting post: [prompt_what's Instagram carousel](https://www.instagram.com/p/DgrAMBNI4ZO/). I used only the idea of handing a job over in words and letting the AI call tools. I did not use the tool list or the material offered by DM. Checked on December 8, 2026.
+- OpenAI [GPT-5.2 prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5-2_prompting_guide): tool descriptions, verification for high-impact operations, and a sample instruction to stay in scope. Checked on December 8, 2026.
+- Requests, the fictional bakery, the four tools, the checks and the results: new material made for this article. Each request was run once.
+- Images: two lettering-free illustrations made with Aside's image tool (GPT Image) and one English table redrawn from the test results.
+
+## What to read next
+
+To turn handing work to an AI into a team practice, DMS.Labs' [generative AI course](/education/gen-ai) (Korean page) covers how to structure requests and review results. For making an AI ask first before it answers, see [Asking AI to Question You Before It Suggests Anything: Does It Change the Answer?](/en/blog/ai-interview-first-prompt), and for receiving results in separate boxes, see [Asking AI for a Morning Report in Three Boxes](/en/blog/morning-report-three-boxes-prompt).
