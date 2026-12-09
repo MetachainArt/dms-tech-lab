@@ -74,6 +74,7 @@ export function hasEnglishVersion(pathname: string): boolean {
     || path === "/education/optical-training/fiber-cable-pulling-grip-break-away-swivel-datasheet-diameter-range-breaking-strength-working-load-break-tolerance-readout"
     || path === "/education/optical-training/polyester-pull-tape-datasheet-breaking-strength-knot-strength-width-environmental-factor-readout"
     || path === "/education/optical-training/fiber-cable-pulling-lubricant-datasheet-friction-test-basis-jacket-compatibility-temperature-range-quantity-formula-readout"
+    || path === "/education/optical-training/cable-pulling-tension-meter-datasheet-capacity-accuracy-basis-resolution-overload-calibration-interval-readout"
     || path === "/education/optical-training/01-fiber-types-link-design"
     || path === "/education/optical-training/02-fiber-market-infrastructure"
     || path === "/education/optical-training/01-rf-over-fiber-lecture"

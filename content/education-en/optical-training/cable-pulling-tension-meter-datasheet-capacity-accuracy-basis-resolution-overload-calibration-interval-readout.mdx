@@ -1,0 +1,211 @@
+---
+title: "Reading Cable Pulling Tension Meter Datasheets: Capacity, Accuracy Basis, Resolution, Overload and Calibration Interval"
+date: "2026-12-09"
+desc: "A 10-minute lesson on reading a cable pulling tension meter datasheet (running line tensiometer or dynamometer): turning the accuracy basis (full scale, instrument capacity, repeatability) into an error band in lb, and reading resolution and display rate, overload and safety factor, calibration interval and rope diameter range. It compares Current Tools, Crosby CableSafe, Condux, Dillon and Greenlee documents, showing that the same ±2% becomes ±44 lb to ±440 lb depending on capacity, how to set an alarm as a 600 lb limit minus the error band, and where the user guide and spec sheet of one puller disagree on settings."
+coverImage: "/images/education/optical-training/cable-pulling-tension-meter-datasheet-capacity-accuracy-basis-resolution-overload-calibration-interval-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+A cable pulling tension meter datasheet prints capacity, accuracy, resolution, overload and calibration interval. In the documents read for this lesson, accuracy was mostly printed as a percentage of capacity (±2% F.S., ±5% F.S., ±0.5% of instrument capacity). So the same ±2% is ±440 lb on a 22,000 lb model and ±44 lb on a 2,200 lb model. Because the maximum pulling tension of a fiber cable is often quoted as 600 lb (Panduit and Kito Crosby documents), a large capacity meter can have an error band of 73% of that limit, and the Condux HD running line tensiometer prints ±600 lb, equal to the limit. So convert the accuracy basis times the capacity into an error band in lb, and read resolution, overload and calibration interval on the same line before you judge the meter.
+
+Based on documents checked on December 9, 2026.
+
+## Learning objectives
+
+- Separate the accuracy statements of tension meter datasheets (full scale F.S., instrument capacity, repeatability) and multiply by capacity to get an error band in lb.
+
+- Calculate an alarm setpoint as the cable maker maximum pulling tension minus the meter error band, and judge whether the meter fits using the resolution, display rate and overload lines.
+
+- Check the calibration interval and basis, the rope diameter range and the differences between documents of the same maker, and copy them into your datasheet record.
+
+## How many lb is a ±2% F.S. accuracy at a 600 lb limit?
+
+An accuracy stated against full scale (F.S., the maximum capacity of the meter) is a percentage multiplied by capacity, so the larger the capacity, the larger the share of the limit that the error takes when you read a low tension. Current Tools 100SP prints ±2% F.S. on a 22,000 lb capacity, and Crosby CableSafe prints ±2% of full scale for models from 1 ton (2,200 lb) to 10 ton (22,000 lb). The Condux catalog prints its running line tensiometer STD as 0 to 6,500 lb with ±325 lb and HD as 0 to 12,000 lb with ±600 lb, each 5% of full scale (DMS calculation). This document carries its own evidence that accuracy is a constant band of full scale, because it states the band in lb.
+
+The other documents do not explain the basis. Dillon prints ±0.5% of instrument capacity for the AP dynamometer and ±3% of instrument capacity for the Quick-Check, and Crosby WLP prints ±0.1% of full scale. The Greenlee deluxe force gauge prints only ±5% with no capacity or basis on that page, and the Condux amp type tensiometer prints only ±20%. In the Dillon tensiometer brochure the 0.5% FS sits in a column headed repeatability, not accuracy. So the error bands in the table below are a DMS conversion that reads accuracy as a constant band of full scale (or instrument capacity), and you must confirm for each document whether the figure scales with the reading (additional verification needed).
+
+| Document and model | Capacity (lb) | Accuracy as printed | Error band (lb) | Against 600 lb |
+| --- | --- | --- | --- | --- |
+| Current Tools 100SP | 22,000 | ±2% F.S. | ±440 | 73% |
+| Crosby CableSafe 10T | 22,000 | ±2% of full scale | ±440 | 73% |
+| Crosby CableSafe 5T | 11,000 | ±2% of full scale | ±220 | 37% |
+| Crosby CableSafe 2T | 4,400 | ±2% of full scale | ±88 | 15% |
+| Crosby CableSafe 1T | 2,200 | ±2% of full scale | ±44 | 7.3% |
+| Condux RLT STD | 6,500 | ±325 lb printed (5%) | ±325 | 54% |
+| Condux RLT HD | 12,000 | ±600 lb printed (5%) | ±600 | 100% |
+| Dillon Quick-Check | 2,000 | ±3% of instrument capacity | ±60 | 10% |
+| Dillon AP dynamometer | 1,000 | ±0.5% of instrument capacity | ±5 | 0.8% |
+| Crosby WLP1T load cell | 2,000 | ±0.1% of full scale | ±2 | 0.3% |
+| Greenlee deluxe force gauge | not printed | ±5% | cannot convert | cannot convert |
+| Condux amp type tensiometer | not printed | ±20% (no basis) | cannot convert | cannot convert |
+
+![Error band of each tension meter model shown against a 600 lb limit](/images/education/optical-training/cable-pulling-tension-meter-datasheet-capacity-accuracy-basis-resolution-overload-calibration-interval-readout/bars-en.svg)
+
+- Bars are the accuracy statement times capacity, in lb, and the dashed line is the hypothetical cable limit of 600 lb
+
+- The error band is a DMS conversion that reads the printed accuracy as a constant band of full scale
+
+- The 600 lb limit is a value to confirm in your cable datasheet and is a general statement in meter maker documents
+
+## How much should you subtract from the limit when you set the alarm?
+
+To be sure the true tension has not passed the limit when the reading reaches it, within the error band, set the alarm at the limit minus the error band (DMS assumption). With a 600 lb limit that is 160 lb for the 100SP and CableSafe 10T, 275 lb for the Condux STD, 556 lb for the CableSafe 1T, 540 lb for the Quick-Check 2,000 lb and 598 lb for the WLP1T. For the Condux HD the error band equals the limit, so the alarm value that can be guaranteed is 0 lb, and DMS reads this model as unusable for judging a 600 lb pulling tension. This model sits in the power cable installation section of the catalog and is described for use with CableGlider pullers, and the catalog does not link it to fiber cable limits.
+
+The place of the limit on the scale also matters for a large capacity meter. 600 lb is 2.7% of a 22,000 lb capacity, 5.0% of 12,000 lb, 9.2% of 6,500 lb, 27% of 2,200 lb, 30% of 2,000 lb and 60% of 1,000 lb (DMS calculation). Reading a low tension with a large capacity meter can affect resolution and display refresh as well as error. In the other direction, an alarm set too low stops the pull early, so set a pull-stop criterion and an alarm criterion separately. The Panduit document says to stop the pull and find the cause when tension nears the limit, then reduce it with intermediate assists or switch to back-feeding (manufacturer claim).
+
+| Meter | Error band (lb) | Alarm setpoint (600 lb limit minus error band) | Share of scale taken by 600 lb |
+| --- | --- | --- | --- |
+| 100SP, CableSafe 10T | ±440 | 160 lb | 2.7% |
+| Condux RLT STD | ±325 | 275 lb | 9.2% |
+| Condux RLT HD | ±600 | 0 lb | 5.0% |
+| CableSafe 5T | ±220 | 380 lb | 5.5% |
+| CableSafe 2T | ±88 | 512 lb | 14% |
+| CableSafe 1T | ±44 | 556 lb | 27% |
+| Dillon Quick-Check 2,000 lb | ±60 | 540 lb | 30% |
+| Dillon AP 1,000 lb | ±5 | 595 lb | 60% |
+| Crosby WLP1T | ±2 | 598 lb | 30% |
+
+## Where are resolution and display speed printed?
+
+Resolution is a single line of 0.01 t (20 lb) in the CableSafe model table, 1 lb (WLP1T) to 2 lb (2.5 ton and 6.5 ton) by model for the WLP, and a scale division for the Dillon AP (10 lb on the 1,000 lb 5 inch model and 5 lb on the 10 inch). The 100SP, Condux tensiometer, Greenlee and Southwire documents print no resolution. The CableSafe 20 lb is 3.3% of a 600 lb limit and 0.9% of a 2,200 lb capacity (DMS calculation). Whether the same line applies to the 1 ton model could not be confirmed because there is no per model table (additional verification needed).
+
+Display and logging speed also differs. The Quick-Check prints 10, 100 and 1000 Hz capture, the WLP prints 3 Hz to 200 Hz as an order option, and the Condux puller manual prints a digital chart recorder with a variable sample rate. The CableSafe, 100SP and Southwire documents print no sample rate. Because the Panduit document says to avoid sudden stops and surges (brief tension spikes) during a pull, whether a peak is caught depends on display rate and peak hold (DMS interpretation). Kito Crosby lists peak hold, an alarm sound for a new high or low, and record and spreadsheet export as app features of the CableSafe, the 100SP stores data in its app for download, and the Southwire Smart Tensiometer flashes an alert before maximum tension but prints no accuracy figure.
+
+| Document | Resolution or division | Logging and alarm | Sample rate |
+| --- | --- | --- | --- |
+| Crosby CableSafe | 0.01 t (20 lb), one line for the model table | peak hold, alarm sound, log, spreadsheet | not printed |
+| Current Tools 100SP | not printed | app storage and download, Bluetooth 300 ft | not printed |
+| Condux electronic control box | not printed | stop and alarm at the limit, digital chart record | variable |
+| Crosby WLP | 1 lb (WLP1T), 2 lb (WLP2T5, WLP6T5) | separate display (HHP app and others) | 3 to 200 Hz on order |
+| Dillon Quick-Check | 5,000 resolution steps | 255 logs, RS232 | 10, 100, 1000 Hz |
+| Dillon AP | division 5 lb to 200 lb by capacity | mechanical dial | not applicable |
+| Southwire Smart Tensiometer | not printed | alert before maximum tension, wireless data | not printed |
+
+## How are overload and safety factor printed?
+
+Overload rating and safety factor are different lines, and only some of the documents read print an overload. The Dillon tensiometer brochure says the overload rating of every running line tensiometer is twice its capacity, and the Dillon AP sheet prints 500% overload and an ultimate safety factor of 5 to 1 (3 to 1 for the 50,000 lb model). Crosby WLP prints a safety factor from 12 to 1 down to 4 to 1 by capacity. The 100SP, CableSafe, Condux tensiometer, Greenlee, Southwire and Quick-Check documents print no overload rating. A safety factor is margin against breaking and does not mean the range over which accuracy holds (DMS interpretation).
+
+Under the Proof Load heading of the Dillon AP sheet, the text printed is a carry case and batteries wording instead of a number, so the proof load value cannot be read. It looks like a layout error but the maker was not asked. The 100SP manual warns not to exceed the rating of the meter, puller, rope and accessories, to check roller play below 1 mm, and to keep swivels and grips off the rollers. For the relation between rating and breaking strength, put the rating line and the limit line on one row as in the earlier lesson [Reading pulling grip and break-away swivel datasheets](/en/education/optical-training/fiber-cable-pulling-grip-break-away-swivel-datasheet-diameter-range-breaking-strength-working-load-break-tolerance-readout).
+
+| Document | Overload rating | Safety factor |
+| --- | --- | --- |
+| Dillon running line tensiometer | 2 times capacity | not printed |
+| Dillon clamp line tensiometer | 2 times capacity | not printed |
+| Dillon AP dynamometer | 500% | 5 to 1 (3 to 1 for 50,000 lb) |
+| Crosby WLP | not printed | 12 to 1 (WLP1T) down to 4 to 1 |
+| 100SP, CableSafe, Condux RLT, Greenlee, Southwire, Quick-Check | not printed | not printed |
+
+## Do the settings of one puller differ between documents?
+
+The Condux fiber optic cable puller has lines where the user guide (revision 2.7, copyright 2009) and the July 2026 spec sheet differ, so write down which document each limit setting came from. The guide prints the electronic control box factory preset as 650 lb on any capstan and the relief valve as 700 lb on the 30 inch capstan. The spec sheet prints the calibrated maximum pull tension as 600 lb on the 30 inch capstan. 650 lb is 8.3% above 600 lb and 700 lb is 16.7% above (DMS calculation). The guide has the user set the electronic tension limit and keep the relief valve higher than it, so the factory preset cannot be read as a value that protects a 600 lb cable limit by default (DMS interpretation). Set the limit yourself from the cable datasheet value minus the error band.
+
+Maximum pulling force differs too. The guide prints 1,000 lb at 30 inches, 600 lb at 42 inches and 2,000 lb at 12 inches (the capstan table of the spec sheet marks the 12 inch capstan as not to be used for fiber optic cable), and the performance table of the spec sheet prints 900 lb at 30 inches, 600 lb at 42 inches, 540 lb at 50 inches and 430 lb at 62 inches, while the capstan load rating table gives the 30 inch with a 4 inch flat as 1,000 lb and with an 8 inch flat as 600 lb. The difference between 1,000 lb and 900 lb on the same 30 inch capstan is not explained (additional verification needed). The flash card is 256 MB in the guide and 64 MB in the spec sheet, so documents of different generations can be mixed. Read the limits as steps: the cable limit on top, then below it the electronic limit and alarm, the relief valve (above the electronic limit) and the breakaway pin.
+
+The guide says measuring hydraulic pressure is not an accurate way to find pulling tension and gives a table where 600 lb on the 30 inch capstan is 1,550 psi at 42°F oil, 1,400 psi at 106°F and 1,325 psi at 160°F. The spread of 225 psi is 16% of the 106°F value, and 1,400 psi corresponds to about 514 lb at 42°F by linear interpolation (DMS calculation). The 160°F entry for 700 lb, 1,825 psi, is higher than 1,700 psi at 42°F and 1,600 psi at 106°F, which breaks the trend of the lines above (lower pressure at higher temperature), so it may be a table error (additional verification needed). The spec sheet says the torque load cell method needs no recalibration for weather, but an accuracy figure for the electronic control box of the fiber optic puller is not in the two documents read.
+
+| Item | User guide (rev 2.7, 2009) | Spec sheet (2026-07) |
+| --- | --- | --- |
+| Electronic control box factory preset | 650 lb, any capstan | not printed |
+| Relief valve setting (30 inch) | 700 lb | not printed |
+| Calibrated maximum pull tension | not printed | 600 lb (30 inch capstan) |
+| Maximum pulling force at 30 inch | 1,000 lb | 900 lb (performance table), load rating 1,000 or 600 lb |
+| Maximum pulling force at 42 inch | 600 lb | 600 lb |
+| Flash card | 256 MB | 64 MB |
+| Calibration check | at least yearly, with a dynamometer | no recalibration for weather change |
+
+## How do you check calibration interval and rope diameter?
+
+How the calibration interval is printed differs by maker, and many documents do not print it. Current Tools says calibration is valid for one year after purchase, recommends recalibration yearly, and takes no liability for inaccurate readings. Dillon AP and Quick-Check say recalibrate every 12 months and AP says the calibration is traceable to NIST. The Condux puller says regular calibration is not needed but it should be checked at least yearly, offers a 1,000 lb or 4,000 lb calibration dynamometer, recommends factory calibration at least yearly and says it returns the unit within 48 hours. For its tensiometer, Condux only gives a phone number for recalibration. CableSafe prints a traceable calibration certificate and a 2 year warranty, but no calibration interval in the documents read. Greenlee and Southwire print no interval.
+
+The statements on rope diameter also differ. Greenlee says accuracy is not affected by the initial rope size or its change, CableSafe says its five wheel design reduces errors from diameter change, and Dillon calibrates each tensiometer to a specific line size with a matching pulley size. No condition is printed, so you cannot tell which is right, and you should check that your rope diameter equals the calibration condition (additional verification needed). The diameter ranges are 3/8 to 1-3/16 in for the 100SP, 5/32 to 3/4 in for CableSafe (3/8 to 1-1/4 in for the WD model), and up to 7/8 in for Condux and Greenlee. Condux says pull tape can be used and Greenlee lists Kevlar tape, while the 100SP and CableSafe do not say whether tape can be used. Flat tape had its width and strength read separately in the earlier [Reading polyester pull tape datasheets](/en/education/optical-training/polyester-pull-tape-datasheet-breaking-strength-knot-strength-width-environmental-factor-readout), so do not put it on the same line as rope.
+
+Check the measuring position as well. A running line meter reads the tension of the rope at the puller. Whether that equals the tension at the cable end, and whether a reading at one point represents the whole route with intermediate assists or back-feeding, is not in the documents (DMS interpretation, additional verification needed). Take the cable limit from the cable datasheet, not from a meter document, and copy the cable lines first, as in [Reading outdoor loose tube cable datasheets](/en/education/optical-training/outdoor-loose-tube-cable-datasheet-tensile-load-bend-radius-installation-temperature-readout).
+
+| Document | Calibration interval | Calibration basis | Rope diameter and mounting |
+| --- | --- | --- | --- |
+| Current Tools 100SP | one year from purchase, then yearly recommended | not printed | 3/8 to 1-3/16 in, mounts only on a 3 in boom tube |
+| Crosby CableSafe | not printed | traceable calibration certificate | 5/32 to 3/4 in (WD 3/8 to 1-1/4 in) |
+| Condux puller | check at least yearly | 1,000 lb calibration dynamometer | dedicated capstans, control box kits split into 12, 30, 42 in and 50, 62 in |
+| Condux RLT | not printed (phone inquiry) | not printed | rope and tape up to 7/8 in |
+| Dillon AP, Quick-Check | 12 months | NIST traceable (AP) | not applicable, per wire rope calibration (Quick-Check) |
+| Dillon RLT | not printed | pulley calibrated to line size | 1/8 to 1-1/8 in by model |
+| Greenlee | not printed | not printed | up to 7/8 in, Kevlar tape |
+
+![Order for reading a tension meter datasheet](/images/education/optical-training/cable-pulling-tension-meter-datasheet-capacity-accuracy-basis-resolution-overload-calibration-interval-readout/concept-en.svg)
+
+- Copy the maximum pulling tension and cable diameter from the cable datasheet first
+
+- Copy capacity, accuracy basis, resolution and overload from the meter datasheet and calculate the error band in lb
+
+- Put the alarm setpoint, calibration date, rope diameter, revision number and date on the same line
+
+This material has limits. The maximum pulling tension of the cable was confirmed only through general statements of an accessory maker and a meter maker (Panduit 2014, Kito Crosby 2025), not a cable datasheet, and apart from the Condux document the reading of accuracy as a constant band of full scale is a DMS interpretation. The Corning application note could not be read because access was blocked. The Dillon tensiometer brochure is a September 2001 print, the Southwire document is a 2014 press release and the Panduit document is a 2014 edition, and some documents have no date or are distributor copies, so whether they are current could not be confirmed. All values are those published by makers or distributors, and no accuracy or calibration test of a meter was done here. The hypothetical calculations above are DMS assumptions.
+
+## Checklist
+
+- Did you copy the maximum pulling tension and outer diameter from the cable datasheet you use?
+
+- Did you confirm whether the meter accuracy is based on full scale, instrument capacity or reading, and calculate the error band in lb?
+
+- Did you set the alarm setpoint (limit minus error band) and the pull-stop criterion separately?
+
+- Did you copy resolution, overload rating, and display and logging speed, and check that you can read the scale near 600 lb?
+
+- Did you copy the calibration date and interval, the rope diameter range, and the revision number and date of each document?
+
+## Review questions
+
+### 1. A 2,200 lb capacity meter has ±2% of full scale accuracy. What is the error band in lb, and where do you set the alarm for a 600 lb limit?
+
+Answer and explanation: 2,200 times 0.02 is ±44 lb, and 600 minus 44 gives 556 lb. This is a DMS assumption that reads accuracy as a constant band of full scale. A 22,000 lb model gives ±440 lb and an alarm of 160 lb.
+
+### 2. The Condux running line tensiometer HD prints ±600 lb over 0 to 12,000 lb. Can it be used to judge a 600 lb pulling tension limit?
+
+Answer and explanation: The error band equals the limit, so the alarm value that guarantees staying under the limit within the error band is 0 lb, and it cannot be used. A model with a lower capacity and higher accuracy is needed (DMS interpretation). This model sits in the power cable installation section as a CableGlider puller accessory.
+
+### 3. What is the column that holds the 0.5% FS of the Dillon tensiometer brochure, and can it be read as accuracy?
+
+Answer and explanation: It is the repeatability column, not accuracy. It describes the scatter when the same load is measured repeatedly, so record that no accuracy value is in the documents read.
+
+## Sources and editions
+
+- [Current Tools: Model 100SP Sure Pull cable tension meter operating, maintenance, safety and parts manual (2024-05)](https://currenttools.com/wp-content/uploads/2024/07/100SP-Sure-Pull-Cable-Tension-Meter.pdf) · 22,000 lb capacity, accuracy +/- 2% F.S., rope 3/8 to 1-3/16 in, one year calibration validity, Bluetooth 300 ft, five roller design, operating temperature
+
+- [Checkline (Crosby Straightpoint CableSafe): CableSafe leader rope tension meter product page (undated)](https://www.checkline.com/product/CableSafe) · models 1T, 2T, 5T, 10T, accuracy +/- 2% of full scale, resolution 0.01 t (20 lb), rope diameter ranges, operating temperature, speed 600 m/min, Bluetooth 100 m
+
+- [Kito Crosby: CableSafe fibre optic and synthetic rope handling brochure (11/25) (2025-11)](https://kitocrosby.com/wp-content/uploads/2025/11/CableSafeFibreOpticCableHandlingBrochure.pdf) · 600 lb maximum tension statement for most fibre cables, peak hold, audible alarm, record and log, five wheel design
+
+- [Selectum (Crosby Straightpoint data sheet copy): CableSafe data sheet (undated)](https://selectumllc.com/attachments/crosby-straightpoint/cablesafe.pdf) · CableSafe and CableSafe-WD table of capacity, resolution, rope diameter, accuracy 2% FS, operating temperature, protection
+
+- [Condux International: CableGlider FO cable puller user guide and safety manual (literature 08675881, revision 2.7) (Rev 2.7, 2009)](https://condux.com/wp-content/uploads/2024/07/fiber-optic-cable-puller-manual.pdf) · load cell torque measurement, electronic control box tension limit and alarm, factory presets 650 lb ECB and relief valve by capstan, yearly calibration check with dynamometer, pressure versus load table by oil temperature
+
+- [Condux International: Fiber optic cable puller spec sheet (7-26) (2026-07)](https://condux.com/wp-content/uploads/2026/07/Fiber-Optic-Cable-Puller-Spec-Sheet-web-7-26.pdf) · calibrated maximum pull tension 600 lb on 30 in capstan, maximum pulling force by capstan, capstan load rating table, optional electronic tension control, 64 MB flash card
+
+- [Condux International: Calibration dynamometer product page (undated)](https://condux.com/product/calibration-dynamometer/) · 1,000 lb and 4,000 lb calibration dynamometer used to check puller calibration
+
+- [Condux International: Condux international catalog 2025 (2509A), pages 55 to 59 and 106 (2025)](https://condux.com/wp-content/uploads/2026/08/Condux-International-Catalog-2025-2509A-web-medium.pdf) · running line tensiometer STD 0 to 6,500 lb accuracy +/- 325 lb, HD 0 to 12,000 lb accuracy +/- 600 lb, rope and tape up to 7/8 in, amp type tensiometer accuracy +/- 20%, electronic control box kits by capstan
+
+- [Dillon (Dataweigh distributor copy): Dillon tensiometers brochure (PN 08512-0012A, printed 9/01) (2001-09)](https://www.dataweigh.com/media/13370/tensiometer_l.pdf) · running line tensiometer capacities 20 to 40,000 lb, rope diameter per model, 0.5% FS repeatability, overload rating 2 times capacity, calibrated to specific line size, slack line installation
+
+- [Dillon: AP dynamometer specifications overview (2026) (2026)](https://www.dillon-force.com/wp-content/uploads/2025/09/AP_Dyna_Spec_Sheet_2026.pdf) · capacities 500 to 50,000 lb, accuracy +/- 0.5% of instrument capacity, recalibration every 12 months, zero up to 20% of capacity, overload 500%, safety factor table
+
+- [Dillon: Quick-Check tension meter product page (undated)](https://www.dillon-force.com/products/tension-meters/quick-check-tension-meter) · accuracy +/- 3% of instrument capacity, capacities 2,000 and 10,000 lb, capture rate 10, 100, 1000 Hz, recalibration every 12 months, wire rope calibrations
+
+- [Checkline (Crosby Straightpoint WLP): WLP Wirelink Plus cabled tension load cell product page (undated)](https://www.checkline.com/product/WLP-Wirelink-Plus) · WLP1T 2,000 lb capacity, accuracy +/- 0.1% full scale, resolution 1 lb, safety factor 12:1, data rate 3 to 200 Hz, non-indicating load cell
+
+- [Greenlee: Cable pulling brochure, deluxe force gauge page (undated (search metadata 2015))](https://res.cloudinary.com/iwh/image/upload/q_auto%2Cg_center/assets/1/26/Greenlee_Cable_Pulling_-_Brochure.pdf) · deluxe force gauge accuracy +/- 5%, accuracy not affected by rope size, rope up to 7/8 in, 0 to 10 VDC output, no capacity printed on the page
+
+- [Panduit: Underground cable installation best practices FS081 (2014-07)](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/9033/a8a0a5f96428b86c127f6525d6b88b28ad8bc537.pdf) · standard fiber cable 600 lb maximum recommended pulling tension, winch or capstan with tension monitor, 600 lb breakaway swivel pin, stop when tension approaches the limit
+
+- [Southwire: New product available: Southwire Smart Tensiometer (news release) (2014-02-25)](https://www.southwire.com/newsroom/archive/new-product-available-southwires-smart-tensiometer) · wireless tension, speed, distance and sidewall pressure data, calibrated up to 10,000 lb with most rope sizes, alert before maximum tension, no accuracy figure printed
+
+## Continue with
+
+- [Reading pulling grip and break-away swivel datasheets](/en/education/optical-training/fiber-cable-pulling-grip-break-away-swivel-datasheet-diameter-range-breaking-strength-working-load-break-tolerance-readout)
+
+- [Reading polyester pull tape datasheets](/en/education/optical-training/polyester-pull-tape-datasheet-breaking-strength-knot-strength-width-environmental-factor-readout)
+
+- [Reading cable pulling lubricant datasheets](/en/education/optical-training/fiber-cable-pulling-lubricant-datasheet-friction-test-basis-jacket-compatibility-temperature-range-quantity-formula-readout)
+
+- [Optical fiber field training course overview](/fttx-training)
