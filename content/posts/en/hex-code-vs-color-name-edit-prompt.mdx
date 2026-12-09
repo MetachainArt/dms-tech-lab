@@ -1,0 +1,132 @@
+---
+title: "Color Name or Hex Code: Which One Do AI Edits Follow?"
+subtitle: "The same notebook cover edited twice each with a color name, a hex code, and a hex code plus RGB numbers, with the real colors measured"
+excerpt: "I asked an AI image editor to recolor one object, twice each with 'dark teal', with a hex code like #1F6F78, and with the hex code plus RGB numbers and a keep-the-rest sentence. The measured distance from the target color was 74 and 81 for the name, 17 and 16 for the hex code, and 6 and 6 for the longest request. Here is a copyable request frame and a checking order."
+date: "2026-12-09"
+readTime: "9 min"
+coverImage: "/images/hex-color-edit-20261209/cover.webp"
+series: "future-arts"
+tags: ["AI Prompts", "AI Image Editing", "Color Codes", "AI Practice", "Beginner Guide"]
+translationSourceHash: "fb99d706e13da2a94e8ac28cfe8f8e408dda6155b0aad9eda5b1f876e331f495"
+---
+
+When you ask an AI to recolor one object, a hex code (a six-character color number such as #1F6F78) got much closer to the color I wanted than a color name did. In this test the same notebook cover, asked for as "dark teal," landed at a distance of 74 and 81 from the target. With the hex code it landed at 17 and 16. With the hex code plus RGB numbers and a "keep everything else" sentence it landed at 6 and 6. Distance here is the straight-line gap between the red, green and blue values, and 0 means the same color.
+
+This is based on one public Instagram post and Google's official documentation, both checked on December 9, 2026. Each request was run twice, from a single original image, in one image editing tool. So I will not claim this holds in every tool. I will only report the numbers I measured and what I could check by eye.
+
+## Where did this start?
+
+The starting point is a [public Instagram post by ohneis652](https://www.instagram.com/p/DgtKLcJo3We/). It shows Google's image model Nano Banana 3, released on December 8, being used like a design tool: splitting an image into layers, recoloring one object with an exact hex code, naming a font to set the type, and making transparent PNGs. The post says every edit was made one change at a time. When I checked, it showed 2,822 likes.
+
+I took one idea from it: tell the model one object's color as a hex code. The post offered its prompts and tips by DM to anyone who commented the word BANANA. I did not comment or message, so I did not receive them and none of that is used here. The requests and checks below were written new for this article. I did not try any Nano Banana 3 feature. This test only asks whether the same idea works in a different image editing tool.
+
+## Why might a color name not be enough?
+
+"Teal" is not one color but a range. Light ones, dark ones, greener ones and bluer ones are all called that. If you give only the name, the AI picks a point in that range, and you cannot see which point it chose. A hex code writes the strength of red, green and blue as two hexadecimal digits each, so it points at one color. For #1F6F78, 1F is 31, 6F is 111 and 78 is 120, which makes the RGB values 31, 111, 120.
+
+Google's [Nano Banana 3 announcement](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/) says you can recolor an object with a specific hex code and restyle text by naming a font. The [Google Cloud developer guide](https://docs.cloud.google.com/gemini/platform/models/guides/gemini-nano-banana-3) for the same model mentions prompt-driven hex color codes for brand and identity consistency. I checked both on December 9, 2026. This article carries the same direction over into plain request sentences and does not copy the documents' wording.
+
+## How was it tested?
+
+I first made one original image with AI: a light oak desk seen from above, with a cream notebook, a white mug, a yellow pencil, a potted plant and a paperclip, all separated. Every edit started from this one image. I did not chain edits; each one began again from the original.
+
+The object to recolor was the notebook cover and the target color was #1F6F78. There were three requests, each sent twice. Request A used a color name.
+
+```
+Change the notebook cover to dark teal.
+```
+
+Request B used the same sentence with the hex code in place of the name.
+
+```
+Change the notebook cover to #1F6F78.
+```
+
+Request C added the RGB numbers and a keep-the-rest instruction.
+
+```
+Change only the notebook cover to #1F6F78 (RGB 31, 111, 120). Keep every other object, its position, and the lighting exactly as they are.
+```
+
+I fixed four checks before looking at the results. First, the distance between the median color of a rectangle inside the notebook cover and the target. Second, whether the mug, pencil, plant and paperclip stayed. Third, how much the pixels outside the cover changed from the original on average, on a 0 to 255 scale. Fourth, whether any color-number text appeared inside the image. The second and fourth I checked by eye. The first and third I measured with a short script.
+
+![English comparison image placing the cream notebook original beside the results of three recolor requests](/images/hex-color-edit-20261209/compare-strip.webp)
+
+The image above lays out the original and the first result of each request, unchanged. All images are AI-made, not real photographs.
+
+## How did the results differ?
+
+![English results table listing the distance from the target color for six edits](/images/hex-color-edit-20261209/results-table.webp)
+
+| Request | Run 1 cover color (distance) | Run 2 cover color (distance) |
+| --- | --- | --- |
+| A color name | #074341 (74.4) | #083C3E (80.6) |
+| B hex code | #1C656A (17.5) | #1B646D (16.1) |
+| C hex code, RGB, keep-the-rest | #216C73 (6.2) | #226B74 (6.4) |
+
+The target is #1F6F78, which has distance 0. For scale, the distance between black and white is about 441.
+
+Request A gave a much darker, greener color both times. The target's RGB is 31, 111, 120, while A's results were 7 to 8, 60 to 67 and 62 to 65. That color does not contradict "dark teal." It was simply not the color I had in mind, which means the name alone could not carry that difference.
+
+Request B came out slightly low on all three values both times: 28, 101, 106 the first time and 27, 100, 109 the second. By eye it looked like the same family of color, a little darker.
+
+Request C landed within 2 to 5 of the target on every value: 33, 108, 115 the first time and 34, 107, 116 the second. But C contained both the RGB numbers and the keep-the-rest sentence, so this test cannot say which one made it closer than B.
+
+I also checked what stayed. In all six results the mug, pencil, plant and paperclip stayed in the same places, and no color-number text appeared anywhere. The average change in the pixels outside the cover was 4.3 to 5.1 out of 255 in all six, with no visible difference between requests. That looks like small redrawing, such as the wood grain, but I did not check the cause. So this test gives no evidence that the keep-the-rest sentence protects the rest of the image better. B left it intact too.
+
+## So how do you write the request?
+
+The frame below is request C with the object and color turned into variables. It is a composed example. I did not run it with a different object or a different color.
+
+```
+Change only [one object, identified by position or feature] to [HEX] (RGB [R, G, B]). Keep every other object, its position, and the lighting exactly as they are.
+```
+
+There are three values to fill in. First, name one object per request. The original post also describes making one change at a time. Second, take the hex code from a color picker or a brand guide and paste it as is, and convert each two-digit hexadecimal pair to decimal for the RGB numbers. 1F is 1 times 16 plus 15, which is 31. Third, say what to keep in a single sentence.
+
+I would not assume that writing a hex code puts that exact color on screen. Even the closest request, C, was off by 2 to 5 on each value here, and the same number looks different on the bright and dark parts of an object's surface. For a color that matters, I would sample a few spots on the result with a color picker's eyedropper instead of judging by eye. I did not test how many spots are enough.
+
+## In what order do you check the result?
+
+1. Put the original and the result side by side at the same size and check that only the named object changed.
+2. Check the shape and position of each object you said to keep.
+3. Look for color numbers or other text that the image may have printed.
+4. Sample the middle of the recolored surface with an eyedropper and compare it with the target number. Avoid edges and shadows.
+5. If the gap is large, ask again with the RGB numbers added. If it still misses, correct the color directly in an editing program.
+
+## What are the limits?
+
+- Each request ran only twice, in one tool, from one original image. A rerun can give different numbers.
+- Both the original and the results are AI images. I did not check whether real photographs behave the same.
+- The target #1F6F78 is a medium-dark teal. Light colors, very saturated colors and glossy materials may behave differently.
+- Request A contains the word "dark," so a darker result is partly expected. It does not mean a color name always misses by this much.
+- Request C bundled the RGB numbers with the keep-the-rest sentence. I did not separate which one caused the closer match.
+- The distance is a straight-line gap in RGB values. It may differ from how the eye sees color difference, and I measured only the median of one rectangle on the surface.
+- I did not test Nano Banana 3's hex code feature, layer splitting, font naming or transparent backgrounds.
+- The frame above is a composed example that I did not run with other objects or colors.
+
+## Frequently asked questions
+
+### Where do you get a hex code?
+
+From a design tool's color picker, a brand guide, or a website's color information. If you want to copy a color from a photo, many programs show the number when you click that spot with an eyedropper.
+
+### Do you have to add the RGB numbers too?
+
+In this test the hex code alone was already much closer than the color name. The request with RGB numbers came closer still, but it also had another sentence, so I cannot credit the numbers. If the hex code alone seems to fall short, adding RGB is worth a try.
+
+### Should you stop using color names?
+
+I have no basis to say that. When you only need a mood, a name can be enough. What this test showed is that when you need exactly this color, the name alone drifts.
+
+## Sources and scope
+
+- Starting post: ohneis652's [Instagram post](https://www.instagram.com/p/DgtKLcJo3We/). I used only the idea of recoloring one object by hex code and changing one thing at a time. The prompts offered through comments were not used. Checked December 9, 2026.
+- Google's [Nano Banana 3 announcement](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/): recoloring an object with a specific hex code and naming a font. Checked December 9, 2026.
+- Google Cloud's [Nano Banana 3 developer guide](https://docs.cloud.google.com/gemini/platform/models/guides/gemini-nano-banana-3): hex color codes in prompts for brand consistency. Checked December 9, 2026.
+- Requests, the original image, checks and measurements: made new for this article. Each request was run twice.
+- Images: one cover and the test original and edit results made with Aside's image generation tool (GPT image), plus one comparison image and one table redrawn in English from the test record. The test images are not real photographs.
+
+## What to read next
+
+To turn handing work to AI into a team practice, DMS.Labs' [generative AI course](/education/gen-ai) (Korean page) covers request structure and result review together. For writing what to keep when changing only the color of a photo, see [Changing Only the Color of a Photo With AI: Does a Keep List and a Do-Not-Add List Help?](/en/blog/photo-color-grade-keep-list-prompt). For putting a fact block into a request, see [Making a Monthly Calendar Image With AI: Do You Need to Spell Out the Weekday Layout?](/en/blog/calendar-fact-block-prompt).
