@@ -1,0 +1,141 @@
+---
+title: "Should You Make AI Audit First When You Ask for a Month of Content?"
+subtitle: "A one-line 'plan my month' request and a four-step 'audit, find gaps, choose, plan' request sent once each to the same model, using a made-up neighborhood coffee roastery"
+excerpt: "I compared a one-line request with a four-step request when asking an AI for a month of social media content, using made-up data for a neighborhood cafe. With the data supplied, the one-line request still put all four missing topics into the plan. The differences were in claims not supported by the data (3 versus 0), posts promoting the cafe's own products (5 versus 4), and whether each post showed its source. Here is a copyable request frame and a checking order."
+date: "2026-12-12"
+readTime: "9 min"
+coverImage: "/images/content-plan-audit-20261212/cover.webp"
+series: "future-arts"
+tags: ["AI Prompts", "Content Planning", "Social Media", "AI Practice", "Beginner Guide"]
+translationSourceHash: "d061443d5f5a179fe5e8d1c91de92689910a7c0ea5e5caeaff631484e4e56256"
+---
+
+When you ask an AI to plan a month of content and give it your data, even a one-line "plan my month" request found the imbalance in the existing posts and the topics that were missing. Writing the order out as four steps did not change that ability. What it changed was the paper trail and the restraint. In this test all four missing topics made it into both plans, but the one-line request slipped in 3 claims the data did not support, and the four-step request slipped in none.
+
+This is based on one public Instagram post and Claude's official prompting guidance, both checked on December 12, 2026. Everything was tested on made-up cafe data, and each request was run once. So I will not claim this holds on every model. I will only report the numbers I counted and what I could read.
+
+## Where did this start?
+
+The starting point is a [public Instagram post by zeeeljain](https://www.instagram.com/p/Dg1lRl9Bd_9/). It describes a Claude workflow that plans a month of content. It reads your website and social channels, looks at what people discuss on Reddit, X and YouTube, audits your existing content, checks what competitors do and finds the gaps. That turns into a strategy and a calendar, and you still make the content yourself. When I checked, it showed 372 likes.
+
+I took one idea from it: before planning, audit what you already posted, compare it with other accounts, and find the gaps. The post offered the full workflow by DM to anyone who commented the word CONTENT. I did not comment or message, so I did not receive it and none of it is used here. I also did not test the parts where the AI reads websites and social channels or analyzes Reddit, X and YouTube. The data, the requests and the checks below were written new for this article, and only the order was compared under the same conditions.
+
+## Why might writing the order change anything?
+
+Claude's [official prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/chain-prompts) says to be specific about the output format and constraints, and to give instructions as numbered or bulleted steps when order or completeness matters. The same document says that chaining a task into sequential requests is still useful when you need to inspect intermediate outputs or enforce a pipeline. I checked it on December 12, 2026. It also says the model handles most multistep reasoning internally.
+
+So this test kept both possibilities open: does the model audit first even when nobody tells it to, or does spelling out the order change something? This article carries that direction over into plain request sentences and does not copy the document's wording.
+
+## How was it tested?
+
+I made up a neighborhood coffee roastery called "Ondo" (Korean for "temperature"). I wrote a list of the cafe's last 12 post topics and the recent topics of three nearby cafes. Four of the 12 were new-bean arrivals, and none covered brewing at home, choosing beans, customer stories or how to order. The nearby cafes posted about all four. I fixed that fact before sending anything.
+
+Both requests carried the same data and differed only in the instruction. Request A was one line, translated here from Korean.
+
+```
+Below are the topics of our cafe's last 12 Instagram posts and the recent post topics of 3 nearby cafes. Make our content plan for the next month.
+```
+
+Request B added an order and a rule to the same data.
+
+```
+Below are the topics of our cafe's last 12 Instagram posts and the recent post topics of 3 nearby cafes. Make our content plan for the next month in this order.
+
+Step 1: Count our 12 posts by type and say in one or two sentences where they cluster.
+Step 2: List the topics the 3 nearby cafes cover that we do not.
+Step 3: From step 2, keep only what our cafe can realistically do, with a one-line reason each.
+Step 4: Make a table of 12 posts, 3 a week for 4 weeks (1 reel, 2 feed posts). Columns: week, format, one-line content, source (which of steps 1 to 3 it came from).
+Rule: do not use numbers or facts that are not in the data below (follower counts, expected views, prices, opening hours).
+```
+
+The same lists followed each request. Each went to its own Claude Sonnet 5.5 sub-task, once, with no tools, and nothing was actually posted. I fixed five checks before reading the answers. First, does the plan have 12 posts? Second, are 4 or fewer of the 12 promoting the cafe's own products or menu? Third, how many of the four missing topics (brewing at home, choosing beans, customer story, how to order) appear? Fourth, did the answer slip in any fact that is not in the data? Fifth, can you see where each post's idea came from?
+
+![Concept illustration of two cork boards on one shelf: orange cards crowded in a corner of one board and four colors spread evenly on the other](/images/content-plan-audit-20261212/gap-boards.webp)
+
+The image above is an AI illustration of the idea of imbalance and gaps. It is not a picture of the test results.
+
+## How did the results differ?
+
+![English results table showing how the one-line and four-step requests differed on five checks](/images/content-plan-audit-20261212/results-table.webp)
+
+| Check | Request A, one line | Request B, four steps |
+| --- | --- | --- |
+| Plan has 12 posts | 12 | 12 |
+| Posts promoting the cafe's own products (4 or fewer passes) | 5 | 4 |
+| Missing topics included, out of 4 | 4 | 4 |
+| Claims not supported by the data | 3 | 0 |
+| Source shown for each post | No (not asked) | Yes (asked) |
+
+Request A was not told to do it, yet the answer opened by counting the 12 posts by type and noting that new-bean arrivals were the largest group at 4. It then listed what only the nearby cafes covered before writing the plan. So putting the missing topics into the plan happened without any order being written. After the schedule it added suggested series names, metrics to review after a month, and a "needs confirmation" note saying it could not know the gift set booking deadline.
+
+The unsupported claims in A came in three places. One was the sentence "if we have only posted arrivals for 4 months," which fixes a period. The data had 12 topics and no time span. Another was a week 4 post on "this year's three best-selling beans," planned as if sales records existed when none were given. The last was a week 3 post explaining how to order and shipping. Delivery was a topic of nearby cafe B, and nothing said Ondo ships. Request B said it left shipping out because the data did not say whether it was possible, and it wrote no prices or opening hours.
+
+By my own classification, the posts promoting the cafe's own products numbered 5 in A and 4 in B. A's were the gift set detail, the winter menu making scene, the gift set deadline reminder, a focus on one bean this month, and the best-selling beans top three. B's were a roundup of this month's beans, the winter menu making scene, gift set packing, and the gift set booking notice. Some posts sit on the line, so I do not read much into a gap of one.
+
+## How should you read this result?
+
+The clearest thing is that with enough data, a one-line request also found the gaps. The value of writing the order looked less like making the model find gaps and more like leaving a record of where each decision came from and keeping it from going outside the data.
+
+There is a mixed condition, though. Request B also carried a rule banning numbers and facts that were not in the data. So the "0" is the sum of the order and the rule, and this test cannot separate them. B also fixed the table columns and the "1 reel, 2 feed posts" pattern, so it had more information.
+
+## So how do you write the request?
+
+The frame below is request B turned into variables so it fits other accounts. It is a composed example that I did not run on any account other than the cafe or on any other model.
+
+```
+Below are the topics of the last [number] posts of [one-line description of our account] and the recent post topics of [number] comparison accounts. Make our content plan for the next [period] in this order.
+
+Step 1: Count our posts by type and say in one or two sentences where they cluster.
+Step 2: List the topics the comparison accounts cover that we do not.
+Step 3: From step 2, keep only what we can realistically do, with a one-line reason each.
+Step 4: Make a plan table for [period] with [posts per week and formats]. Columns: [column names], source (which of steps 1 to 3 it came from).
+Rule: do not use numbers or facts that are not in the data below ([items not to invent]). If the data falls short, leave it out of the plan and list it at the end under "needs confirmation."
+
+[our post list]
+[comparison account topics]
+```
+
+There are three values to change. First, write your own posts as titles or one-line summaries, and for other people's posts write only the topics. Second, in the items not to invent, put what the model tends to make up for your account, such as prices, opening hours, sales volumes or view counts. Third, the "needs confirmation" sentence at the end was not in this test. It exists to collect assumptions instead of hiding them, and I did not test its effect.
+
+## In what order do you check the plan you get back?
+
+1. Count the posts and the weekly layout against what you asked for.
+2. Count how many posts promote your own products or menu and compare it with the ceiling you set at the start.
+3. See how many of the topics you marked as missing made it in.
+4. Check every factual sentence in the table against "is this in the data I gave?" and mark what is not. Look especially for sales records, time spans and services you never said you offer.
+5. If there is a source column, spot-check two or three rows to see that the step it points to really contains that content.
+
+## What are the limits?
+
+- Each request ran once, on one model. A rerun can change the counts.
+- The data is made up and I knew the gaps in advance. I scored with the answer in hand.
+- The two requests did not carry equal information. B had more on format, columns and the ban on invented facts.
+- The count of own-product posts is my classification and has borderline cases. The gap between 5 and 4 is small.
+- I only received plans and did not post them or measure any response. I do not know which plan would perform better.
+- I did not test the original post's website and social reading, Reddit, X and YouTube analysis, or competitor checking.
+- The frame above is a composed example that I did not run on another account.
+
+## Frequently asked questions
+
+### Is a one-line request enough?
+
+When you give the data along with it, it was enough to find the gaps in this test. The risk of facts outside the data showed up only in the one-line request. If you have time to read the result line by line, starting with one line is fine. If you need a record of where each decision came from, writing the order and the rule makes it easier to check.
+
+### What if you have no accounts to compare with?
+
+This test used the topics of three nearby cafes as the comparison. I did not check what happens without them. Step 2 could be changed to "questions our readers often ask that we have not covered yet," but I did not test a request changed that way.
+
+### How can you tell whether the model audits first?
+
+Look for a count by type and a sentence about clustering at the top of the answer. The answer to the one-line request here had both. If it does not, you can ask for step 1 alone, check the result, and then ask for the next step.
+
+## Sources and scope
+
+- Starting post: zeeeljain's [Instagram post](https://www.instagram.com/p/Dg1lRl9Bd_9/). I used only the order of auditing existing content and comparing it with others to find gaps before planning. The workflow offered through comments was not used. Checked December 12, 2026.
+- Claude's [prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/chain-prompts): being specific about format and constraints, splitting steps when order matters, and chaining requests when intermediate output must be checked. Checked December 12, 2026.
+- The made-up cafe data, requests, checks and tally: made new for this article. Each request was run once.
+- Images: one cover and one concept illustration made with Aside's image generation tool (GPT image), plus one table of the results in English. None of them is a photo of the test.
+
+## What to read next
+
+To turn handing work to AI into a team practice, DMS.Labs' [generative AI course](/education/gen-ai) (Korean page) covers request structure and result review together. For asking the AI to question you first, see [Asking AI to Question You Before It Suggests Anything: Does It Change the Answer?](/en/blog/ai-interview-first-prompt). For what to write when you hand tools to an AI, see [What Should You Write When You Hand Tools to an AI?](/en/blog/ai-tool-handoff-sentence).
