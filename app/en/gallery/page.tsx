@@ -1,3 +1,4 @@
+import { familiarMethodEssayEn } from "@/lib/ideas-essay-familiar";
 import { timeAlreadySpentEssayEn } from "@/lib/ideas-essay-sunk";
 import { hearingItAgainEssayEn } from "@/lib/ideas-essay-repeat";
 import { makingItYourselfEssayEn } from "@/lib/ideas-essay-ikea";
@@ -41,10 +42,11 @@ export default function EnglishIdeasPage() {
         eyebrow="Ideas / Reedo" lead="Images &" accent="words." variant="insights"
         title="Ideas"
         description="Notes and essays written alongside the work. Earlier pieces are still available in Korean, and new ones are being added in English."
-        note={<><span>22 English editions</span><span>A space where images and words meet</span></>}
+        note={<><span>23 English editions</span><span>A space where images and words meet</span></>}
       >
         <Link href="/gallery">Earlier pieces in Korean ↗</Link>
       </FiberPageHeader>
+      <div className={styles.essay}><EssayPiece essay={familiarMethodEssayEn} locale="en" /></div>
       <div className={styles.essay}><EssayPiece essay={timeAlreadySpentEssayEn} locale="en" /></div>
       <div className={styles.essay}><EssayPiece essay={hearingItAgainEssayEn} locale="en" /></div>
       <div className={styles.essay}><EssayPiece essay={makingItYourselfEssayEn} locale="en" /></div>
