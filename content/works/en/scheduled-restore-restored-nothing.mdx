@@ -1,0 +1,118 @@
+---
+title: "The Scheduled Restore Restored Nothing"
+excerpt: "Following Reedo's records from December 5, when the AI model on 13 scheduled tasks was changed only until 4 p.m., this practical guide covers why the original values were saved to a file first, the condition under which a restore may run, how the restore scheduled for 4 p.m. put back 0 of 13 before the parent task restored all 13 at 16:02, how to write a one-time schedule, and a five-box restore card."
+date: "2026-12-12"
+readTime: "11 min"
+kind: "guide"
+tags: ["Work", "Workplace automation", "AX transformation"]
+---
+
+When you change an automation setting only until a set time, save the original values to a file before you change anything, let the restore job run only if the current value is still the one you set, and read the saved values again after restoring. On December 5, 2026, Reedo changed the AI model on 13 scheduled tasks until 4 p.m. The restore job scheduled for 4 p.m. put back 0 of the 13. The parent task restored all 13 to their original models at 16:02 the same day. The saved values read today, December 12, show all 13 on the same model as the backup file.
+
+Checked on December 12, 2026, this account rests on five things read directly while writing: the original-values backup file saved at 8:14 a.m. on December 5, the restore-verification file saved at 16:02, the handoff note from that day, the saved definition of the restore job together with the memory file it left, and the current models of the 13 tasks, read today. The schedule syntax was checked against the RFC 5545 standard. The Aside work records from the morning and afternoon of December 5 are marked as reports each run wrote about itself. This is Reedo's own scheduled-task setup, not a customer project, and nothing was measured about how much the output of runs on the temporary model differed from the original model.
+
+## What do you save first when you change a scheduled task's setting for a while?
+
+The values from before the change, and in a file rather than in your head or a chat window.
+
+The backup file saved at 8:14 a.m. on December 5 holds one entry for each of the 13 targets. Each entry has nine items, and the restore time appears once at the top of the file. Grouped by purpose, they look like this.
+
+| Field | What it holds | Why it was needed |
+|---|---|---|
+| ID and name | The task's unique ID and its name | To point at exactly the right target |
+| Original value | Provider, model name, thinking level, fast mode | The destination of the restore |
+| Temporary value | The same four items after the change | To compare against the current value and see whether it is still the one that was set |
+| Status | Active or paused | To see that the status did not change during the swap |
+| Schedule | The full recurrence rule | To check the schedule is unchanged |
+| Permission | Full access or guard mode | To check the model change did not touch permissions |
+| Device | The identifier of the computer that runs it | To avoid touching tasks on another computer |
+| Next run | The next scheduled time | To judge the order of the change and the runs |
+| Restore time | Once, at the top of the file | When to put things back |
+
+All 13 changed tasks were active; 11 had full access and 2 were in guard mode. The original models were Haiku 5.5 at medium for 4 tasks, Sonnet 5.5 at high for 7, and Sonnet 5.5 at medium for 2. The temporary model was a single one, gpt-6.2-sol, with each task's thinking level carried over: 4 medium, 7 high, 2 medium. The handoff note states the principle of changing only the model and nothing else.
+
+The reason for the change that day was that the user had set the model to be used only until 4 p.m. The targets were narrowed to active tasks whose next run fell before 4 p.m. The default model setting and the tasks on the other computer were left alone.
+
+![A plain wooden wall board with a row of small brass hooks, each holding one brass key, with the hook in the middle empty and its key lying on the narrow shelf just below](/images/works/scheduled-restore-restored-nothing/key-wall-one-hook-empty.webp)
+
+## Under what condition may a restore run?
+
+Only when the current value matches the temporary value on all four items.
+
+The restore job's saved instructions state the condition exactly. If the provider, model name, thinking level and fast mode all match the recorded temporary value, put the original back. If it is already the original value, leave it. If it has been changed to some other model, or the task has been deleted, do not overwrite it; report it.
+
+| Value stored now | What the restoring side does |
+|---|---|
+| Matches the temporary value on all four items | Put the original back, then read it again immediately to check |
+| Already the original value | Leave it |
+| Neither of those | Do not overwrite; report |
+| Task deleted | Do not recreate it; report |
+
+The condition matters because during the hours the temporary change lasts, someone may have changed the same setting for another purpose. If you trust the backup and write the original value unconditionally, you erase that deliberate change. The backup tells you where to go back to, and the condition tells you whether you may. This is the same habit as keeping overwrite rights small, which [Giving AI automation permission in three steps](/en/works/automation-permission-ladder) covers.
+
+## How was the one-time schedule written?
+
+As a start time with a time zone, followed by a daily rule with a count of 1.
+
+The saved schedule of the restore job reads `DTSTART;TZID=Asia/Seoul:20261205T160000`, and on the next line `RRULE:FREQ=DAILY;COUNT=1`. The [RFC 5545](https://www.ietf.org/rfc/rfc5545.html) standard says COUNT bounds the number of occurrences and that the start time always counts as the first one. It also requires a time zone identifier (TZID) on a local time that is not UTC. So COUNT=1 means one run, at 4 p.m. Read today, this job's status is completed and its next run time is empty.
+
+The work record from the morning of December 5 says that a form written without the `RRULE:` prefix was rejected. That is a report from that run, and it was not tested again for this piece.
+
+## What actually happened at 4 p.m.?
+
+The restore job ran, and it put back 0.
+
+| When | What happened | Basis |
+|---|---|---|
+| Dec 5, 8:14 a.m. | Original-values backup file saved, 13 targets | File modification time, checked directly |
+| Around 8:25 a.m. | A record that a task's model could be changed directly through the tool | Work report |
+| 16:00 hour | The restore job read the backup and the latest stored values twice and confirmed all 13 were still on the temporary value. Because no tool for changing settings was available in that session, it restored 0 and passed 13 unrestored to the parent task | Memory file the restore job left, read directly |
+| 16:02:05 | The parent task restored 13 with the official settings tool. 0 exceptions; the other settings (schedule, prompt, permission, status, device and so on) unchanged on 13; default model unchanged | Restore-verification file, read directly |
+| Around 16:06 | A recheck reporting all 13 in a restored state | Work report |
+| Dec 12 | The currently stored model matches the backup's original on all 13 | Read today |
+
+The restore job did not fail to run. It ran and could not do the work. That distinction matters. The job ran in the 16:00 hour and confirmed twice that the targets were right. What was missing was the tool that changes settings. By the record, the job passed on the fact that it could not restore, along with the state of the 13 targets, to the parent task and then stopped.
+
+The reason the tool was missing is not in the records. The saved definition lists this job's permission as guard mode, but whether that is the reason has not been confirmed. In today's scheduled run that wrote this piece, no tool for changing scheduled-task settings turned up either, and only reading was possible. That is something seen directly today and does not explain December 5.
+
+One more thing. After the restore, the earliest next-run time among the 13 was 5 p.m. So no run that would have started fresh on the temporary model seems to have fallen into the two-minute delay to 16:02, though the actual run list was not cross-checked. One of the 13, the unfinished-task Telegram report, runs every day at 9, 16 and 21, so which model its 4 p.m. run started on could not be confirmed. When a restore is set on the hour, which setting another run on that same hour uses depends on the order.
+
+![A white wall clock pointing to four, with a narrow wooden shelf below holding a ceramic bowl, a folded paper note and a sprig of leaves in a glass bottle](/images/works/scheduled-restore-restored-nothing/wall-clock-near-four.webp)
+
+## How did anyone find out an older note was wrong?
+
+Only half of it, and which side is right may vary by session.
+
+A memory file organized on October 25 said the update tool for scheduled tasks had no model field, so changing a model was possible only from the settings screen. The work record from the morning of December 5 says that on the same computer the model could be put into the tool and changed directly, with the saved result confirmed by reading it back. The handoff note likewise says the field was confirmed saved. Yet the restore job's session at 4 p.m. had no such tool at all.
+
+Whether the two earlier records disagree because of a tool version or a session type was not confirmed. The old sentence is still in the memory file today. One lesson is certain: a record that a tool can do something is not a promise until it is tested that day in that session. When you schedule a restore, it is safer to check at scheduling time that the session it will run in has a tool that can change the setting. This time it was learned only at 4 p.m. That is this piece's suggestion, not a procedure Reedo already follows.
+
+## What card does this become for our own work?
+
+Write the five boxes below on one sheet for every temporary change. The right-hand column shows what was confirmed and what was not in this case.
+
+| Box | What to write | In Reedo's case |
+|---|---|---|
+| Original record | Values before and after the change, and the target list | Original and temporary values of 13 targets saved to a file |
+| Condition to restore | Which value allows the restore, and what to do otherwise | Restore only if all four items match the temporary value; otherwise do not overwrite and report |
+| Deadline and schedule | When the one-time run happens | 16:00 Korea time, count of 1. Which side a run on the same hour belongs to is not in the records |
+| Restorer's authority | Whether the restoring side has the tool at all | No record that it was tested when the job was scheduled; no tool at 4 p.m. |
+| Read-back | Reading the stored values again to check | The parent task checked the model and the other settings and recorded 13; 13 match today |
+
+This card is a DMS.Labs proposal and not a template proven in a customer project. Here is a worked example, assumed. A six-person tax office switches the AI model of its document-summary automations to a higher tier for the last three days of the month, and wants to switch it back on the morning of the fourth day. This is not a real customer case.
+
+The original record is a table of the original model and the raised model for three automations. The condition to restore is to put the original back only if the current model is the raised one, and to tell the person in charge if someone has changed it to something else. The deadline is set for 7:50 on the fourth morning, ten minutes ahead of the work that runs on the hour at 8:00. For the restorer's authority, the day before the restore is scheduled the office tries the same kind of restore once. The read-back is comparing the three current models against the table right after the restore. The ten minutes and 7:50 are assumed values. How to name the person in charge is covered in [When the Person Behind the Automation Is Away](/en/works/automation-owner-card).
+
+## What can this record not tell you?
+
+This is one day on one computer. It does not say how much the output of the runs between 8 a.m. and 4 p.m. on the temporary model differed from the original model, why the restore job had no tool, or which model the 4 p.m. run started on. That all 13 match the original model on December 12 is not evidence that nobody changed them since. It is only the fact that the current values match.
+
+What was checked directly is the content and save times of the backup file and the restore-verification file, the handoff note, the restore job's saved definition and memory file, the current models on December 12, and the description of COUNT in RFC 5545. The records at 8:25 and 16:06 and the rejection of the form without the `RRULE:` prefix are reports left by each run. The official document reflects the version read on December 12, 2026.
+
+## Where to go next
+
+To design, task by task, a scheduled settings change and the order to put it back, the existing [DMS.Labs work automation](/automation) page gives an overview. That page is currently presented in Korean. If you want to talk it through, there is the [contact page](/en/contact). This account covers Reedo's own scheduled-task records and a public standard, and it does not promise implementation costs, time savings, or effects on inquiries or revenue.
+
+The off switch for an automation is in [What an Off Switch Stops](/en/works/automation-off-switch), reading results back from outside is in [Read It Back After Success](/en/works/read-back-after-success), and the steps of permission you hand to an automation are in [Giving AI automation permission in three steps](/en/works/automation-permission-ladder).
+
+The two images were newly generated to illustrate the topic. They are not photographs of a real working screen or a customer site.

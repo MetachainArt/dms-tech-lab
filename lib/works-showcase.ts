@@ -8,6 +8,13 @@ export interface ShowcaseWorkItem {
 
 export const SHOWCASE_WORKS: ShowcaseWorkItem[] = [
   {
+    title: "복원 예약이 아무것도 못 되돌렸습니다",
+    summary: "예약 작업 13개의 모델을 오후 4시까지만 임시로 바꾼 리도의 12월 5일 기록을 따라가며, 원래 값을 먼저 파일로 남긴 이유, 지금 값이 바꾼 값일 때만 되돌리는 조건, 오후 4시에 걸어 둔 복원 예약이 0건을 되돌린 뒤 16시 2분에 13건을 복원한 과정, 일회성 예약을 적는 법과 다섯 칸짜리 복원 카드를 정리한 업무 자동화 실무 가이드입니다.",
+    tags: ["Work", "업무 자동화", "AX 전환"],
+    image: "/images/works/scheduled-restore-restored-nothing/key-wall-one-hook-empty.webp",
+    link: "/works/scheduled-restore-restored-nothing",
+  },
+  {
     title: "지시문, 덧붙이기만 하면 낡습니다",
     summary: "자동화에 주는 지시문에 새 지시를 덧붙이기만 하면 낡은 문장이 지금의 규칙처럼 남는다는 점을 OpenAI의 GPT-4.1 프롬프트 안내서와 프롬프트 관리 안내, IFScale 논문과 이를 다시 돌린 Arize 글, Keep a Changelog 다섯 곳으로 확인하고, 리도의 매일 글 자동화 지시문에서 시간 표현 문장 열 개를 찾아 읽어 본 결과와 가상 학원 지시문 점검 시험을 보여 준 뒤 다섯 칸짜리 지시문 고침 카드를 제안하는 업무 자동화 실무 가이드입니다.",
     tags: ["Work", "업무 자동화", "AX 전환"],
