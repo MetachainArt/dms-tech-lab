@@ -1,0 +1,145 @@
+---
+title: "Does Naming Each Motion Change What the AI Builds?"
+subtitle: "A one-line request for an animated bookstore intro, and the same request with six motion names added, each sent twice to the same model and judged from the code and the screen"
+excerpt: "I tested whether putting motion names in an animation request changes what an AI builds. The one-line request produced 3 of the 6 motion types on its own in both runs. The same request with six names added produced all 6 in both runs. The cost was crowding: in one run trees landed on top of the title. Here is a copyable request frame and a way to check the result by eye."
+date: "2026-12-13"
+readTime: "9 min"
+coverImage: "/images/motion-names-prompt-20261213/cover.webp"
+series: "future-arts"
+tags: ["AI Prompts", "Motion Graphics", "Animation", "AI Practice", "Beginner Guide"]
+translationSourceHash: "3fd5933a812f53d32261afbb25550fd549f320c1beac28de8ddd6ec2a505eb37"
+---
+
+When you ask an AI for an animation and name the motions you want, such as Stroke Draw (an outline that draws itself) or Morph (one shape turning into another), those motions show up. In this test the one-line request included 3 of the 6 motion types in both runs, and the same request with six names added included all 6 in both runs. The catch was a crowded screen: in one run the trees ended up on top of the title.
+
+This is based on one public Instagram post and two official Claude pages, all checked on December 13, 2026. I used one model, one subject and two runs per request. So I will not claim it holds for every model. I will only report what I counted and what I saw on screen.
+
+## Where did this start?
+
+The starting point is a [public Instagram post by yeonsidesign](https://www.instagram.com/p/Dg33atzoyNV/). Its cover says it is a collection of motion graphics keywords, and the caption lists six names as a checklist: Stroke Draw, Bounce, Morph, Stagger, Mask Reveal and Kinetic Typography. When I checked, it showed 225 likes.
+
+I took one idea from it: motions have names, and knowing the name lets you ask an AI more precisely. I used only the six names in the caption and did not read the remaining slides to the end. Nothing from the slides, including any explanation or template, is used here. The request, the checks and the results below were written new for this article.
+
+## Why might naming a motion change anything?
+
+The [Claude Cookbook page on frontend aesthetics](https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics) says Claude knows design principles well but tends to fall back on safe choices unless you encourage otherwise. It suggests pointing at design dimensions one at a time, and motion is one of them. I checked it on December 13, 2026. Naming a motion is the smallest version of pointing at that dimension, so that is the only thing I isolated.
+
+Anthropic's [post on improving frontend design](https://claude.com/blog/improving-frontend-design-through-skills) leans the other way. Its sample guidance on motion says one well-orchestrated page load with staggered reveals creates more delight than scattered micro-interactions. That leaves room for the possibility that more names is not always better. I designed the test to see both directions.
+
+## How did I test it?
+
+The subject is an intro title card for a made-up neighborhood shop, Pine Street Books. Request A was one line. Request B was the same sentence plus one more sentence listing the six names. That added sentence is the only difference.
+
+```
+Make an animated intro title card for a small neighborhood bookstore called 'Pine Street Books' as a single self-contained HTML file (no external libraries). Make it look polished and dynamic.
+```
+
+Request B added this sentence after the one above.
+
+```
+Use these six motion types: Stroke Draw, Bounce, Morph, Stagger, Mask Reveal, Kinetic Typography.
+```
+
+I sent each request twice, four runs in total, each to a separate Claude Sonnet 5.5 sub-task. They had no web search and no other tools, wrote one HTML file each, and got no follow-up requests. I opened the four files in a browser and collected the animations the browser actually ran for about 7 seconds to see which of the six were present. I captured each screen at about 6.5 seconds.
+
+I chose the six checks from the names before I opened any file. The rule for what counts as each one was written after I had seen the files, from code properties. That order matters, so I am stating it.
+
+| Motion | What I counted |
+| --- | --- |
+| Stroke Draw | An outline that draws itself (a stroke-drawing property animates) |
+| Bounce | Overshooting the target and settling, or several bounces |
+| Morph | A shape itself turning into another shape (the shape path changes) |
+| Stagger | The same motion repeated across items with different delays (10 or more distinct delays) |
+| Mask Reveal | A masked area opening to reveal something (a clipping region animates) |
+| Kinetic Typography | The text itself keeps moving or changes spacing after its entrance |
+
+![An English comparison image of four screens: the same bookstore intro made twice from a one-line request and twice from a request with motion names added](/images/motion-names-prompt-20261213/compare-board.webp)
+
+## How did the results differ?
+
+![An English results table showing which of the six motion types appeared in each of the four runs](/images/motion-names-prompt-20261213/results-table.webp)
+
+| Motion | A run 1 | A run 2 | B run 1 | B run 2 |
+| --- | --- | --- | --- | --- |
+| Stroke Draw | yes | no | yes | yes |
+| Bounce | yes | yes | yes | yes |
+| Morph | no | no | yes | yes |
+| Stagger | yes | yes | yes | yes |
+| Mask Reveal | no | yes | yes | yes |
+| Kinetic Typography | no | no | yes | yes |
+| Total | 3 | 3 | 6 | 6 |
+
+The one-line request already included quite a few motions nobody asked for. Both runs had Bounce and Stagger. Run 1 drew a pine-tree logo and raised 42 book spines one after another, and run 2 dropped books onto a shelf one by one. What was missing was Morph: neither run turned one shape into another, and after the text appeared it did not change its spacing or position. A light shimmer passed over the text, but I did not count that as the text moving.
+
+The request with names was different. Run 1 morphed a pine-tree shape into an open book and moved the words of the tagline while changing their letter spacing. Run 2 morphed a blob into a stamp shape and ran lines of words across the bottom. The three boxes that were empty without names were all filled once the names were there.
+
+One boundary case is worth flagging. In A run 1 the letters rise from inside a line, which looks like a mask opening, but the code does not use a clipping region, so I did not count it. If you count it, A run 1 has 4. The Mask Reveal in A run 2 was applied to a border line, not to text. In both B runs it was applied to a line of text.
+
+## Does naming everything make the result better?
+
+On this evidence the safe claim is that no requested motion goes missing, not that the result looks better. Two things I saw on screen:
+
+- In A run 1 the word "Books" in the shop name did not show at either 6.5 or 9.5 seconds. The code contained the text and its opacity was a visible value, so I suspect the gradient text fill did not paint in this browser. I did not confirm the cause.
+- In B run 2 two trees sat over the title and the line of words at the bottom was cut off at the card edge. It looks like crowding from fitting all six motions onto one screen.
+
+A run 2 and B run 1 showed no overlap or missing text. This is my own judgment and nobody else rated the screens. So the sentence this test supports is "naming the motion gets it included," not "naming the motion gets a better result." What you pay for the inclusion is some tidying.
+
+## How do I write the request?
+
+The frame below is a construction example that combines the result with the official guidance. I did not run this frame itself.
+
+```
+Make [what you want] as a single HTML file. Do not use external libraries.
+Choose motions only from the list below, and write one line saying where each will be used before you build.
+- Stroke Draw: [the line or shape to draw]
+- Stagger: [the letters or items that appear one after another]
+- Mask Reveal: [the text or picture to uncover]
+Do not add any motion that is not on the list. Keep at most 3 things moving at the same time, and end on a still frame where all the text is readable.
+```
+
+There are three values to adjust. First, pick only the motions you need. All six names were included in this test, and that is also what made one screen crowded. Second, giving each name a place to act may reduce overlap between pictures and text, but I did not test that. Third, the sentence about ending on a readable still frame is aimed at problems like the missing word in A run 1.
+
+## In what order do I check what I get back?
+
+This works without reading code.
+
+1. Open the file and watch it once from start to finish. On the final frame, check that the shop name and every line are readable.
+2. For each name you wrote, find the matching scene. Does a line draw itself, does something bounce, does a shape change, do items appear one after another, does something get uncovered, does the text itself move?
+3. Look for pictures sitting on top of text. If you find one, change where that motion is used or reduce the number of names, then ask again.
+4. Reload or press a replay button and run it once more to see whether you get the same result.
+5. Shrink the window to a phone width and check that nothing is cut off. I did not do this step in this test.
+
+## What are the limits?
+
+- It is one model, one subject, and two runs per request. Running again can change the counts.
+- The counting rule was written after I saw the files, from code properties. A different rule could change the A counts.
+- The difference between the two requests was one sentence, but that sentence contained both the names and the instruction to use six. I could not separate the effect of the names from the effect of the instruction.
+- I judged how good the screens look with my own eyes only.
+- I did not test Korean names, names with definitions attached, or a request that names only two or three motions.
+- I did not test the service shown in the source post or any newer Claude model feature. The request frame above is an unrun construction example.
+
+## Frequently asked questions
+
+### Do the motion names have to be in English?
+
+This test used English names only, and I did not check Korean ones. I used English because these are widely used English terms, not because there is evidence that English works better or worse.
+
+### Should I name all six?
+
+In this test all six were included when named, but one screen got crowded. Anthropic's guidance also says one well-orchestrated moment beats scattered effects, so I would start with two or three names and add only what is missing. That advice combines the official guidance with the one crowded run here. It is not something this test confirmed.
+
+### Can I check the result without reading code?
+
+Yes. The checking order above is done by looking at the screen. In this test I counted from the code because it records the same judgment more precisely, but a regular user only needs to open the result and look for a matching scene for each name.
+
+## Sources and scope
+
+- Starting post: yeonsidesign's [Instagram post](https://www.instagram.com/p/Dg33atzoyNV/). I used only the six motion names in the caption, checked on December 13, 2026.
+- Claude Cookbook, [prompting for frontend aesthetics](https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics): the tendency to default to safe choices and the advice to address dimensions such as typography, color and motion one at a time. Checked on December 13, 2026.
+- Anthropic, [improving frontend design](https://claude.com/blog/improving-frontend-design-through-skills): one staggered page-load sequence beats scattered micro-interactions. Checked on December 13, 2026.
+- The bookstore request, the checks, the counts and the screen comparison were made new for this article. Each request was run twice.
+- Images: one cover illustration made with Aside's image generation tool (GPT image), one comparison image made from screenshots of the actual test results, and one English results table.
+
+## What to read next
+
+To turn working with AI into a team practice, DMS.Labs' [generative AI course](/education/gen-ai) (Korean page) covers how to structure requests and review results together. The approach of changing one sentence and comparing results on the same model is covered in [Should You Make AI Audit First When You Ask for a Month of Content?](/en/blog/month-content-plan-audit-first-prompt), and what to write when you hand tools to an AI is in [What Should You Write When You Hand Tools to an AI?](/en/blog/ai-tool-handoff-sentence).
