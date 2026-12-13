@@ -1,0 +1,109 @@
+---
+title: "When Two Runs Start at Once"
+excerpt: "A check that says \"skip if today's is already there\" can let two runs through when they start together. A practical guide checked against the Kubernetes CronJob, GitHub Actions and Microsoft .NET documentation and Martin Kleppmann's essay on distributed locks, with a test I ran starting two runs at the same moment on one computer, what goes wrong when a claim marker is left behind, and a five-box card for running a job in only one place."
+date: "2026-12-13"
+readTime: "11 min"
+kind: "guide"
+tags: ["Work", "Workplace automation", "AX transformation"]
+---
+
+Checking "skip if today's is already there" does not stop the same job from starting twice at once. Both runs pass the check before either can see the other's result. To prevent it, merge the check and the claim into one step that fails when someone already holds the job. I started two runs within 0.2 seconds of each other 90 times. The check-only approach did the job twice all 90 times. The claim approach did it once all 90 times.
+
+This account is as of December 13, 2026. It rests on three official pages (the Kubernetes CronJob documentation, GitHub's page on controlling concurrency in Actions, and the Microsoft .NET FileMode reference), Martin Kleppmann's essay on distributed locking, and a test I ran on one computer while writing. It is not a customer case, and nothing here measures whether the card below reduces incidents.
+
+## Isn't it enough to check whether the job was already done?
+
+It is enough when the job can only start from one place at a time. The instructions Reedo gives the daily posting automation for DMS.Labs include a line like that: if a Korean and English pair for the same date is already public, or if an earlier post is uncertain, check the public site and the repository and do not post a duplicate. For a job that starts once a day from one place, that check does its work.
+
+When the same job can start from two places at the same time, it stops working. A check looks at the results that exist at that moment. If two runs look at nearly the same time, both are told there is nothing yet, and both start. That is not a rare setup. Two computers may hold the same schedule, a scheduled run may overlap with one a person started by hand, or a job that stalled may be restarted. Reedo's scheduled automations are also split between two computers under one account, so whether the same job is running in both places is on the checklist. Whether a duplicate run has actually happened was not something I investigated for this guide.
+
+Retrying a failed job from the same runner is covered in [When to Restart an AI Automation](/en/works/ai-automation-safe-retry). This guide looks only at separate runs that start together.
+
+## Won't the scheduler prevent it for me?
+
+A tool prevents what its documentation says it prevents. The [Kubernetes CronJob page](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/) states its own limit. A CronJob creates a Job roughly once per scheduled time, and in some circumstances two Jobs may be created or none. Kubernetes tries to avoid those cases but does not completely prevent them, so the Jobs you define should be idempotent, meaning that running them more than once leaves the same result. The page also says the concurrency policy applies only to Jobs created by the same CronJob. With several CronJobs, their Jobs may always run at the same time.
+
+The [GitHub Actions page](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency) says at most one job or workflow in a concurrency group can be running at a time. When a new run queues in a group, by default the run that was already waiting is canceled and the new one takes its place. So you also need to ask whether a run started by a schedule can be cancelled that way and the day's work lost. Cancelling the run that is already in progress requires cancel-in-progress.
+
+Both pages describe runs inside one tool, within one group or one CronJob. I did not find a statement in either that covers schedules registered separately on different computers, or a run someone starts by hand.
+
+![Two people in shirt sleeves each hold a wooden rubber stamp on a sunlit wooden desk, with two grey-green stamp impressions printed almost on top of each other on a beige slip between them and a small green sprig in a cup at the upper right.](/images/works/two-runs-start-at-once/double-stamp-same-slip.webp)
+
+## What happens when two runs start at the same moment?
+
+I tried it. On one Windows computer I used PowerShell 7.7.1 to start two separate processes, A and B, that wait until a set time and then go almost together. The job was to write one file, and I counted how many times the job started by counting the files that appeared. There were two approaches.
+
+- Check approach: if the completion file (done.txt) does not exist, start the job, and write the completion file when it ends.
+- Claim approach: first create a claim file (claim.lock) with a call that fails if the file already exists (.NET FileMode.CreateNew), and only the run that created it starts the job.
+
+I ran 25 trials per condition, and 40 for the condition where the job takes almost no time.
+
+| Approach | Time the job takes | B starts later than A by | Job ran once | Job ran twice |
+|---|---|---|---|---|
+| Check | 0.5 s | 0 s | 0 | 25 |
+| Check | 0.5 s | 0.2 s | 0 | 25 |
+| Check | 0.5 s | 1 s | 25 | 0 |
+| Check | almost 0 s | 0 s | 0 | 40 |
+| Claim | 0.5 s | 0 s | 25 | 0 |
+| Claim | 0.5 s | 0.2 s | 25 | 0 |
+| Claim | almost 0 s | 0 s | 40 | 0 |
+
+The check approach held in only one condition, where the second run started a full second later and could already see the first run's completion file. With a 0.5-second job and a 0.2-second offset, the job ran twice in all 25 trials. Whenever a job sits between the check and the completion mark, its duration is the gap. Even with a job that takes almost no time, starting at the same moment ran it twice in all 40 trials.
+
+I set the two runs to leave at the same instant on purpose, so this test says nothing about how often real runs overlap. All it shows is that once two runs overlap, a check does not stop the second one.
+
+The gap stays open as long as the job runs. Reedo's posting automation is scheduled for 09:00, and its commits landed in the repository at 09:10 on December 7 and 09:08 on December 8. From start to a post in the repository took about ten minutes. For a job that long, the window in which a second run's check can still pass is just as long.
+
+## What should change so that it starts only once?
+
+Replace "check, then create" with one step: "try to create, and back off if it already exists." The [Microsoft documentation](https://learn.microsoft.com/en-us/dotnet/api/system.io.filemode) describes FileMode.CreateNew as asking the operating system to create a new file, with an IOException thrown if the file already exists. It does not say what happens when two callers do this at the same moment. In my test, only one side succeeded in all 90 trials on that one computer. That was one folder on one machine, and I did not test a network share or a synced folder.
+
+If the service doing the work supports an identifier that recognizes a repeated request, use that instead of a file. Sending the same identifier twice results in one action. [When to Restart an AI Automation](/en/works/ai-automation-safe-retry) covers this through AWS's documentation. For jobs that call an outside service, such as sending a text message or taking a payment, look at this option first.
+
+Decide what the run that fails to claim should do. If it simply ends in silence, nobody can later tell why that run did nothing. [One Line for Every Automation Run](/en/works/automation-run-record) covers how to leave a single line saying "another run had already taken it, so this one skipped."
+
+## What if the run that holds the claim stops halfway?
+
+The claim approach brings a new risk. If the run that created the claim stops before finishing, the marker stays and every later run backs off. I made the state where the claim file exists and the completion file does not, then ran the next run five times. It skipped all five, and the job was never done. This state continues quietly with no error. Without an alert, that day's job simply goes missing. To notice a day that never ran, see [Who Notices the Day It Didn't Run?](/en/works/automation-missed-run-check).
+
+Whether a claim should expire and release itself gets a two-part answer in [Kleppmann's essay](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). He treats a lock with a timeout, a lease, as a good way to stop a crashed client from holding the lock forever. But he points out that a run that paused and comes back may not know its lease has expired and may finish its write. His fix is a number that grows with every acquisition, a fencing token, attached to each write so that the storage side can reject an old number. That only works if the storage side checks the number. Where you cannot change the storage side, as when you publish a post to a public site, I think having a person check and release the claim is safer than releasing it automatically. That is my judgment, not Kleppmann's recommendation.
+
+So I propose that the claim record an owner and a start time, that someone be alerted when several times the expected duration has passed with no completion mark, and that the person responsible do the releasing. [When the Person Behind the Automation Is Away](/en/works/automation-owner-card) covers choosing that person.
+
+How strict to be depends on what happens if the lock fails. Kleppmann separates locks used for efficiency from locks used for correctness. If a duplicate run only sends two notification emails, that is an efficiency problem. If two runs touch the same data and corrupt a value, that is a correctness problem. For correctness he recommends a consensus system or, at the least, a database with reasonable transactional guarantees.
+
+![A small paper tag tied with thin string hangs from the middle drawer handle of a worn wooden chest in late-afternoon light, with faint illegible pencil scribbles on the tag and a potted plant standing to the left.](/images/works/two-runs-start-at-once/tag-left-on-drawer-handle.webp)
+
+## What do I write down to apply this at work?
+
+Fill in five boxes on one sheet. This card is a DMS.Labs proposal, not a format verified on a client project.
+
+| Box | What to write |
+|---|---|
+| Name of the job | A name that points to one specific job, with the date and the kind of job |
+| Places it can start | Computers holding the same schedule, a manual run button, a restart after a stall |
+| How it is claimed | The service's repeated-request identifier, or if there is none, a claim marker that fails when it already exists |
+| If it was not claimed | End, and record one line saying another run took it |
+| If the holder stops | Owner and start time written on the claim, the time to alert, and who releases it |
+
+Here is an imaginary scene to fill it in. A six-person tutoring school registers the same schedule on two computers to text tuition notices on the last morning of each month. It is not a real client; I made it up, and the 30 minutes below is an example value.
+
+- Name of the job: December 2026 tuition notice text.
+- Places it can start: the schedules on both computers, and the manual run button the director presses.
+- How it is claimed: check the text service's documentation for a repeated-request identifier. If it has none, create a claim marker just before sending.
+- If it was not claimed: send nothing, and record only that another run took it.
+- If the holder stops: if 30 minutes pass without a "sent" mark, alert the director, who reconciles against the sent list and then releases the claim.
+
+A text that goes out twice is an annoyance. A tuition charge made twice is an incident. Treat the notice as an efficiency problem and the charge as a correctness problem, and do not rely on one claim marker for the charge. [Read It Back After Success](/en/works/read-back-after-success) covers rereading the result from outside once the job ends.
+
+## What can't this guide tell you?
+
+The test ran on one Windows computer, in one folder, with two processes. I did not test two computers, a network share or a cloud-synced folder. The 0.5-second job is a value I picked to make the gap visible, not a real task length. Because I made both runs leave at the same instant, the numbers must not be read as how often duplicates really occur. The documentation does not say that CreateNew lets only one side succeed under simultaneous calls; that is what I saw in my test. The left-behind claim was reproduced by leaving only the marker file, not by a process actually dying.
+
+I did not investigate whether Reedo's automation has really run a duplicate, or whether a post always takes about ten minutes. I looked at two commit times, December 7 and 8. I tried to confirm the same question through search-box autocomplete but got no results, so this guide says nothing about search demand. The school is made up, and I did not test whether the five-box card reduces mistakes in real work. The four sources are web pages and can change; what is described above is the version I read on December 13, 2026.
+
+## What to read next
+
+To design where a job starts, who owns it and how it is recorded, you can look at the [DMS.Labs Workplace Automation](/automation) page (provided in Korean only). If you need advice, you can reach out through the [contact page](/en/contact). This guide covers four public sources and a small test of my own, and it does not promise implementation costs, time saved, or any effect on inquiries or sales.
+
+The two images in this text are scenes newly generated for illustration. They are not photographs of real work screens or customer sites.

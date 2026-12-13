@@ -19,7 +19,7 @@ const materials: Record<string, { image: string; label: string; caption: string;
 };
 
 // New cover images are served directly while the image optimizer is over its limit (it answers 402 for images it has not cached yet).
-const directImageLinks = new Set(["/works/automation-stale-instructions"]);
+const directImageLinks = new Set(["/works/automation-stale-instructions", "/works/two-runs-start-at-once"]);
 
 function NetworkDiagram({ locale }: { locale: Locale }) {
   return <svg viewBox="0 0 600 260" className={styles.diagram} role="img" aria-label={locale === "en" ? "Optical network diagram connecting OLT, FDF, splitter and ONU" : "광통신 교재의 OLT, FDF, 광 분배기, ONU 연결 경로를 요약한 도식"}>
