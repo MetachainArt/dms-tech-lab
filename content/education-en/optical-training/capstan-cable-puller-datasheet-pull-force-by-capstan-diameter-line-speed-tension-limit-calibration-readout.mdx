@@ -1,0 +1,181 @@
+---
+title: "Reading Capstan Cable Puller Datasheets: Pull Force by Capstan Diameter, Line Speed, Tension Limit and Calibration"
+date: "2026-12-13"
+desc: "A 10-minute lesson on reading a fiber optic capstan puller datasheet: which capstan diameter the maximum pulling force and speed belong to, how to separate calibrated tension, factory preset, maximum pulling force and capstan rating, and whether tension is limited by a hydraulic relief, a torque limiter, a load cell or an electronic setpoint. It compares Condux, GMP, Jubb and Greenlee documents, showing that force times radius stays near 12,000 to 13,500 lb·in, that the same pressure corresponds to about 514 to 615 lb depending on oil temperature, and that 600, 650, 700, 900 and 1,000 lb are all printed for the 30 in capstan."
+coverImage: "/images/education/optical-training/capstan-cable-puller-datasheet-pull-force-by-capstan-diameter-line-speed-tension-limit-calibration-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+On a fiber optic capstan puller datasheet, the maximum pulling force is not one number for the machine. It is tied to the capstan diameter. Condux's July 2026 spec sheet prints 2,000 lb on the 12 in capstan and 430 lb on the 62 in capstan, and the maximum line speed in the same table rises from 98 ft/min to 500 ft/min. Pulling force multiplied by capstan radius stays between 12,000 and 13,500 lb·in, and line speed is nearly proportional to diameter (DMS calculation). So when you copy a datasheet, put the capstan diameter, the force at that diameter, the way the tension is limited, and the calibration interval of that method on one line.
+
+Based on manufacturer and distributor documents checked on December 13, 2026.
+
+## Learning objectives
+
+- Separate which capstan diameter the maximum pulling force and maximum speed on a capstan puller datasheet belong to.
+
+- Tell apart the calibrated tension, the factory preset, the maximum pulling force and the capstan rating printed for the same diameter.
+
+- Record whether tension is limited by a hydraulic relief, a torque limiter, a load cell or an electronic setpoint, and how that method is checked.
+
+## Why does the maximum pulling force change with the capstan diameter on the same puller?
+
+Because a larger diameter moves the line faster and puts less force on it. Putting the five Condux July 2026 capstans in one table makes the relation visible. Force times radius is 12,000 to 13,500 lb·in, and the rotation rate obtained by dividing line speed by the capstan circumference is about 31 per minute at every diameter. Multiplying force by speed and converting to horsepower gives 5.9 to 6.7 HP, which is 46 to 52 percent of the 13 HP peak power of the recommended hydraulic power source (all DMS calculations). Reading this as one motor with a similar torque turning capstans of different diameter is a DMS interpretation; the documents do not give the reason.
+
+| Capstan diameter | Max pulling force | Max speed | Force × radius | Converted rotation |
+| --- | --- | --- | --- | --- |
+| 12 in (305 mm) | 2,000 lb (8,900 N) | 98 ft/min (30 m/min) | 12,000 lb·in | 31.2 rpm |
+| 30 in (762 mm) | 900 lb (4,000 N) | 240 ft/min (74 m/min) | 13,500 lb·in | 30.6 rpm |
+| 42 in (1,067 mm) | 600 lb (2,670 N) | 340 ft/min (100 m/min) | 12,600 lb·in | 30.9 rpm |
+| 50 in (1,270 mm) | 540 lb (2,400 N) | 410 ft/min (120 m/min) | 13,500 lb·in | 31.3 rpm |
+| 62 in (1,575 mm) | 430 lb (1,910 N) | 500 ft/min (150 m/min) | 13,330 lb·in | 30.8 rpm |
+
+![Bar chart placing the maximum pulling force and maximum speed by capstan diameter from the Condux July 2026 spec sheet side by side](/images/education/optical-training/capstan-cable-puller-datasheet-pull-force-by-capstan-diameter-line-speed-tension-limit-calibration-readout/bars-en.svg)
+
+- The left bars are maximum pulling force in lb and the right bars are maximum speed in ft/min, exactly as printed on the spec sheet
+
+- Force × radius and the converted rotation are DMS values calculated from the printed numbers, not tested values
+
+- The asterisk after the speed heading has no footnote in the text of the PDF that was read (further verification needed)
+
+Older documents show lines that changed. The Jubb Utility sheet posted in 2014 lists only the 12, 30, 42 and 50 in capstans with maximum forces of 2,000, 1,000, 600 and 600 lb, the same value for maximum and continuous, and speeds of 93.9, 240, 328.4 and 391.4 ft/min. The Condux 2016 manual also gives 2,000, 1,000 and 600 lb for 12, 30 and 42 in. In the 2026 sheet the 30 in value is 900 lb, the 50 in value is 540 lb, and a 62 in capstan at 430 lb is added. No document gives the reason for the change (further verification needed). The power source is also printed differently. The 2014 sheet gives 2,000 to 2,500 psi, 6 to 10 gpm and 8 HP peak; the 2016 manual gives the same pressure and flow with a 8 hp minimum; the 2026 sheet gives 0 to 2,000 psi, 0 to 8 gpm and 13 HP peak.
+
+The same table on the Condux web page has shifted columns. In the 30 in row the ft/min cell shows 74 and the m/min cell shows 340, while the PDF sheet gives 240 ft/min and 74 m/min for 30 in. The 42 in row also puts 340 and 100 in the opposite cells from the PDF. Copying the web numbers would make you read the 30 in speed as 74 ft/min, so compare against the PDF. The GMP SideWinder (part 70751) lists 600 lb maximum pulling capacity and 262 ft/min maximum rope speed on a 42 in capstan, which differs from the 340 ft/min Condux prints for 42 in at 600 lb. No document says why, but the speed differs by maker even at the same diameter and the same maximum force, so do not put them on one line for comparison.
+
+## Why are 600, 650, 700, 900 and 1,000 lb all printed for the 30 in capstan?
+
+Because each number points to something different, and you have to separate which line is a setting and which is a limit. Gathering the numbers read in Condux documents for the 30 in capstan gives the following table.
+
+| Number | Wording in the document | Source |
+| --- | --- | --- |
+| 600 lb | Calibrated maximum pull tension | 2026 spec sheet, catalog, web page |
+| 650 lb | Factory preset of the electronic control box, any capstan | 2016 manual |
+| 700 lb | Factory preset of the relief valve (approximately) | 2016 manual |
+| 900 lb | Maximum pulling force | 2026 spec sheet |
+| 1,000 lb | Maximum pulling capacity | 2016 manual, Jubb 2014 |
+| 1,000 lb and 600 lb | Capstan load rating: 1,000 lb for the 4 in wide capstan, 600 lb for the 8 in wide one | Capstan ordering table |
+
+The 2016 manual says the relief valve is a secondary means and that the relief setting must be higher than the electronic limit. A 650 lb limit under a 700 lb relief follows that order. It also says that if you use a capstan other than 30 in the relief valve must be recalibrated, while the electronic control box calibrates itself to the 12, 30 and 42 in Condux capstans through a selector switch. Whether the box supports the same selection for the 50 and 62 in capstans is not in the documents read (further verification needed). The relief factory presets are 1,783 lb at 12 in, 700 lb at 30 in and 428 lb at 42 in. At the same pressure force is inversely proportional to diameter, so moving 700 lb at 30 in to 42 in would give 500 lb (DMS calculation), but the document prints 428 lb and gives no reason.
+
+Ratings outside the puller body are also one line. The Condux hitch mount says pulling loads must not exceed 800 lb. The 900 lb maximum on the 30 in capstan is above that 800 lb mount limit, so when the mount is used, record the lower value as the limit. In the capstan ordering table a footnote says the 12 in capstan (2,000 lb) is not to be used for fiber optic cable and is for innerduct, power, telephone or coaxial cable, yet the fiber optic puller spec sheet from the same company puts the 2,000 lb row for that capstan in its table. Because the two documents guide the use of the same capstan differently, copy the footnote together with the number.
+
+## How is tension limited, and what do you check for each method?
+
+Depending on the maker there are four methods plus a configuration with no limit, and the check differs. In the hydraulic method a relief valve limits pressure; in the torque limiter method a clutch inside the capstan slips; in the load cell method the motor torque is measured and the puller stops; in the electric method the controller limits at the entered force.
+
+| Method | Documents read | Where the limit acts | Check the document describes |
+| --- | --- | --- | --- |
+| Hydraulic relief | Condux 2016, GMP hydraulically limited (2005) | Pressure | Condux says pressure does not give an accurate tension |
+| Torque limiter (slip clutch) | GMP capstans 09208 (2025), Condux slip clutch (2009) | Clutch inside the capstan | GMP: periodic stall test of about 30 seconds; Condux: periodic verification |
+| Load cell electronic control | Condux electronic control box | Motor torque × capstan diameter | Compare with a dynamometer, check at least yearly |
+| Electronic setpoint | GMP eCapstan (2024) | Controller setting | Only the setting menu; no calibration interval in the manual |
+| No limit | GMP 15470, 70472, 71474 | None | Needs a break-away swivel or a hydraulic limit |
+
+Condux itself writes that the hydraulic method varies with temperature. On the 30 in capstan the pressure that gives 600 lb is 1,550 psi at 42°F (6°C) oil, 1,400 psi at 106°F (41°C) and 1,325 psi at 160°F (71°C). If the relief is fixed at 1,400 psi, the same pressure corresponds to about 514 lb at 42°F and about 615 lb at 160°F (DMS calculation interpolating the Condux comparison chart). Condux says to use the chart only as a comparative reference and not as actual pulling tension, so read it as roughly 14 percent below or 2.5 percent above 600 lb depending on temperature. The chart also has a line that looks off: the 700 lb value in the 160°F column is 1,825 psi, far from the 1,325 psi for 600 lb and the 1,600 psi at 106°F. The GMP hydraulically limited manual gives the pressure for 600 lb as 700, 900, 1,000, 1,300 and 1,400 psi at 25, 30, 32, 40 and 42 in, so the same 600 lb needs twice the pressure depending on diameter. The 1,000 lb row at 42 in in that table is 2,350 psi, while the pressure specification in the same manual is 2,000 to 2,250 psi. The document does not say which is right (further verification needed).
+
+For the torque limiter method, do not assume the value stays where it was set. GMP writes that the factory calibration is stamped on the serial number plate, and recommends a test in which a dynamometer is placed in the line and the capstan is stalled so the clutch slips for about 30 seconds, to confirm the limiter has not frozen from lack of use. It recommends returning the unit to the factory for recalibration. The Condux slip clutch manual points the same way, says that removing the factory safety wire counts as field calibration and voids the warranty, and warns that running the clutch in a stalled state for long damages the brake material. For the load cell method Condux calculates tension from motor torque and capstan diameter, writes that it is not affected by oil temperature or component age so no recalibration for weather is needed, and still says to check it at least yearly. None of the documents read prints the accuracy of the tension display in lb or percent. Unlike the tension meter datasheets in the earlier lesson, the accuracy basis cannot be compared, so do not use a displayed number as a limit without an error band.
+
+## How are the capstan diameter, the cable diameter and the number of wraps decided?
+
+A diameter limit arises only when the cable itself is wrapped on the capstan; with rope or tape the issue is the number of wraps and the friction. The Condux capstan ordering table gives the maximum cable outside diameter as 0.75 in (19 mm) for 30 in, 1.05 in (27 mm) for 42 in, 1.25 in (32 mm) for 50 in and 1.55 in (39 mm) for 62 in. Dividing the capstan diameter by the cable diameter gives 40 on all four lines (DMS calculation). A 40 times rule is not printed in the document and is only a relation read from the table numbers. The design limit is set by the minimum bend diameter of the cable maker, so check against the cable datasheet.
+
+Condux and GMP say to wrap the line four or more times, side by side in one layer, and GMP says that if excess lubricant makes the line slip you should add wraps until the slipping stops. The relation between wraps and pulling force uses the capstan equation (Euler-Eytelwein), which contains only the friction coefficient and the wrap angle and not the capstan diameter (Greenlee, MathWorld). The Greenlee GX10 manual gives an average friction coefficient of 0.125 for double braid composite rope on a clean dry capstan, and tabulates that with 10 lbf of tail force one wrap gives 21 lbf, four wraps 233 lbf and seven wraps 2,478 lbf. Calculating with the exact constant (2π) gives 231 lbf for four wraps and 2,442 lbf for seven (DMS calculation). The manual uses the constant 0.0175 in the formula, so the difference is within 1.5 percent.
+
+A hypothetical calculation. At a friction coefficient of 0.125, four wraps multiply the force by 23.1, so holding 600 lb needs about 26 lb on the tail. Three wraps multiply by 10.5 and need about 57 lb. If the rope is wet with lubricant and the coefficient drops to 0.10, four wraps still need about 49 lb, nearly twice the tail force for the same wraps (DMS assumption). The Samson technical bulletin also says the coefficient varies with lubrication, tension, surface roughness and fiber, and that slick fibers such as HMPE are lower. The GX10 is a conduit puller rated at 10,000 lbf, not a fiber optic puller, and the 0.125 in its manual is for the rope of that equipment. So check the wraps for a fiber optic puller on site with the rope and capstan surface you use, and do not substitute this value.
+
+## What do you do about lines that disagree between datasheets?
+
+Copy what the document says and mark which line disagrees. The lines that disagreed in the documents read are as follows.
+
+| Document | Line checked | What disagrees |
+| --- | --- | --- |
+| Condux web page | Speed cells for 30 and 42 in | The ft/min and m/min values sit in each other's cells |
+| Condux 2026 versus 2016, Jubb 2014 | 30 in maximum pulling force | 900 lb versus 1,000 lb |
+| Condux 2026 versus 2016 | Power source | 0 to 2,000 psi, 0 to 8 gpm versus 2,000 to 2,500 psi, 6 to 10 gpm |
+| GMP hydraulically limited | Pressure for 1,000 lb at 42 in | 2,350 psi versus the specification of 2,000 to 2,250 psi |
+| GMP eCapstan | Maximum pulling load | 900 lb is printed as at 100 lb setpoints, while the setting menu runs 200 to 900 lb in 50 lb steps |
+| GMP eCapstan | Capstan choices | Manual menu 25, 32, 40, 42 in versus product page 32, 42, 62 in |
+| Greenlee GX10 | Intermittent maximum at low speed | 9,000 lbf shown as 22.2 kN (9,000 lbf is 40.0 kN) |
+
+The eCapstan manual says that the speed and distance shown on the display will generally be larger than the actual because of how a capstan works. So when you record installed length from the displayed distance, also record a separate way to check the length. The manual also says one charge can pull 8,500 ft at 600 lb and 175 ft/min, and 15,000 ft at average pulling force, but the latter is an estimate by the maker from average force and average speed.
+
+![Order for reading a capstan puller datasheet](/images/education/optical-training/capstan-cable-puller-datasheet-pull-force-by-capstan-diameter-line-speed-tension-limit-calibration-readout/concept-en.svg)
+
+- Copy the capstan diameter, the maximum force and speed at that diameter, and the calibrated tension on the same line
+
+- Write the tension limit method (relief, torque limiter, load cell, electronic setpoint), how it is checked, and its calibration interval
+
+- Keep the cable limit, rope strength, wraps, mount rating and document date in the same record
+
+This material also has limits. The SideWinder PDF posted by Wagner-Smith could not be read because direct access was blocked, only a search excerpt was seen, and it was not used as evidence. The Condux web page and catalog and the GMP product pages carry no date or only search metadata, so it could not be confirmed that they are the current editions. The Greenlee GX10 is a conduit puller document, not a fiber optic one, and was read only to explain the friction idea. The cable maker's maximum installation tension and the text of the puller safety rules were not read. Every value is a value published by the maker or distributor, and this lesson did not test any puller force or speed. The converted rotation, horsepower, interpolated tension and tail force calculations above are DMS calculations under hypothetical conditions.
+
+## Checklist
+
+- Did you copy the maximum pulling force and speed on the datasheet on the same line as the capstan diameter they belong to?
+
+- Did you record the calibrated tension, the factory preset, the maximum pulling force, the capstan rating and the mount rating in separate cells?
+
+- Do you know whether the tension limit is hydraulic, a torque limiter, a load cell or an electronic setpoint, and is there a date it was checked with a dynamometer?
+
+- Did you confirm the cable maker's maximum installation tension and minimum bend diameter and set the limit below them?
+
+- Did you check the wraps and tail force for each rope type on site, and decide what to do when lubricant makes the line slip?
+
+## Review questions
+
+### 1. In the Condux 2026 spec sheet, what are force × radius for the 62 in capstan (430 lb) and the 12 in capstan (2,000 lb), and which is larger?
+
+Answer and explanation: For 62 in it is 430 times 31, or 13,330 lb·in; for 12 in it is 2,000 times 6, or 12,000 lb·in. The 62 in value is about 11 percent larger. That the two are close shows the relation that force falls as diameter grows; it is not a setting to use (DMS calculation).
+
+### 2. At a friction coefficient of 0.125, about how many lb of tail force does a rope wrapped four times on the capstan need to hold 600 lb, and what happens with three wraps?
+
+Answer and explanation: Four wraps multiply the force by about 23.1, so 600 divided by 23.1 is about 26 lb. Three wraps multiply by 10.5 and need about 57 lb. The 0.125 is the Greenlee GX10 conduit rope value, so it must be confirmed with the actual fiber optic pulling rope (DMS calculation).
+
+### 3. The relief pressure on a 30 in capstan is fixed at 1,400 psi. With 42°F oil, can you say this pressure alone applied a 600 lb limit?
+
+Answer and explanation: You cannot. In the Condux comparison chart 1,400 psi corresponds to about 514 lb at 42°F, 600 lb at 106°F and about 615 lb at 160°F. Pressure corresponds to tension differently with oil temperature and component age, so verify with a dynamometer or use the load cell reading (DMS calculation).
+
+## Sources and editions
+
+- [Condux: Fiber Optic Cable Puller spec sheet (7-26) (July 2026 (PDF metadata 2026-07-24))](https://condux.com/wp-content/uploads/2026/07/Fiber-Optic-Cable-Puller-Spec-Sheet-web-7-26.pdf) · calibrated maximum pull tension 600 lb on 30 in capstan, maximum pulling force and speed for 12, 30, 42, 50 and 62 in capstans, recommended hydraulic power source 0 to 2,000 psi, 0 to 8 gpm, 13 HP peak, hitch mount limit 800 lb
+
+- [Condux: Fiber Optic Cable Puller product page (search metadata 2024-07-02) (search metadata 2024-07-02)](https://condux.com/product/fiber-optic-cable-puller) · web copy of the performance table with speed values in shifted columns for 30 and 42 in, load cell torque input not needing recalibration for oil temperature, component age or weather, relief valve adjustable
+
+- [Condux: International Catalog 2025 edition 2509A, fiber puller pages (printed pages 101 to 104; file stored under 2026/08) (2025 catalog 2509A, printed pages 101 to 104 (file stored under 2026/08))](https://condux.com/wp-content/uploads/2026/08/Condux-International-Catalog-2025-2509A-web-medium.pdf) · power pack 13 HP Honda GX390, puller performance table, electronic control box and load cell; the capstan ordering table on printed page 106 was seen only in a search excerpt and matches the product page
+
+- [Condux: CableGlider FO Cable Puller operation manual (search metadata 2016-04-14) (search metadata 2016-04-14)](https://condux.com/wp-content/uploads/2024/07/fiber-optic-cable-puller-manual.pdf) · hydraulics 2,000 to 2,500 psi and 6 to 10 gpm, factory presets (relief 1,783, 700 and 428 lb, control box 650 lb), maximum capacities 2,000, 1,000 and 600 lb, oil temperature pressure chart, yearly calibration check with a dynamometer, relief valve as backup
+
+- [Condux: Slip Clutch Capstan user guide and safety manual (search metadata 2009-12-02) (search metadata 2009-12-02)](https://condux.com/wp-content/uploads/2024/06/slipclutch-capstan-manual.pdf) · 30, 42 and 50 in slip clutch capstans with calibrated loads 200 to 1,000 lb, four or more wraps in one layer, stall warning, factory recalibration, field calibration and safety wire warranty note
+
+- [Condux: Capstans product page (search metadata 2024-06-27) (search metadata 2024-06-27)](https://condux.com/product/capstans) · capstan ordering table: flat width, maximum cable outside diameter 0.75, 1.05, 1.25 and 1.55 in, load ratings 1,000 and 600 lb, 12 in capstan not for fiber optic cable
+
+- [Jubb Utility: Fiber Optic Cable Puller Specifications (search metadata 2014-04-08) (search metadata 2014-04-08)](http://jubbutility.com/images/products/collateral/en_2022-03-02-14-45-14-YqBy-6682-FiberOpticCablePuller.pdf) · 12, 30, 42 and 50 in capstans with maximum and continuous force 2,000, 1,000, 600 and 600 lb, speeds 93.9, 240, 328.4 and 391.4 ft/min, 2,000 to 2,500 psi, 6 to 10 gpm, 8 HP peak
+
+- [Jubb Utility: Fiber Optic Cable Puller Capstans (search metadata 2014-04-08) (search metadata 2014-04-08)](http://jubbutility.com/images/products/collateral/en_2022-03-02-14-26-12-Hi70-6675-FiberOpticCablePullerCapstans.pdf) · capstan part numbers, flat width, maximum and continuous force, speed at maximum force, cable diameter limits and the note that the 12 in capstan is not for fiber optic cable
+
+- [GMP (General Machine Products): Fiber Optic Pulling Capstans manual, part 09208 (updated 03/2025) (updated March 2025)](https://www.gmptools.com/sites/default/files/media_document/09208_0.pdf) · 25, 32 and 42 in capstans with torque limiters of 550, 600, 750 and 1,000 lb, models without a limiter rated 1,500 lb, four wraps, extra wraps if lubricant makes the line slip, 30 second stall test, factory recalibration
+
+- [GMP (General Machine Products): Hydraulically limited fiber optic cable puller instructions (search metadata 2005-03-21) (search metadata 2005-03-21)](https://www.gmptools.com/sites/default/files/media_document/Fiber%20Puller%20Manual%20-%20Hydraulically%20Limited.pdf) · 1,000 lb maximum on up to 42 in capstan, 2,000 to 2,250 psi, pressure setting table for 600, 750 and 1,000 lb at 25, 30, 32, 40 and 42 in, at least four wraps
+
+- [GMP (General Machine Products): eCapstan battery powered fiber optic pulling capstan manual (search metadata 2024-06-18) (search metadata 2024-06-18)](http://www.gmptools.com/sites/default/files/media_document/ECAPSTAN_v2.pdf) · max pulling load 900 lb at 100 lb setpoints, max speed 300 ft/min, 8,500 ft at 600 lb and 175 ft/min, setting menus for capstan 25 to 42 in, force 200 to 900 lb and speed 100 to 300 ft/min, displayed speed and distance larger than actual
+
+- [GMP (General Machine Products): eCapstan 71490 product page (undated)](https://www.gmptools.com/product/71490) · setpoints 0 to 900 plus lb, 32, 42 and 62 in capstans, 15,000 ft per charge estimated from average pull and speed, weights and dimensions
+
+- [GMP (General Machine Products): SideWinder 42 inch capstan fiber optic puller 70751 product page (undated)](https://www.gmptools.com/product/70751) · 600 lb maximum pulling capacity, 262 ft/min maximum rope speed, 42 in capstan, 13 HP Honda GX390, calibrated gauge bezel load indication, control knob limiting rope tension
+
+- [Greenlee: GX10 Tugger portable cable puller instruction manual, 300100775 REV 2 (2024) (2024 REV 2)](https://cdn.greenlee.com/resources/media?key=b97d2572-8326-4a42-91e4-a1562a11ba67&languageCode=es&type=document) · conduit puller rated 10,000 lbf, duty cycle table by speed mode, capstan wrap table with 10 lbf tail force, friction coefficient 0.125 for double braid composite rope on a clean dry capstan, wraps advice
+
+- [Samson Rope Technologies: Coefficient of Friction technical bulletin (revised January 2019) (revised January 2019)](https://samsonrope.com/docs/default-source/technical-bulletins/tb_coeffecient_of_friction.pdf) · capstan equation with friction coefficient and wrap angle, factors that raise or lower the coefficient (surface finish, coating, lubrication, tension, fiber type), static coefficient for minimum wraps
+
+- [Wolfram MathWorld: Capstan Equation (search metadata 2026-12-02) (search metadata 2026-12-02)](http://mathworld.wolfram.com/CapstanEquation.html) · Euler-Eytelwein capstan equation relating end tensions to friction coefficient and total wrap angle in radians
+
+## Continue with
+
+- [Pulling rope datasheet readout](/en/education/optical-training/cable-pulling-rope-datasheet-breaking-strength-basis-puller-rating-ratio-elongation-splice-readout)
+
+- [Pulling tension meter datasheet readout](/en/education/optical-training/cable-pulling-tension-meter-datasheet-capacity-accuracy-basis-resolution-overload-calibration-interval-readout)
+
+- [Pulling grip and break-away swivel datasheet readout](/en/education/optical-training/fiber-cable-pulling-grip-break-away-swivel-datasheet-diameter-range-breaking-strength-working-load-break-tolerance-readout)
+
+- [Optical fiber field training course overview](/fttx-training)
