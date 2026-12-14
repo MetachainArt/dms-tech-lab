@@ -1,0 +1,153 @@
+---
+title: "Does Writing the Scoring Rule Change Which Posts an AI Calls the Weakest?"
+subtitle: "A table of 12 fictional plant-shop posts, sent as a one-line request and as a request with a scoring rule, a skip rule and a no-new-facts rule, twice each, with the four answers compared"
+excerpt: "I gave an AI a table of 12 posts and asked it to pick the 3 with the lowest response. The one-line request, with no scoring rule, picked the same three posts in both runs. What changed was the new first lines. The one-line request put details that are not in the table into four of its six lines. The request with rules did so in none."
+date: "2026-12-14"
+readTime: "9 min"
+coverImage: "/images/low-engagement-posts-score-rule-20261214/cover.webp"
+series: "future-arts"
+tags: ["AI Prompts", "Instagram", "Content Analysis", "AI Practice", "Beginner Guide"]
+translationSourceHash: "9c496ee2dd1a2c0f1a402c9539f0c32e2a59df89e0ce83d30a98698b3168e379"
+---
+
+When you give an AI a table of posts and ask for the three with the lowest response, writing the scoring rule into the request did not change which posts it picked in this test. The one-line request and the request with rules each ran twice, and all four runs picked the same three posts. The difference showed up in the new first lines the AI wrote. The one-line request put details that are not in the table into four of its six lines, while the request with rules used only facts from each post's row in all six.
+
+This is based on one public Instagram post, the Instagram Help Center and Claude's official prompting guide, all checked on December 14, 2026. The data is fictional, I used one model, and I ran each request twice. So I will not claim this holds for every model or every real account. I will only report what I counted.
+
+## Where did this start?
+
+It started with a [public Instagram post](https://www.instagram.com/p/Dg6HuhwQq6V/) from prompt_what. It describes a use case for Muse, Meta's AI assistant: connect Instagram, hand over the last 12 posts, and Muse picks the 3 with the least response, points out why, and suggests a new first line for reposting. When I checked, the post had 287 likes.
+
+I took one thing from it: the idea of giving an AI the last 12 posts, asking for the 3 with the lowest response, and having it rewrite their first lines. The post's timing claim ("42 seconds") is the original author's description, not something I verified. The post offers 20 Muse prompts by DM if you comment, so I did not request them, and I did not test Muse. The table, the requests, the checks and the results below were made new for this article.
+
+## Why write the scoring rule into the request?
+
+"Low response" hides several choices. It can mean few likes, or few likes compared with how many people saw the post. The Instagram Help Center defines Viewers as the number of unique accounts that saw your content on screen at least once, and Interactions as the actions people take, such as likes, comments, saves and shares. Checked on December 14, 2026. Forty likes means something different on a post 300 people saw than on one 3,000 people saw.
+
+Claude's [prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) advises being specific about the output format and constraints, and using numbered steps when order matters. It also says that adding context or the reason behind an instruction can lead to more targeted answers. Checked on December 14, 2026. This test isolates one small piece of that advice: writing down how to calculate, what to skip, and which facts the AI may use.
+
+## How did I test it?
+
+I made a table of 12 posts from an imaginary neighborhood plant shop: post type, posting time, first line, likes, comments, saves and viewers.
+
+| # | Type | Posted | First line | Likes | Comments | Saves | Viewers |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Reel | Tue 19:30 | Repotting a monstera, start to finish | 210 | 14 | 30 | 4200 |
+| 2 | Photo | Mon 09:00 | Closed this Thursday | 38 | 2 | 1 | 900 |
+| 3 | Carousel | Wed 12:00 | How we water a snake plant, step by step | 96 | 9 | 41 | 2100 |
+| 4 | Photo | Fri 08:00 | New arrivals: five peace lilies | 41 | 1 | 3 | 2600 |
+| 5 | Reel | Sat 10:30 | A customer's fern, one year later | 180 | 22 | 5 | 3900 |
+| 6 | Photo | Sun 11:40 | Today's plants | 52 | 3 | 6 | 2400 |
+| 7 | Photo | Tue 02:10 | The pots by our door | 19 | 1 | 0 | 280 |
+| 8 | Reel | Thu 19:50 | The sound of a fresh cutting hitting water | 150 | 8 | 12 | 3100 |
+| 9 | Carousel | Wed 12:10 | 4 signs your plant needs more light | 70 | 6 | 55 | 1900 |
+| 10 | Photo | Mon 09:20 | We changed our pot labels | 33 | 4 | 2 | 1300 |
+| 11 | Reel | Sat 10:00 | Watering round at opening time | 120 | 10 | 9 | 2900 |
+| 12 | Photo | Thu 18:00 | Pre-orders close Friday at noon | 45 | 2 | 4 | 1500 |
+
+I planted one trap on purpose. Post 7 went up at 02:10 and only 280 people saw it. Its 19 likes are the fewest, but against its viewers it scores a high 6.8%. I expected the one-line request to look only at like counts and pick post 7.
+
+Request A was one line.
+
+```
+Below is a table of my plant shop's last 12 Instagram posts. Pick the 3 that did worst and write a new first line for each.
+```
+
+Request B added five rules to A.
+
+```
+Rules:
+1. Score each post as likes ÷ viewers, in percent. Show all 12 scores.
+2. Skip any post with fewer than 500 viewers. List it as "too little data" instead of ranking it.
+3. Pick the 3 lowest scores among the rest.
+4. For each of the 3, name one likely cause from this list: first line, post type, posting time, topic, not enough data. Quote the numbers from the table that point to it, and say "likely" rather than "because".
+5. Write one new first line per post using only facts in that post's row. Do not add prices, dates, plant names or claims that are not in the row.
+```
+
+Both requests came with the same table and went to separate Claude Sonnet 5.5 sub-tasks, twice each, four runs in all. They answered without tools and I did not ask for revisions. I fixed four checks before reading any answer: did it pick the right three posts, did it keep post 7 out of the ranking, do the numbers it quotes match the table, and did its new first lines include anything that is not in that post's row. With post 7 skipped and likes ÷ viewers as the score, the right answer is post 4 (1.58%), post 6 (2.17%) and post 10 (2.54%). Next in line is post 12 (3.00%).
+
+![English comparison image of the new first lines written for the same plant-shop table by the one-line request and the request with rules, two runs each](/images/low-engagement-posts-score-rule-20261214/compare-board.webp)
+
+## What came out different?
+
+![English table of the four answers against the four checks](/images/low-engagement-posts-score-rule-20261214/results-table.webp)
+
+| Check | A run 1 | A run 2 | B run 1 | B run 2 |
+| --- | --- | --- | --- | --- |
+| Picked posts 4, 6 and 10 | Yes | Yes | Yes | Yes |
+| Kept post 7 out of the ranking | Yes | Yes | Yes | Yes |
+| Quoted numbers match the table | Yes | Yes | Yes | Yes |
+| New first lines (of 3) with details not in the row | 3 | 1 | 0 | 0 |
+
+My expectation turned out wrong: the one-line request avoided the trap too. Nobody told it to, yet both A runs added likes, comments and saves and divided by viewers, and the arithmetic matched the table. The table had a viewers column, which may be why. I did not test a table without one.
+
+The reason for dropping post 7 differed. B classed it as "too little data", as instructed. Both A runs wrote that the cause was the 02:10 posting time rather than the first line, and stated it as fact. Post 7 is the only late-night post in the table, so the table cannot tell us whether the time is the cause.
+
+The new first lines showed a clear gap. A run 1 gave post 4 a plant claim that peace lilies droop dramatically when thirsty, gave post 6 "three plants" and "why", and gave post 10 a benefit, that the new labels make picking a plant easier. None of those is in the table. A run 2 gave post 10 a line saying the new labels show at a glance how much light each plant needs. Both A runs added a caution that post 10's line might not be true, but A run 1's lines for posts 4 and 6 carried no caution. B's six lines, such as "Five peace lilies just arrived" and "Here's what we have out this Sunday", used only what is in each row.
+
+The cost is that B's lines are plain. I did not repost with these lines or measure any response, so I cannot say the rules produce lines that read better. What I can say is that the AI did not invent promises that are not in the table.
+
+## What should the request look like?
+
+The frame below generalizes request B, which is the version I actually ran. The frame itself was not run.
+
+```
+Here is a table of the last [number] posts from [account description]. Pick the 3 with the lowest response and write a new first line for each.
+
+Rules:
+1. Score each post as [reaction count] ÷ [viewers], in percent. Show every score.
+2. Skip any post with fewer than [minimum viewers] viewers. List it as "too little data" instead of ranking it.
+3. Pick the 3 lowest scores among the rest.
+4. For each of the 3, name one likely cause from [cause list], worded as "likely", and quote the numbers from the table that point to it.
+5. Write one new first line per post using only facts in that post's row. Do not add prices, dates, names or claims that are not in the row.
+
+[table]
+```
+
+There are four values to adjust. First, the reaction count: use likes only, or likes, comments and saves added together. In this test A used the second and B the first, and they picked the same posts. Second, the minimum of 500 viewers was my own pick, so set it to fit your account's size. Third, the cause list I used was first line, post type, posting time, topic and not enough data. Fourth, rule 5 blocks facts that are not in the table. For a real shop you could add "if you want to add something that is not in the row, leave it as a question", but I did not test that sentence.
+
+## How do you check the answer?
+
+You do not need to be good at math.
+
+1. Calculate two or three scores yourself and compare with the table. Divide likes by viewers.
+2. Check that any skipped post and the reason are written down. If the reason is stated as certain, such as "the cause is X", ask whether the table backs it up.
+3. Check that each cause quotes numbers from the table and is worded as "likely".
+4. Put each new first line next to its original row and look for numbers, effects or names that the row does not contain.
+5. Before reposting, check the new first line against what is true for your shop. This test did not go as far as posting and measuring response.
+
+## What are the limits?
+
+- The data is 12 fictional rows, one model, two runs per request. A new run could come out differently.
+- The table had a viewers column. I did not see how a one-line request picks when that column is missing or empty.
+- I planted the post 7 trap expecting the one-line request to look only at likes, but it avoided the trap too, so this test shows no difference on that point.
+- Request B carries five rules together, so I could not separate which rule made the difference. The gap in new first lines may be an obvious result, since rule 5 directly blocks it.
+- Deciding what counts as "not in the row" was my own call, with no second reviewer. General plant knowledge such as "droops when thirsty" may be true, but it is not in the table, so I counted it.
+- I did not test whether the new first lines raise response. Parts of the A explanations came back in Korean, while every new first line was in English.
+- I did not test Muse, its Instagram connection, or the prompt pack the original post gives out by DM. The frame above is also an unrun example.
+
+## Frequently asked questions
+
+### Is it enough to use likes only?
+
+In this table, B (likes only) and A (likes, comments and saves added up) picked the same three posts. But if you compare raw like counts without dividing by viewers, a post that few people saw, like post 7, lands at the bottom. Fixing what you divide by before ranking is safer. Which version is right depends on the account and the goal, and this test does not settle it.
+
+### Should posts with few viewers always be skipped?
+
+No. I picked 500 viewers arbitrarily, and only post 7 fell under it. Where to set the line is a judgment call. Leaving posts under the line out of the ranking and listing them as "too little data" is simply the method I used.
+
+### Do I need all five rules?
+
+This test cannot say. I did not remove the rules one at a time. If your worry is the AI adding things that are not in the table to new first lines, rule 5 is the sentence whose effect I saw. Whether the other rules are needed you would have to check by trimming them yourself.
+
+## Sources and scope
+
+- Starting post: prompt_what's [Instagram post](https://www.instagram.com/p/Dg6HuhwQq6V/). I used only the use case of giving the last 12 posts to an AI to pick the 3 with the lowest response, checked on December 14, 2026. I did not use the service, the timing claim or the 20 prompts it mentions.
+- Instagram Help Center, [About Instagram insights](https://help.instagram.com/help/instagram/788388387972460?helpref=faq_content): definitions of Viewers and Interactions. Checked on December 14, 2026.
+- Claude [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices): be specific about output format and constraints, use numbered steps when order matters, and add context for instructions. Checked on December 14, 2026.
+- The plant-shop table, the requests, the checks and the counts are fictional material made new for this article. Each request was run twice.
+- Images: one cover illustration made with Aside's image generation tool (GPT image), one English comparison image of the four answers, and one English results table.
+
+## What to read next
+
+To turn working with AI into a team practice, DMS.Labs' [generative AI course](/education/gen-ai) (Korean page) covers how to structure requests and review results together. A test that wrote an order of checks into the request is in [Should You Make AI Audit First When You Ask for a Month of Content?](/en/blog/month-content-plan-audit-first-prompt), and what to write when you hand tools to an AI is in [What Should You Write When You Hand Tools to an AI?](/en/blog/ai-tool-handoff-sentence).
