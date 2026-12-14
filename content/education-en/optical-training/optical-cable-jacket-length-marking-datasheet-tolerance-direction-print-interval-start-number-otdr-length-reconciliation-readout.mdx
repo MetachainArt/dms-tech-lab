@@ -1,0 +1,175 @@
+---
+title: "Reading Optical Cable Jacket Length Marking Specs: Tolerance Direction, Print Interval, Start Number and OTDR Length Reconciliation"
+date: "2026-12-14"
+desc: "A 10-minute lesson on reading the sequential length marking of an optical cable jacket: whether the tolerance is +1 percent and minus 0 percent, plus or minus 1 percent, or an unsigned within 1 percent, how print interval, start number, unreadable marks and re-marking are written, and how to split the gap between OTDR length and jacket marking into fiber overlength and index setting. It compares the RUS rule, a USDA bulletin, FDOT, TMR, Ixactech, STL, Prysmian, YOFC and OTDR guides, showing that a reel marked 4,000 m ranges from 4,000 to 4,040 m or 3,960 to 4,040 m depending on the wording, and that fiber overlength is given anywhere from 1 to 6 percent."
+coverImage: "/images/education/optical-training/optical-cable-jacket-length-marking-datasheet-tolerance-direction-print-interval-start-number-otdr-length-reconciliation-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+The sequential length marking printed on an optical cable jacket tells you how much cable is on the reel, but datasheets disagree on how accurate that number has to be. The U.S. RUS rule (7 CFR 1755.902) requires the actual length to be within +1 percent and minus 0 percent of the marking, an Ixactech aerial cable datasheet says plus or minus 1 percent, a Florida DOT specification says within 1 percent, and an STL datasheet prints +0.5 percent. Prysmian and YOFC datasheets give the print interval but no accuracy value. So when you copy a length marking, first record the direction of the tolerance, the print interval and the start-number rule, and read the OTDR length separately, because an OTDR measures fiber, not jacket.
+
+Based on public documents checked on 14 December 2026.
+
+## Learning objectives
+
+- Copy the length-marking tolerance of a cable datasheet as one-sided (+1 percent and minus 0 percent), two-sided (plus or minus 1 percent) or not stated.
+
+- Keep the print interval, start number, and rules for unreadable marks and re-marking in the same record as the numbers at both reel ends.
+
+- Split the difference between OTDR length and jacket-marking length into fiber overlength, index of refraction (IOR) setting and marking error.
+
+## Does every document mean the same thing by the length-marking tolerance?
+
+No. The documents read for this lesson use four different wordings. The USDA bulletin, which carries the same text as the RUS rule, writes +1 percent and minus 0 percent: the cable may not be shorter than marked and may be up to 1 percent longer, a one-sided limit. The Ixactech datasheet writes plus or minus 1 percent, FDOT 783 writes only "within 1 percent" with no sign, and the STL datasheet prints "+ 0.5%" with a plus sign alone. Applied to a reel marked 4,000 m, the actual length range changes as follows (DMS calculation).
+
+| Document | Wording | Actual length when the marking says 4,000 m |
+| --- | --- | --- |
+| 7 CFR 1755.902, USDA bulletin | +1 percent and minus 0 percent | 4,000 to 4,040 m |
+| Ixactech ASU-GYXFTY datasheet | plus or minus 1 percent | 3,960 to 4,040 m |
+| FDOT 783 | within 1 percent (no sign) | 3,960 to 4,040 m if read as plus or minus, 4,000 to 4,040 m if one-sided |
+| STL Armor Lite datasheet | + 0.5% | 4,000 to 4,020 m if one-sided, 3,980 to 4,020 m if plus or minus |
+| Prysmian ADSS and Sirocco, YOFC | no accuracy value | cannot be calculated |
+
+![Bars comparing the actual length range by document for a reel marked 4,000 m](/images/education/optical-training/optical-cable-jacket-length-marking-datasheet-tolerance-direction-print-interval-start-number-otdr-length-reconciliation-readout/bars-en.svg)
+
+- Each bar is the actual length range for a reel marked 4,000 m, read as the document words it
+
+- The dashed line is the marked value of 4,000 m; the ranges are DMS calculations, not tested values
+
+- Rows with no sign or with a single sign are drawn with both readings
+
+With the one-sided wording the actual length is equal to or longer than the marking, so the marked length is at least on the reel, but the document does not explain that intent (DMS interpretation). Whether the tolerance is a proportional error over a whole length or an error at each printed number is also not stated in the documents read (further verification needed). A 2021 paper from the National Institute of Telecommunications in Poland gives a maximum tolerance of cable length against sheath marking of 0 to 1 percent and a typical 0.2 percent for outdoor cables with a rigid strength member (OPGW excluded). The 0.2 percent is the paper's typical value, not a manufacturer guarantee, so use the datasheet tolerance as the limit.
+
+## How do documents describe print interval, start number, unreadable marks and re-marking?
+
+The print interval is mostly 1 m, while start-number and re-marking rules differ by document. Grouped by item, the documents read say the following.
+
+| Item | Wording in the documents read |
+| --- | --- |
+| Print interval | RUS: not more than 2 ft or 1 m; TMR, Prysmian, XCOM and YOFC: 1 m; Ixactech: about 1 m; FDOT: feet (interval not stated) |
+| Start number | RUS: continuous numbering within a single length; TMR: need not start at zero, start and finish markings recorded on the drum flange; Ixactech: every coil starts at zero meter |
+| Unreadable marks | RUS: an occasional illegible marking is allowed within 2 m (4 ft for feet) of a legible one; XCOM: allowed if both neighbouring markings are clear |
+| Re-marking | XCOM: new marking in yellow at a different position; STL: only says occasional loss of printing and re-marking follow Bellcore GR-20 |
+| Height and durability | RUS: numerals about 3 mm and a jacket print test; Prysmian ADSS TC09381: marking must be legible after 30 cycles of a wet wool felt at 4 N |
+
+A start number other than zero matters. The TMR specification says metre markings need not start at zero and requires the start and finish markings to be recorded on the drum flange, with a Hold Point 2 label right after that sentence. On such a reel, do not read the end number as the total cable length; subtract the start number from the end number (DMS interpretation). Hypothetical calculation: if the two reel ends are marked 1,250 m and 3,250 m, the marked span is 2,000 m. Whether the number sequence changes in a re-marked section is not in the documents read, and the distributor FiberXi only says to manage re-marking notices together with reel tags. So when you see signs of re-marking, write down the numbers at that position separately.
+
+When you write or compare a purchase specification, state the direction and size of the tolerance, the print interval, the start-number rule and the re-marking notice as separate sentences. FiberXi advises defining units, interval, counting direction and start and end values for each reel, and reconciling ordered length, shipped length, reel tag and jacket start and end markings under one agreed tolerance. Without that agreement, one reader takes "within 1 percent" as one-sided and another as two-sided (DMS interpretation).
+
+## Why does the OTDR length differ from the jacket marking?
+
+Because an OTDR measures fiber length, not sheath length, and the value also depends on the IOR setting. An OTDR converts the round-trip time of a pulse using the group index (IOR), and the fiber inside a cable is longer than the jacket. The excess fiber length is not the same in every document read. FOA writes about 1 percent for most cables, another FOA page writes 1 to 2 percent (less on ribbon cables), and the Polish paper gives a helix factor HF (fiber length divided by cable length) up to 1.04 for stranded loose tube cables. The VIAVI guide says the helix factor can contribute up to 600 m of inaccuracy over a 10,000 m span, which equals 6 percent and is larger than the other values (DMS calculation).
+
+The index setting alone creates a difference. In the Arranex example an actual index of 1.468 configured as 1.460 shows 1,000 m as about 1,005.48 m, 0.548 percent longer. The table below is a hypothetical calculation of what an OTDR would show over a 2,000 m marked span, with zero marking error.
+
+| Assumption | Length the OTDR shows | Against the marking |
+| --- | --- | --- |
+| Fiber overlength 1 percent, IOR correct, no helix correction | 2,020 m | +1.0% |
+| Fiber overlength 2 percent, same conditions | 2,040 m | +2.0% |
+| Fiber overlength 4 percent (maximum HF 1.04 in the paper) | 2,080 m | +4.0% |
+| Fiber overlength 2 percent, IOR set 0.548 percent low | about 2,051.2 m | +2.6% |
+| Fiber overlength 2 percent, helix factor of 2 percent entered | 2,000 m | 0% |
+
+If the marking error reaches the RUS limit of +1 percent, the actual cable over the same span is 2,020 m, and with 2 percent fiber overlength the fiber is 2,060.4 m. So the whole difference between OTDR length and marked length cannot be read as fiber overlength. On a 10 km link 1 percent is 100 m, and applying the documents' values of 1, 2, 4 and 6 percent gives differences of 100, 200, 400 and 600 m (DMS calculation). When locating a fault you may have to search that much farther in the field. The EXFO user guide says a helix factor of 1 percent means the fiber is 1 percent longer than the cable and reduces the displayed length by 1 percent, while the same guide also describes the factor as the ratio between the length of the cable and the length of the fiber. The Polish paper defines HF as fiber length divided by cable length, so check whether your instrument manual expects a percentage or a ratio before entering it.
+
+## In what order do I reconcile and record jacket marking and OTDR length?
+
+Read both end markings to get the marked span, record it with the OTDR settings, and use the conversion factor only for that cable type. The order is below.
+
+![Order for reconciling jacket length marking and OTDR length](/images/education/optical-training/optical-cable-jacket-length-marking-datasheet-tolerance-direction-print-interval-start-number-otdr-length-reconciliation-readout/concept-en.svg)
+
+- Read the marking numbers at both reel ends, the unit (m or ft), the counting direction and any re-marking, then get the marked span
+
+- Keep the wavelength, IOR, helix factor and the raw trace together with the OTDR result
+
+- Get the conversion factor by dividing the marked span by the fiber length, and use it only for the same cable type
+
+Hypothetical training case. A reel tag says 3,000 m while the markings at the two ends read 120 m and 3,118 m, so the marked span is 2,998 m. The 2 m difference (about 0.07 percent) is well inside a 1 percent marking tolerance, so do not call it a shortage; first check whether the tag length means the span after subtracting the start number or a length after cutting (DMS hypothetical example).
+
+FOA recommends measuring fiber on a long spool, reading the jacket markings at both ends, setting the index so the OTDR reads the marked length, and averaging several fibers. The Polish paper obtains HF the same way but says the value is valid only for that type and size of cable. The marking error itself, up to 1 percent, is included in this result, so write the calculated HF together with the direction of the marking tolerance. Arranex says a helix correction does not remove an external service loop, and advises keeping raw traces and settings instead of adjusting values to match an order length.
+
+## How do I handle datasheets that disagree?
+
+Copy what is printed and mark the lines that do not match. In the documents read, the mismatching lines are the following.
+
+| Subject | Documents read | What does not match |
+| --- | --- | --- |
+| Tolerance direction | RUS +1 and minus 0 percent, Ixactech plus or minus 1 percent, FDOT within 1 percent, STL +0.5 percent | Direction and size differ, and STL prints one sign so a one-sided limit or a typo for plus or minus cannot be told apart |
+| Tolerance present or not | Prysmian TC09381 and Sirocco, YOFC | Interval and legend only, no length-marking accuracy value |
+| Length tolerance | Prysmian TC09381 | Standard delivery length 4000 m with minus 1 and plus 3 percent is a delivery-length tolerance, not marking accuracy |
+| Start number | TMR need not be zero, Ixactech every coil at 0 m | Different rules for the same item |
+| Fiber overlength | FOA about 1 percent and 1 to 2 percent, paper up to HF 1.04, VIAVI up to 600 m per 10,000 m | From 1 to 6 percent depending on the document |
+| Helix factor definition | EXFO explanation sentence, Polish paper | Cable-to-fiber and fiber-to-cable order written differently |
+
+The sources also have limits. Four Corning generic specifications and one application note, a New York State DOT specification, a Georgia DOT specification and one company blog were blocked from direct access and seen only as search excerpts, so they are not used as evidence. The texts of ANSI/ICEA S-87-640 and Telcordia GR-20 were not read, so the jacket print test and re-marking clauses were not checked. Several documents are undated or carry only search metadata, so whether they are current editions is unconfirmed. All values are as printed in the documents; no cable marking accuracy or fiber overlength was tested for this lesson. The ranges, marked spans and OTDR lengths above are DMS calculations under hypothetical conditions.
+
+## Checklist
+
+- Did you copy whether the length-marking tolerance in your cable datasheet is +1 percent and minus 0 percent, plus or minus, or not stated?
+
+- Did you write the marking numbers at both reel ends, the unit, the counting direction and any re-marking in the same table as the reel tag?
+
+- Did you get the marked span as the end number minus the start number?
+
+- Did you keep the wavelength, IOR, helix factor and raw trace with the OTDR record?
+
+- Did you use the conversion factor only for the same cable type and size, and note that the calculation contains the marking tolerance?
+
+## Review questions
+
+### 1. On a reel marked 4,000 m, what are the actual length ranges under the RUS rule (+1 percent and minus 0 percent) and under a plus or minus 1 percent datasheet?
+
+Answer and explanation: The RUS rule gives 4,000 to 4,040 m and plus or minus 1 percent gives 3,960 to 4,040 m. The one-sided range is 40 m wide, the two-sided one 80 m, and they differ in whether a cable shorter than the marking is possible (DMS calculation).
+
+### 2. A span marked 1,250 m and 3,250 m at its ends reads 2,040 m on an OTDR with the correct IOR. With no helix correction, what is the fiber overlength?
+
+Answer and explanation: With no marking error it is 2,040 divided by 2,000, about 2.0 percent. If the marking was 1 percent long, the RUS limit, the actual cable is 2,020 m and the overlength is about 1.0 percent, so without knowing the marking error you can only say it lies between 1 and 2 percent (DMS calculation).
+
+### 3. A fiber with an actual index of 1.468 is configured as 1.460 in the OTDR and 1,000 m reads about 1,005.48 m. Does that alone show the cable was delivered long?
+
+Answer and explanation: No. For the same flight time a lower configured index displays a longer distance, giving a 0.548 percent difference, which is a setting effect and not evidence of delivered length. Set the index and helix factor first, then compare with the marked span and keep the raw trace (DMS calculation).
+
+## Sources and editions
+
+- [U.S. Rural Utilities Service (7 CFR 1755.902): Minimum performance specification for fiber optic cables, Code of Federal Regulations Title 7 (1-1-25 edition) (1 January 2025 edition)](https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1755-902.pdf) · sequentially numbered length markers in meters or feet at intervals of not more than 2 feet or 1 meter, continuous numbering in a single length, numerals about 3 mm high, occasional illegible marking allowed within 2 m or 4 ft of a legible one, actual length within +1 percent and minus 0 percent of the marking, jacket print test
+
+- [USDA Rural Development: RUS Bulletin 1753F-601a (PE-90a) RD-GD-2009-61 (search metadata 2009-05-05) (search metadata 2009-05-05)](https://www.rd.usda.gov/sites/default/files/UTP_Bulletins_1753F-601a.pdf) · same sequential marker and +1 percent / minus 0 percent length agreement wording as 7 CFR 1755.902 in an earlier bulletin
+
+- [Florida Department of Transportation: Specification 783 Intelligent Transportation Systems, fiber optic cable (January 2012 workbook, search metadata 2011-09-06) (search metadata 2011-09-06 (January 2012 workbook))](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/specifications/by-year/2012/january-2012/workbook/ss7830000.pdf?sfvrsn=2c8b563f_0) · sequential cable lengths marked in feet, actual length within 1 percent of the length indicated by the marking, legible marking in a color contrasting with the jacket
+
+- [Queensland Department of Transport and Main Roads: MRTS234 Communication Cables technical specification (July 2025) (July 2025)](http://www.tmr.qld.gov.au/_/media/busind/techstdpubs/specifications-and-drawings/specifications/4-electrical-and-its/mrts234.pdf?extension=pdf&rev=3fe4413207f54d64a47bb3eda70d5334&sc_lang=en&size=962280) · sequential metre markings at one metre intervals in a contrasting colour, markings need not start at zero, start and finish markings recorded on the drum flange (hold point), other sheath information at intervals not exceeding 1 m
+
+- [Ixactech (Khomax): Self-supporting aerial fiber cable ASU-GYXFTY 12F span 100 m technical specification (search metadata 2025-07-28) (search metadata 2025-07-28)](https://ixactech.co/wp-content/uploads/2025/08/CABLE-F.O.-ASU-GYXFTY-S.M.-12F-SPAN-100MT.-SINGLE-JACKET-KHOMAX-2024.pdf) · sheath marking about every 1 meter, starting number of any coil begins at zero meter, accuracy of length marking held within plus or minus 1 percent
+
+- [STL (Sterlite Technologies): Armor Lite OSP SJ ST gel filled multi loose tube optical fibre cable specification Rev 1.0 (search metadata 2023-06-17) (search metadata 2023-06-17)](https://stl.tech/wp-content/uploads/2023/07/Armor-Lite-OSP-SJ-ST-Gel-filled-MLT-OFC_Rev.pdf) · ink-jet printing with meter marking, note that the accuracy of marking shall be +0.5 percent (printed with a plus sign only), occasional loss of printing and remarking per Bellcore GR-20
+
+- [Prysmian: ADSS optical fibre cable TC09381 datasheet, version 3 (issued 2025-03-17) (issued 17 March 2025)](https://ro.prysmian.com/sites/ro.prysmian.com/files/media/documents/Product%20datasheet%20-%20TC09381-en%20v3%2060114657.pdf) · outer sheath marked at 1 meter intervals with a legend ending in the length marking, sheath marking abrasion test (wet wool felt, 4 N, 30 cycles, legible afterwards), standard delivery length 4000 m with a tolerance of minus 1 percent and plus 3 percent; no accuracy value for the length marking printed
+
+- [Prysmian: Sirocco datasheet GB00_Sirocco (footer GB00_Sirocco_20261214, search metadata 2026-10-30) (footer 20261214 at download (search metadata 2026-10-30))](https://datasheet.prysmian.com/pdf/datasheet/en-GB/443130/GB00_Sirocco) · outer sheath marked in 1-meter intervals with a legend that starts with the length marking in meters, standard delivery length 2 km and maximum 6 km; no marking accuracy value printed
+
+- [XCOM Ltd (KXOFC): Technical data sheet GYFTS-24F single mode optical fibre cable duct/aerial (search metadata 2025-03-18) (search metadata 2025-03-18)](https://xcombg.com/upload/Tech.GYFTS-24F.pdf) · marking printed every 1 meter in white, remarking in yellow printed newly at a different position, occasional unclear length marking permitted if both neighboring markings are clear
+
+- [YOFC: Optical fibre cable technical specification ADSS-SS-100M-48B1.3 (search metadata 2024-02-04) (search metadata 2024-02-04)](https://repositorio-imagenes-b2b.s3.us-east-2.amazonaws.com/adss-ss-100m-48b1.3-b5km/Ficha/adss-ss-100m-48b1.3-b5km.pdf) · cable sheath marking in white, contents include the length marking at 1 m interval, legend changeable on request; no marking accuracy value printed
+
+- [K. Borzycki and P. Gajewski (National Institute of Telecommunications, Poland): Accurate Location of Fiber Cable Fault with OTDR, Journal of Telecommunications and Information Technology 4/2021 (2021 (JTIT issue 4))](https://bc.itl.waw.pl/Content/2205/ISSN_1509-4553_4_2021_42.pdf) · fiber, cable and route lengths and the helix factor HF = fiber length divided by cable length, maximum tolerance of cable length against sheath marking 0 to 1 percent with a typical 0.2 percent, HF up to 1.04 in stranded loose tube cables, default HF 1.000, method to measure HF from sheath markings
+
+- [EXFO: OTDR user guide (document 1068770, search metadata 2015-12-10) (search metadata 2015-12-10)](https://documents.exfo.com/Products/UserGuides/User_Guide_OTDR_English_%281068770%29.pdf) · setting IOR (group index), backscatter coefficient and helix factor before a test, helix factor of 1 percent means the fiber is 1 percent longer than the cable and reduces the displayed length by 1 percent
+
+- [VIAVI Solutions (hosted by TRS-RenTelco): Reference Guide to Fiber Optic Testing Volume 1 (search metadata 2018-05-25) (search metadata 2018-05-25)](https://www.trsrentelco.com/sites/default/files/resources-pdfs/Viavi_Fiber_Optic_Guide_Book_Volume_1.pdf) · fiber length and cable length differ because of fiber overlength and helixing of buffer tubes, helix factor varies with fiber count, cable design and manufacturer, recommended calibration of an effective refractive index on a known length, helix factor can contribute up to 600 meters of inaccuracy over a 10,000 meter span
+
+- [The Fiber Optic Association (FOA): Fiber FAQs, OTDR fiber length versus cable length answer (undated) (undated)](http://foa.org/FiberFAQs.html) · OTDR measured fiber distance differs from cable distance read on the jacket, most cables have fiber about 1 percent longer than the cable, OTDR index of refraction parameter
+
+- [The Fiber Optic Association (FOA): FOA Reference for Fiber Optics, OTDR FAQs (undated) (undated)](http://foa.org/tech/ref/testing/OTDR/OTDR-FAQS.html) · most cables have 1 to 2 percent excess fiber (less on ribbon cables), calibrate the index of refraction on a long spool by reading the jacket markings at both ends
+
+- [Arranex (distributor guide): Why OTDR Length Differs from Cable Markings: IOR, Helix Factor and Datums (updated 2026-10-13) (updated 13 October 2026)](https://arranex.com/en/resources/otdr-ior-helix-fiber-cable-length) · distance conversion with group index, worked example with actual index 1.468 and configured index 1.460 giving about 5.48 m or 0.548 percent on 1000 m, helix correction does not remove external service loops, keep raw traces and settings
+
+- [FiberXi (distributor guide): Fiber Cable Meter Marking and Length Control (updated 2026-10-23) (updated 23 October 2026)](https://www.fiberxi.com/blog/fiber-cable-sequential-meter-marking-length) · reconcile ordered, shipped, reel-tag and jacket start and end markings under one agreed tolerance, define units, interval, direction and start and end values on each reel, control re-marking notices; promotional distributor text, no numeric tolerance of its own
+
+## Continue with
+
+- [Reading OTDR distance accuracy, sampling resolution and index specifications](/en/education/optical-training/otdr-distance-accuracy-sampling-resolution-index-spec-readout)
+
+- [Reading outdoor loose tube cable datasheets](/en/education/optical-training/outdoor-loose-tube-cable-datasheet-tensile-load-bend-radius-installation-temperature-readout)
+
+- [Optical field training course](/fttx-training)

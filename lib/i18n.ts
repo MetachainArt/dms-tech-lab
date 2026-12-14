@@ -77,6 +77,7 @@ export function hasEnglishVersion(pathname: string): boolean {
     || path === "/education/optical-training/cable-pulling-tension-meter-datasheet-capacity-accuracy-basis-resolution-overload-calibration-interval-readout"
     || path === "/education/optical-training/cable-pulling-rope-datasheet-breaking-strength-basis-puller-rating-ratio-elongation-splice-readout"
     || path === "/education/optical-training/capstan-cable-puller-datasheet-pull-force-by-capstan-diameter-line-speed-tension-limit-calibration-readout"
+    || path === "/education/optical-training/optical-cable-jacket-length-marking-datasheet-tolerance-direction-print-interval-start-number-otdr-length-reconciliation-readout"
     || path === "/education/optical-training/01-fiber-types-link-design"
     || path === "/education/optical-training/02-fiber-market-infrastructure"
     || path === "/education/optical-training/01-rf-over-fiber-lecture"
