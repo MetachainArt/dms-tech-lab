@@ -1,0 +1,131 @@
+---
+title: "Describing a Room Layout in Words vs. Handing the AI a Block Sketch: What Changes in the Image?"
+subtitle: "The same living-room layout sent twice as a sentence-only request and twice with a grey block sketch attached, with furniture position, size and additions counted"
+excerpt: "Describing the layout in words alone kept the sofa, window, lamp and table in roughly the right places in all four images. The difference came from size and additions. Both word-only images added a framed painting nobody asked for and stretched the window tall. Both images made with the block sketch kept the window's square shape and added nothing, but they looked barely lived in."
+date: "2026-12-15"
+readTime: "9 min"
+coverImage: "/images/room-layout-blockout-reference-20261215/cover.webp"
+series: "future-arts"
+tags: ["AI Prompts", "Image Generation", "Interior Design", "AI Practice", "Beginner Guide"]
+translationSourceHash: "0cc589c0c0a29ec035a1b400adb996670801a3352bf18ac388e909a3c3e1feef"
+---
+
+When you ask an AI image tool for a living room, writing the furniture positions precisely in words kept the sofa, window, lamp and table where they belonged in nearly every image in this test. Attaching a grey block sketch made a difference elsewhere: in the size and shape of the furniture, and in whether things nobody asked for were added. Both word-only images hung a framed painting and made the window tall and narrow. Both images made with the block sketch kept the window's proportions and added nothing. The cost was that those two rooms did not look lived in.
+
+This is based on one public Instagram post and two pages of OpenAI's image documentation, all checked on December 15, 2026. I tested one scene with one image tool, two images per request. So I will not claim this holds for every tool or every room. I will only report what I counted.
+
+## Where did this start?
+
+It started with a [public Instagram post](https://www.instagram.com/p/Dg5Uh2gI3_D/) from ohneis652. It argues that interior renders look fake because we ask the model to design the room, and suggests giving it something to read instead: a quick 3D blockout, a placeholder room, a moodboard or an empty floor plan. The claim is that the layout, furniture and proportions then stay put while light, fabric and wear get added. When I checked, the post had 419 likes and was dated December 10, 2026.
+
+I took one idea from it: do not ask the model to design the room, hand it something to read. The post names Nano Banana 3, which I did not test. It also offers a set of prompts and a workflow to people who comment, which I did not request. The block sketch, the requests, the checks and the results below were made new for this article.
+
+## Why hand over a picture instead of a sentence?
+
+A sentence can say where something goes, but it is hard to fix size and shape in one go. "The sofa is against the back wall on the left" does not say what fraction of the wall the sofa takes. Writing only "a window" leaves it to the model to pick a wide window or a tall one. A picture gives all of these values at once.
+
+OpenAI's [image generation guide](https://developers.openai.com/api/docs/guides/image-generation) says the image edit feature can use other images as references to generate a new image. Its [image prompting guide](https://developers.openai.com/api/docs/guides/image-prompting) advises separating what to change from what to keep when you edit, and lists layout and camera angle among the things worth keeping. It also advises stating the role of each reference image. Both pages were checked on December 15, 2026. This test compares one piece of that advice, giving the layout as a picture and describing only the roles in words, against a sentence-only description. I could not confirm which model version the image tool I used runs on.
+
+## How did I test it?
+
+I fixed one living room. It is seen straight on, with the back wall in front of you, a sofa on the left, a slim floor lamp at the sofa's left end, a nearly square window on the right, and a rug with a low coffee table in the middle of the floor. I gave this layout in two ways.
+
+First I made a block sketch from flat color shapes only, with no text. A grey block is the sofa, a thin black bar is the lamp, a blue block is the window, a low dark block is the table, and a flat beige block is the rug.
+
+Request A described the layout in words only.
+
+```
+Photorealistic interior photograph of a living room, camera at eye level facing the back wall straight on, warm morning daylight, linen sofa, dark oak coffee table, wool rug, soft fabric texture, light signs of use. Layout: a sofa stands against the back wall in the left half of the wall, about 40% of the wall's width, and the wall space to its right is left empty. A tall slim black floor lamp stands in the back-left corner just left of the sofa. A tall square window sits on the right part of the back wall. A low dark coffee table sits at the center of the floor in front of the sofa, on a rug that extends beyond the table on all sides.
+```
+
+Request B attached the block sketch and only said what each block is. The mood and material words were the same as in A.
+
+```
+Photorealistic interior photograph of a living room, warm morning daylight, linen sofa, dark oak coffee table, wool rug, soft fabric texture, light signs of use. Use the attached image as the layout reference: keep the camera angle and the position and proportions of every block. Turn each block into a real object of the matching kind (grey block = sofa, thin black block = floor lamp, blue block = window, dark low block = coffee table, flat beige block = rug). Do not add or move furniture.
+```
+
+I ran each request twice, four images in all, with no re-requests. I fixed seven checks before making the B images: the sofa sits on the left half of the back wall, the window is on the right of the back wall, the slim lamp is left of the sofa, the table is centered on the floor in front of the sofa, the rug extends beyond the table on all sides, the sofa takes 30 to 50 percent of the wall's width with the wall to its right left empty, and the view is straight on at eye level. I measured positions and proportions by estimating coordinates on screen.
+
+![English comparison image showing the block sketch, the two word-only images and the two images made with the block sketch](/images/room-layout-blockout-reference-20261215/compare-board.webp)
+
+## How did the results differ?
+
+![English results table of the four images by check](/images/room-layout-blockout-reference-20261215/results-table.webp)
+
+| Check | A run 1 | A run 2 | B run 1 | B run 2 |
+| --- | --- | --- | --- | --- |
+| 1. Sofa on the left half of the back wall | Pass | Pass | Pass | Pass |
+| 2. Window on the right of the back wall | Pass | Pass | Pass | Pass |
+| 3. Slim lamp left of the sofa | Pass | Pass | Pass | Pass |
+| 4. Table centered in front of the sofa | Pass | Pass | Pass | Pass |
+| 5. Rug extends beyond the table | Pass | Pass | Pass | Pass |
+| 6. Sofa 30-50% of wall width, wall to its right empty | Pass (about 49%) | Miss (about 52%) | Pass (about 45%) | Pass (about 48%) |
+| 7. Straight-on eye-level view | Pass | Pass | Pass | Pass |
+| Total of the seven | 7 | 6 | 7 | 7 |
+| 8. No wall art or furniture added | Painting added | Painting added | Nothing added | Nothing added |
+| 9. Window width-to-height ratio 0.8-1.25 | Miss (about 0.7) | Miss (about 0.7) | Pass (about 1.0) | Pass (about 1.0) |
+
+Checks 8 and 9 were added after I had seen the A images. On the seven checks fixed in advance, the only difference among the four images is the sofa width in A run 2. I had expected words alone to drift more on position, but position held up well with words alone.
+
+The two things that differed were size and additions. In both word-only images the window came out tall and narrow. That may be because I wrote the contradictory phrase "tall square window" in request A. The block sketch passed the proportion along without any phrase to choose. On additions, both word-only images hung a landscape painting above the sofa and added cushions, a throw, a vase, books and a bowl. Neither image from the block sketch had a painting or cushions, and the instruction not to add furniture held.
+
+The cost was that B's rooms looked empty. Neither has cushions or a throw on the sofa, and nothing sits on the table. I wrote "light signs of use" in the request, but what showed up was a pattern of sunlight and some fabric texture. Of the light, fabric and wear the post says the AI adds, I got the light and the fabric but not the wear. That remains a limit of the idea I borrowed.
+
+## So how do you write the request?
+
+The template below generalizes request B. What I tested is the original request B above. The template itself was not run.
+
+```
+A photorealistic image of a [room type]. [Light mood], [2-3 material words].
+Use the attached image as the layout reference. Keep the camera angle and the position and proportions of every block.
+Turn each block into a real object of the matching kind: [color = object list].
+Do not add or move furniture.
+```
+
+There are three values to change. First, the color-to-object pairs. This time each block had its own color and I stated the pairs in the request. I did not test giving the picture without stating the pairs. Second, the range of what to keep. This time I named the camera angle, positions and proportions, and left wall color and floor material to the model. Third, signs of use. Since the rooms looked empty, a second request that adds items one at a time, such as "add two cushions and a throw to the sofa", is worth trying. That is an untested suggestion.
+
+You can draw the block sketch in a slide tool with rectangles and trapezoids in a few minutes. This one used about ten shapes for the back wall, side walls, floor and objects, drawn in consistent proportions.
+
+## How do you check what comes back?
+
+1. Put the block sketch and the result side by side at the same size.
+2. Check position, starting with the big objects. Do the sofa, window and table sit where their blocks do?
+3. Check size and proportion. Measure the window's width-to-height ratio and the share of the wall the sofa takes.
+4. Look for things that were not in the sketch. Wall art, plants and a second lamp often slip in.
+5. Last, judge how lived in it feels. If it looks empty, request the items to add one at a time in a separate step.
+
+## What are the limits?
+
+- One scene, one image tool (Aside's GPT image), two images per request. Running it again could give different results.
+- Checks 8 and 9 were added after I saw the A images. On the seven checks fixed in advance, the four images differ only in A run 2's sofa width, and that value is just over the 50% line.
+- Positions and proportions were measured by estimating coordinates on screen, with no second person checking.
+- "Tall square window" in request A is a contradictory phrase I wrote. This test cannot separate whether the window ratio came from my wording or from the tool.
+- Request B included both the block sketch and the explanation of color pairs. I did not see the result of the sketch alone.
+- The moodboard, placeholder room and empty floor plan from the post, and Nano Banana 3, were not tested.
+- The template above is an untested example. The result images are AI-generated and are not photos of a real built room.
+
+## Frequently asked questions
+
+### If I write the layout precisely in words, do I still need a block sketch?
+
+For position alone, words were enough in this test. For size, shape and things being added that you did not ask for, the block sketch was more consistent. Rather than calling one better, think of it as choosing by which values you want fixed.
+
+### Does the block sketch have to be well drawn?
+
+This one was a few flat color shapes with no text. It did not need to be a detailed 3D model for positions and proportions to hold. A rougher sketch might make it harder for the model to tell what to read, but I did not test that.
+
+### What if the result looks empty?
+
+That is what happened with both images made from the sketch. Writing signs of use in the request was not enough. I suggested a second request that adds items one at a time, but I did not run it.
+
+## Sources and scope
+
+- Starting post: ohneis652's [Instagram post](https://www.instagram.com/p/Dg5Uh2gI3_D/). I used only the idea of giving the model something to read instead of asking it to design the room, checked on December 15, 2026. I did not use Nano Banana 3 or the material offered to commenters.
+- OpenAI [image generation guide](https://developers.openai.com/api/docs/guides/image-generation): generating new images with other images as references. Checked on December 15, 2026.
+- OpenAI [image prompting guide](https://developers.openai.com/api/docs/guides/image-prompting): separate what to change from what to keep in edits, and state the role of each reference image. Checked on December 15, 2026.
+- The block sketch, the requests, the checks and the counts were made new for this article. Each request was run twice.
+- Images: one cover illustration made with Aside's image generation tool (GPT image), one English comparison image of the four test images and the block sketch, and one English results table.
+
+## What to read next
+
+To turn AI image work into a team practice, DMS.Labs' [generative AI course](/education/gen-ai) (Korean page) covers how to structure requests and review results together. A test that compared ways of specifying color is in [Color Name or Hex Code: Which One Do AI Edits Follow?](/en/blog/hex-code-vs-color-name-edit-prompt), and a test that wrote an order of checks into the request is in [Should You Make AI Audit First When You Ask for a Month of Content?](/en/blog/month-content-plan-audit-first-prompt).
