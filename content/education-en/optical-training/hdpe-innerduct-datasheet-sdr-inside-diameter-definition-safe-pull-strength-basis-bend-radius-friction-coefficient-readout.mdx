@@ -1,0 +1,188 @@
+---
+title: "Reading HDPE Innerduct Datasheets: SDR, Inside Diameter Definitions, Safe Pull Strength Basis, Bend Radius and Friction Coefficient"
+date: "2026-12-15"
+desc: "A 10-minute lesson on reading HDPE innerduct datasheets: how SDR relates to minimum wall, the inside-diameter columns that differ between documents (minimum ID, average ID, OD minus two walls), the calculation bases that put the safe pull strength of the same 1-1/2 in SDR 11 duct anywhere from 1,187 to 2,249 lb, supported and unsupported bend radius, and the test basis of friction coefficients. It compares Dura-Line, PPI TN-63, TN-59, MS-5 and TN-50, distributor pages, OCC, FDOT and NIPSCO, and shows how to record the duct limit and the cable limit separately."
+coverImage: "/images/education/optical-training/hdpe-innerduct-datasheet-sdr-inside-diameter-definition-safe-pull-strength-basis-bend-radius-friction-coefficient-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+The safe pull strength printed for a 1-1/2 in SDR 11 HDPE innerduct (a small duct pulled into a larger conduit to carry fiber optic cable) is 1,187 lb in one document, 1,760 lb in another and 2,249 lb in a third. The duct is the same; what differs is how much of the yield strength each document allows (DMS calculation). The number limits pulling the duct itself, not the fiber cable inside it, so when you copy a datasheet, first confirm the SDR and inside-diameter definitions, the basis of the pull strength, whether a bend radius is supported or unsupported, and the test basis of the friction coefficient.
+
+Based on public documents checked on 15 December 2026.
+
+## Learning objectives
+
+- Derive the minimum wall from an SDR value and tell apart the different inside-diameter columns (minimum ID, average ID, OD minus two walls).
+
+- Copy a safe pull strength (SWPS or SPS) together with its calculation basis and apply the temperature and time-under-tension factors.
+
+- Check whether a bend radius is supported or unsupported and what test a friction coefficient rests on, and record the duct limit and the cable limit separately.
+
+## Do SDR and inside diameter mean the same thing in every document?
+
+SDR does; inside diameter does not. PPI TN-50 defines the standard dimension ratio (SDR) as the average specified outside diameter divided by the minimum specified wall, with a separate SIDR based on inside diameter. A 1-1/2 in duct with a 1.900 in outside diameter and a 0.173 in minimum wall gives 1.900 / 0.173, about 10.98, which is SDR 11 (DMS calculation). The ASTM F2160 catalog page says the standard covers OD or ID controlled solid wall conduit in SDR 9, SDR 11, SDR 13.5, DR 15.5, Schedule 40 and 80, true-size and SIDR dimensions. The standard text itself was not read.
+
+The inside-diameter column is where documents split. For the same 1-1/4 in SDR 11 duct (1.660 in OD, 0.151 in minimum wall) four inside diameters appear.
+
+| Document | Column name | Inside diameter (in) | Formula that reproduces it (DMS calculation) |
+| --- | --- | --- | --- |
+| Dura-Line catalog, OCC, NIPSCO | Minimum ID | 1.318 | 1.660 - 2 x (0.151 + wall tolerance 0.020) |
+| Fiber in Stock | Inside diameter | 1.332 | 1.660 - 2 x (0.151 + half of tolerance 0.026) |
+| Dura-Line catalog | Average ID | 1.338 | 1.660 - 2 x (0.151 + half of tolerance 0.020) |
+| FDOT, QualPol | Inside diameter | 1.358 | 1.660 - 2 x 0.151 |
+
+The formulas are not stated by the documents; they are DMS fits to the printed numbers. Read that way, 1.358 is the inside diameter when the wall is exactly at its minimum, so a real duct can be narrower, while 1.318 is the value when the wall is as thick as the tolerance allows. Using 1.358 for a cable-clearance check overstates the cross-section by 1.358 squared over 1.318 squared, about 1.062, or roughly 6 percent (DMS calculation). The wall tolerance for the same 1-1/2 in SDR 11 also differs, +0.021 at Dura-Line and +.026 at Fiber in Stock, giving a Dura-Line average ID of 1.533 against a Fiber in Stock ID of 1.528.
+
+The cited standards differ too. Dura-Line says its dimensions meet or exceed one or more of ASTM F2160, D3350, D3485, NEMA TC-7, UL 651A, UL 1990, Bellcore GR-356 and CSA C22.2 No. 327-18, while the Fiber in Stock tables cite ASTM D3035. PPI TN-50 warns that citing outdated conduit standards can produce specifications that do not suit the application or cannot be produced to the cited standard, so copy the standard number on the same line (DMS interpretation).
+
+## What is the safe pull strength calculated from?
+
+For the same duct the value can differ by about a factor of two depending on what fraction of yield strength is allowed. For 1-1/2 in SDR 11 the documents read give the following.
+
+| Document | Safe pull strength | Basis the document states | DMS calculation |
+| --- | --- | --- | --- |
+| PPI TN-63 standard strength | 1,187 lb | yield design stress 1,200 psi, 73 F, one hour or less under tension | 1,200 psi x average-wall area of about 0.9895 sq in = 1,187 lb |
+| PPI TN-63 higher strength | 1,385 lb | yield design stress 1,400 psi | same formula with 1,400 psi |
+| Fiber in Stock | 1,760 lb | no basis printed | cannot be checked |
+| Dura-Line catalog and data sheet | 2,249 lb | catalog: 25 percent safety factor, 3,000 psi minimum resin tensile strength; data sheet: 80 percent of tensile or breaking strength | 80 percent of 3,000 psi = 2,400 psi x minimum-wall area of about 0.9386 sq in = 2,253 lb |
+
+![Bar chart comparing the safe pull strength of 1-1/2 in SDR 11 duct across documents](/images/education/optical-training/hdpe-innerduct-datasheet-sdr-inside-diameter-definition-safe-pull-strength-basis-bend-radius-friction-coefficient-readout/bars-en.svg)
+
+- Bars are the safe pull strength (lb) each document prints, and the calculation basis differs by document
+
+- The line under each bar is the basis DMS fitted to the numbers, not a formula the document gives
+
+- The value limits pulling the duct itself, not the cable placed inside it
+
+PPI TN-63 says a conduit stretches and recovers under a short pull only if the tensile load stays within 40 percent of the rated yield strength, and that 40 percent is built into its equation; 40 percent of 3,000 psi is 1,200 psi. The Dura-Line 80 percent corresponds to 2,400 psi on the same 3,000 psi, so the ratio 2,249 to 1,187 is about 1.89 (DMS calculation). Across the other sizes, 80 percent of 3,000 psi on the minimum-wall area lands within 0.5 percent of the Dura-Line table from 1/2 to 4 in, while the catalog note (25 percent safety factor, average wall) misses by about 4 percent at 1/2 in (DMS calculation). The table therefore fits the data-sheet wording better, but the two explanations still differ inside one manufacturer's documents.
+
+PPI TN-63 adds that a duct pulled past yield elongates permanently and necks down, and the narrowed point can later block a cable. It also gives reduction factors: 0.95 when the pull lasts more than 1 and up to 12 hours, and 0.8 when the duct is sustained between 90 and 100 F under tension. Hypothetical calculation: the PPI standard-strength table value for 1-1/4 in SDR 11 is 910 lb, so a 2-hour pull at 95 F gives 910 x 0.8 x 0.95, about 692 lb, roughly 2.5 times below the Dura-Line table value of 1,717 lb. No temperature or time factor appeared in the Dura-Line pages read. Material grade also changes the value. PPI explains that the fourth digit of the ASTM D3350 cell class means 3,000 psi at 4 and 3,500 psi at 5; FDOT lists PE334480E and NIPSCO requires PE335430 (DMS interpretation: the NIPSCO duct is in the higher-strength family).
+
+## Is the bend radius supported or unsupported, and how many diameters?
+
+Even the multiple differs between documents. For 1-1/2 in SDR 11 (1.900 in OD) the documents read give the following.
+
+| Document | Wording | Value | Multiple of OD (DMS calculation) |
+| --- | --- | --- | --- |
+| Dura-Line | supported bend radius | 19 in | 10 |
+| Dura-Line | unsupported bend radius | 38 in | 20 |
+| Fiber in Stock | minimum unsupported bend radius | 20 in | about 10.5 |
+| innerduct.com dimensional table | bend radius (standard wall) | 17 in | about 8.9 |
+| NIPSCO | supported radius | 10 diameters | 10 |
+| QualPol | minimum bend radius | 25 times OD | 47.5 in |
+
+The Dura-Line data sheet says the unsupported bend radius is followed during installation and the supported bend radius is a post-installation measurement. For the same duct, Dura-Line's unsupported 38 in and Fiber in Stock's unsupported 20 in differ by nearly a factor of two, and the documents do not show whether the two unsupported values share one definition (further verification needed). Larger ducts change the multiple: Dura-Line gives 11 and 22 times OD for 3 to 6 in and 18 and 27 times for 8 to 16 in. The cable inside has its own bend radius; the OCC Fiber In Conduit specification gives 18.0 cm (7.1 in) during installation and 12.0 cm (4.7 in) long term for its 96-fiber cable.
+
+## What test basis is the friction coefficient written on?
+
+Look at the test method and lubrication before the number. The wording in the documents read is as follows.
+
+| Document | Wording | Test basis |
+| --- | --- | --- |
+| Dura-Line data sheet | SILICORE ULF 0.07, non-lubricated HDPE conduit 0.18 to 0.22 | internal test method |
+| PPI MS-5 | dynamic coefficient of friction 0.20 or less after factory pre-lubrication | Telcordia GR-356-CORE section 4.2.5 |
+| Reliance RELPIPE | internal coefficient of friction 0.20 or less | no method printed |
+| Fiber in Stock | rib conduit has 75 percent less friction than unlubricated smooth wall | says only a GR-356 test |
+| Blue Diamond | lowest friction of non-lubricated innerduct | no number |
+
+The 0.18 to 0.22 range for unlubricated HDPE straddles a 0.20 limit, so using the same figure as an acceptance criterion would let unlubricated duct pass or fail depending on the sample (DMS interpretation). Record lubricated or not, static or dynamic, the test method, and the cable jacket it was paired with on one line. PPI MS-5 also says lubricants must be chemically compatible with both the conduit and the cable jacket. Field lubricants were covered in the 8 December lesson.
+
+## In what order do you copy a datasheet and set the limit?
+
+Write the duct limit, the cable limit and the equipment limit separately, then work to the lowest. The order is as follows.
+
+![Order for reading an innerduct datasheet and setting the limit](/images/education/optical-training/hdpe-innerduct-datasheet-sdr-inside-diameter-definition-safe-pull-strength-basis-bend-radius-friction-coefficient-readout/concept-en.svg)
+
+- Copy the wall type and standard number, OD, minimum wall, the name of the inside-diameter column and the wall tolerance on one line
+
+- Copy the safe pull strength with its calculation basis and apply the temperature and time factors
+
+- Split the bend radius into supported and unsupported, and the friction coefficient into lubrication and test method
+
+The limit for pulling the duct and the limit for the cable inside are different documents. PPI TN-59 says fiber cables designed to be pulled into underground conduit usually have a safe working load of 600 lb, and the OCC specification gives a cable installation tensile load of 2,700 N (600 lb). For 1/2 in SDR 13.5 innerduct the safe pull strength is 208 lb in PPI standard strength, 320 lb at Fiber in Stock and 365 lb at Dura-Line, all below 600 lb. When pulling small innerduct, the duct can reach its limit before the cable would (DMS interpretation). PPI TN-59 also gives an industry guideline of limiting total direction change to 360 degrees and describes preventing twist with a swivel.
+
+Check the length afterwards. PPI TN-63 says the duct stretches while pulled and then contracts, so leave 3 to 5 percent extra slack, let it relax at least as long as the pull took, and if possible overnight before cutting the end. Hypothetical calculation: on a 1,000 ft run that is 30 to 50 ft of slack. For HDD pulls it gives a bore diameter of at least 1.5 times the conduit OD.
+
+## How do you handle lines that disagree between documents?
+
+Copy what is printed and mark the lines that do not match. The lines that disagreed in the documents read are as follows.
+
+| Item | Documents read | What does not match |
+| --- | --- | --- |
+| 1-1/2 in SDR 11 safe pull strength | PPI 1,187 lb, Fiber in Stock 1,760 lb, Dura-Line 2,249 lb | different allowable-stress bases, and Fiber in Stock prints none |
+| Dura-Line calculation note | catalog: 25 percent safety factor and average wall; data sheet: 80 percent | two explanations inside one manufacturer |
+| 1-1/2 in SDR 13.5 safe pull strength | Fiber in Stock 1,455 lb, Dura-Line 1,867 lb, PPI standard 996 lb | up to about 1.9 times for the same duct |
+| 1-1/4 in SDR 11 inside diameter | 1.318, 1.332, 1.338, 1.358 | different column names and definitions |
+| Unsupported bend radius | Dura-Line 38 in, Fiber in Stock 20 in | about 1.9 times, no definition given |
+| PPI TN-63 table 3 | the 1-1/4 in row is printed as 1 1/2 twice | the first row (1,077 lb and so on) is confirmed as 1-1/4 in by the newton appendix |
+
+The sources have limits. Corning AE Note 136 and procedure 005-011, a New York State DOT specification and a distributor page could not be read directly and were seen only as search excerpts, so they were not used as evidence. The text of ASTM F2160 and Telcordia GR-356 was not read, so the test clauses and acceptance conditions were not checked. The innerduct.com and Fiber in Stock pages carry the same tables and count as one independent source. Some documents carry no date, so currency could not be confirmed. The conversions, area ratios and reduction-factor figures above are DMS calculations under hypothetical conditions, and no duct was tested.
+
+## Checklist
+
+- Did you copy the standard number, wall type (SDR), OD and minimum wall on one line of the datasheet?
+
+- Did you write the name of the inside-diameter column (minimum, average, OD minus walls) and use the narrowest value for cable clearance?
+
+- Did you record the safe pull strength with its basis (allowable stress or safety factor), temperature and time under tension?
+
+- Did you split the bend radius into supported and unsupported, and give the friction coefficient with lubrication and test method?
+
+- Did you write the duct, cable, winch line and breakaway limits separately and set the limit to the lowest?
+
+## Review questions
+
+### 1. A 1-1/4 in SDR 11 duct is printed with inside diameters of 1.318, 1.338 and 1.358 in. Which do you use to check cable clearance?
+
+Answer and explanation: Use the narrowest, 1.318 in. The 1.358 value is the outside diameter minus two minimum walls, so a real duct can be narrower, and it overstates the area by about 6 percent. The 1.318 value is the inside diameter when the wall is as thick as the tolerance allows (DMS calculation).
+
+### 2. You pull 1-1/4 in SDR 11 innerduct for 2 hours at 95 F. Apply the reduction factors to the PPI TN-63 standard-strength table value of 910 lb.
+
+Answer and explanation: Multiply by the temperature factor 0.8 and the time factor 0.95: 910 x 0.8 x 0.95, about 692 lb. That is roughly 2.5 times below the Dura-Line table value of 1,717 lb, because the bases differ, so decide which basis you follow before setting a number (DMS calculation).
+
+### 3. May you use the Dura-Line table value of 1,717 lb as the pulling limit of a fiber cable placed in that duct?
+
+Answer and explanation: No. The value is the limit for pulling the duct itself. The cable inside follows its manufacturer's limit, and in the documents read the typical value for conduit-pull fiber cable was 600 lb (PPI TN-59, OCC).
+
+## Sources and editions
+
+- [Dura-Line: Smoothwall (SDR/SCH) technical specifications, DL.SMOOTHWALL-US.6.2025 (search metadata 2025-06-02) (June 2025 edition (search metadata 2025-06-02))](https://www.duraline.com/-/ods/Resource/151/3008/Original/DL_Smoothwall_6.25.pdf?version=1749056983) · size and wall-type table (nominal OD, OD tolerance, minimum wall, wall tolerance, average and minimum ID, weight, supported and unsupported bend radius, SWPS); bend radius notes of 10 and 20 times OD for 1/2 to 2-1/2 in; note that SWPS uses a 25 percent safety factor with a 3,000 psi minimum resin tensile strength and average OD and wall; 1-1/2 in SDR 11 row: minimum wall 0.173, average ID 1.533, minimum ID 1.512, bend radius 19 and 38 in, SWPS 2,249 lb
+
+- [Dura-Line: Smoothwall 1-1/2 in SDR 11 HDPE conduit technical data sheet (footer 2026-12-07/US_Standard_Smoothwall(SDR_SCH)) (footer 2026-12-07 at download)](https://www.duraline.com/-/pdf/US/en/1002/US/en/Smoothwall%201%201_2%22%20SDR%2011.pdf) · same 1-1/2 in SDR 11 values as the catalog (SWPS 2,249 lb, bend radius 19 and 38 in) with the footnote that safe working pull strength is calculated at 80 percent of tensile or breaking strength, that unsupported bend radius is followed during installation and supported bend radius is a post-installation measurement, and a friction coefficient of 0.07 for SILICORE ULF versus 0.18 to 0.22 for non-lubricated HDPE conduit (internal test method)
+
+- [Dura-Line: Cable-in-Conduit Communication, DL.CIC-COMM.6.25 (search metadata 2025-06-23) (June 2025 edition (search metadata 2025-06-23))](https://www.duraline.com/-/ods/Resource/4244/3016/Original/DL_CIC%20Communicaton_8.24.pdf?version=1750772455) · wall types SDR 11, SDR 13.5, Schedule 40 and 80 for sizes 16/13 mm to 2 in, ETL listing to UL standards, SILICORE ULF lining described as 60 percent lower friction, and the same SWPS values as the Smoothwall catalog for 1/2 to 1-1/4 in SDR 11 (440, 687, 1,078, 1,717 lb)
+
+- [Plastics Pipe Institute (PPI): TN-63 Safe Pull Strength Calculations for Conduit: Including Derating Factors (search metadata 2021-06-10) (2021 (search metadata 2021-06-10))](https://plasticpipe.org/common/Uploaded%20files/Technical/PPI-TN-63.pdf) · safe pull strength equation, yield design stress 1,200 psi (standard strength) and 1,400 psi (higher strength) at 73 F, time-under-tension factor, tables 3 to 8 (1-1/2 in SDR 11 standard 1,187 lb, higher strength 1,385 lb), temperature multiplier table, 40 percent of yield recovery limit, 3 to 5 percent slack, relax time, 1.5 times OD bore for HDD
+
+- [Plastics Pipe Institute (PPI): TN-59 Comparison of HDPE Conduit and Fabric Divider Installed as Innerduct (August 2019 edition; the 2024 edition was seen only as a search excerpt) (August 2019 edition (2024 edition seen only as a search excerpt))](https://conduitcalc.plasticpipe.org/pdf/tn-59.pdf) · ASTM F2160 definition of innerduct, trade size 1/2 to 2 in, typical winching and jetting distances, 360 degree total direction change guideline, safe working load of about 600 lb for traditional conduit-pull fiber cables, twist avoidance with swivel and staggered harness
+
+- [Plastics Pipe Institute (PPI): MS-5 Model Specification for HDPE Solid Wall Conduit (2024, search metadata 2024-07-12) (2024 (search metadata 2024-07-12))](https://plasticpipe.org/common/Uploaded%20files/Technical/PPI-MS-05.pdf) · allowable product standards (AASHTO R 63, ASTM F2160, ASTM D3485, CSA C22.2 No. 327, NEMA TC 7, UL 651A, UL 1990), friction reduction by lubrication or ribbing with a dynamic coefficient of friction of 0.20 or less per Telcordia GR-356-CORE section 4.2.5, pull media and marking clauses
+
+- [Plastics Pipe Institute (PPI): TN-50 Guide to Specifying HDPE Conduit (2025 page footer) (2025 edition (page footer))](https://plasticpipe.org/common/Uploaded%20files/Technical/PPI-TN-50.pdf) · definitions of DR, SDR and SIDR, the table of wall types and diameters per standard (ASTM F2160, ASTM D3485, NEMA TC 7, UL 651A, UL 1990), warning that citing outdated conduit standards can lead to wrong conduit
+
+- [ASTM International: F2160-22a Standard Specification for Solid Wall HDPE Conduit Based on Controlled Outside Diameter (catalog page, scope and abstract only; the standard text was not read) (15 September 2022 (scope and abstract on the catalog page only, standard text not read))](https://www.astm.org/f2160-22a.html) · scope: non-pressure conduit, duct and innerduct for protecting fiber optic and power cables; OD or ID controlled solid wall in SDR 9, SDR 11, SDR 13.5, DR 15.5, Schedule 40, Schedule 80, true-sized and SIDR dimensions, with or without ribs and with an optional coextruded layer
+
+- [Fiber in Stock (distributor): HDPE Innerduct, smooth wall page with SDR 13.5, SDR 11 and Schedule 40 tables (undated, read 2026-12-15) (undated, read 15 December 2026)](https://www.fiberinstock.com/hdpe-innerduct) · SDR 11 table with outside diameter plus .012 in, wall thickness plus tolerance, inside diameter, minimum unsupported bend radius and safe working pull strength (1-1/2 in: wall .173 plus .026, ID 1.528, 20 in, 1,760 lb); SDR 13.5 1-1/2 in 1,455 lb; claim that rib conduit has 75 percent less friction than unlubricated smooth wall under GR-356
+
+- [innerduct.com (distributor): HDPE Innerduct, smooth wall page (search metadata 2023-11-03) (search metadata 2023-11-03)](https://innerduct.com/hdpe-innerduct/) · same tables as the Fiber in Stock page plus a dimensional table with standard wall, SDR 13.5 and SDR 11 minimum wall, average ID and weight, and a bend radius column (1-1/4 in 15 in; 1-1/2 in 17 in); the two pages carry the same figures and are counted as one independent set
+
+- [Optical Cable Corporation (OCC): Fiber In Conduit (FIC) specifications (search metadata 2025-07-28) (search metadata 2025-07-28)](https://www.occfiber.com/wp-content/uploads/2021/02/OCC-Fiber-In-Conduit-Specifications-25.pdf) · conduit characteristics for 1.00 and 1.25 in SDR 13.5 and SDR 11 (minimum ID, nominal OD, mean wall, weight; 1.25 in SDR 11 minimum ID 1.318 and mean wall 0.161), cable installation tensile load 2,700 N (600 lb) and bend radius 6.0 to 10.8 in during installation
+
+- [Florida Department of Transportation: Innerduct and Accessories, qualified products listing (search metadata 2024-05-08) (search metadata 2024-05-08)](https://path.fdot.gov/Resources/9ab49c86-5172-434d-a21d-0195efec11cf.pdf) · small and large diameter size lists by SDR and Schedule with nominal outside diameter, an inside diameter column and minimum wall (1-1/4 in SDR 11: 1.660, 1.358, .151), reference to ASTM F2160 and an ASTM D3350 cell classification of PE334480E
+
+- [Northern Indiana Public Service Company (NIPSCO): M 18-450 Conduit, High Density Polyethylene (search metadata 2023-04-26) (search metadata 2023-04-26)](https://www.nipsco.com/docs/librariesprovider11/partner-with-us/builders-and-developers/electrical-standards/general-standards/m18450.pdf) · minimum cell classification PE335430 per ASTM D3350, duct bendable to a supported radius of 10 diameters, -30 F to 130 F service range, ovality limit, optical fiber duct table for 1, 1-1/4 and 2 in SDR 11 (minimum ID 1.035, 1.318, 1.891)
+
+- [Blue Diamond Industries: Product catalog, communication and HDPE conduit (file name 060826, search metadata 2024-05-16) (file name 060826 (search metadata 2024-05-16))](https://www.bdiky.com/wp-content/uploads/2026/06/Blue-Diamond-Product-Brochure-NoMicroDuct-060826.pdf) · smooth wall innerduct described as having the lowest friction of all non-lubricated innerduct, ribbed wall for blowing, ASTM F2160 SDR dimension tables of nominal ID, minimum wall and weight, no bend radius or pull strength columns
+
+- [QualPol: HDPE Conduit product page (undated, read 2026-12-15) (undated, read 15 December 2026)](https://qualpol.com/products/conduit.html) · made to ASTM F2160 dimensions, SDR 11 table (1-1/2 in: ID 1.554, wall 0.173), material properties listing a minimum bend radius of 25 times OD
+
+- [Reliance Polymers (RELPIPE): HDPE duct technical data sheet for 40/33 mm telecom duct (search metadata 2024-12-05) (search metadata 2024-12-05)](https://www.ril.com/sites/default/files/2024-12/Data_sheet_HDPE_Telecom_Duct.pdf) · metric OD/ID duct with a silicone inner layer, nominal OD 40 mm, wall 3.5 mm, ovality below 1.4 mm, internal coefficient of friction 0.20 or less, crush resistance and tensile requirements
+
+## Continue with
+
+- [Reading air-blown micro cable and microduct datasheets](/en/education/optical-training/air-blown-micro-cable-microduct-datasheet-fill-ratio-definition-duct-id-pressure-tension-bend-readout)
+
+- [Reading cable pulling lubricant datasheets](/en/education/optical-training/fiber-cable-pulling-lubricant-datasheet-friction-test-basis-jacket-compatibility-temperature-range-quantity-formula-readout)
+
+- [Optical field training course](/fttx-training)

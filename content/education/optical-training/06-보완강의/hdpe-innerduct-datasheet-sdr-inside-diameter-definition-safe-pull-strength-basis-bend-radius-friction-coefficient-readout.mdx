@@ -1,0 +1,188 @@
+---
+title: "HDPE 이너덕트 사양서의 SDR·내경 정의·안전 인장 강도 기준·굽힘 반경·마찰계수 판독"
+date: "2026-12-15"
+desc: "HDPE 이너덕트 사양서에서 SDR과 최소 벽 두께의 관계, 문서마다 다른 내경 열(최소 내경, 평균 내경, 외경에서 벽을 뺀 값), 같은 1-1/2인치 SDR 11 관의 안전 인장 강도가 1,187 lb에서 2,249 lb까지 갈리는 계산 기준, 지지와 비지지 굽힘 반경, 마찰계수의 시험 기준을 읽는 10분 교안입니다. Dura-Line, PPI TN-63·TN-59·MS-5·TN-50, 유통사, OCC, FDOT, NIPSCO 자료를 비교해 관의 한계와 케이블의 한계를 따로 적는 순서를 다룹니다."
+coverImage: "/images/education/optical-training/hdpe-innerduct-datasheet-sdr-inside-diameter-definition-safe-pull-strength-basis-bend-radius-friction-coefficient-readout/cover.svg"
+readTime: "10 min"
+lang: "ko"
+---
+
+HDPE 이너덕트(innerduct, 큰 관 안에 나누어 넣는 작은 광케이블용 관) 사양서의 안전 인장 강도는 같은 1-1/2인치 SDR 11 관인데도 문서마다 1,187 lb, 1,760 lb, 2,249 lb로 다르게 적혀 있습니다. 관은 같고 항복 강도 가운데 얼마를 허용하는지가 다르기 때문입니다(DMS 계산). 이 값은 관 자체를 끌어당길 때의 한계이고 그 안에 넣는 광케이블의 한계가 아니므로, 사양서를 옮길 때는 SDR과 내경의 정의, 인장 강도의 계산 기준, 굽힘 반경이 지지인지 비지지인지, 마찰계수의 시험 기준을 먼저 확인합니다.
+
+2026년 12월 15일 확인한 공개 자료 기준입니다.
+
+## 학습 목표
+
+- SDR 값에서 최소 벽 두께를 구하고, 문서마다 다른 내경 열(최소 내경, 평균 내경, 외경에서 벽을 뺀 값)을 구분해 옮깁니다.
+
+- 안전 인장 강도(safe working pull strength, SWPS 또는 SPS)를 계산 기준과 함께 옮기고, 온도와 인장 시간에 따른 감소 계수를 적용합니다.
+
+- 굽힘 반경의 지지·비지지 구분과 마찰계수의 시험 기준을 확인하고, 관의 한계와 케이블의 한계를 따로 적습니다.
+
+## SDR 숫자와 내경은 문서마다 같은 뜻입니까?
+
+SDR은 같은 뜻이고 내경은 같은 뜻이 아닙니다. PPI TN-50은 표준 치수비(SDR, standard dimension ratio)를 평균 외경을 최소 벽 두께로 나눈 값으로 정의하고, 내경을 기준으로 하는 SIDR을 따로 둡니다. 1-1/2인치 관은 외경 1.900인치, 최소 벽 0.173인치이므로 1.900을 0.173으로 나눈 약 10.98이 SDR 11입니다(DMS 계산). ASTM F2160 소개 쪽은 이 규격이 SDR 9, SDR 11, SDR 13.5, DR 15.5, Schedule 40과 80, True-size, SIDR 치수를 외경 또는 내경 제어 단일 벽 관으로 다룬다고 적습니다. 본문은 읽지 못했습니다.
+
+문제는 내경 열입니다. 같은 1-1/4인치 SDR 11(외경 1.660인치, 최소 벽 0.151인치)을 읽으면 내경이 네 가지로 갈립니다.
+
+| 문서 | 열 이름 | 내경(인치) | DMS 계산으로 맞춰 본 식 |
+| --- | --- | --- | --- |
+| Dura-Line 카탈로그, OCC, NIPSCO | 최소 내경(Min ID, Minimum I.D.) | 1.318 | 1.660 - 2 x (0.151 + 벽 공차 0.020) |
+| Fiber in Stock | 내경 | 1.332 | 1.660 - 2 x (0.151 + 공차 0.026의 절반) |
+| Dura-Line 카탈로그 | 평균 내경(Avg ID) | 1.338 | 1.660 - 2 x (0.151 + 공차 0.020의 절반) |
+| FDOT, QualPol | 내경 | 1.358 | 1.660 - 2 x 0.151 |
+
+식은 문서가 설명한 것이 아니라 숫자를 맞춰 본 DMS 계산입니다. 이렇게 읽으면 1.358은 벽이 최소값일 때의 내경이어서 실제 관은 이보다 좁을 수 있고, 1.318은 벽이 허용 한계까지 두꺼울 때의 값입니다. 케이블이 통과하는지 볼 때 1.358을 쓰면 단면적이 1.358의 제곱을 1.318의 제곱으로 나눈 약 1.062배, 곧 약 6% 크게 계산됩니다(DMS 계산). 같은 1-1/2인치 SDR 11의 벽 공차도 Dura-Line은 +0.021, Fiber in Stock은 +.026으로 달라 Dura-Line 평균 내경 1.533과 Fiber in Stock 내경 1.528로 갈립니다.
+
+규격 이름도 다릅니다. Dura-Line은 ASTM F2160, D3350, D3485, NEMA TC-7, UL 651A, UL 1990, Bellcore GR-356, CSA C22.2 No. 327-18 가운데 하나 이상을 만족한다고 적고, Fiber in Stock 표는 ASTM D3035를 인용합니다. PPI TN-50은 오래된 관 규격을 인용하면 용도에 맞지 않거나 규격대로 만들 수 없는 사양이 될 수 있다고 경고하므로, 줄마다 규격 번호를 같이 옮깁니다(DMS 해석).
+
+## 안전 인장 강도는 무엇을 기준으로 계산합니까?
+
+같은 관에서도 항복 강도의 몇 %까지 허용하는지에 따라 값이 약 두 배까지 벌어집니다. 1-1/2인치 SDR 11에서 읽은 값은 다음과 같습니다.
+
+| 문서 | 안전 인장 강도 | 문서가 적은 기준 | DMS 계산 |
+| --- | --- | --- | --- |
+| PPI TN-63 표준 강도 | 1,187 lb | 항복 설계 응력 1,200 psi, 73 F, 인장 1시간 이하 | 1,200 psi x 평균 벽 면적 약 0.9895 제곱인치 = 1,187 lb |
+| PPI TN-63 고강도 | 1,385 lb | 항복 설계 응력 1,400 psi | 같은 식에 1,400 psi |
+| Fiber in Stock | 1,760 lb | 기준 적혀 있지 않음 | 확인할 수 없음 |
+| Dura-Line 카탈로그와 시트 | 2,249 lb | 카탈로그는 안전율 25%와 수지 최소 인장 강도 3,000 psi, 시트는 인장 또는 파단 강도의 80% | 3,000 psi의 80%인 2,400 psi x 최소 벽 면적 약 0.9386 제곱인치 = 2,253 lb |
+
+![1-1/2인치 SDR 11의 안전 인장 강도를 문서별로 나란히 놓은 막대 그림](/images/education/optical-training/hdpe-innerduct-datasheet-sdr-inside-diameter-definition-safe-pull-strength-basis-bend-radius-friction-coefficient-readout/bars-ko.svg)
+
+- 막대는 문서가 적은 안전 인장 강도(lb)이며 문서마다 계산 기준이 다릅니다
+
+- 아래 줄은 DMS가 숫자를 맞춰 본 기준이며 문서가 설명한 식이 아닙니다
+
+- 이 값은 관을 끌어당길 때의 한계이고 안에 넣는 케이블의 한계가 아닙니다
+
+PPI TN-63은 짧은 시간의 당김에서 관이 늘어났다가 회복하려면 인장 하중이 항복 강도의 40%를 넘지 않아야 하며, 그 40%가 식에 들어 있다고 적습니다. 3,000 psi의 40%가 1,200 psi입니다. Dura-Line의 80%는 같은 3,000 psi의 두 배인 2,400 psi에 해당해, 두 값의 비 2,249 대 1,187은 약 1.89배입니다(DMS 계산). 나머지 크기도 맞춰 보면 3,000 psi의 80%와 최소 벽 면적은 1/2인치에서 4인치까지 Dura-Line 표 값의 0.5% 안에 들어맞고, 카탈로그 주석의 25% 안전율과 평균 벽 방식은 1/2인치에서 약 4% 벗어납니다(DMS 계산). 그래서 Dura-Line 표 값은 시트의 80% 설명에 더 가깝지만, 두 설명이 한 제조사 문서 안에서 다르게 적혀 있다는 점은 그대로 남습니다.
+
+PPI TN-63은 항복을 넘게 당기면 그 지점이 영구히 늘어나 지름이 줄고(necked down) 나중에 케이블이 걸릴 수 있다고 적습니다. 감소 계수도 있습니다. 인장이 1시간을 넘어 12시간까지면 0.95, 사용 중 관 온도가 화씨 90에서 100도이면 0.8을 곱합니다. 가상 계산입니다. 1-1/4인치 SDR 11의 PPI 표준 강도 표 값은 910 lb이므로, 95 F에서 2시간 당기면 910 x 0.8 x 0.95 = 약 692 lb가 되어 Dura-Line 표의 1,717 lb와 약 2.5배 차이가 납니다. Dura-Line 문서에는 온도와 시간 감소 계수가 보이지 않았습니다. 재료 등급도 값을 바꿉니다. PPI는 ASTM D3350 셀 분류 4번째 숫자가 4이면 3,000 psi, 5이면 3,500 psi를 뜻한다고 적고, FDOT는 PE334480E를, NIPSCO는 PE335430을 요구합니다(DMS 해석: NIPSCO 관은 고강도 계열).
+
+## 굽힘 반경은 지지와 비지지, 몇 배로 적혀 있습니까?
+
+배수 자체가 문서마다 다릅니다. 1-1/2인치 SDR 11(외경 1.900인치)에서 읽은 값은 다음과 같습니다.
+
+| 문서 | 문서의 표현 | 값 | 외경 배수(DMS 계산) |
+| --- | --- | --- | --- |
+| Dura-Line | 지지 굽힘 반경 | 19인치 | 10배 |
+| Dura-Line | 비지지 굽힘 반경 | 38인치 | 20배 |
+| Fiber in Stock | 최소 비지지 굽힘 반경 | 20인치 | 약 10.5배 |
+| innerduct.com 치수표 | 굽힘 반경(표준 벽) | 17인치 | 약 8.9배 |
+| NIPSCO | 지지 반경 | 지름의 10배 | 10배 |
+| QualPol | 최소 굽힘 반경 | 외경의 25배 | 47.5인치 |
+
+Dura-Line 시트는 비지지 굽힘 반경을 설치 중에 따르고 지지 굽힘 반경은 설치 후 측정값이라고 적습니다. 같은 관에서 Dura-Line의 비지지 38인치와 Fiber in Stock의 비지지 20인치가 거의 두 배 차이이므로, 두 문서의 비지지가 같은 정의인지 문서만으로는 알 수 없습니다(추가 검증 필요). 큰 관에서는 배수도 달라집니다. Dura-Line은 3에서 6인치는 11배와 22배, 8에서 16인치는 18배와 27배라고 적습니다. 관 안에 들어가는 케이블의 굽힘 반경은 따로 있습니다. OCC의 관 속 광케이블(Fiber In Conduit) 사양서는 96심 케이블에서 설치 중 18.0 cm(7.1인치), 장기 12.0 cm(4.7인치)를 적습니다.
+
+## 마찰계수는 어떤 시험 기준으로 적혀 있습니까?
+
+숫자보다 시험 방법과 윤활 여부를 먼저 봅니다. 읽은 문서의 문구는 다음과 같습니다.
+
+| 문서 | 문구 | 시험 기준 |
+| --- | --- | --- |
+| Dura-Line 시트 | SILICORE ULF 0.07, 무윤활 HDPE 관 0.18에서 0.22 | 자체 시험법 |
+| PPI MS-5 | 공장 사전 윤활 후 동적 마찰계수 0.20 이하 | Telcordia GR-356-CORE 4.2.5 |
+| Reliance RELPIPE | 내부 마찰계수 0.20 이하 | 시험법 적혀 있지 않음 |
+| Fiber in Stock | 리브 관이 무윤활 매끈한 관보다 마찰 75% 적음 | GR-356 시험이라고만 적음 |
+| Blue Diamond | 비윤활 이너덕트 중 가장 낮은 마찰 | 숫자 없음 |
+
+무윤활 HDPE 관의 0.18에서 0.22는 0.20 한계를 가운데에 끼고 있어서, 같은 숫자를 합격 기준으로 쓰면 무윤활 관은 합격과 불합격이 갈립니다(DMS 해석). 그래서 마찰계수를 옮길 때는 윤활 여부, 정적인지 동적인지, 어느 시험법인지, 어느 케이블 외피와 짝인지를 한 줄에 적습니다. PPI MS-5는 윤활제가 관과 케이블 외피에 모두 화학적으로 맞아야 한다고도 적습니다. 현장 윤활제 쪽은 12월 8일 교안에서 다뤘습니다.
+
+## 사양서를 옮기고 한계를 정하는 순서는 무엇입니까?
+
+관의 한계, 케이블의 한계, 장비의 한계를 따로 적고 그중 가장 낮은 값에 맞춥니다. 순서는 다음과 같습니다.
+
+![이너덕트 사양서를 읽고 한계를 정하는 순서](/images/education/optical-training/hdpe-innerduct-datasheet-sdr-inside-diameter-definition-safe-pull-strength-basis-bend-radius-friction-coefficient-readout/concept-ko.svg)
+
+- 벽 종류와 규격 번호, 외경, 최소 벽, 내경 열의 이름과 벽 공차를 같은 줄에 옮깁니다
+
+- 안전 인장 강도는 계산 기준과 함께 옮기고 온도와 시간 감소 계수를 적용합니다
+
+- 굽힘 반경은 지지와 비지지로, 마찰계수는 윤활과 시험법으로 나누어 적습니다
+
+관을 끌어당길 때의 한계와 관 안에 넣는 케이블의 한계는 다른 문서입니다. PPI TN-59는 관로에 끌어넣도록 설계된 전통 광케이블의 안전 작업 하중이 보통 600 lb라고 적고, OCC 사양서는 케이블 설치 인장 하중을 2,700 N(600 lb)으로 적습니다. 1/2인치 SDR 13.5 이너덕트의 안전 인장 강도는 PPI 표준 강도 208 lb, Fiber in Stock 320 lb, Dura-Line 365 lb로 모두 600 lb보다 낮습니다. 작은 이너덕트를 당길 때는 케이블보다 관이 먼저 한계에 닿을 수 있다는 뜻입니다(DMS 해석). PPI TN-59는 총 방향 변화를 360도 안으로 제한하라는 업계 지침과 스위벨로 꼬임을 막는 방법도 적습니다.
+
+설치 뒤 길이도 확인합니다. PPI TN-63은 당긴 만큼 관이 늘어났다가 줄어들므로 3에서 5% 여유 길이를 두고, 당긴 시간만큼 이상 이완시키며 가능하면 하룻밤 두었다가 끝을 자르라고 적습니다. 가상 계산으로 1,000 ft 구간이면 여유 길이가 30에서 50 ft입니다. HDD로 당길 때 보어 지름은 관 외경의 1.5배 이상으로 적습니다.
+
+## 사양서끼리 맞지 않는 줄은 어떻게 처리합니까?
+
+문서에 적힌 대로 옮기고 어긋나는 줄을 표시합니다. 이번에 읽은 문서에서 어긋난 줄은 다음과 같습니다.
+
+| 대상 | 읽은 문서 | 어긋나는 점 |
+| --- | --- | --- |
+| 1-1/2인치 SDR 11 안전 인장 강도 | PPI 1,187 lb, Fiber in Stock 1,760 lb, Dura-Line 2,249 lb | 허용 응력 기준이 다르고 Fiber in Stock은 기준이 없음 |
+| Dura-Line 계산 설명 | 카탈로그 25% 안전율과 평균 벽, 시트 80% | 한 제조사 안에서 두 설명이 다름 |
+| 1-1/2인치 SDR 13.5 안전 인장 강도 | Fiber in Stock 1,455 lb, Dura-Line 1,867 lb, PPI 표준 996 lb | 같은 관에서 최대 약 1.9배 |
+| 1-1/4인치 SDR 11 내경 | 1.318, 1.332, 1.338, 1.358 | 열 이름과 정의가 다름 |
+| 비지지 굽힘 반경 | Dura-Line 38인치, Fiber in Stock 20인치 | 약 1.9배, 정의 설명 없음 |
+| PPI TN-63 표 3 | 1-1/4인치 줄이 1 1/2로 두 번 인쇄됨 | 첫 줄(1,077 lb 등)은 N 단위 부록에서 1-1/4인치로 확인됨 |
+
+이번 자료의 한계도 있습니다. Corning 응용 노트 AEN136과 절차서 005-011, 뉴욕주 교통부 사양서, 판매업체 쪽 한 건은 직접 읽지 못해 검색 발췌만 보았으므로 근거로 쓰지 않았습니다. ASTM F2160과 Telcordia GR-356 본문은 읽지 못해 시험 조항과 판정 조건을 확인하지 못했습니다. innerduct.com과 Fiber in Stock 쪽은 같은 표라서 독립 자료 하나로 셉니다. 일부 문서는 날짜가 없어 현행 판인지 확인하지 못했습니다. 위의 환산, 단면적 비, 감소 계수 계산은 DMS 계산이고 가상 조건이며 이번에 관을 시험한 것이 아닙니다.
+
+## 업무 점검표
+
+- 쓰는 이너덕트 사양서에서 규격 번호, 벽 종류(SDR), 외경, 최소 벽 두께를 같은 줄에 옮겼습니까?
+
+- 내경 열의 이름(최소, 평균, 외경에서 벽을 뺀 값)을 적고 케이블 통과 검토에는 가장 좁은 값을 썼습니까?
+
+- 안전 인장 강도에 계산 기준(허용 응력 또는 안전율), 온도, 인장 시간을 같이 적었습니까?
+
+- 굽힘 반경을 지지와 비지지로 나누고, 마찰계수에 윤활 여부와 시험법을 적었습니까?
+
+- 관의 한계, 케이블의 한계, 윈치 줄과 브레이크어웨이의 한계를 따로 적고 가장 낮은 값을 기준으로 정했습니까?
+
+## 확인 문제와 정답
+
+### 1. 1-1/4인치 SDR 11 관의 내경이 1.318, 1.338, 1.358인치로 적혀 있습니다. 케이블이 통과하는지 볼 때 어느 값을 씁니까?
+
+정답·해설: 가장 좁은 1.318인치를 씁니다. 1.358은 외경에서 최소 벽의 두 배를 뺀 값이라 실제 관이 이보다 좁을 수 있고, 면적으로는 약 6% 크게 계산됩니다. 1.318은 벽이 공차 끝까지 두꺼울 때의 값입니다(DMS 계산).
+
+### 2. 1-1/4인치 SDR 11 이너덕트를 95 F에서 2시간 당깁니다. PPI TN-63 표준 강도 표 값 910 lb에 감소 계수를 적용하면 얼마입니까?
+
+정답·해설: 온도 계수 0.8과 시간 계수 0.95를 곱해 910 x 0.8 x 0.95 = 약 692 lb입니다. 같은 관의 Dura-Line 표 값 1,717 lb와는 기준이 달라 약 2.5배 차이가 나므로, 값을 정하기 전에 어느 기준을 따를지 먼저 정합니다(DMS 계산).
+
+### 3. Dura-Line 표의 안전 인장 강도 1,717 lb를 그 관 안에 넣을 광케이블의 견인 한계로 써도 됩니까?
+
+정답·해설: 쓰지 않습니다. 이 값은 관 자체를 당길 때의 한계입니다. 관 안에 넣는 케이블은 제조사 한계를 따르며, 읽은 자료에서 관로 견인용 광케이블의 전형값은 600 lb(PPI TN-59, OCC)였습니다.
+
+## 출처와 판본
+
+- [Dura-Line: Smoothwall (SDR/SCH) technical specifications, DL.SMOOTHWALL-US.6.2025 (search metadata 2025-06-02) (2025년 6월판(검색 메타데이터 2025-06-02))](https://www.duraline.com/-/ods/Resource/151/3008/Original/DL_Smoothwall_6.25.pdf?version=1749056983) · 크기·벽 종류 표(공칭 외경, 외경 공차, 최소 벽 두께, 벽 공차, 평균·최소 내경, 무게, 지지·비지지 굽힘 반경, SWPS), 1/2에서 2-1/2인치는 외경의 10배와 20배인 굽힘 반경 주석, SWPS는 최소 수지 인장 강도 3,000 psi에 안전율 25%와 평균 외경·평균 벽 두께를 쓴다는 주석, 1-1/2인치 SDR 11 줄(최소 벽 0.173, 평균 내경 1.533, 최소 내경 1.512, 굽힘 반경 19와 38인치, SWPS 2,249 lb)
+
+- [Dura-Line: Smoothwall 1-1/2 in SDR 11 HDPE conduit technical data sheet (footer 2026-12-07/US_Standard_Smoothwall(SDR_SCH)) (내려받은 날 바닥글 2026-12-07)](https://www.duraline.com/-/pdf/US/en/1002/US/en/Smoothwall%201%201_2%22%20SDR%2011.pdf) · 카탈로그와 같은 1-1/2인치 SDR 11 값(SWPS 2,249 lb, 굽힘 반경 19와 38인치)과 함께, 안전 작업 인장 강도를 인장 또는 파단 강도의 80%로 계산한다는 각주, 비지지 굽힘 반경은 설치 중에 따르고 지지 굽힘 반경은 설치 후 측정이라는 각주, 마찰계수 SILICORE ULF 0.07 대 무윤활 HDPE 관 0.18에서 0.22(자체 시험법)
+
+- [Dura-Line: Cable-in-Conduit Communication, DL.CIC-COMM.6.25 (search metadata 2025-06-23) (2025년 6월판(검색 메타데이터 2025-06-23))](https://www.duraline.com/-/ods/Resource/4244/3016/Original/DL_CIC%20Communicaton_8.24.pdf?version=1750772455) · 16/13 mm에서 2인치까지 SDR 11·SDR 13.5·Schedule 40·80 벽 종류, UL 규격 ETL 인증, 마찰 60% 낮은 SILICORE ULF 안쪽 층 설명, 1/2에서 1-1/4인치 SDR 11의 SWPS가 Smoothwall 카탈로그와 같음(440, 687, 1,078, 1,717 lb)
+
+- [Plastics Pipe Institute (PPI): TN-63 Safe Pull Strength Calculations for Conduit: Including Derating Factors (search metadata 2021-06-10) (2021년(검색 메타데이터 2021-06-10))](https://plasticpipe.org/common/Uploaded%20files/Technical/PPI-TN-63.pdf) · 안전 인장 강도 식, 73 F에서 항복 설계 응력 1,200 psi(표준 강도)와 1,400 psi(고강도), 인장 시간 계수, 표 3에서 8(1-1/2인치 SDR 11 표준 1,187 lb, 고강도 1,385 lb), 온도 보정 계수 표, 항복의 40% 회복 한계, 3에서 5% 여유 길이, 이완 시간, HDD 보어 지름 외경의 1.5배
+
+- [Plastics Pipe Institute (PPI): TN-59 Comparison of HDPE Conduit and Fabric Divider Installed as Innerduct (August 2019 edition; the 2024 edition was seen only as a search excerpt) (2019년 8월판(2024년판은 검색 발췌만 봄))](https://conduitcalc.plasticpipe.org/pdf/tn-59.pdf) · ASTM F2160의 이너덕트 정의, 1/2에서 2인치 호칭 크기, 윈치와 제트 포설의 전형 거리, 총 방향 변화 360도 지침, 관로 견인용 전통 광케이블의 안전 작업 하중 약 600 lb, 스위벨과 엇갈림 하네스로 꼬임 방지
+
+- [Plastics Pipe Institute (PPI): MS-5 Model Specification for HDPE Solid Wall Conduit (2024, search metadata 2024-07-12) (2024년(검색 메타데이터 2024-07-12))](https://plasticpipe.org/common/Uploaded%20files/Technical/PPI-MS-05.pdf) · 허용 제품 규격(AASHTO R 63, ASTM F2160, ASTM D3485, CSA C22.2 No. 327, NEMA TC 7, UL 651A, UL 1990), 윤활 또는 리브로 마찰을 줄이며 동적 마찰계수 0.20 이하(Telcordia GR-356-CORE 4.2.5 시험), 견인 매체와 표시 조항
+
+- [Plastics Pipe Institute (PPI): TN-50 Guide to Specifying HDPE Conduit (2025 page footer) (2025년판(쪽 바닥글))](https://plasticpipe.org/common/Uploaded%20files/Technical/PPI-TN-50.pdf) · DR·SDR·SIDR 정의, 규격별 벽 종류와 지름 표(ASTM F2160, ASTM D3485, NEMA TC 7, UL 651A, UL 1990), 오래된 관 규격을 인용하면 잘못된 관이 될 수 있다는 경고
+
+- [ASTM International: F2160-22a Standard Specification for Solid Wall HDPE Conduit Based on Controlled Outside Diameter (catalog page, scope and abstract only; the standard text was not read) (2022년 9월 15일(소개 쪽의 범위와 초록만, 규격 본문은 읽지 못함))](https://www.astm.org/f2160-22a.html) · 범위: 광케이블과 전력 케이블 보호용 비압력 관·덕트·이너덕트, 외경 또는 내경 제어 단일 벽, SDR 9·SDR 11·SDR 13.5·DR 15.5·Schedule 40·Schedule 80·True-size·SIDR 치수, 리브 유무와 선택적 공압출 층
+
+- [Fiber in Stock (distributor): HDPE Innerduct, smooth wall page with SDR 13.5, SDR 11 and Schedule 40 tables (undated, read 2026-12-15) (날짜 없음, 2026-12-15 읽음)](https://www.fiberinstock.com/hdpe-innerduct) · SDR 11 표(외경 +.012인치, 벽 두께와 공차, 내경, 최소 비지지 굽힘 반경, 안전 작업 인장 강도: 1-1/2인치는 벽 .173+.026, 내경 1.528, 20인치, 1,760 lb), SDR 13.5 1-1/2인치 1,455 lb, GR-356 시험에서 리브 관이 무윤활 매끈한 관보다 마찰이 75% 적다는 주장
+
+- [innerduct.com (distributor): HDPE Innerduct, smooth wall page (search metadata 2023-11-03) (검색 메타데이터 2023-11-03)](https://innerduct.com/hdpe-innerduct/) · Fiber in Stock 쪽과 같은 표에 표준 벽·SDR 13.5·SDR 11의 최소 벽·평균 내경·무게와 굽힘 반경 열(1-1/4인치 15인치, 1-1/2인치 17인치)이 더해진 치수표, 두 쪽은 같은 수치라 독립 자료 하나로 셈
+
+- [Optical Cable Corporation (OCC): Fiber In Conduit (FIC) specifications (search metadata 2025-07-28) (검색 메타데이터 2025-07-28)](https://www.occfiber.com/wp-content/uploads/2021/02/OCC-Fiber-In-Conduit-Specifications-25.pdf) · 1.00과 1.25인치 SDR 13.5·SDR 11 관 특성(최소 내경, 공칭 외경, 평균 벽, 무게, 1.25인치 SDR 11은 최소 내경 1.318과 평균 벽 0.161), 케이블 설치 인장 하중 2,700 N(600 lb)과 설치 중 굽힘 반경 6.0에서 10.8인치
+
+- [Florida Department of Transportation: Innerduct and Accessories, qualified products listing (search metadata 2024-05-08) (검색 메타데이터 2024-05-08)](https://path.fdot.gov/Resources/9ab49c86-5172-434d-a21d-0195efec11cf.pdf) · SDR·Schedule별 크기 목록의 공칭 외경, 내경 열, 최소 벽(1-1/4인치 SDR 11: 1.660, 1.358, .151), ASTM F2160과 ASTM D3350 셀 분류 PE334480E 언급
+
+- [Northern Indiana Public Service Company (NIPSCO): M 18-450 Conduit, High Density Polyethylene (search metadata 2023-04-26) (검색 메타데이터 2023-04-26)](https://www.nipsco.com/docs/librariesprovider11/partner-with-us/builders-and-developers/electrical-standards/general-standards/m18450.pdf) · ASTM D3350 최소 셀 분류 PE335430, 지지 반경 지름의 10배까지 구부림 가능, -30 F에서 130 F 사용 범위, 타원도 한계, 광케이블용 1·1-1/4·2인치 SDR 11 표(최소 내경 1.035, 1.318, 1.891)
+
+- [Blue Diamond Industries: Product catalog, communication and HDPE conduit (file name 060826, search metadata 2024-05-16) (파일 이름 060826(검색 메타데이터 2024-05-16))](https://www.bdiky.com/wp-content/uploads/2026/06/Blue-Diamond-Product-Brochure-NoMicroDuct-060826.pdf) · 비윤활 이너덕트 중 마찰이 가장 낮다는 매끈한 관 설명, 공기 포설용 리브 관, 공칭 내경·최소 벽·무게의 ASTM F2160 SDR 치수표(굽힘 반경과 인장 강도 열 없음)
+
+- [QualPol: HDPE Conduit product page (undated, read 2026-12-15) (날짜 없음, 2026-12-15 읽음)](https://qualpol.com/products/conduit.html) · ASTM F2160 치수 기준, SDR 11 표(1-1/2인치 내경 1.554, 벽 0.173), 최소 굽힘 반경 외경의 25배로 적은 재료 특성
+
+- [Reliance Polymers (RELPIPE): HDPE duct technical data sheet for 40/33 mm telecom duct (search metadata 2024-12-05) (검색 메타데이터 2024-12-05)](https://www.ril.com/sites/default/files/2024-12/Data_sheet_HDPE_Telecom_Duct.pdf) · 실리콘 안쪽 층이 있는 외경/내경 미터식 덕트, 공칭 외경 40 mm, 벽 3.5 mm, 타원도 1.4 mm 미만, 내부 마찰계수 0.20 이하, 압궤 저항과 인장 요구
+
+## 다음에 볼 교안
+
+- [마이크로덕트·에어블로잉 마이크로케이블 사양서 판독](/education/optical-training/air-blown-micro-cable-microduct-datasheet-fill-ratio-definition-duct-id-pressure-tension-bend-readout)
+
+- [포설용 윤활제 사양서 판독](/education/optical-training/fiber-cable-pulling-lubricant-datasheet-friction-test-basis-jacket-compatibility-temperature-range-quantity-formula-readout)
+
+- [광통신 현장 교육 과정 안내](/education/optical-training)
