@@ -299,14 +299,14 @@ export const knowledgeCurseEssayEn: IdeasEssay = {
     },
     {
       "type": "p",
-      "text": "Writing a job sheet before the instruction is covered in “Before you ask AI to do the job, write the one-page job sheet,” and the standard for judging the result in “AI Skill Acceptance Tests.”",
+      "text": "Writing a job sheet before the instruction is covered in “Before you ask AI to do the job, write the one-page job sheet,” and the standard for judging the result in “Acceptance Tests for an AI Skill.”",
       "links": [
         {
           "label": "Before you ask AI to do the job, write the one-page job sheet",
           "href": "/en/works/ai-skill-job-sheet"
         },
         {
-          "label": "AI Skill Acceptance Tests",
+          "label": "Acceptance Tests for an AI Skill",
           "href": "/en/works/ai-skill-acceptance-tests"
         }
       ]
