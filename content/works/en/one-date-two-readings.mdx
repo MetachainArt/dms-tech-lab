@@ -1,0 +1,116 @@
+---
+title: "When One Date Reads Two Ways"
+excerpt: "A date written only in numbers, like 03/04/2026, can become March 4 or April 3 depending on the reader's settings. A practical guide checked against W3C, RFC 3339, MDN and Microsoft documentation, with a test that read the same strings under several locale settings in PowerShell and Node, a file-name sorting test, and a proposed five-box date rule card."
+date: "2026-12-16"
+readTime: "12 min"
+kind: "guide"
+tags: ["Work", "Workplace automation", "AX transformation"]
+---
+
+A date written only in numbers, such as 03/04/2026, can be read as March 4 or April 3 depending on the locale setting of the program reading it, and in many cases no error appears either way. On my computer the same string read under US settings (en-US) and British settings (en-GB) came out as two different days, and both runs finished as normal. The form 2026-03-04, with a four-digit year and two-digit month and day in year-month-day order, read as the same day under all five settings I tried.
+
+This account is as of December 16, 2026. It rests on four pages I read that day (the W3C note on date and time formats, RFC 3339, MDN's Date.parse reference, and Microsoft's page on parsing date and time strings in .NET) and on tests I ran on one Windows computer while writing, using PowerShell 7.7.1 and Node 24.20.0. It is not a customer case, and nothing here measures whether the card below reduces mistakes.
+
+## Is 03/04/2026 March 4 or April 3?
+
+It depends on the settings of whoever reads it. The Microsoft .NET page says that in a numeric date such as "02/03/04" it is unclear which parts are the month, the day and the year, and that the parts are interpreted according to the order of similar date formats in the format provider, which is the locale information the caller passes in. [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339) says a format like "10/11/1996" is completely unsuitable for global interchange because it is interpreted differently in different countries.
+
+I read the same strings myself. In PowerShell 7.7.1 (.NET 11.0.1) I ran TryParse on each string under five locale settings (en-US, en-GB, ko-KR, de-DE and ja-JP) and wrote the result as year-month-day. FAIL means the string could not be read. ja-JP matched ko-KR on every line, so it is left out of the table.
+
+| String tested | en-US | en-GB | ko-KR | de-DE |
+|---|---|---|---|---|
+| 03/04/2026 | 2026-03-04 | 2026-04-03 | 2026-03-04 | 2026-04-03 |
+| 12/05/2026 | 2026-12-05 | 2026-05-12 | 2026-12-05 | 2026-05-12 |
+| 25/03/2026 | FAIL | 2026-03-25 | FAIL | 2026-03-25 |
+| 04.03.2026 | 2026-04-03 | 2026-03-04 | 2026-04-03 | 2026-03-04 |
+| 03-04-26 | 2026-03-04 | 2026-04-03 | 2003-04-26 | 2026-04-03 |
+| 26-03-04 | FAIL | 2004-03-26 | 2026-03-04 | 2004-03-26 |
+| 2026-03-04 | 2026-03-04 | 2026-03-04 | 2026-03-04 | 2026-03-04 |
+| 2026/03/04 | 2026-03-04 | 2026-03-04 | 2026-03-04 | 2026-03-04 |
+
+The same string became a different day under different settings, and none of the runs gave a warning. The separator matters too. The dotted 04.03.2026 read as March 4 under de-DE but as April 3 under en-US and ko-KR. The string 03-04-26 became April 26, 2003 under ko-KR, because that setting read it with the year first.
+
+That ko-KR read 03/04/2026 as March 4 is what the .NET runtime on this computer returned. It says nothing about how an office in Korea writes or reads dates, and it can differ by operating system and version. The last two rows came out the same under every setting. The profile of ISO 8601 in the [W3C note](https://www.w3.org/TR/NOTE-datetime) fixes a four-digit year, two-digit month and day, and year-month-day order. The note is a discussion document that W3C does not endorse as a standard.
+
+![A bound month-grid desk calendar and a thick tear-off block calendar stand side by side on a bright oak desk in window light, with a pencil lying in front of them and a small green plant in a ceramic cup at the right edge. The numerals on both calendars are blurred and cannot be read.](/images/works/one-date-two-readings/two-desk-calendars-side-by-side.webp)
+
+## Won't an error tell me something is wrong?
+
+Only when the day is 13 or higher. I read twelve made-up shipping dates under en-US and en-GB. I chose the lines myself.
+
+| Result | Lines | Example |
+|---|---|---|
+| Same day under both settings | 1 | 10/10/2026 |
+| Readable under both, but different days | 6 | 03/04/2026 as March 4 and as April 3 |
+| Unreadable under one setting | 5 | 25/03/2026 fails under en-US, 06/30/2026 fails under en-GB |
+
+The first six lines have a month and a day that are both 12 or lower and differ from each other, so they read without error under either setting and became different days. Only 10/10/2026, where month and day are equal, came out the same. Because I picked the lines, this ratio is not the ratio in real data. The test shows two things. Errors appear only on lines where the day is 13 or higher, and a table made up of lines with both numbers at 12 or lower would have finished without a single warning.
+
+So "it parsed without failing" is not evidence that the date is right. I wrote about answers that pass a format check but hold wrong values in [Right Format, Wrong Answer](/en/works/right-format-wrong-answer), where one of the cross-field checks asks whether a date is inside a range. That check also passes when both readings fall inside the range.
+
+## What changes when a time of day is attached?
+
+The time zone the date belongs to changes. According to [MDN's Date.parse page](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse), an ISO form with a date only (2019-01-01) is read as UTC, while a form with a time but no time zone mark (2019-01-01T00:00:00) is read as the system's local time. For other forms it says behavior is implementation-defined and tells you to run your own tests before using any format in code.
+
+In Node 24.20.0 I changed only the time zone, read the same strings, and turned each resulting moment into the local calendar date of that computer.
+
+| String tested | Seoul (UTC+9) | UTC | New York |
+|---|---|---|---|
+| 2026-03-04 | March 4 | March 4 | March 3 |
+| 2026-03-04T00:00:00 | March 4 | March 4 | March 4 |
+| 2026-03-04T00:00:00+09:00 | March 4 | March 3 | March 3 |
+
+The second line has the same date everywhere but points to different moments. A time with no time zone mark is taken as midnight on the reading computer, so it was 15:00 UTC on March 3 in Seoul, 00:00 UTC on March 4 on a UTC computer, and 05:00 UTC on March 4 in New York. The third line points exactly at midnight on March 4 in Seoul, but a UTC computer that reads the calendar date of that moment gets March 3.
+
+Converting Seoul time to a UTC date moves 9 of the 24 hours of the day, from 00:00 to 08:59, back to the previous day. 08:59 KST on December 16, 2026 is 23:59 UTC on December 15, and 09:00 KST is 00:00 UTC on December 16. The daily posting automation that produced this guide starts at 09:00 KST, and the start times of its last three runs are recorded as 00:00:17, 00:00:05 and 00:00:18 UTC. It started 5 to 18 seconds after the hour, so the UTC date happened to match the KST date. Had it started a few minutes early, the UTC date would be the day before. I wrote about calculating a time from the system clock in [Don't Guess the Posting Time](/en/works/scheduled-post-time-check).
+
+Microsoft's page names the same risk. A DateTime can roll into the previous or next day when offset by a time zone, while a DateOnly, which has no time part, always stays on the date that was set. RFC 3339 says an unqualified local time would be interpreted wrongly in about 23/24 of the globe, which it considers unacceptable for Internet protocols.
+
+## How are two-digit years read?
+
+It depends on the reader's cutoff year. Reading under en-US in the same PowerShell session, 12/31/29 became 2029, 12/31/49 became 2049, 12/31/50 became 1950, and 12/31/99 became 1999. Both en-US and ko-KR reported a two-digit-year cutoff (TwoDigitYearMax) of 2049, so 49 and below read as 20xx and 50 and above as 19xx. That value can be changed, so another program may place the boundary elsewhere.
+
+RFC 3339 says not to use two-digit years, and to accept one only where a wrong interpretation would not make processing fail, such as in a log. Up to 49 the year lands in the 2000s, so the year alone looks low-risk for dates in use today. A date in 2050 or later reads as 19xx, and as in the 03-04-26 line above, a different field order puts the day into the year position.
+
+## Does a date in a file name change how files sort?
+
+It decides whether name order is also time order. RFC 3339 points out that when the format and time zone are the same, date and time strings sort as plain strings into time order. I sorted five made-up file names by name with PowerShell's Sort-Object.
+
+| How the name is written | Sorted result |
+|---|---|
+| Day-month-year, not zero-padded | 1-1-2027, 15-11-2026, 2-3-2026, 28-12-2026, 5-12-2026 |
+| Year-month-day, zero-padded | 2026-03-02, 2026-11-15, 2026-12-05, 2026-12-28, 2027-01-01 |
+
+In the top row, January 1, 2027 comes first and December 5, 2026 comes last. The bottom row is in time order. The two lists differ in both field order and padding, so this test does not tell which of the two matters more. Windows File Explorer sometimes compares numbers by value, so I cannot carry this result over to what Explorer shows.
+
+![Beige folders with completely blank tabs stand in a row inside an open wooden drawer, and one folder in the middle sticks up higher than the rest and leans, with a sprig of green leaves just visible at the upper corner of the drawer.](/images/works/one-date-two-readings/folder-out-of-sequence-in-drawer.webp)
+
+## What rule can I set in advance?
+
+I propose a five-box rule card to reduce how often one date reads two ways. The card below is my proposal from the documents and tests above, and I have not tried it in real work.
+
+| Box | What to write | Example |
+|---|---|---|
+| Date format | Four-digit year, two-digit month and day, separated by hyphens | 2026-03-04 |
+| Time of day | If there is a time, attach a time zone, and do not accept a time without one | 2026-03-04T09:00:00+09:00 |
+| How to read it | Read with a stated format, and stop instead of guessing when it does not fit | A parse call that takes a format, like ParseExact |
+| When it is ambiguous | If the source is not in the format above and month and day are both 12 or lower, do not decide automatically; ask a person with the original text | 03/04/2026 triggers a check |
+| After reading | Record the date you read next to the original text, in one line | 2026-03-04 (original 03/04/2026) |
+
+The third box comes from Microsoft's description. Parse reads many shapes using the current or a given locale, while ParseExact throws a FormatException when the string does not match the given format. Accepting many shapes is convenient, and the differences in the table above come from that convenience.
+
+Here is an invented scene. A small trading office with five staff is building an automation that receives shipping-date tables from three overseas suppliers. This is not a real customer case, and the scene and numbers are examples I made up. Supplier A sends dates with slashes like 03/04/2026, supplier B with dots like 04.03.2026, and supplier C as 2026-03-04. With the card, C's table is read as it is, while the lines in A's and B's tables whose first two numbers are both 12 or lower are collected and sent for a check. Once someone asks each supplier which order they use, the reading format can be set per supplier from then on. A person does that confirming, and the result is recorded with the original text. The use of one-line records is covered in [One Line for Every Automation Run](/en/works/automation-run-record).
+
+If a step has AI read the table, I think it is better to pass the date columns in the same rule. I did not test how an AI model reads 03/04/2026, though. The tests in this guide concern the programs that read dates, and the model side is a separate question.
+
+## What can't this guide tell you?
+
+The tests ran on one Windows computer, in PowerShell 7.7.1 (.NET 11.0.1) and Node 24.20.0. I did not test other operating systems, other languages, Excel or Google Sheets. Korean-language Google autocomplete showed suggestions meaning "Excel date format unify" and "Excel date format conversion not working", but Excel was not part of these tests, so I cannot say how Excel reads a date. Locale results can differ by operating system and version. The twelve made-up shipping dates are lines I chose, so they do not show how many dates in real data would be misread.
+
+I did not investigate whether Reedo's own automations have ever misread a date. The only records I checked are the start times of the last three runs of this routine. The trading office is an invented scene, and I did not test whether the five-box card reduces date mistakes in real work. The four documents are web pages and may change, and the content above is the version I read on December 16, 2026. I did not check search indexing, inquiries, sales or AI answer citations.
+
+## What to read next
+
+To design the whole path in workplace automation, including which format to accept, where to read it and what to record, see the [DMS.Labs automation page](/automation), which is Korean only. If you want to talk it over, use the [contact page](/en/contact). This guide is limited to four public documents and the small tests I ran, and it makes no promise about adoption cost, time saved, inquiries or revenue.
+
+The two images in this article are newly generated scenes made to illustrate the text. They are not photographs of a real work screen or a customer site.

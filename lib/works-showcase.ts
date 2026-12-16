@@ -8,6 +8,13 @@ export interface ShowcaseWorkItem {
 
 export const SHOWCASE_WORKS: ShowcaseWorkItem[] = [
   {
+    title: "같은 날짜가 둘로 읽힐 때",
+    summary: "'03/04/2026'처럼 숫자만 적은 날짜가 읽는 쪽 설정에 따라 3월 4일도 되고 4월 3일도 되는 문제를 W3C, RFC 3339, MDN, Microsoft 문서 네 곳으로 확인하고, PowerShell과 Node로 같은 문자열을 여러 지역 설정과 시간대에서 읽어 본 시험, 두 자리 연도와 파일 이름 정렬 시험을 보여 준 뒤 다섯 칸짜리 날짜 규칙 카드를 제안하는 업무 자동화 실무 가이드입니다.",
+    tags: ["Work", "업무 자동화", "AX 전환"],
+    image: "/images/works/one-date-two-readings/two-desk-calendars-side-by-side.webp",
+    link: "/works/one-date-two-readings",
+  },
+  {
     title: "같은 일이 동시에 두 번 시작될 때",
     summary: "'오늘 분이 이미 있으면 건너뛴다'는 확인이 같은 일이 동시에 두 번 시작될 때는 둘 다 통과할 수 있다는 점을 Kubernetes CronJob, GitHub Actions, Microsoft .NET 문서와 Martin Kleppmann의 분산 잠금 글 네 곳으로 확인하고, 한 컴퓨터에서 두 실행을 같은 순간에 시작해 90번씩 비교한 시험과 선점 표시가 남았을 때 생기는 문제를 보여 준 뒤 다섯 칸짜리 한 곳 실행 카드를 제안하는 업무 자동화 실무 가이드입니다.",
     tags: ["Work", "업무 자동화", "AX 전환"],
