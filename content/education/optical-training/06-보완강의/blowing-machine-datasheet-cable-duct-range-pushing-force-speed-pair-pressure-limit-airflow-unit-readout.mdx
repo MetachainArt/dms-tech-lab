@@ -1,0 +1,216 @@
+---
+title: "에어블로잉 장비 사양서의 케이블·덕트 범위·밀어 넣는 힘과 속도·압력 한계·공기량 단위 판독"
+date: "2026-12-16"
+desc: "에어블로잉 장비 사양서에서 케이블·덕트 범위가 외경인지 내경인지, 밀어 넣는 힘과 최대 속도가 함께 보증되는지, 최대 압력이 장비 한계인지 필요값인지, 공기량이 l/min·CFM·SCFM·m3/min 가운데 무엇으로 적혔는지를 읽는 10분 교안입니다. Jetting, Fremco, Plumett, Condux 사양서와 매뉴얼, Dura-Line 컴프레서 안내를 비교해 장비·덕트·케이블·컴프레서 한계를 따로 적는 순서를 다룹니다."
+coverImage: "/images/education/optical-training/blowing-machine-datasheet-cable-duct-range-pushing-force-speed-pair-pressure-limit-airflow-unit-readout/cover.svg"
+readTime: "10 min"
+lang: "ko"
+---
+
+에어블로잉 장비(cable blowing machine, 압축 공기와 구동 벨트로 광케이블을 덕트 안에 밀어 넣는 장비) 사양서의 숫자는 장비가 낼 수 있는 한계이고, 같은 조건에서 한꺼번에 낼 수 있는 값이 아닙니다. 케이블 범위, 덕트 범위, 밀어 넣는 힘, 최대 속도, 최대 압력이 열마다 따로 적혀 있고, 이번에 읽은 문서에서는 필요한 공기량이 문서마다 다른 단위와 기준으로 100 l/min에서 1,000 l/min 이상까지 적혀 있었습니다. 장비를 고르거나 현장 사양서를 옮길 때는 범위가 외경인지 내경인지, 힘과 속도가 짝을 이루는지, 압력이 장비 한계인지 필요값인지, 공기량의 단위가 무엇인지를 먼저 확인합니다.
+
+2026년 12월 16일 확인한 공개 자료 기준입니다.
+
+## 학습 목표
+
+- 사양서의 케이블 범위와 덕트 범위가 외경인지 내경인지, 모든 조합을 허용하는지를 구분해 옮깁니다.
+
+- 밀어 넣는 힘과 속도, 압력과 공기량을 같은 단위로 맞춰 비교하고 장비 한계와 필요값을 나누어 적습니다.
+
+- 장비, 덕트, 케이블, 컴프레서의 한계를 따로 적고 가장 낮은 값에 맞춥니다.
+
+## 케이블 범위와 덕트 범위는 어떻게 읽습니까?
+
+두 범위는 열마다 따로 적힌 값이어서 모든 조합이 가능하다는 뜻이 아닙니다. Plumett CableJet은 케이블 9에서 18 mm, 덕트 외경 20에서 63 mm로 적는데, 외경 20 mm 덕트의 내경은 벽 두께 때문에 20 mm보다 작으므로 18 mm 케이블과 20 mm 덕트의 조합은 성립하지 않습니다(DMS 해석). 읽은 문서에는 허용 조합표가 없었습니다.
+
+| 문서 | 케이블(mm) | 덕트(mm) | 문서의 덕트 표현 |
+| --- | --- | --- | --- |
+| Jetting V0 (2025년 2월) | 0.8에서 6.5(제목 줄), 0.8에서 6(표) | 3에서 16 | 덕트 지름 |
+| Jetting V0 7.5 (2026년 2월) | 0.8에서 7.5 | 3에서 16 | 덕트 지름 |
+| Jetting V2 (2026년 6월) | 2.4에서 16 | 7에서 50 | 덕트 지름 |
+| Jetting V3 (2025년 4월) | 4에서 40 | 10에서 63 | 덕트 지름 |
+| Fremco MicroFlow SMART | 0.8에서 8 | 5에서 22 | 사양서는 덕트 지름, 웹 페이지는 덕트 외경 |
+| Plumett MiniJet | 4에서 16 | 7에서 42 | 덕트 외경 |
+| Plumett CableJet | 9에서 18 | 20에서 63 | 덕트 외경 |
+| Condux GS350+ | 4에서 16.5 | 8에서 42 | 덕트 범위 |
+
+Jetting 사양서 표는 덕트 지름이 외경인지 내경인지 적지 않습니다. Plumett과 Fremco 웹 페이지는 외경이라고 적고, 공기량을 안내하는 Dura-Line은 내경 기준입니다. 같은 8에서 10 mm라도 문서마다 다른 치수를 뜻할 수 있으므로 옮길 때 외경인지 내경인지 한 줄에 같이 적습니다.
+
+같은 문서 안에서도 범위가 어긋나는 줄이 있습니다. Jetting V0 사양서는 제목 줄에 케이블 0.8에서 6.5 mm라고 쓰고 같은 쪽 표와 설명에는 0.8에서 6 mm라고 씁니다. V0 시리즈 매뉴얼은 V0를 6.0 mm, V0 HD를 6.5 mm로 나눕니다. Condux GS350+ 매뉴얼은 케이블을 4에서 16.5 mm로 적으면서 구동 벨트는 4에서 16 mm용이라고 적습니다. 가장 좁은 쪽을 기준으로 삼는 것이 안전합니다(DMS 해석).
+
+## 밀어 넣는 힘과 속도는 함께 낼 수 있습니까?
+
+읽은 문서에서 힘과 속도의 짝을 보여 주는 값은 Condux GS350+의 한 점뿐입니다. 이 사양서는 최대 밀어 넣는 힘 105 lbf(467 N)와 함께 150 ft/min(45.7 m/min)에서의 동적 밀어 넣는 힘 70 lbf(312 N)를 적습니다. 속도가 오르면 낼 수 있는 힘이 줄어드는 관계로 읽힙니다(DMS 해석). Jetting은 같은 V3 계열에서 1,800 N 모델의 최대 속도를 50 m/min, 1,000 N 모델을 110 m/min으로 나누어 적습니다.
+
+![장비 사양서가 적은 밀어 넣는 힘의 최댓값을 나란히 놓은 막대 그림](/images/education/optical-training/blowing-machine-datasheet-cable-duct-range-pushing-force-speed-pair-pressure-limit-airflow-unit-readout/bars-ko.svg)
+
+- 막대는 문서가 적은 밀어 넣는 힘의 최댓값(N)이고 아래 줄은 같은 문서의 최대 속도입니다
+
+- Fremco는 킬로그램으로 적어서 약 98 N으로 환산했고 환산은 DMS 계산입니다
+
+- 힘의 최댓값과 속도의 최댓값이 동시에 보증되는지는 대부분의 문서에 적혀 있지 않습니다
+
+| 장비(문서) | 밀어 넣는 힘 | 최대 속도 | 문서의 단서 |
+| --- | --- | --- | --- |
+| Jetting V0 | 60 N까지 | 250 m/min | 무단계 조절 |
+| Jetting V0 HD | 200 N까지 | 110 m/min | |
+| Jetting V0 7.5 | 300 N까지 | 120 m/min | 이전 모델은 200 N |
+| Plumett MicroJet | 0에서 25와 0에서 150 N | 120 m/min | 두 구간이 무엇으로 갈리는지는 읽은 페이지에 없음 |
+| Fremco MicroFlow LOG | 0에서 10 kg | 75 m/min | 단위가 kg이며 약 98 N(DMS 환산) |
+| Plumett MiniJet | 0에서 300 N | 125 m/min | |
+| Condux GS350+ | 최대 467 N, 45.7 m/min에서 312 N | 300 ft/min(문서는 92 m/min) | 케이블 지름에 따라 달라짐 |
+| Jetting V2 | 550 N까지 | 200 m/min | |
+| Jetting V3 1000 N | 1,000 N까지 | 110 m/min | |
+| Jetting V3 1800 N | 1,800 N까지 | 50 m/min | |
+
+최대 힘은 쓸 값이 아니라 장비의 능력입니다. Jetting V3 매뉴얼은 케이블 충돌 시험(cable crash test)으로 모터 조절기의 위치를 과장력이나 덕트 안 장애물 때문에 케이블이 손상될 수 있는 지점 아래로 맞추라고 적습니다. 케이블마다 장력값이 크기와 설계에 따라 다르므로 실제 작업과 같은 크기의 케이블과 덕트로 시험하라고 하며, 구동 벨트는 그 설정에서 미끄러지지 않을 만큼만 조입니다. 따라서 설정할 힘은 장비 사양서가 아니라 케이블 쪽 시험에서 정해집니다(DMS 해석). 케이블 제조사의 밀어 넣기 한계는 이번에 읽지 못했습니다.
+
+속도 열은 작업 시간으로 바꿔 봅니다. 가상의 1,000 m 구간을 최대 속도로만 밀면 V3 1,800 N은 20분, V3 1,000 N은 약 9.1분입니다. 정지와 재시작, 덕트 압력 변화가 있으면 더 걸립니다(DMS 계산). 보호 기능의 반응 시간도 적혀 있습니다. Jetting V0 사양서는 250 ms 안의 정지·미끄러짐 보호를, V0 7.5는 60 ms 미만을 적습니다. 최대 속도가 일정하다고 보면 반응 시간 동안 케이블이 나가는 길이의 상한은 V0가 250 m/min로 약 1.0 m, V0 7.5가 120 m/min로 약 0.12 m입니다(DMS 계산, 정지 거리는 뺀 값).
+
+## 공기 압력은 장비 한계입니까, 필요한 값입니까?
+
+사양서의 최대 압력은 장비의 한계이고, 덕트와 연결구가 그 압력을 견디는지는 따로 확인해야 합니다. Jetting V0 매뉴얼은 덕트가 16 bar까지 기밀해야 한다고, V3 매뉴얼은 덕트와 연결구가 217 psi(15 bar)에 맞아야 한다고, Condux GS350+ 매뉴얼은 관이 215 psi(15 bar)까지 기밀해야 한다고 적습니다. 장비의 최대 압력이 덕트의 시험 압력보다 높으면 낮은 쪽에 맞춥니다.
+
+| 문서 | 적힌 압력 | 읽을 점 |
+| --- | --- | --- |
+| Jetting V3 사양서(2025년 4월) | 최소 10, 최대 15 bar | |
+| Jetting V3 웹 페이지 | 최소 10, 최대 16 bar | 같은 모델의 최대가 15와 16 |
+| Jetting V3 매뉴얼 | 최대 15 bar, 권장 작업 압력 10 bar, 모터 최대 6 bar | 최대, 권장, 모터 압력이 다름 |
+| Jetting V0 | 최소 8, 최대 16 bar | V0 HD와 V0 7.5는 최대 16 bar만 적음 |
+| Fremco MicroFlow LOG | 권장 8에서 16 bar | 최대가 아니라 권장 |
+| Plumett CableJet | 최대 12 bar | MiniJet과 MicroJet은 16 bar |
+| Condux GS350+ 사양서·제품 페이지 | 마이크로덕트 최소 100 psi(7 bar), 권장 150에서 205 psi(10에서 14 bar) | 최소가 7 bar이고 권장은 10에서 14 bar |
+| Condux GS400 제품 페이지의 GS350+ 열 | 최대 공기 압력 100 psi(7 bar), 권장 150에서 205 psi | 같은 열에서 최대 100 psi와 권장 205 psi가 함께 있음 |
+| Condux GS350+ 매뉴얼 | 최대 215 psi(15 bar) | |
+| Condux GS400 사양서와 웹 페이지 | 100에서 130 psi(7에서 9 bar), 웹은 10에서 14 bar와 100에서 130 psi | 같은 줄에서 psi와 bar가 맞지 않음 |
+| Dura-Line | 마이크로덕트 150에서 175 psi(10에서 12 bar), 장비 한계에 따라 최대 230 psi(16 bar) | 장비 쪽 한계라고 적음 |
+
+psi와 bar는 1 bar가 약 14.5 psi입니다. 100에서 130 psi는 약 6.9에서 9.0 bar이므로 같은 칸에 10에서 14 bar가 함께 적힌 줄은 둘 중 하나가 틀렸습니다(DMS 환산). Condux GS350+는 같은 100 psi가 사양서에서는 최소로, 다른 페이지의 표에서는 최대로 적혀 있어 어느 쪽이 맞는지 문서만으로 알 수 없습니다(추가 검증 필요).
+
+## 공기량은 어떤 단위와 기준으로 적혀 있습니까?
+
+단위가 l/min, CFM, SCFM, m3/min으로 갈리므로 l/min로 맞춰야 비교됩니다. 1 m3/min이 1,000 l/min이고 1 CFM이 약 28.3 l/min입니다(DMS 환산).
+
+| 문서 | 적힌 값 | l/min 환산 | 적용 대상과 단서 |
+| --- | --- | --- | --- |
+| Jetting 안내표(V0 7.5 자료) | 4 mm 이하 100, 4에서 7 mm 150, 8에서 10 mm 300, 12에서 16 mm 600 l/min | 그대로 | 7에서 8 mm와 10에서 12 mm 사이는 표가 비어 있음 |
+| Fremco MicroFlow SMART·LOG | 권장 200에서 500 l/min | 그대로 | 두 모델(덕트 4에서 22 mm)에 같은 한 구간, 냉각·건조 공기 |
+| Dura-Line | 내경 5.5에서 14 mm 마이크로덕트 10에서 60 CFM | 약 300에서 1,700 | 내경 기준 |
+| Dura-Line | 내경 16에서 20 mm 100에서 375 CFM | 약 2,800에서 10,600 | 내경 기준 |
+| Condux GS350+ 사양서 | 마이크로덕트 최소 35 CFM(1.0 CMM) | 약 1,000 | 일반 덕트는 권장 185에서 375 CFM |
+| Condux GS350+ 매뉴얼 | 35 SCFM에서 375 SCFM | 약 1,000에서 11,000 | 단위가 SCFM |
+| Jetting V3 매뉴얼 | 0.14에서 11 m3/min | 140에서 11,000 | 권장 압력 10 bar |
+| Jetting V3 1000 N 사양서 | 최소 공기량 10 m3/min | 10,000 | 매뉴얼의 0.14에서 11 m3/min와 다름 |
+| Plumett MiniJet·CableJet | 모터 최대 공기 소비 0.5 m3/min(4 bar) | 500 | 덕트 공기량이 아니라 구동 모터의 소비로 적힘 |
+
+덕트 8에서 10 mm 근처만 보면 Jetting 안내가 300 l/min, Fremco 권장이 200에서 500 l/min, Dura-Line 내경 5.5에서 14 mm가 300에서 1,700 l/min, Condux 마이크로덕트 최소가 약 1,000 l/min입니다. 300과 1,000은 약 3.3배 차이이고 문서가 같은 조건을 말하는지는 알 수 없습니다(DMS 계산). 그래서 컴프레서의 표시 용량이 어느 단위이고 어느 압력에서의 값인지를 같이 적고, 한 문서의 값을 다른 장비에 그대로 옮기지 않습니다.
+
+공기의 상태와 거리도 조건입니다. Condux 매뉴얼은 흡입 공기 온도를 섭씨 영하 5도에서 60도로 제한하고 냉각·건조기를 권장하며, Fremco는 냉각·건조 공기를 전제로 합니다. Dura-Line은 섭씨 25도를 넘으면 냉각기와 수분 분리기가 필요할 수 있다고 적고, Jetting V3 매뉴얼은 물 분리기나 건조기가 있는 컴프레서와 깨끗하고 마른 무유 공기를 요구합니다. Fremco의 최대 2,500 m는 마이크로덕트와 케이블에 따라 달라진다는 각주가 붙고, Condux는 일반 덕트에서 3,500 ft(1,067 m)를 넘으면 공기량을 더 요구할 수 있다고 적습니다.
+
+## 사양서를 옮기고 장비를 정하는 순서는 무엇입니까?
+
+장비, 덕트, 케이블, 컴프레서의 한계를 따로 적고 그중 가장 낮은 값에 맞춥니다. 순서는 다음과 같습니다.
+
+![에어블로잉 장비 사양서를 읽고 한계를 정하는 순서](/images/education/optical-training/blowing-machine-datasheet-cable-duct-range-pushing-force-speed-pair-pressure-limit-airflow-unit-readout/concept-ko.svg)
+
+- 케이블과 덕트 범위를 외경·내경 표시와 함께 같은 줄에 옮깁니다
+
+- 힘과 속도, 압력과 공기량을 단위와 기준을 맞춰 적습니다
+
+- 장비·덕트·케이블·컴프레서의 한계를 나누어 적고 가장 낮은 값에 맞춥니다
+
+덕트 안지름과 채움률, 케이블의 인장·굽힘 쪽은 11월 22일 [에어블로잉 마이크로케이블·마이크로덕트 교안](/education/optical-training/air-blown-micro-cable-microduct-datasheet-fill-ratio-definition-duct-id-pressure-tension-bend-readout)에서, 덕트 자체의 인장과 내경 정의는 12월 15일 [HDPE 이너덕트 교안](/education/optical-training/hdpe-innerduct-datasheet-sdr-inside-diameter-definition-safe-pull-strength-basis-bend-radius-friction-coefficient-readout)에서 다뤘습니다. 이번 교안은 그 둘 사이에 있는 장비 쪽 숫자를 읽는 순서입니다. 현장 교육 과정은 [광통신 현장 교육](/education/optical-training)에서 안내합니다.
+
+## 사양서끼리 맞지 않는 줄은 어떻게 처리합니까?
+
+문서에 적힌 대로 옮기고 어긋나는 줄을 표시합니다. 이번에 읽은 문서에서 어긋난 줄은 다음과 같습니다.
+
+| 대상 | 읽은 문서 | 어긋나는 점 |
+| --- | --- | --- |
+| Jetting V0 케이블 범위 | 제목 줄 6.5 mm, 표 6 mm, 매뉴얼 6.0 mm | 같은 쪽 안에서도 다름 |
+| Jetting V0 무게 | 상자 포함 약 13 kg, 장비만 2.8 kg(배터리 제외), 부속품 포함 상자 약 14 kg | 무엇을 단 무게인지 다름 |
+| Jetting V3 최대 압력 | 15 bar(사양서·매뉴얼), 16 bar(웹 페이지) | 같은 모델 |
+| Jetting V3 1000 N 공기량 | 사양서 최소 10 m3/min, 매뉴얼 0.14에서 11 m3/min | 기준이 다름 |
+| Condux GS350+ 압력 | 사양서 최소 100 psi, 다른 페이지 표 최대 100 psi | 최소와 최대가 뒤바뀜 |
+| Condux GS400 힘과 속도 | 사양서 800 N과 91 mpm, 웹 778 N과 100 mpm | 180 lbs는 약 801 N(DMS 환산) |
+| Condux GS350+ 케이블 범위 | 4에서 16.5 mm, 벨트 4에서 16 mm | 상한이 다름 |
+
+이번 자료의 한계도 있습니다. 읽은 문서는 장비 제조사의 사양서와 매뉴얼이어서 성능은 제조사 주장입니다. 케이블 제조사의 밀어 넣기 한계, 덕트의 실제 시험 압력, 에어블로잉을 다루는 국제 표준 본문은 읽지 못했습니다. Condux Gulfstream 300 페이지는 표의 열을 한 모델에 확실히 짝지을 수 없어 근거로 쓰지 않았고, 유통사 사본 두 건과 큰 카탈로그는 검색 발췌만 보아 쓰지 않았습니다. 어긋난 줄은 제조사에 문의하지 않고 인쇄된 대로 적었습니다. 시간, 거리, 환산, 비율 계산은 DMS 계산과 가상 조건이며 이번에 장비를 시험한 것이 아닙니다.
+
+## 업무 점검표
+
+- 쓰는 장비 사양서에서 케이블 범위와 덕트 범위를 외경인지 내경인지 표시해 같은 줄에 옮겼습니까?
+
+- 밀어 넣는 힘과 최대 속도를 같은 문서에서 가져왔고, 케이블 쪽 시험으로 정한 설정 힘을 따로 적었습니까?
+
+- 최대 압력과 권장 작업 압력을 나누어 적고, 덕트와 연결구의 시험 압력보다 높지 않게 정했습니까?
+
+- 공기량을 l/min로 환산해 컴프레서 표시 용량과 비교하고, 흡입 공기 온도와 건조 조건을 적었습니까?
+
+- 장비, 덕트, 케이블, 컴프레서의 한계를 따로 적고 가장 낮은 값을 기준으로 정했습니까?
+
+## 확인 문제와 정답
+
+### 1. Plumett MiniJet 페이지에 모터 최대 공기 소비 0.5 m3/min(4 bar)가 적혀 있습니다. 이 값을 컴프레서의 필요 공기량으로 써도 됩니까?
+
+정답·해설: 쓰지 않습니다. 이 값은 구동 모터의 공기 소비로 적힌 것이고, 덕트에 넣는 공기량은 이 페이지에 없습니다. 둘을 합산하는지도 적혀 있지 않으므로 추가 확인이 필요합니다. 참고로 Jetting 안내표는 12에서 16 mm 덕트에 600 l/min를 적습니다.
+
+### 2. Fremco MicroFlow LOG의 밀어 넣는 힘이 0에서 10 kg입니다. Jetting V0 HD의 200 N과 비교하면 어느 정도입니까?
+
+정답·해설: 10 kg의 중량은 약 98 N이므로 V0 HD의 약 절반(약 49%)입니다. 단위가 달라 숫자만 보면 20배 작아 보이지만 환산해 비교해야 합니다. 문서가 kg을 힘의 단위로 쓴 것으로 읽었으며 환산은 DMS 계산입니다.
+
+### 3. 장비 사양서의 최대 압력이 15 bar이고 덕트와 연결구의 시험 압력이 12 bar로 적혀 있습니다. 작업 압력의 상한은 얼마입니까?
+
+정답·해설: 12 bar입니다. 장비의 최대 압력은 장비의 한계이고, 덕트와 연결구가 더 낮으면 낮은 쪽에 맞춥니다. Jetting V3 매뉴얼은 권장 작업 압력도 10 bar로 따로 적습니다(가상 조건).
+
+## 출처와 판본
+
+- [Jetting AB: V0 fiber blowing machine data sheet V0-2025-02 (search metadata 2025-02-26) (2025년 2월판(검색 메타데이터 2025-02-26))](https://jetting.se/wp-content/uploads/2025/02/Datasheet-V0-2025-02.pdf) · 제목 줄의 케이블 0.8에서 6.5 mm와 표의 0.8에서 6 mm, 덕트 3에서 16 mm, 최소·최대 압력 8과 16 bar, 밀어 넣는 힘 60 N까지, 최대 속도 250 m/min, 250 ms 안의 정지·미끄러짐 보호, 운반 상자 포함 무게 약 13 kg
+
+- [Jetting AB: V0 HD fiber blowing machine data sheet V0-HD-2025-02 (search metadata 2025-02-26) (2025년 2월판(검색 메타데이터 2025-02-26))](https://jetting.se/wp-content/uploads/2025/02/Datasheet-V0-HD-2025-02.pdf) · 케이블 0.8에서 6.5 mm, 덕트 3에서 16 mm, 최대 압력 16 bar(최소값 없음), 밀어 넣는 힘 200 N까지, 최대 속도 110 m/min, 250 ms 안의 보호, 운반 상자 포함 무게 약 13 kg
+
+- [Jetting AB: V0 7.5 fiber blowing machine data sheet V0 7.5 - 2026-02 (search metadata 2026-02-26) (2026년 2월판(검색 메타데이터 2026-02-26))](https://jetting.se/wp-content/uploads/2026/03/Datasheet-V0-7.5-2026-02.pdf) · 케이블 0.8에서 7.5 mm, 덕트 3에서 16 mm, 이전 모델 200 N 대비 300 N까지의 밀어 넣는 힘, 최대 속도 120 m/min, 250 ms 대신 60 ms 미만 보호, 최대 압력 16 bar, 상자 포함 13 kg과 장비만 3.6 kg, 컴프레서 용량 안내표(4 mm 이하 100 l/min과 8에서 16 bar, 4에서 7 mm 150 l/min, 8에서 10 mm 300 l/min, 12에서 16 mm 600 l/min과 10에서 16 bar)
+
+- [Jetting AB: V2 fiber blowing machine data sheet V2-2026-06 (search metadata 2026-06-26) (2026년 6월판(검색 메타데이터 2026-06-26))](https://jetting.se/wp-content/uploads/2026/06/Datasheet-V2-2026-06.pdf) · 케이블 2.4에서 16 mm, 덕트 7에서 50 mm, 공압 이중 모터, 밀어 넣는 힘 550 N(124 lbf)까지, 최대 속도 200 m/min, 압력 10과 16 bar, 무게 약 11 kg, 3/4인치 클로 커넥터
+
+- [Jetting AB: V3 1800 N fiber blowing machine data sheet (file Datasheet-V3-1800N-2025-04) (2025년 4월판)](https://jetting.se/wp-content/uploads/2025/04/Datasheet-V3-1800N-2025-04.pdf) · 케이블 4에서 40 mm, 덕트 10에서 63 mm, 최대 속도 50 m/min에서 1,800 N까지의 밀어 넣는 힘, 압력 10과 15 bar, 무게 약 25 kg, 1인치 클로 커넥터
+
+- [Jetting AB: V3 1000 N fiber blowing machine data sheet (file Datasheet-V3-1000N-2025-04) (2025년 4월판)](https://jetting.se/wp-content/uploads/2025/05/Datasheet-V3-1000N-2025-04.pdf) · 최대 속도 110 m/min에서 1,000 N까지의 밀어 넣는 힘, 압력 10과 15 bar, 기술 자료에 적힌 최소 공기량 10 m3/min, 케이블 4에서 40 mm, 덕트 10에서 63 mm
+
+- [Jetting AB: V3 manual, Manual-V3-EN-2025-10 (2025년 10월판)](https://jetting.se/wp-content/uploads/2025/10/Manual-V3-EN-2025-10.pdf) · 컴프레서 요구 사항(최대 15 bar, 권장 작업 압력 10 bar, 공기량 0.14에서 11 m3/min, 모터 최대 6 bar), 217 psi(15 bar)에 맞는 덕트와 연결구, 물 분리기·건조기를 쓴 깨끗하고 마른 무유 공기, 모터 조절기를 케이블 파손점 아래로 맞추는 케이블 충돌 시험
+
+- [Jetting AB: V0 series manual, Manual-V0-Series-2025-09-EN (2025년 9월판)](https://jetting.se/wp-content/uploads/2025/09/Manual-V0-Series-2025-09-EN.pdf) · V0 0에서 60 N과 0에서 250 m/min(케이블 0.8에서 6.0 mm), V0 HD 0에서 200 N과 0에서 110 m/min(케이블 0.8에서 6.5 mm), 컴프레서 최대 16 bar와 0.14에서 11 m3/min, 16 bar까지 기밀한 덕트, 배터리 제외 장비 2.8 kg과 부속품 포함 운반 상자 약 14 kg
+
+- [Jetting AB: V3 product page jetting.se/v3 (search metadata 2022-09-30, read 2026-12-16) (2026년 12월 16일 열람(검색 메타데이터 2022-09-30))](https://jetting.se/v3) · V3 두 모델의 최소·최대 압력이 10과 16 bar로 적혀 있어 2025년 4월 자료의 15 bar와 다름
+
+- [Fremco A/S: MicroFlow SMART data sheet, valid from 19-09-2025 (2025년 9월 19일부터 유효)](https://fremco.dk/wp-content/uploads/2025/06/EN-MicroFlow-SMART-datasheet_2025.pdf) · 케이블 0.8에서 8 mm, 덕트 5에서 22 mm, 마이크로덕트와 케이블에 따라 달라지는 최대 2,500 m 거리, 최대 80 m/min, 밀어 넣는 힘 0에서 10 kg, 냉각·건조 공기 권장 200에서 500 l/min, 최대 압력 16 bar, 무게 12.5 kg과 운반 상자 포함 21.1 kg
+
+- [Fremco A/S: MicroFlow LOG data sheet (file EN-Microflow-LOG-data-sheet, search metadata 2026-05-21) (2026년 5월판(검색 메타데이터 2026-05-21))](https://fremco.dk/wp-content/uploads/2026/05/EN-Microflow-LOG-data-sheet.pdf) · 케이블 0.8에서 6.5 mm, 덕트 4에서 16 mm, 최대 75 m/min, 밀어 넣는 힘 0에서 10 kg, 냉각·건조 공기의 권장 압력·공기량 8에서 16 bar와 200에서 500 l/min, 무게 10.7 kg
+
+- [Fremco A/S: MicroFlow TOUCH product page and Fremco USA machine list (read 2026-12-16) (2026년 12월 16일 열람)](https://fremco.dk/machines/microflow-touch) · MicroFlow TOUCH 케이블 0.8에서 6.5 mm, 덕트 외경 4에서 16 mm, 최대 2,500 m(미국 페이지 8,202 ft), 케이블이 저항을 만나거나 설정 최대 토크를 넘으면 정지, 미국 목록의 MiniFlow RAPID 케이블 3에서 12 mm와 덕트 외경 7에서 20 mm
+
+- [Plumett (Plumettaz): MiniJet product page, type P02 (read 2026-12-16) (2026년 12월 16일 열람)](https://www.plumettaz.com/en/product/minijet) · 케이블 4에서 16 mm, 덕트 외경 7에서 42 mm, 공압 구동, 모터 최대 공기 소비 4 bar에서 0.5 m3/min, 밀어 넣는 힘 0에서 300 N, 최대 속도 125 m/min, 최대 공기 압력 16 bar, 수압 25 bar, 장비 무게 20 kg
+
+- [Plumett (Plumettaz): CableJet product page, type P01 (read 2026-12-16) (2026년 12월 16일 열람)](http://www.plumettaz.com/en/product/cablejet) · 케이블 9에서 18 mm, 덕트 외경 20에서 63 mm, 모터 공기 소비 4 bar에서 0.5 m3/min, 밀어 넣는 힘 0에서 300 N, 최대 속도 100 m/min, 최대 공기 압력 12 bar
+
+- [Plumett (Plumettaz): MicroJet product page, type PRM-196 (read 2026-12-16) (2026년 12월 16일 열람)](http://www.plumettaz.com/en/product/microjet) · 케이블 1.0에서 8.0 mm, 덕트 외경 3.0에서 16 mm, 자기 클러치, 모터 공기 소비 6 bar에서 0.2 m3/min, 밀어 넣는 힘 0에서 25와 0에서 150 N(두 구간), 최대 속도 120 m/min, 최대 공기 압력 16 bar, 무게 6.7 kg
+
+- [Condux International: Gulfstream 350+ fiber optic cable blower spec sheet (GS350Spec-Sheet, search metadata 2025-09-25) (2025년 9월판(검색 메타데이터 2025-09-25))](https://condux.com/wp-content/uploads/2024/06/GS350Spec-Sheet.pdf) · 케이블 4에서 16.5 mm, 덕트 8에서 42 mm, 최대 밀어 넣는 힘 105 lbf(467 N), 150 ft/min에서 동적 밀어 넣는 힘 70 lbf(45.7 m/min에서 312 N), 마이크로덕트 공기 요구는 최소 압력 100 psi(7 bar)·권장 150에서 205 psi(10에서 14 bar)·최소 공기량 35 CFM(1.0 CMM), 일반 덕트는 권장 115에서 150 psi와 185에서 375 CFM
+
+- [Condux International: Gulfstream GS350+ fiber optic cable blower operating manual, PN 91000070 Rev 1.0 (search metadata 2026-07-20) (2026년 7월판(검색 메타데이터 2026-07-20))](https://condux.com/wp-content/uploads/2025/09/91000070-Rev-1_0.pdf) · 컴프레서 요구 최대 215 psi(15 bar)와 35 SCFM(1 m3/min)에서 375 SCFM(11 m3/min), 흡입 공기 온도 화씨 23에서 140도(섭씨 영하 5에서 60도), 냉각·건조기 권장, 일반 덕트 3,500 ft(1,067 m) 초과 때 추가 공기량 가능성, 215 psi까지 기밀한 관, 4에서 16 mm용 벨트 대 4에서 16.5 mm로 적힌 케이블 범위, 무게 55 lb(25 kg)와 상자 포함 84 lb(38 kg)
+
+- [Condux International: Gulfstream 400 fiber optic cable blower spec sheet (GS400-Spec-Sheet, search metadata 2025-09-30) (2025년 9월판(검색 메타데이터 2025-09-30))](https://condux.com/wp-content/uploads/2024/06/GS400-Spec-Sheet-1.pdf) · 덕트 10에서 51 mm, 케이블 5.8에서 28.7 mm, 5에서 8 gpm에서 최대 2,000 psi(138 bar) 유압 구동, 벨트 속도 0에서 300 ft/min(0에서 91 mpm), 최대 밀어 넣는 힘 180 lbs(800 N), 공기 압력 100에서 130 psi(7에서 9 bar)와 185에서 500 CFM(5에서 14 CMM)
+
+- [Condux International: Gulfstream 350+ product page (read 2026-12-16) (2026년 12월 16일 열람)](https://condux.com/product/gulfstream-350plus/) · 마이크로덕트와 일반 덕트 모두 최소 공기 압력 100 psi(7 bar)로 적힌 같은 컴프레서 항목과 최대 밀어 넣는 힘 105 lbs(467 N)
+
+- [Condux International: Gulfstream 400 product page with the Specification Chart GS 400, 400XL, 350+, 300, 250, 150 (read 2026-12-16) (2026년 12월 16일 열람)](https://condux.com/product/gulfstream-400/) · GS 400 열의 덕트 10에서 51 mm, 속도 0에서 300 ft/min(0에서 100 mpm), 밀어 넣는 힘 180 lbs(778 N), 공기 10에서 14 bar와 100에서 130 psi, GS 400XL 열의 덕트 32에서 63 mm, 밀어 넣는 힘 174 lbs(778 N), 속도 빈칸, 7에서 10 bar와 100에서 150 psi, GS 350+ 열의 최대 공기 압력 100 psi(7 bar) 표기
+
+- [Dura-Line: Choosing the right air compressor for your fiber installation, Conduit Minutes (undated, read 2026-12-16) (날짜 없음, 2026년 12월 16일 열람)](https://www.duraline.com/Conduit-Minutes/air-compressor) · 마이크로덕트 150에서 175 psi(10에서 12 bar), 장비 한계에 따라 최대 230 psi(16 bar), 일반 관 115에서 175 psi(8에서 12 bar), 공기량은 내경 5.5에서 14 mm 마이크로덕트 10에서 60 CFM, 내경 16에서 20 mm 100에서 375 CFM, 내경 1에서 2인치 일반 관 150에서 425 CFM, 화씨 77도(섭씨 25도) 초과 때 냉각기와 수분 분리기
+
+## 다음에 볼 교안
+
+- [에어블로잉 마이크로케이블·마이크로덕트 사양서 판독](/education/optical-training/air-blown-micro-cable-microduct-datasheet-fill-ratio-definition-duct-id-pressure-tension-bend-readout)
+
+- [HDPE 이너덕트 사양서 판독](/education/optical-training/hdpe-innerduct-datasheet-sdr-inside-diameter-definition-safe-pull-strength-basis-bend-radius-friction-coefficient-readout)
+
+- [광통신 현장 교육 과정 안내](/education/optical-training)
