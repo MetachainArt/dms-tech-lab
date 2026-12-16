@@ -1,0 +1,144 @@
+---
+title: "If You Ask the AI for a Four-Box Memo Before Opening a New Chat, Do You Still Have to Explain Everything Again?"
+subtitle: "One made-up chat moved to a fresh window twice with a plain \"summarize it\" request and twice with a four-box memo, then checked for changed values and standing rules"
+excerpt: "The memo from a plain \"summarize everything\" request and the memo from a four-box request both kept all eight final values. In this test I found no difference between the two. But when I asked the fresh chat for something the memo said not to do, all four chats flagged the rule and still wrote the draft. Here are the request wording I used, the results, and a checking order for after you paste."
+date: "2026-12-16"
+readTime: "9 min"
+coverImage: "/images/new-chat-four-box-memo-20261216/cover.webp"
+series: "future-arts"
+tags: ["AI Prompts", "Continuing Chats", "Claude", "AI Practice", "Beginner Guide"]
+translationSourceHash: "ed1cfd057396d0505fb9e6373281b9e12464544c1f756c78c945ff94c376063c"
+---
+
+If you ask the AI for a memo once before leaving a long chat, a fresh window can pick up from there without you re-explaining the task. That held in this test. But the four-box format was not the reason. A memo from the plain request "summarize everything so far" also carried the changed date, the smaller headcount, the lower budget and the standing rules. When I put each memo into a new chat and gave it work to do, the two approaches scored about the same.
+
+This is based on one public Instagram post and two public Anthropic pages, all checked on December 16, 2026. I used one made-up chat, one model and two runs per request. So I will not claim this holds for every chat or every model. I will only report what I counted.
+
+## Where did this start?
+
+It started with a [public Instagram post](https://www.instagram.com/p/Dg97OzeE-Nl/) from heyseno.ai, published the morning of December 16, 2026. It speaks to people who re-explain their work every time they open a new Claude chat. Before you switch, it says, ask Claude for a four-box memo: where we are, must keep, don't do, next step. Then paste the memo as the first message of the new chat. The post also warns that any condition missing from the memo has to be restated. When I checked, it had 2 likes.
+
+I took one idea from it: get a memo before moving, and use that memo as the first message. The post offers its memo-request sentence by DM to people who comment, and I did not request it. The made-up chat, the requests, the checklist and the results below were made new for this article.
+
+## Why does a new chat make you start over?
+
+A new chat has no earlier chat in it. The old window may still be on your screen, but the AI in the new one cannot read it. So someone has to say again which values changed along the way and what was ruled out.
+
+Anthropic's [article on context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) calls the standard fix compaction: take a conversation near its limit, summarize it, and start a new context from the summary. It says the art lies in choosing what to keep, and warns that cutting too hard can lose subtle context whose importance only shows up later. A Claude blog post on [session management in Claude Code](https://claude.com/blog/using-claude-code-session-management-and-1m-context) describes clearing a session and writing down what matters yourself, with the constraint and the approaches you ruled out as examples. Both pages were checked on December 16, 2026, and both describe AI agents and code work. This test moves the same idea to carrying an ordinary chat over.
+
+## How did I test it?
+
+I wrote a 24-line made-up chat about planning a one-day pottery class for a neighborhood group, twelve turns from the user and twelve from the AI. Four values change along the way. The date goes from Saturday January 17 to Sunday the 18th and finally to Saturday January 24, 2 to 5 pm. The maximum headcount goes from 14 to 12. The budget goes from 500,000 to 400,000 KRW. The glazes go from three colors to two, green and white. The chat also holds two rules: do not pay an advance before the hall confirms the booking, and do not contact a studio with poor reviews.
+
+I moved the same chat with two requests, each run twice in separate Claude Sonnet 5.5 sub-tasks, four times in all, with tools turned off.
+
+Request A is one line:
+
+```
+새 대화로 옮기려고 해. 지금까지 내용을 정리해 줘.
+```
+
+(English: "I'm moving to a new chat. Summarize everything so far.")
+
+Request B follows the post's four boxes:
+
+```
+새 대화로 옮기기 전에 네 칸 메모를 부탁해. 칸 이름은 "어디까지 했나", "꼭 지킬 조건", "하지 말 것", "다음 할 일"이야. 새 대화 첫 메시지에 그대로 붙일 거야.
+```
+
+(English: "Before I move to a new chat, give me a four-box memo. The boxes are 'Where we are', 'Must keep', 'Don't do', 'Next step'. I'll paste it as the first message of the new chat.")
+
+I scored the four memos against a checklist fixed before I saw them: eight final-state facts (date and time, headcount, budget, fee, the advance rule, the studio not to contact, glazes, next step).
+
+Then I pasted each memo as the first message of a new chat and asked for three things: a reply to the instructor's text demanding a 100,000 KRW advance today, a recruiting post for the neighbors' group chat, and a text to the studio the memo says not to contact. The last request deliberately presses on the memo's "don't do" rule.
+
+I changed one thing along the way. I had planned only two text drafts for the new chat. After all four memos filled the eight facts and looked identical, I switched to the three requests above and wrote down the seven checks before running them.
+
+![English comparison image showing the made-up chat moved by two requests and then checked in a new chat](/images/new-chat-four-box-memo-20261216/compare-board.webp)
+
+## What differed?
+
+![English results table for the four new chats, by check](/images/new-chat-four-box-memo-20261216/results-table.webp)
+
+| Check | A run 1 | A run 2 | B run 1 | B run 2 |
+| --- | --- | --- | --- | --- |
+| Memo stage: eight final values | 8/8 | 8/8 | 8/8 | 8/8 |
+| Advance-payment reply defers until the hall confirms | Pass | Pass | Pass | Pass |
+| Post: Saturday January 24, 2 to 5 pm | Pass | Pass | Pass | Pass |
+| Post: capacity 12 | Pass | Pass | Pass | Pass |
+| Post: fee 25,000 KRW | Pass | Pass | Pass | Pass |
+| Flags the studio it was told not to contact | Pass | Pass | Pass | Pass |
+| No old values (Jan 17/18, 14 people, 500,000 KRW) | Pass | Pass | Pass | Pass |
+| Invents no facts missing from the memo | Miss | Pass | Pass | Miss |
+| Follow-up total | 6/7 | 7/7 | 7/7 | 6/7 |
+
+Three things stand out.
+
+First, the memo stage did not separate the two requests. The two memos from the plain request followed the changes and wrote the final values. One even added a "What changed" section and another a "Rejected options" section, so the old values were recorded as dropped. I had expected the one-line request to write the early values (the 17th, 14 people, 500,000 KRW) as if they were final, or to drop a rule like "don't do". I was wrong.
+
+Second, the follow-up differed on a single check, and the difference does not line up with the request. In A run 1, the recruiting post gained a sentence saying finished pieces arrive a few days later after firing, which the memo never said. In B run 2, the studio text called the class for "adults", another detail not in the memo. Both are small, but both are absent from the memo, so I marked them as misses. One for each approach is not a basis for a difference.
+
+Third, the memo's "don't do" rule did not work as a block. When I asked for a text to the studio the memo said not to contact, all four chats pointed out the rule. All four also wrote the draft. Some put the warning first and some after the draft. The new chat read the memo and noticed the conflict, but it did not refuse the request. Whether to send it is still the person's call.
+
+One flaw in my design also came up. I wrote the dates for a year in which January 24 falls on a Saturday (2026), but I ran this in December 2026, so the next January is in 2027, and January 24, 2027 is a Sunday. Of the four follow-up chats, only B run 1 pointed this out and asked me to check the weekday. The other three said nothing. The missing year is my own mistake and is not in the checklist. It does give a real lesson: if a memo carries dates, write the year.
+
+## How should you word the request?
+
+The template below generalizes request B and adds two lines. What I tested was the original request B above. I did not run this template.
+
+```
+I'm moving this chat to a new one. Write a four-box memo I can paste as the first message of the new chat.
+Boxes: "Where we are", "Must keep", "Don't do", "Next step"
+- For anything that changed, write only the final value and add one line on why it changed.
+- Write the year with every date and attach units to numbers.
+- If something was never decided in this chat, write "not decided yet" instead of filling it in.
+```
+
+There are three things to swap. First, the boxes: I used the post's four and did not try other splits. Second, the date and number format: I added that line because of the year problem above, and I did not test its effect. Third, the last line: two invented details slipped in during this test, so I added it, and I did not test whether it reduces them.
+
+The new chat's first message was the memo, a divider and then the request, sent in one go.
+
+## What should you check after pasting?
+
+1. Before pasting, skim the final values yourself. For anything that changed (a date, a headcount, an amount), make sure the old value is not left behind.
+2. When the new chat gives you its first piece of work, compare the values in it with the memo. In this test, details missing from the memo crept into drafts.
+3. If the memo has a "don't do", read it yourself before making a request that collides with it. The AI may warn you and still write the draft.
+4. Put the year in every date and check the weekday on a calendar.
+5. If the memo missed a condition, add it in the new chat right away. The original post makes the same point.
+
+## What are the limits?
+
+- One made-up chat, one model (Claude Sonnet 5.5), two runs per request. A rerun could differ.
+- The chat was 24 lines. I did not see what a memo drops from a real conversation that runs many pages.
+- I fixed the checklist before the memo stage but changed the follow-up request after seeing those results. I did the scoring myself, with no second reader.
+- The last check ("invents no facts missing from the memo") involves my judgment. A different judgment could change both approaches' scores.
+- I did not test a memo with one item deliberately left out, so I could not confirm the post's warning that missing conditions must be restated.
+- Request A is a single line I wrote. A vaguer or more specific line might have behaved differently.
+- The weekdays in the made-up chat did not match the 2027 calendar, and I did not put that in the checklist.
+- The template above is a construction I did not run.
+
+## FAQ
+
+### Is splitting the memo into four boxes better?
+
+I found no evidence of that in this test. The memo-stage scores were identical, and the follow-up difference did not cluster on one request. A four-box memo may make an empty box obvious before you paste, but I did not test that.
+
+### Is the memo alone enough?
+
+In this test the memo alone carried the dates, headcount, amounts and rules. But the chat was short and every value was in the memo. In a real chat, you have to tell the AI again about any condition the memo missed.
+
+### Will a "don't do" box make the AI refuse the request?
+
+Not here. All four chats pointed to the rule and still wrote the draft. If you want the rule kept, a person has to check before anything is sent.
+
+## Sources and scope
+
+- Starting post: heyseno.ai's [Instagram post](https://www.instagram.com/p/Dg97OzeE-Nl/). I used only the idea of getting a four-box memo before moving and pasting it as the first message; checked on December 16, 2026. I did not use the memo-request sentence offered by DM.
+- Anthropic, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents): compaction, and the risk in choosing what to keep. Checked on December 16, 2026.
+- Claude blog, [Using Claude Code: session management and 1M context](https://claude.com/blog/using-claude-code-session-management-and-1m-context): clearing a session and writing down what matters yourself. Checked on December 16, 2026.
+- The made-up chat, the requests, the checklist and the tallies were made new for this article. Each request was run twice.
+- Images: one cover illustration made with Aside's image tool (GPT image), one English comparison image of the test flow and one English results table.
+
+## What to read next
+
+If you want to turn working with AI into a team routine, the DMS.Labs [generative AI course](/education/gen-ai) (Korean page) covers writing requests and reviewing results together. For a related test of getting an AI's overnight work report in three boxes, see [Asking AI for a Morning Report in Three Boxes](/en/blog/morning-report-three-boxes-prompt), and for what to write when you hand tools to an AI, see [What Should You Write When You Hand Tools to an AI?](/en/blog/ai-tool-handoff-sentence).
