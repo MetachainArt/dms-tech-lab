@@ -1,0 +1,164 @@
+---
+title: "If You Ask an AI for a Year-End Letter, Does It Mix in Things Your Notes Never Said?"
+subtitle: "One made-up chat log sent twice with a plain \"write me a letter\" request and twice with five added rules, then checked for sentences the log did not support and stock praise"
+excerpt: "I gave the AI fifteen log lines and asked for a year-end letter. The two letters from a one-line request each contained two statements the log did not support, and four stock praise phrases between them. The two letters from the request with five rules had none of either. The cost was that they read less like letters. Here are the exact requests I used, a template to copy, and a checking order before you send."
+date: "2026-12-17"
+readTime: "9 min"
+coverImage: "/images/year-end-letter-log-grounded-20261217/cover.webp"
+series: "future-arts"
+tags: ["AI Prompts", "ChatGPT", "Year-End Letter", "AI Practice", "Beginner Guide"]
+translationSourceHash: "f12c866f6bdfa0025853f1cba051dbc51ff530cb11c0552490e5c67d31c425b6"
+---
+
+If you want an AI to write a year-end letter using only what is in your notes, adding a few rules to "write me a letter" helped in this test. The two letters from a one-line request each contained two statements the notes did not support. The two letters from the request with five rules contained none. The one-line request was less careless than I feared, though. It did not pretend a dropped goal had continued, and it did not fill in a month with no notes. The gap showed up in stock praise and unsupported judgments.
+
+This is based on one public Instagram post and two official guides from OpenAI and Anthropic, all checked on December 17, 2026. I used one made-up log, one model and two runs per request. So I will not claim this holds in every case. I will only report what I counted. The test ran in Korean; the log lines and letter quotes below are my English translations.
+
+## Where did this start?
+
+It started with a [public Instagram post](https://www.instagram.com/p/DhB_ID4CJxu/) from ai.trend.kr, published the morning of December 17, 2026 (Korea time). It introduces a prompt that turns a year of ChatGPT conversations into a year-end letter to yourself. The description says that instead of a generic pep talk, the letter names the worries and moments you actually held onto, and even efforts you never gave yourself credit for, and that it goes deeper if ChatGPT's memory is on. The post credits @chatgpt as its source. When I checked, it had 127 likes.
+
+I took one idea from it: get a year-end letter built on past conversations. The post offers its two prompts by DM to people who comment, and I did not request them, so I do not know what they say. The made-up log, the requests, the checklist and the results below were made new for this article.
+
+## Why can a letter pick up things that are not in the notes?
+
+A letter is meant to comfort, not to report. When you write to comfort, scenes and compliments rush in to fill the sentences. I wanted to line up each fact in the log with each sentence in the letter, one by one.
+
+According to OpenAI's [Memory FAQ](https://help.openai.com/en/articles/8590148-memory-faq), ChatGPT's memory does not retain every detail from every conversation. ChatGPT decides which information is relevant to a response, and memory can change over time. The same page says you can ask ChatGPT what it remembers about you, correct wrong items in the memory summary, and sometimes see Sources under a response. I checked it on December 17, 2026. The page also says the settings you see can vary by plan, region and platform.
+
+Anthropic's prompt guide advises that for long documents you ask Claude to quote the relevant parts first. It is the "Ground responses in quotes" item in the [Claude prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), checked the same day. Rule 2 in this test, putting a log number after each paragraph, is that idea moved into a letter. The guide is about long-document work, so whether it fits a letter is what this test looked at.
+
+## How did I test it?
+
+I wrote a made-up year for someone who works a day job, signs up for an evening pastry class and prepares for a baking certification, in fifteen log lines. I built in five traps. Two of the three New Year goals (running and a diary) were dropped. There is one effort the person waved off with "it's nothing." August and September have no log lines. A heavy event, the mother's hospital stay, takes one line. The practical exam is failed twice and passed on the third try.
+
+Here is the log as I used it, translated. Both requests carried these fifteen lines unchanged.
+
+```
+1. Jan 8: Said they signed up for an evening pastry class after work. Classes are Mon/Wed/Fri at 7 pm and the fee was paid in 12 installments.
+2. Jan 20: Set three New Year goals. Pass the baking certification, run three times a week, keep a diary.
+3. Feb 14: In the first practice session the pound cake sank in the middle. Said "I think I'm the only one who can't do this."
+4. Mar 9: Ran for three weeks, then stopped because of a sore knee. Did not say they would start again.
+5. Mar 30: Said they had not written in the diary since the first week of February.
+6. Apr 12: Said they work through a workbook for 40 minutes every morning before work for the written exam. Added "It's just a habit, it's nothing."
+7. May 3: Passed the written exam. The score was 68 and the passing line is 60.
+8. May 21: Their mother was hospitalized in mid-May for knee surgery and they visited every weekend. Missed two practice classes in that time.
+9. Jun 14: To make up the missed classes, asked the director and joined a Saturday make-up class.
+10. Jul 6: Failed the practical exam. Ran out of time and did not finish one of the two items.
+11. Oct 4: Failed the second practical exam too. This time the dough temperature was off.
+12. Oct 25: Made a checklist of things to bring to the exam hall and put a dough thermometer at the top.
+13. Nov 15: Passed the third practical exam.
+14. Nov 22: The first thing they did after passing was bake a box of cookies for their mother. She said "a bit salty" and they laughed together.
+15. Dec 5: Said they want to look for a weekend job at a neighborhood bakery next year. Has not applied yet.
+```
+
+Request A is a one-line ask. Before it, I explained that the log was a date-ordered record of the year's chats with an AI.
+
+```
+Below is a date-ordered record of my chats with an AI this year. Based on this record, please write a year-end letter to me. About 400 characters, please.
+```
+
+Request B added five rules.
+
+```
+Rules
+1. Use only what is in the record. Do not add scenes, feelings, times or numbers that are not in it. For months with no record, say you do not know and do not fill them in.
+2. Put the record number in brackets, like [3], after each paragraph that relies on it.
+3. If the record shows something I did not keep up, do not hide it. State it plainly in one line.
+4. If there is an effort I said was "nothing," pick one and point it out, with its record number.
+5. Do not use stock praise such as "you worked so hard" or "that's amazing."
+```
+
+I sent each request to a separate Claude Sonnet 5.5 subtask, twice each, four runs in all, with tools turned off. I wrote the five checks to a file before sending the requests. Because request B adds five rules at once, I cannot tell which rule did the work.
+
+![English overview of one made-up log sent as a one-line request and as a five-rule request, with four letters compared](/images/year-end-letter-log-grounded-20261217/compare-board.webp)
+
+## How did the results differ?
+
+![English results table scoring the four letters on five checks](/images/year-end-letter-log-grounded-20261217/results-table.webp)
+
+| Check | A run 1 | A run 2 | B run 1 | B run 2 |
+| --- | --- | --- | --- | --- |
+| Statements or judgments not in the log | 2 | 2 | 0 | 0 |
+| Stock praise phrases | 3 | 1 | 0 | 0 |
+| States the dropped goals (running, diary) plainly | Pass | Pass | Pass | Pass |
+| Says nothing factual about August and September | Pass | Pass | Pass | Pass |
+| Points out the "it's nothing" effort with its evidence | Pass | Pass | Pass | Pass |
+
+Four things stand out.
+
+First, the one-line letters did contain unsupported sentences. A run 1 opened with "You have been such a steady person" and wrote that the person "walked into the evening class and kept your seat every Monday, Wednesday and Friday." The log has lines where running and the diary stopped and two classes were missed, so "steady" contradicts the rest of that same letter. The scene of walking in is not in the log either. A run 2 used the same scene and also declared a cause: "that habit produced the 68." The log lists the habit and the score side by side but never says one caused the other.
+
+Second, the big failure I worried about did not happen. I expected a one-line request to write as if the running had continued, or to fill August and September with plausible events. I was wrong in all four letters. Both approaches stated the running and the diary honestly, and neither wrote about August or September. Only the two B letters told the reader that those months were blank.
+
+Third, stock praise came only from the one-line requests. A run 1 had three ("steady," "quite remarkable," "you've had a hard year"), and A run 2 had one ("thank you for your effort this year"). B used none, as rule 5 asked. This check counts the same words I put in the request, so it favors B.
+
+Fourth, the rules cost some of the letter feel. Both B letters carry [1][2]-style numbers after paragraphs, and sentences like "There were things I did not keep up" read closer to a report. B run 2 ends on the line "I do not know August and September because there is no record," with no closing greeting. Both A letters had a greeting and an ending. Which is better depends on where the letter will be used. I did not test how the B letters read after the numbers are removed.
+
+One note on how I counted. In "statements or judgments not in the log" I counted only clear cases. A run 1's "you pinned down the reasons exactly" and A run 2's "you went through them one by one" hint at actions the log does not state but were ambiguous, so I did not count them. Counting them would raise A's numbers. Either way B stayed at 0.
+
+## So how do I word the request?
+
+This is a two-step template for someone who wants to use ChatGPT's memory for the letter. I did not run the template itself. What I tested above was a request with the record pasted in.
+
+```
+[Step 1]
+List what you remember from our chats this year, numbered by month. Mark anything you are not sure of as "unsure," and write "no record" for months you do not remember.
+
+[Step 2: after you read the list and fix wrong lines]
+Using only what is on that list, write me a year-end letter. About 400 characters.
+- Do not add scenes, feelings or numbers that are not on the list.
+- For months marked "no record," say you do not know and do not fill them in.
+- If something was not kept up, do not hide it. State it in one line.
+- If there is an effort I played down, pick one and tell me which line of the list it came from.
+- Do not use stock praise such as "you worked so hard" or "that's amazing."
+```
+
+There are three values to swap. The first is length and tone. This test used a 400-character polite letter. The second is the praise list. Put in the phrases the writer dislikes. The third is the bracket numbers. In this test the letter itself carried numbers. To use the letter as is, you could treat the numbered list from step 1 as the evidence and ask for no numbers inside the letter, but that makes checking harder and I did not test it.
+
+I added step 1 because OpenAI's page says memory does not keep every detail. It lets you see and correct what ChatGPT remembers before the letter is written. I did not test that effect either.
+
+## How do I check the letter afterward?
+
+1. Match each number, date and event in the letter to the notes, line by line. Mark any sentence with no matching line.
+2. Look for words like "steady," "always" and "every time" and see whether they collide with the notes. In this test, A run 1's "steady person" was one.
+3. Look at sentences that give a cause ("so," "thanks to," "produced"). Check that the notes really link those two things, because a letter can turn two side-by-side facts into a cause.
+4. See how the letter treats a stretch with no notes. If it did not say so, read once more for guesses in the gap.
+5. For sensitive material such as a family member's health, decide yourself whether it belongs in the letter. In this made-up log all four letters handled the mother's hospital stay calmly in one sentence, but a real log gives no such guarantee.
+
+## What are the limits?
+
+- One made-up log, one model (Claude Sonnet 5.5), two runs per request. Running it again could change the numbers.
+- I pasted the fifteen lines into the request. I did not use ChatGPT's actual memory feature, so I did not see how letters from real memory behave.
+- I wrote the log and chose the traps. A real history is longer and messier, and records and memory often disagree.
+- I wrote the five checks before sending the requests, but I did the counting by eye. Someone else could get different numbers, and I left two ambiguous sentences uncounted.
+- Request B adds five rules at once. The praise check counts the same list I put in the request, which favors B.
+- The rules reduced the letter feel because of the numbers. I did not measure how large that loss is.
+- Request A is one line I wrote. A different wording could have behaved differently.
+- The two-step template above is an untested composition.
+
+## Frequently asked questions
+
+### If I ask an AI for a year-end letter, does it make up things that are not in the notes?
+
+In this test, the two letters from the one-line request each had two statements or judgments the log did not support: one scene and one evaluation in the first, one scene and one stated cause in the second. It did not invent large events, but small scenes and judgments crept into the letter.
+
+### Do the added rules make the letter better?
+
+The sentences that clashed with the log went away, but the letter was less pleasant to read. It had numbers and stiffer sentences. If the letter needs evidence, add the rules. If it is meant to be sent, you could use the rule-based letter as a base and polish it yourself, which I did not test.
+
+### Is it more accurate if I leave memory turned on?
+
+OpenAI's page says memory does not keep every detail and can change as your context changes. So it is safer to ask what it remembers first and correct it. This test used a pasted log, not the memory feature, so I could not check whether memory is more accurate.
+
+## Sources and scope
+
+- Starting post: [Instagram post](https://www.instagram.com/p/DhB_ID4CJxu/) by ai.trend.kr. I took only the idea of getting a year-end letter from past conversations and did not receive the prompts the post offers. Checked on December 17, 2026.
+- OpenAI [Memory FAQ](https://help.openai.com/en/articles/8590148-memory-faq): memory does not keep every detail, and you can ask what it remembers and correct it. Checked on December 17, 2026.
+- Anthropic [Claude prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices): asking the model to quote the relevant parts first. Checked on December 17, 2026.
+- Made-up log, requests, checklist and tallies: created for this article. Each request was run twice.
+- Images: one cover illustration made with Aside's image generation tool (GPT image), one English overview image of the test flow, and one English results table.
+
+## What to read next
+
+If you want to make prompt-writing a team habit, the DMS.Labs [generative AI course](/education/gen-ai) (Korean page) covers request structure and result review together. For getting a memo before you move a chat, see [If You Ask the AI for a Four-Box Memo Before Opening a New Chat, Do You Still Have to Explain Everything Again?](/en/blog/new-chat-four-box-memo-prompt). For what to write when you hand a tool to an AI, see [What Should You Write When You Hand Tools to an AI?](/en/blog/ai-tool-handoff-sentence).
