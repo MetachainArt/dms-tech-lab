@@ -8,6 +8,13 @@ export interface ShowcaseWorkItem {
 
 export const SHOWCASE_WORKS: ShowcaseWorkItem[] = [
   {
+    title: "같은 상품이 두 번 올라갔습니다",
+    summary: "리도의 무신사 상품 글 자동화 장부 220행에서 같은 상품이 날짜를 달리해 두 번 올라간 세 건을 찾고, 글 주소·제목·상품 설명 문장·상품 번호·단축 링크 가운데 어느 열쇠가 중복을 잡았는지, 지침의 '최근'이 며칠이어야 했는지, 열쇠가 비어 있던 첫 열흘을 어떻게 볼지 정리한 업무 자동화 실무 가이드입니다.",
+    tags: ["Work", "업무 자동화", "AX 전환"],
+    image: "/images/works/same-product-posted-twice/card-drawer-two-identical-cards.webp",
+    link: "/works/same-product-posted-twice",
+  },
+  {
     title: "같은 날짜가 둘로 읽힐 때",
     summary: "'03/04/2026'처럼 숫자만 적은 날짜가 읽는 쪽 설정에 따라 3월 4일도 되고 4월 3일도 되는 문제를 W3C, RFC 3339, MDN, Microsoft 문서 네 곳으로 확인하고, PowerShell과 Node로 같은 문자열을 여러 지역 설정과 시간대에서 읽어 본 시험, 두 자리 연도와 파일 이름 정렬 시험을 보여 준 뒤 다섯 칸짜리 날짜 규칙 카드를 제안하는 업무 자동화 실무 가이드입니다.",
     tags: ["Work", "업무 자동화", "AX 전환"],

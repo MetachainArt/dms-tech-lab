@@ -1,0 +1,132 @@
+---
+title: "The Same Product Went Up Twice"
+excerpt: "In 220 ledger rows from Reedo's automated shopping-post workflow, three products were posted again on a later date. This practical guide covers which key caught the repeats (post address, title, product description text, product number or short link), how many days the instruction's word 'recent' should have meant, how to treat the first ten days when the key column was empty, and a five-box card for duplicate checks."
+date: "2026-12-17"
+readTime: "10 min"
+kind: "guide"
+tags: ["Work", "Workplace automation", "AX transformation"]
+---
+
+To keep an automation from posting the same product twice, search the whole ledger by a value that never changes, such as the product number, and not by values that change, such as the price or the title. In the ledger of Reedo's automated Musinsa product posts, three products were posted again on a later date. Searching by post address, title or product description text found 0 of them. The product number found 2, and the product's short link found all 3. The gaps were 24, 30 and 34 days, while the instruction said only "do not duplicate recent posts."
+
+Checked on December 17, 2026, this account rests on four things read directly while writing: the 220 Musinsa rows in the campaign ledger file of the affiliate-post automation, the no-duplicates sentence in the Musinsa instruction set on November 9, the memory file left by this morning's run, and the product identifier page of Google Merchant Center Help. I ran the small script that reads the ledger myself this time, and I did not change the ledger file. The explanation of the December 17 cause is a report left by that run, and it is marked as such below. I did not measure whether the repeats hurt search visibility or earnings. This is not a customer case. It is Reedo's own post automation.
+
+## How were the repeated products found?
+
+I grouped the posting dates by product and kept the products that had more than one date.
+
+The ledger is the record the automation writes each time it publishes a post. One row holds the post address, title, product description and the link that was attached. The Musinsa posts run from October 13 to December 17, 2026, which is 55 days and 220 rows. Since the November 9 instruction, each day takes three new products, and each product gets one Naver post and one metacint post.
+
+Two posts about one product on the same day, one on each site, are a designed pair, so I did not count them. I counted only repeats on different dates.
+
+| Product | First posted | Posted again | Gap | What changed in the ledger text |
+|---|---|---|---|---|
+| Pocket hand warmers, 30-pack | Nov 5 | Dec 5 | 30 days | Price from 23,990 to 25,490 won, discount from 20% to 15%, review count only in the December row (100) |
+| Washable pillow inserts, 2-pack | Nov 23 | Dec 17 | 24 days | Price from 11,990 to 11,890 won, reviews from 183 to 195 |
+| Hotel towels, 10-pack | Oct 22 | Nov 25 | 34 days | The October row has no price or review count; the November row has 45,990 won and 290 reviews |
+
+In all three, the second post had a different title and a different angle. The pillow-insert posts, for example, covered washing reviews first and adjusting height second. A different angle does not change what the instruction meant to prevent, which is the same product coming back. It bans the same product on the same day and asks that posts not overlap the recent ones in the ledger.
+
+The December 17 pillow-insert repeat was labeled a "duplicate accident" in that day's run record. The record's explanation is that the sub-task that writes the posts looked at an address and did not search the ledger for the product number. Both posts were already public, so it says they were not edited or deleted. The record does not say which address was looked at. For the hand warmers and the towels, I found no record in what I read saying whether the repeat was an accident or intended.
+
+![A wooden drawer holds a row of upright blank cards with one lifted slightly, and a second card of the same size and shade lies on the desk beside the drawer](/images/works/same-product-posted-twice/card-drawer-two-identical-cards.webp)
+
+## Why could titles and addresses not catch it?
+
+Because they are values that are created fresh for each post, or that change every time they are written down, even for the same product.
+
+I took the 220 Musinsa rows and, for each key, counted whether the same value appeared on more than one date.
+
+| Key searched | Different values in the ledger | Values repeated across dates |
+|---|---|---|
+| Post address | 211 | 0 |
+| Post title | 217 | 0 |
+| First 200 characters of the product description | 114 | 0 |
+| Product number | 104 | 2 |
+| Product short link | 122 | 3 |
+
+A post address and title are decided anew for every post, so they cannot repeat. The product description was different. For the same product, the price, discount, review count and option notation are written differently each day, so not one description matched another character for character. The pillow inserts at 11,990 and 11,890 won are an example.
+
+Product data has used this distinction for a long time. Google Merchant Center asks for a unique identifier for each product and says that once you assign it, you should not change it. In the part about daily deals, it says an ID is tied to a product and not to a promotion. The source is [the ID attribute page in Google Merchant Center Help](https://support.google.com/merchants/answer/6324405), the version I read on December 17, 2026. I did not find a document saying Musinsa's product numbers follow the same rule. What I checked in the ledger is only that the same number came back paired with the same link.
+
+## How many days should "recent" have meant?
+
+The instruction gave no number, so the reader had to choose one, and with these three gaps the choice decides the outcome.
+
+If you set a checking window, only products that return within that many days are caught. This is calculated from the three gaps.
+
+| Checking window | Repeats caught |
+|---|---|
+| 7 days | 0 |
+| 14 days | 0 |
+| 30 days | 2 (the 24-day and 30-day gaps) |
+| 60 days | 3 |
+| The whole ledger | 3 |
+
+Someone who read "recent" as about 14 days would have missed all three. I made this table after counting the three, so it does not mean the number was known at the start. It does show that a sentence without a number can mean 7 days to one reader and 30 to another.
+
+A longer window leaves fewer products to choose from. The ledger holds 104 Musinsa product numbers. Whether enough candidates remain to pick three a day as that list keeps growing is something I did not test here. If a day comes when you want to rewrite a product from another angle, it is better to set that rule as numbers too: how many days after the first post, and who approves it.
+
+## What do you do on days when the key is empty?
+
+Admit that those days cannot be checked this way, and from now on write the key on the same row when the post goes up.
+
+The first day a product number appears in the ledger is October 23. The 16 Musinsa rows from October 13 to 22 have no number, and 14 of them, from October 13 to 19, also have no short link. Those 14 rows cannot be checked for duplicates by number or by link. The two rows from October 22 had only the link, and that is what connected them to the November 25 towel posts. When even one key survives, some repeats are still caught, and when both are missing there is no way.
+
+One more point about the towels. The two posts used the same short link and have almost the same product name. The November row lists a color option and the October row lists none, so I could not confirm that both posts covered the same color.
+
+I did not find the reason the ledger format changed. A product-number column is hard to fill in afterward. A row that was not written when the post went up usually cannot be reconstructed later.
+
+## What do you do when a repeat is caught after posting?
+
+Reedo's December 17 run left the two public posts alone, wrote the record, and left a note that changes the next run's instructions.
+
+The note says that when work is handed to a sub-task, it must search the whole ledger, across all dates, for the product number and the key words of the product name as strings, and confirm 0 hits. As of December 17, whether this note was followed in the next run has not been confirmed.
+
+A note is a sentence rule, so it keeps the weakness of "recent." If the reader skips it, nothing stops the post. A short check that reads the ledger, takes a number and returns the matching rows is steadier. Reduced, the method I used for this test looks like this.
+
+```js
+const rows = ledger.posts.filter((p) => p.service === "musinsa");
+const dates = new Map();
+for (const p of rows) {
+  const id = /goods\s*(\d{5,8})/.exec(p.product || "")?.[1];
+  if (!id) continue;
+  if (!dates.has(id)) dates.set(id, new Set());
+  dates.get(id).add(p.date);
+}
+const repeated = [...dates].filter(([, d]) => d.size > 1);
+```
+
+This code is a proposal and not a procedure Reedo already runs. If it runs at the moment a product is chosen, it can stop the work before a post is written. If it runs after posting, it can only report.
+
+![Two identical white ceramic pitchers stand side by side on a wooden shelf, each with a blank paper tag tied on a little differently](/images/works/same-product-posted-twice/two-pitchers-different-tags.webp)
+
+## What does this become as a card for our work?
+
+For any automation that needs duplicate protection, the starting point is to write these five boxes on one sheet. The right column shows what this case confirmed and did not.
+
+| Box | What to write | In Reedo's case |
+|---|---|---|
+| Key | One value that never changes; not the price, title or address | The product number is confirmed on rows from October 23 on; the short link is missing on the 14 rows up to October 19 |
+| When it is written | Whether it goes in the same ledger row at posting time | The first ten days have no number |
+| Window | A number of days or "whole ledger" instead of "recent" | The instruction had no number; the three gaps were 24, 30 and 34 days |
+| When it is checked | At the moment a product is chosen, or after posting | On December 17 the repeat showed up only after the posts were public |
+| When it is caught | Skip it, allow another angle, and who decides | The public posts were left alone and only recorded |
+
+This card is a DMS.Labs proposal and not a template proven in a customer project. Here is a worked example, assumed. A four-person ceramics shop has an automation that posts three new-product write-ups a week, and its ledger holds only a title and a date. The key is the shop's own stock code, written on the same ledger row when the post goes up. The window is the whole ledger. A rewrite of the same product from another angle is allowed only 90 days after the first post and only if the owner approves it. The check runs once as code when the candidate is chosen. If it catches something, the product is skipped, the next candidate is used, and the skip is noted in one line of the weekly report. The 90 days is an assumed value, and this is not a real shop's case.
+
+## What can this record not tell you?
+
+This is 66 days of ledger from one automation. It does not measure what the repeats did to search visibility, clicks or earnings, and it does not know whether the hand warmer and towel repeats were intended. The product-number key works only on rows from October 23 on, so repeats before that cannot be counted this way. Fourteen rows have neither key, and whether any repeat sits among them is unknown. Product numbers were pulled from ledger sentences with a pattern, so rows written in another format may have been missed.
+
+Why the sub-task that writes the posts did not look for the product number is taken from that run's report, and I did not reproduce it. The test result that searching by the post address finds 0 does not contradict that explanation, but it does not establish the cause.
+
+What was checked directly is the Musinsa rows in the ledger and the repeat counts by key, the sentence in the November 9 instruction, the content of the December 17 run's memory file, and the ID page in Google Merchant Center Help. The cause explanation for December 17 and the statement that the public posts were not edited are the run's own report. The official document reflects the version read on December 17, 2026.
+
+## Where to go next
+
+To design, task by task, the check that stops duplicates in recurring work, the existing [DMS.Labs work automation](/automation) page gives an overview. That page is currently presented in Korean. If you want to talk it through, there is the [contact page](/en/contact). This account covers Reedo's own ledger and a public document, and it does not promise implementation costs, time savings, or effects on inquiries or revenue.
+
+The case of the same job starting twice at once is in [When Two Runs Start at Once](/en/works/two-runs-start-at-once), the standard for restarting a stopped automation is in [When to Restart an AI Automation](/en/works/ai-automation-safe-retry), and the line between a public post and its record is in [Why Publication and Records Are Separate](/en/works/reedo-publication-ledger-gap).
+
+The two images were newly generated to illustrate the topic. They are not photographs of a real working screen or a customer site.
