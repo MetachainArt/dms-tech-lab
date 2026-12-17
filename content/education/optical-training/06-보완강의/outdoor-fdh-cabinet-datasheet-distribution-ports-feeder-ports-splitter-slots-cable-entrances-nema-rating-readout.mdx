@@ -1,0 +1,195 @@
+---
+title: "옥외 FDH 캐비닛 사양서의 분배 포트·피더 포트·분배기 슬롯·케이블 인입구·NEMA 등급 판독"
+date: "2026-12-17"
+desc: "FDH(옥외 광분배 캐비닛) 사양서에서 분배 포트·피더 포트·통과 포트가 무엇을 세는지, 분배기 슬롯 수로 수용량을 알 수 있는지, 치수가 받침대 포함인지, NEMA·IP 표기가 어떤 근거인지를 읽는 10분 교안입니다. Clearfield, Westell, CommScope, Tii, Priority, STL, Charles, Multilink 자료와 NEMA 안내 문서를 비교해 포트·슬롯·외함 순서로 옮기는 방법을 다룹니다."
+coverImage: "/images/education/optical-training/outdoor-fdh-cabinet-datasheet-distribution-ports-feeder-ports-splitter-slots-cable-entrances-nema-rating-readout/cover.svg"
+readTime: "10 min"
+lang: "ko"
+---
+
+옥외 FDH(fiber distribution hub, 피더 케이블의 광섬유를 분배기에 연결해 분배 케이블로 나누어 주는 옥외 캐비닛) 사양서의 포트와 슬롯 숫자는 서로 다른 것을 세고 있어서 한 줄로 비교하면 틀립니다. 분배 포트는 가입자 쪽 연결 자리이고, 피더 포트는 분배기 입력과 통과 광섬유까지 함께 담는 경우가 많으며, 분배기 슬롯은 한 칸에 무엇이 들어가는지가 제조사마다 다릅니다. 이번에 읽은 문서에서 288 포트급 캐비닛의 분배기 슬롯은 9개에서 24개까지 적혀 있었습니다. 캐비닛을 고르거나 사양서를 옮길 때는 분배·피더·통과 포트를 나누어 적고, 슬롯은 분배기 비율과 함께 적고, 치수는 받침대 포함 여부를, 등급은 NEMA와 IP 중 무엇인지를 먼저 확인합니다.
+
+2026년 12월 17일 확인한 공개 자료 기준입니다.
+
+## 학습 목표
+
+- 분배 포트, 피더 포트, 통과(익스프레스) 포트를 나누어 옮기고 분배기 입력 수를 직접 계산합니다.
+
+- 분배기 슬롯 수를 분배기 비율과 함께 적고, 슬롯 수만으로 캐비닛의 수용량을 비교하지 않습니다.
+
+- 치수의 기준(받침대 포함 여부)과 NEMA·IP 등급 표기의 근거를 구분해 사양서에 옮깁니다.
+
+## 분배 포트와 피더 포트는 무엇을 세는 숫자입니까?
+
+분배 포트는 가입자 쪽으로 나가는 연결 자리의 수이고, 피더 포트는 분배기 입력뿐 아니라 통과 광섬유 자리까지 함께 센 수치인 경우가 많아 분배기 수와 같지 않습니다. Clearfield 사양서는 이 열의 이름을 피더·익스프레스 포트(Max. Feeder/Express Ports)로 적고, 익스프레스 포트를 캐비닛을 거쳐 확장이나 병렬 네트워크로 이어 주는 포트로 설명합니다. Westell은 최대 피더 포트와 피더 꼬리 수(feeder tail count)를 따로 적고, CommScope는 분배기 슬롯과 통과 광섬유(pass-through fibers)를 별도 열로 둡니다.
+
+분배기 입력에 필요한 피더 광섬유는 분배 포트를 분배 비율로 나눈 값입니다. Tii 페이지도 1x32 분배에서 288 분배 포트에는 피더 광섬유 9개가 필요하다고 적습니다. 이 계산을 문서가 적은 피더 숫자와 나란히 놓으면 차이가 보입니다.
+
+| 분배 포트 | 1x32 분배기 입력(DMS 계산) | Clearfield 피더·익스프레스 | Westell 최대 피더 / 피더 꼬리 | Tii 피더 포트 |
+| --- | --- | --- | --- | --- |
+| 288 | 9 | 48 | 48 / 48 | 48 |
+| 432 | 14(13.5를 올림) | 48 | 48 / 48 | 72 |
+| 576 | 18 | 96 | 48 / 48 | 96 |
+| 864 | 27 | 96 | 128 / 96 | 144 |
+
+피더 숫자가 분배기 입력보다 훨씬 큰 것은 익스프레스나 증설 여유 때문일 수 있지만, Westell 사양서에는 남는 광섬유를 무엇에 쓰는지 적혀 있지 않습니다(추가 검증 필요). Westell 864는 한 줄에 최대 피더 포트 128과 피더 꼬리 96이 함께 있어서, 주문할 때 어느 값이 케이블 광섬유 수인지 확인해야 합니다. 포트 수 자체도 커넥터에 따라 달라집니다. Multilink는 같은 허브를 144 SC·288 LC 식으로 두 수용량 이름으로 부르고, Tii 요약표는 FDH2의 288 포트가 LC만 가능하다고 적습니다. 포트 하나가 광섬유 한 가닥인지 어댑터 한 자리인지도 문서에 적혀 있지 않으면 같은 줄에 확인해 둡니다.
+
+## 분배기 슬롯 수로 수용량을 알 수 있습니까?
+
+알 수 없습니다. 슬롯 하나에 들어가는 분배기의 크기와 비율이 제조사마다 다르기 때문입니다. 288 포트급만 놓고 보면 Clearfield, Tii, Westell, Priority는 9개를 적고 STL 가공선형은 10개, Charles는 22개, CommScope는 24개를 적습니다.
+
+| 문서(모델) | 분배 포트 | 분배기 슬롯 | 슬롯 x 32(DMS 계산) |
+| --- | --- | --- | --- |
+| Clearfield FieldSmart 288 | 288 | 9 | 288 |
+| Tii FDH6 | 288 | 9(요약표), 수량 0에서 9(웹) | 288 |
+| Westell FDH 288 | 288 | 9 | 288 |
+| Priority 288F 소형 패드 설치 | 288 | 분배기 9개까지 | 288 |
+| STL 가공선 FDH | 144 또는 288 | 10(1x16, 1x32, 1x64) | 320 |
+| Charles OHC3-288 | 288 | 22 | 704 |
+| CommScope FD3-AE | 72에서 288 | 24 | 768 |
+
+![288 포트급 캐비닛 사양서가 적은 분배기 슬롯 수를 나란히 놓은 막대 그림](/images/education/optical-training/outdoor-fdh-cabinet-datasheet-distribution-ports-feeder-ports-splitter-slots-cable-entrances-nema-rating-readout/bars-ko.svg)
+
+- 막대는 문서가 적은 분배기 슬롯 수이고 아래 줄은 그 문서의 포트 수와 슬롯당 포트(DMS 계산)입니다
+
+- Multilink 288/576 이름의 허브는 분류 페이지에 18, Splice Hub 페이지의 288 허브에는 9로 적혀 있어 18은 576 쪽 수치로 읽힙니다(DMS 해석)
+
+- 슬롯 수에 32를 곱한 값은 모든 슬롯에 1x32를 넣는다고 가정한 계산이며 문서가 보증하는 수용량이 아닙니다
+
+같은 분배 포트 288개에 슬롯이 9개이면 슬롯당 32포트이고, 24개이면 슬롯당 12포트입니다(DMS 계산). 슬롯의 정체도 다릅니다. CommScope의 소형 분배기 모듈은 슬롯 하나에 통과 광섬유를 최대 2개까지 허용하고 1x2에서 1x64, 2x32까지 지원하며, Tii FDH9는 1x64도 받고, Multilink 144/288 허브는 1x16 분배기 9개를 담는다고 적습니다. 그래서 슬롯 수는 분배기 비율과 통과 광섬유 허용 여부와 함께 옮겨야 합니다.
+
+같은 이름의 캐비닛도 문서에 따라 다릅니다. 432 포트급은 Clearfield, Tii, Multilink(Splice Hub 페이지)가 14개를 적고 Priority 432F 허브는 18개를 적으며, Westell은 사양서에 18개, 제품 페이지에 14개를 적습니다. Clearfield 144 포트는 슬롯이 4개라서 모두 1x32로 채우면 128포트분으로 144에 못 미칩니다. 이 문서들에는 슬롯당 분배기 비율이 적혀 있지 않아 144 포트를 어떻게 채우는지는 알 수 없습니다(추가 검증 필요). 분배기 자체의 손실과 균일도는 10월 31일 [PLC 분배기 사양서 교안](/education/optical-training/plc-splitter-datasheet-loss-uniformity-readout)에서 다뤘습니다.
+
+## 케이블 인입구와 설치 방식은 무엇을 확인합니까?
+
+인입구의 개수와 설치 방식은 적혀 있지만 인입구마다 받는 케이블 지름은 읽은 문서에서 찾지 못했습니다. 개수는 Clearfield가 144, 288, 432 포트에 6개, 576과 864 포트에 12개(144 포트는 설치 매뉴얼에 아래쪽만이라고 적음), Westell이 144에 4개, 288에 5개, 432 이상에 10개, STL이 6개로 적습니다. Charles는 아래쪽에 여러 곳이라고만 쓰고 개수는 적지 않습니다. CommScope는 전주 설치형에 분배 케이블을 최대 2개로 제한하며, 같은 크기를 쪽마다 24-432와 24-576으로 다르게 적습니다.
+
+설치 방식도 모델마다 갈립니다. Clearfield는 144, 288, 432 포트에 지하 함(vault), 전주, 패드 설치를, 576과 864 포트에 지하 함과 패드 설치만 적고, Tii는 FDH5에서 FDH7이 벽·패드·전주·지하 함, FDH8과 FDH9가 패드와 지하 함입니다. CommScope는 캐비닛 안에서 융착하는 구성이 지상 설치 세 가지 크기에만 있다고 적습니다. Clearfield 설치 매뉴얼에서 인입구 크기와 관련해 읽은 수치는 통과 판 키트에서 그로밋 테이프를 외경 1 3/4인치까지 감으라는 문구 하나뿐이어서, 일반 인입구의 허용 지름으로 옮기지 않습니다.
+
+치수 기준도 다릅니다. Clearfield는 받침대(riser) 제외 치수와 무게를 적고 Westell은 받침대(plinth) 포함 치수를 적으며, Charles는 6인치 받침대 제외와 포함을 나란히 적어 28.3인치와 34.3인치, 64 lb와 76 lb로 갈립니다. Westell 288이 39.40인치이고 8인치 받침대가 그 안에 들어 있다면 받침대 제외는 약 31.4인치입니다(DMS 계산, 문서가 포함 방식을 풀어 적지 않아 가정). 같은 288 포트급을 높이로 비교하려면 받침대 포함 여부부터 맞춥니다. 접속함체와 단자함 쪽 케이블 인입은 11월 9일 [접속함체 사양서 교안](/education/optical-training/splice-closure-datasheet-splice-capacity-tray-count-cable-port-readout)과 11월 18일 [FTTH 단자함 교안](/education/optical-training/ftth-access-terminal-datasheet-port-count-splitter-capacity-cable-entry-ip-rating-readout)에서 다뤘고, 이번에는 캐비닛 규모의 숫자만 봅니다.
+
+## NEMA와 IP 표기는 어떻게 읽습니까?
+
+NEMA Type과 IP 등급은 같은 척도가 아니어서 한쪽을 다른 쪽으로 바꿔 적지 않습니다. NEMA 자료는 IP 등급이 NEMA Type과 같다고 말할 수 없고, NEMA Type이 IP 등급을 충족하거나 넘는다고만 말할 수 있다고 설명합니다. NEMA Type은 얼음, 부식, 구조 같은 다른 항목도 보며, NEMA 250 Type은 설치를 마친 사용 가능 상태의 함체에 적용되는 반면 IP 등급은 설치가 덜 끝난 상태에도 적용될 수 있다고 적습니다. NEMA 정의 문서에서 Type 3R은 떨어지는 먼지와 비·눈에 대한 보호이고, Type 4는 바람에 날리는 먼지와 튀는 물·호스 분사까지, Type 4X는 거기에 부식 보호를 더합니다.
+
+읽은 문서에서 등급이 적힌 곳은 일부뿐입니다.
+
+| 문서 | 적힌 표기 | 읽을 점 |
+| --- | --- | --- |
+| Priority 브로슈어 | NEMA Type 3, 4 & 4X(Listed), UL508A와 CSA Type 3, 4 & 4X | GR-487과 GR-63은 만족하도록 설계했다는 문구 |
+| Priority 864 매뉴얼 | CSA Type 4, 4X & 12, UL 508A, NEMA/EEMAC Type 3, 4, 4X, IP66 | 브로슈어와 CSA·IP 표기가 다름 |
+| Tii 요약표 | FDH1·FDH2는 NEMA-3S와 IP-55, HCCH는 NEMA-4와 IP-66 | FDH5에서 FDH9는 GR 표준만 적혀 있음 |
+| STL 가공선 FDH | 성형 IP55 경첩 함체 | IP만 있고 NEMA Type은 없음 |
+| Multilink | NEMA 4 준수 등급을 만족하도록 설계 | 설계 의도 표현 |
+| Clearfield, Westell, CommScope, Charles | 읽은 문서에서 NEMA·IP 표기를 찾지 못함 | CommScope는 3점 걸쇠로 기밀 밀봉이라고만 적음 |
+
+Priority 브로슈어는 NEMA Type 3, 4, 4X를 한꺼번에 나열하고, Multilink는 설계 의도를 적고, Tii는 같은 요약표 안에서도 모델에 따라 표기 유무가 다릅니다. 같은 칸에서 인증을 받았다는 표현과 설계했다는 표현이 섞여 있으면 어느 쪽인지 따로 표시합니다. 통풍구나 인입구를 연 상태의 등급 조건은 읽은 범위에서 찾지 못했습니다(추가 검증 필요).
+
+## 사양서를 옮기고 비교하는 순서는 무엇입니까?
+
+포트, 슬롯, 외함 순서로 나누어 적습니다.
+
+![옥외 FDH 캐비닛 사양서를 포트·슬롯·외함 순서로 읽는 개념도](/images/education/optical-training/outdoor-fdh-cabinet-datasheet-distribution-ports-feeder-ports-splitter-slots-cable-entrances-nema-rating-readout/concept-ko.svg)
+
+- 분배·피더·통과 포트와 커넥터 종류를 나누고 분배기 입력 수를 계산해 적습니다
+
+- 슬롯 수는 분배기 비율과 통과 광섬유 허용 여부를 함께 적습니다
+
+- 치수와 무게의 기준, 인입구 수와 설치 방식, NEMA·IP 표기의 근거를 한 줄에 같이 적습니다
+
+이 순서는 캐비닛 전체를 평가하는 것이 아니라 사양서의 숫자를 같은 기준으로 옮기는 방법입니다. 분배기, 접속함체, 단자함의 개별 사양은 앞선 교안에서 다뤘고, 현장 교육 과정은 [광통신 현장 교육](/education/optical-training)에서 안내합니다.
+
+## 사양서끼리 맞지 않는 줄은 어떻게 처리합니까?
+
+문서에 적힌 대로 옮기고 어긋나는 줄을 표시합니다. 이번에 읽은 문서에서 어긋난 줄은 다음과 같습니다.
+
+| 대상 | 읽은 문서 | 어긋나는 점 |
+| --- | --- | --- |
+| Westell 432 분배기 슬롯 | 사양서 18, 제품 페이지 14 | 같은 모델 |
+| Westell 432 꼬리 구성 | 사양서 144F 1개와 288F 1개, 페이지 144F 1개와 288F 2개 | 합계 432와 720 |
+| Westell 864 피더 | 한 줄에 최대 피더 포트 128, 피더 꼬리 96 | 기준이 다름 |
+| Westell 받침대 | 표준 사양서는 288·432·576·864·1152에 8인치 포함, BABA 사양서는 288만 | 두 사양서의 문장이 다름 |
+| Clearfield 576 너비 | 33.20인치와 891.79 mm가 함께 인쇄 | 33.20인치는 약 843.28 mm이며 같은 매뉴얼의 크로스 커넥트 표는 843.28 mm |
+| Clearfield 두께 | 1쪽 0.090 알루미늄, 표에는 144 포트 0.125, 나머지 0.90(2.286 mm) | 2.286 mm는 0.090인치이므로 0.90은 인쇄 오류로 보임(DMS 해석) |
+| Tii FDH5 높이 | 요약표 18.1인치, 웹 페이지 21.1인치 | 같은 모델 |
+| Tii FDH2 포트 | 요약표 144에서 288, 웹 페이지 72에서 288 | 시작 값이 다름 |
+| CommScope 크기 범위와 무게 | 전주 설치 24-432와 24-576, 캐비닛 안 융착 105 lb가 60 kg | 105 lb는 약 47.6 kg(DMS 환산) |
+| Priority 864 피더 | 매뉴얼 72에 추가 144 여유, 브로슈어 최대 144 | 합계와 최대가 다름 |
+
+이번 자료의 한계도 있습니다. 읽은 문서는 제조사·공급사 자료여서 성능과 등급은 제조사 주장입니다. Telcordia GR-487과 GR-3125 본문, NEMA 250 전체와 UL 508A는 읽지 못했고 NEMA의 짧은 안내 문서만 읽었습니다. OCC의 FDH는 19인치 랙 13RU 함체로 이름만 같아 옥외 PON 캐비닛과 비교하지 않았습니다. 구판 웹 페이지, 카탈로그, 제3자 NEMA 비교 글은 검색 발췌만 보아 쓰지 않았으며, 어긋난 줄은 제조사에 문의하지 않고 인쇄된 대로 적었습니다. 계산은 DMS 계산과 가상 가정이며 캐비닛을 시험한 것이 아닙니다.
+
+## 업무 점검표
+
+- 쓰는 캐비닛 사양서에서 분배 포트, 피더 포트, 통과 포트, 피더 꼬리 광섬유 수를 나누어 옮겼고, 분배기 입력 수를 분배 포트 나누기 분배 비율로 계산했습니까?
+
+- 분배기 슬롯 수를 분배기 비율과 통과 광섬유 허용 여부와 함께 적었고, 슬롯 수만으로 수용량을 비교하지 않았습니까?
+
+- 치수와 무게가 받침대 포함인지 제외인지 적고, 같은 기준으로 맞춰 비교했습니까?
+
+- 인입구 수, 인입구별 케이블 지름, 설치 방식(전주·패드·지하 함)을 문서에서 확인했고 없으면 없다고 적었습니까?
+
+- NEMA Type과 IP 등급을 바꿔 적지 않고, 인증을 받았다는 표현과 설계했다는 표현을 나누어 표시했습니까?
+
+## 확인 문제와 정답
+
+### 1. 288 포트 캐비닛 사양서에 최대 피더·익스프레스 포트 48이 적혀 있습니다. 1x32 분배에서 분배기 입력에 필요한 피더 광섬유는 몇 개입니까?
+
+정답·해설: 9개입니다. 288을 32로 나눈 값이며 남는 자리는 익스프레스나 증설용일 수 있지만 문서가 사용 구분을 적지 않으면 추가 확인이 필요합니다(DMS 계산, 가상 조건).
+
+### 2. 한 사양서는 288 포트에 분배기 슬롯 9개, 다른 사양서는 24개를 적습니다. 두 번째 캐비닛이 분배기를 더 많이 담는다고 볼 수 있습니까?
+
+정답·해설: 볼 수 없습니다. 슬롯 하나에 들어가는 모듈 크기와 분배 비율이 다릅니다. 슬롯당 포트는 288을 9로 나눈 32와 24로 나눈 12이고, 슬롯당 분배기 비율과 통과 광섬유 허용 여부를 확인해야 비교할 수 있습니다(DMS 계산).
+
+### 3. 캐비닛 사양서에 IP55 함체라고만 적혀 있고 요구 사양은 NEMA Type 4입니다. 그대로 받아들여도 됩니까?
+
+정답·해설: 받아들이지 않고 NEMA Type 근거를 확인합니다. NEMA 자료는 IP 등급을 NEMA Type과 같다고 말할 수 없고 NEMA Type이 IP 등급을 충족하거나 넘는 쪽으로만 말할 수 있다고 설명합니다(가상 조건).
+
+## 출처와 판본
+
+- [Clearfield: FieldSmart Fiber Distribution Hub (FDH) 144, 288, 432, 576 and 864-Port PON Cabinet datasheet V05.24 (2024년 5월판(V05.24))](https://www.seeclearfield.com/assets/documents/data-sheets/fieldsmart-fdh-144-288-432-576-864-pon-cabinet.pdf) · 144, 288, 432, 576, 864 포트 다섯 열의 피더·익스프레스 포트 24, 48, 48, 96, 96, 케이블 인입구 6, 6, 6, 12, 12, 분배기 슬롯 4, 9, 14, 18, 28, 분배기 대기 용량 72와 144, 받침대 제외 치수와 무게, 알루미늄 두께가 144 포트 0.125 인치에 나머지 0.90 인치(2.286 mm)로 인쇄되어 1쪽의 0.090 인치와 다른 점, 576 포트 너비가 33.20 인치와 891.79 mm로 함께 인쇄된 점
+
+- [Clearfield: FieldSmart Fiber Distribution Hub (FDH) Installation Manual 019703 Rev E (2023년 1월판(Rev E, 웹 메타데이터 2024-08-09))](https://www.seeclearfield.com/assets/documents/installation-manuals/019703-fieldsmart-fiber-distribution-hub-install.pdf) · 144 포트 피더·익스프레스 포트를 12 또는 24, 케이블 인입구를 6(아래쪽만)으로 적은 같은 사양 표, 같은 33.20 인치 너비를 843.28 mm로 적은 864 크로스 커넥트 캐비닛, 분배기 보관함에 1x32까지의 분배기 카세트를 처음 네 개 채우라는 안내, 통과 판 키트에서 그로밋 테이프를 외경 1 3/4 인치까지 감는 절차, 통풍구 필터를 6개월마다 씻거나 교체하라는 문구
+
+- [Westell Technologies: Fiber Distribution Hub Series 144, 288, 432, 576, 864 and 1152 FDH Cabinet Series datasheet (CNS-FDH-Series-CAB-DS_03072025) (2025년 3월판(CNS-FDH-Series-CAB-DS_03072025))](https://support.westell.com/documents/CNS-FDH-Series-CAB-DS.pdf) · 144에서 1152까지 여섯 모델의 받침대 포함 치수와 무게(144는 받침대 제외), 최대 피더 포트 24, 48, 48, 48, 128, 128, 케이블 인입구 4, 5, 10, 10, 10, 10, 분배기 슬롯 5, 9, 18, 18, 36, 36, 피더 꼬리 수 24, 48, 48, 48, 96, 96, QSP 꼬리 구성(약어 풀이는 문서에 없음), 설치 방식, 8인치 받침대가 288·432·576·864·1152에 포함된다는 문장
+
+- [Westell Technologies: BABA Fiber Distribution Hub Series datasheet (CNS-FDH-Series-BABA-CAB-DS_03072025) (2025년 3월판(CNS-FDH-Series-BABA-CAB-DS_03072025))](https://support.westell.com/documents/CNS-FDH-Series-BABA-CAB-DS.pdf) · 표준 사양서와 같은 치수·슬롯·피더 값에 받침대 포함 문장이 288 한 모델로 줄어든 점
+
+- [Westell Technologies: Fiber Distribution Hub Cabinet 432 Port FDH product page (read 2026-12-17) (날짜 없음, 2026년 12월 17일 열람)](https://www.westell.com/products/fiber-distribution-hub-cabinet-432-port-fdh) · 분배기 슬롯 14(사양서는 18), QSP 꼬리 구성 144F 1개와 288F 2개(사양서는 144F 1개와 288F 1개), 케이블 인입구 10, 최대 피더 포트 48, 피더 꼬리 48, 패드 설치인 432 포트 페이지
+
+- [Westell Technologies: Fiber Distribution Hub Cabinet 864 Port FDH product page (read 2026-12-17) (날짜 없음, 2026년 12월 17일 열람)](https://www.westell.com/products/fiber-distribution-hub-cabinet-864-port-fdh) · 같은 표에 최대 피더 포트 128과 피더 꼬리 96, 분배기 슬롯 36, 케이블 인입구 10, 8인치 받침대 포함, 패드·볼트 설치인 864 포트 페이지
+
+- [Westell Technologies (CNS): 1152 Fiber Distribution Hub (FDH) page (read 2026-12-17) (날짜 없음, 2026년 12월 17일 열람)](https://cns.westell.com/1152-fdh) · 864와 같은 53.10 x 34.10 x 27.20 인치 크기와 무게 350 lb, 분배기 슬롯 36, 최대 피더 128과 피더 꼬리 96, 문 잠금, 문 경보와 온도 경보 없음인 1152 포트 페이지
+
+- [CommScope: Catalog: FDH 3000 Fiber Distribution Hub Solutions (web metadata 2025-01-02) (2025년 1월판(웹 메타데이터 2025-01-02))](https://webresources.commscope.com/download/assets/Catalog%3A+FDH+3000+Fiber+Distribution+Hub+Solutions/21f93d923bd311f0b87efaa31792deb3) · 분배기 슬롯 18, 24, 30, 48과 통과 광섬유 18, 36, 36, 72인 네 가지 지상 설치 크기(24-144, 72-288, 72-576, 72-1152 광섬유), 전주 설치와 캐비닛 안 융착 구성, 슬롯 하나에 통과 광섬유 최대 2개를 허용하는 소형 플러그앤플레이 분배기 모듈, 전주 설치의 분배 케이블 2개 제한, 쪽마다 24-432와 24-576으로 다르게 적힌 크기 범위, 60 kg으로 적힌 105 lb, 사용 가능 264개가 분배기 입력 192와 통과 72라는 각주
+
+- [Tii Technologies: FDH Summary (revised 2-20-24; PDF metadata 2026-07-23) (2024년 2월 20일 개정(PDF 메타데이터 2026-07-23))](https://www.tiitech.com/pdfs/FDHsummary.pdf) · 분배 포트 96, 144에서 288(288은 LC만), 144, 144, 288, 432, 576, 864, 피더 포트 12, 12, 12, 24, 48, 72, 96, 144, 분배기 슬롯 4, 5, 5, 5, 9, 14, 18, 28인 여덟 모델 열과 FDH5 높이 18.1 인치, 관련 표준 줄(FDH1·FDH2는 NEMA-3S와 IP-55, HCCH는 NEMA-4와 IP-66, FDH5에서 FDH9는 GR 표준만)
+
+- [Tii Technologies: Fiber Distribution Hub Specifications: Tii FDH Series (12-864 Ports) (read 2026-12-17) (날짜 없음, 2026년 12월 17일 열람)](https://tiitech.com/fdh-series/specifications) · FDH5 높이 21.1 인치, 72에서 288 포트(288은 LC)인 FDH2, 1x32 분배에서 288 분배 포트에 피더 광섬유 9개가 필요하다는 문장, 분배기 수량 0-5, 0-9, 0-14, 0-18, 0-28, 분배 비율 1x16·1x32·1x64, HCCH3 NEMA-3과 HCCH4 NEMA-4 기본 모델이 있는 모델 표
+
+- [Priority Electronics: Fiber Distribution Hub FDH 288/432/576/864 brochure (Issue 0724) (2024년 7월판(Issue 0724))](https://priority.mb.ca/wp-content/uploads/Fiber-Distribution-Hub-FDH-1.pdf) · 분배기 18개 자리의 모듈 받침대(864는 36개), 피더 패널이 288·432·576은 최대 72, 864는 144 광섬유, 섭씨 영하 40도에서 75도, NEMA Type 3·4·4X(Listed)와 UL508A, CSA Type 3·4·4X 표기와 Telcordia GR-487·GR-63을 만족하도록 설계했다는 문구
+
+- [Priority Electronics: Outdoor Series Fiber Distribution Hubs brochure (Issue 01, web metadata 2023-11-15) (2023년 판(Issue 01, 웹 메타데이터 2023-11-15))](https://priority.mb.ca/wp-content/uploads/Outdoor-Series-Fiber-Distribution-Hubs.pdf) · 24 피더 포트에 분배기 9개까지의 288F 소형 패드 설치 허브, 48 피더 포트에 분배기 18개까지의 432F 허브, 72 피더 포트·분배기 18개·95 lb의 576 소형 전주 설치 허브, 18자리 분배기 받침대의 부착형 허브, NEMA Type 3·4·4X 표기
+
+- [Priority Electronics: 864 FDH User Manual (Issue 0724) (2024년 7월판(Issue 0724))](https://priority.mb.ca/wp-content/uploads/864-FDH-User-Manual.pdf) · 216개 4줄로 이루어진 864 포트, 18자리 받침대 두 개에 분배기 36개까지와 분배기마다 32 포트 보관 자리, 72 피더 포트와 추가 144 피더 포트 여유, 공칭 크기 44.5 x 32 x 20 인치, 관련 표준 CSA Type 4·4X·12, UL 508A, NEMA/EEMAC Type 3·4·4X, IEC 60529 IP66
+
+- [STL: STL Aerial FDH Installation Instructions Document, Rev 1.7 (28042026) (2026년 4월 28일 개정(Rev 1.7))](https://stl.tech/wp-content/uploads/2026/07/STL-Aerial-FDH-Installation-Instructions-Document-Rev-1.7-28042026.pdf) · 144 또는 288 분배 포트, 피더 12에서 48, 1x16·1x32·1x64를 받는 분배기 슬롯 10, 케이블 인입구 6, 성형 IP55 경첩 함체, 21 x 11 x 8 인치와 약 20 lb, 100 ft 공장 꼬리 케이블인 가공선 설치형 FDH
+
+- [Charles Industries (Amphenol): OHC3-288 Optical Hub Cabinet datasheet D-OSP175-J26 (2026년판(D-OSP175-J26))](https://www.charlesindustries.com/wp-content/uploads/2021/04/OHC3-288-Datasheet-1.pdf) · 288 분배 어댑터와 48 피더·통과 어댑터, 분배기 모듈 자리 22, 받침대 제외 28.3 x 23.8 x 15.8 인치와 64 lb, 6인치 받침대 포함 34.3 인치와 76 lb, 개수 없이 아래쪽 케이블 인입, NEMA·IP 등급 표기 없음
+
+- [Multilink: Fiber Distribution Hubs category page (read 2026-12-17) (날짜 없음, 2026년 12월 17일 열람)](https://www.gomultilink.com/categories/cabinets/fdh-cabinets) · 144/288, 288/576처럼 SC와 LC 수용량을 함께 붙인 Splice Hub 이름, 144/288의 1x16 분배기 9개, 큰 허브의 분배기 모듈 18, 28, 36, 56개, NEMA 4 준수 등급과 Telcordia 사양을 만족하도록 설계했다는 문구, 따로 있는 19인치 랙 레일 허브
+
+- [Multilink: Splice Hub page (read 2026-12-17) (날짜 없음, 2026년 12월 17일 열람)](https://www.gomultilink.com/technologies/splice-hub) · 144 허브 CT-X 카세트 12개와 분배기 9개, 288 허브 카세트 24개와 분배기 9개, 432 허브 카세트 36개와 분배기 14개, 576 허브 카세트 48개와 분배기 18개, 카세트 하나에 SC 12개 또는 LC 24개
+
+- [Optical Cable Corporation (OCC): Fiber Distribution Hub (FDH) product page (web metadata 2021-11-23) (웹 메타데이터 2021-11-23)](https://www.occfiber.com/product/fiber-distribution-hub) · 호텔·교육·요양·캠퍼스용으로 19인치 랙 13RU 함체에 카세트 또는 어댑터 판 48자리까지 담는 FDH, 옥외 PON 캐비닛과 이름만 같은 사례로 보고 비교에는 쓰지 않음
+
+- [NEMA: NEMA FAQ - Enclosures (web metadata 2021-01-12) (웹 메타데이터 2021-01-12)](https://www.nema.org/docs/default-source/standards-document-library/faq-enclosures.pdf?sfvrsn=56e20547_4) · 11번 답변: IP 등급을 NEMA Type과 같다고 말할 수 없고, NEMA Type은 IP 등급을 충족하거나 넘을 수 있으며, NEMA 250 Type 등급은 설치를 마친 사용 가능 상태의 함체에 적용되지만 IP 등급은 설치가 덜 끝난 상태에도 적용될 수 있다는 내용
+
+- [NEMA: NEMA Enclosure Types (approved November 2005; web metadata 2008-05-20) (2005년 11월 승인(웹 메타데이터 2008-05-20))](https://www.nema.org/docs/default-source/products-document-library/nema-enclosure-types.pdf?sfvrsn=6) · Type 3(떨어지는 먼지와 바람에 날리는 먼지, 비·진눈깨비·눈, 얼음), Type 3R(떨어지는 먼지, 비·진눈깨비·눈, 얼음), Type 4(튀는 물과 호스 분사 추가), Type 4X(부식 추가)의 일반 정의와 전체 기준은 NEMA 250이라는 안내
+
+## 다음에 볼 교안
+
+- [FTTH 단자함 사양서 판독](/education/optical-training/ftth-access-terminal-datasheet-port-count-splitter-capacity-cable-entry-ip-rating-readout)
+
+- [PLC 분배기 사양서 판독](/education/optical-training/plc-splitter-datasheet-loss-uniformity-readout)
+
+- [광통신 현장 교육 과정 안내](/education/optical-training)

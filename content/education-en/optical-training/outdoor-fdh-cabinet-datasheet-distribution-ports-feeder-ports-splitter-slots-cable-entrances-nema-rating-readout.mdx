@@ -1,0 +1,195 @@
+---
+title: "Reading Outdoor FDH Cabinet Datasheets: Distribution Ports, Feeder Ports, Splitter Slots, Cable Entrances and NEMA Ratings"
+date: "2026-12-17"
+desc: "A 10-minute lesson on reading outdoor FDH (fiber distribution hub) cabinet datasheets: what distribution, feeder and pass-through ports count, whether splitter slot counts tell you capacity, whether dimensions include the plinth, and what evidence stands behind NEMA and IP markings. It compares Clearfield, Westell, CommScope, Tii, Priority, STL, Charles and Multilink documents with NEMA guidance and shows how to copy a datasheet in the order ports, slots and enclosure."
+coverImage: "/images/education/optical-training/outdoor-fdh-cabinet-datasheet-distribution-ports-feeder-ports-splitter-slots-cable-entrances-nema-rating-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+The port and slot numbers on an outdoor FDH (fiber distribution hub, an outdoor cabinet that connects feeder cable fibers to splitters and fans them out to distribution cables) datasheet count different things, so comparing them on one line gives the wrong answer. A distribution port is a connection position on the subscriber side, a feeder port often holds splitter inputs and pass-through fibers together, and what fits in one splitter slot differs by manufacturer. In the documents read for this lesson, the splitter slots for a 288 port class cabinet were printed anywhere from 9 to 24. When you choose a cabinet or copy a datasheet, record distribution, feeder and pass-through ports separately, write the slot count with the splitter ratio, check whether the dimensions include the plinth, and check whether a rating is NEMA or IP.
+
+Based on public documents checked on 17 December 2026.
+
+## Learning objectives
+
+- Copy distribution ports, feeder ports and pass-through (express) ports separately and calculate the splitter input count yourself.
+
+- Write the splitter slot count together with the splitter ratio and do not compare cabinet capacity from slot counts alone.
+
+- Separate the dimension basis (with or without plinth) and the evidence behind a NEMA or IP rating when you copy a datasheet.
+
+## What do distribution ports and feeder ports count?
+
+A distribution port is the number of connection positions going out to subscribers, while a feeder port is often counted together with pass-through fiber positions as well as splitter inputs, so it does not equal the number of splitters. The Clearfield datasheet names this column Max. Feeder/Express Ports and describes express ports as ports that allow extensions or parallel networks through the cabinet. Westell prints a maximum feeder port number and a feeder tail count separately, and CommScope gives splitter slots and pass-through fibers as separate columns.
+
+The feeder fibers needed for splitter inputs equal the distribution ports divided by the split ratio. The Tii page also states that at a 1x32 split, 288 distribution ports need 9 feeder fibers. Putting this calculation next to the feeder numbers the documents print shows the gap.
+
+| Distribution ports | 1x32 splitter inputs (DMS calculation) | Clearfield feeder and express | Westell maximum feeder / feeder tails | Tii feeder ports |
+| --- | --- | --- | --- | --- |
+| 288 | 9 | 48 | 48 / 48 | 48 |
+| 432 | 14 (13.5 rounded up) | 48 | 48 / 48 | 72 |
+| 576 | 18 | 96 | 48 / 48 | 96 |
+| 864 | 27 | 96 | 128 / 96 | 144 |
+
+A feeder number far above the splitter inputs may be express or growth room, but the Westell datasheet does not say what the spare fibers are for (needs further verification). The Westell 864 prints a maximum feeder port number of 128 and a feeder tail count of 96 in one row, so when ordering you have to check which value is the cable fiber count. The port count itself also depends on the connector. Multilink names one hub with two capacities such as 144 SC and 288 LC, and the Tii summary says the 288 ports of the FDH2 are LC only. If a document does not say whether a port is one fiber or one adapter position, note that question on the same line.
+
+## Can the splitter slot count tell you the capacity?
+
+No, because the size and ratio of the splitter that fits in one slot differ by manufacturer. For the 288 port class alone, Clearfield, Tii, Westell and Priority print 9, STL prints 10 for its aerial unit, Charles prints 22 and CommScope prints 24.
+
+| Document (model) | Distribution ports | Splitter slots | Slots x 32 (DMS calculation) |
+| --- | --- | --- | --- |
+| Clearfield FieldSmart 288 | 288 | 9 | 288 |
+| Tii FDH6 | 288 | 9 (summary), quantity 0 to 9 (web) | 288 |
+| Westell FDH 288 | 288 | 9 | 288 |
+| Priority 288F mini pad mount | 288 | up to 9 splitters | 288 |
+| STL aerial FDH | 144 or 288 | 10 (1x16, 1x32, 1x64) | 320 |
+| Charles OHC3-288 | 288 | 22 | 704 |
+| CommScope FD3-AE | 72 to 288 | 24 | 768 |
+
+![Bar chart of the splitter slot counts printed for 288 port class cabinets](/images/education/optical-training/outdoor-fdh-cabinet-datasheet-distribution-ports-feeder-ports-splitter-slots-cable-entrances-nema-rating-readout/bars-en.svg)
+
+- Bars are the splitter slot counts the documents print, and the line below is the port count and ports per slot of that document (DMS calculation)
+
+- The Multilink hub named 288/576 shows 18 on the category page and 9 for the 288 hub on the Splice Hub page, so the 18 reads as the 576 figure (DMS interpretation)
+
+- Slots multiplied by 32 assumes a 1x32 in every slot and is not a capacity the documents guarantee
+
+With 288 distribution ports, 9 slots means 32 ports per slot and 24 slots means 12 ports per slot (DMS calculation). The slot itself also differs. The CommScope mini splitter module allows up to 2 pass-through fibers per slot and lists types from 1x2 to 1x64 and 2x32, the Tii FDH9 accepts a 1x64, and Multilink says its 144/288 hub holds nine 1x16 splitters. So record the slot count together with the splitter ratio and whether pass-through fibers are allowed.
+
+Cabinets with the same name also differ by document. For the 432 port class, Clearfield, Tii and Multilink (Splice Hub page) print 14 and the Priority 432F hub prints 18, while Westell prints 18 on its datasheet and 14 on its product page. The Clearfield 144 port cabinet has 4 slots, which at 1x32 in every slot is 128 ports and falls short of 144. These documents do not print a ratio per slot, so how the 144 ports are filled is unknown (needs further verification). The loss and uniformity of the splitter itself were covered in the 31 October [PLC splitter datasheet lesson](/en/education/optical-training/plc-splitter-datasheet-loss-uniformity-readout).
+
+## What should you check about cable entrances and mounting?
+
+The number of entrances and the mounting method are printed, but the cable diameter each entrance accepts was not found in the documents read. Clearfield prints 6 entrances for the 144, 288 and 432 port cabinets and 12 for the 576 and 864 (the installation manual says bottom only for the 144), Westell prints 4 for the 144, 5 for the 288 and 10 for 432 and above, and STL prints 6. Charles says only that there are several entry locations at the bottom and gives no count. CommScope limits pole-mount units to two distribution cables and prints the same size range as 24-432 on one page and 24-576 on another.
+
+The mounting methods also differ by model. Clearfield prints vault, pole and pad mount for the 144, 288 and 432 port cabinets and only vault and pad mount for the 576 and 864, while Tii lists wall, pad, pole or vault for the FDH5 to FDH7 and pad or vault for the FDH8 and FDH9. CommScope says the option to splice inside the cabinet exists only in three ground-mount sizes. The one figure the Clearfield installation manual gives that relates to entrance size is the instruction to wrap grommet tape to an outside diameter of 1 3/4 in in the feed-through plate kit, so it is not copied as an accepted diameter for ordinary entrances.
+
+The dimension basis differs too. Clearfield prints dimensions and weight without the riser, Westell prints dimensions with the plinth, and Charles prints both without and with a 6 in plinth side by side, 28.3 in and 34.3 in and 64 lb and 76 lb. If the Westell 288 is 39.40 in and the 8 in plinth is included in that figure, it is about 31.4 in without the plinth (DMS calculation, an assumption because the document does not spell out how the plinth is counted). To compare 288 port class heights, first match whether the plinth is included. Cable entry for closures and terminals was covered in the 9 November [splice closure datasheet lesson](/en/education/optical-training/splice-closure-datasheet-splice-capacity-tray-count-cable-port-readout) and the 18 November [FTTH access terminal lesson](/en/education/optical-training/ftth-access-terminal-datasheet-port-count-splitter-capacity-cable-entry-ip-rating-readout), and this lesson looks only at the numbers at cabinet scale.
+
+## How do you read NEMA and IP markings?
+
+A NEMA Type and an IP rating are not the same scale, so do not rewrite one as the other. NEMA material explains that an IP degree rating cannot be stated as equivalent to a NEMA Type and that a NEMA Type can only be said to meet or exceed an IP degree. A NEMA Type also considers other characteristics such as icing, corrosion resistance and construction details, and NEMA 250 Types apply to fully installed enclosures ready for use, whereas IP degrees may apply to a partly completed installation. In the NEMA definitions document, Type 3R covers falling dirt, rain, sleet and snow, Type 4 adds windblown dust, splashing water and hose-directed water, and Type 4X adds corrosion protection.
+
+Only some of the documents read print a rating.
+
+| Document | Marking printed | What to note |
+| --- | --- | --- |
+| Priority brochure | NEMA Type 3, 4 and 4X (Listed), UL508A and CSA Type 3, 4 and 4X | GR-487 and GR-63 are worded as designed to meet |
+| Priority 864 manual | CSA Type 4, 4X and 12, UL 508A, NEMA/EEMAC Type 3, 4, 4X, IP66 | CSA and IP markings differ from the brochure |
+| Tii summary | NEMA-3S and IP-55 for the FDH1 and FDH2, NEMA-4 and IP-66 for the HCCH | FDH5 to FDH9 show only GR standards |
+| STL aerial FDH | molded IP55 hinged case | IP only, no NEMA Type |
+| Multilink | designed to meet NEMA 4 compliant ratings | design intent wording |
+| Clearfield, Westell, CommScope, Charles | no NEMA or IP marking found in the documents read | CommScope says only that a three-point latch gives a weather-tight seal |
+
+The Priority brochure lists NEMA Types 3, 4 and 4X together, Multilink states design intent, and Tii shows or omits a marking by model within the same summary. When one cell mixes wording that says a rating was obtained with wording that says the product was designed to meet it, mark which one it is. The rating conditions with the vent or entrances open were not found in what was read (needs further verification).
+
+## In what order do you copy and compare a datasheet?
+
+Write it in the order ports, slots, enclosure.
+
+![Concept diagram for reading an outdoor FDH cabinet datasheet in the order ports, slots and enclosure](/images/education/optical-training/outdoor-fdh-cabinet-datasheet-distribution-ports-feeder-ports-splitter-slots-cable-entrances-nema-rating-readout/concept-en.svg)
+
+- Separate distribution, feeder and pass-through ports and the connector type, and write the calculated splitter input count
+
+- Write the slot count with the splitter ratio and whether pass-through fibers are allowed
+
+- Write the dimension and weight basis, the entrance count and mounting method, and the evidence for the NEMA or IP marking on one line
+
+This order is not an evaluation of the whole cabinet but a way to copy the datasheet numbers on the same basis. The individual specifications of splitters, closures and terminals were covered in earlier lessons, and the field training course is introduced at [Optical field training course](/fttx-training).
+
+## How do you handle lines that disagree between datasheets?
+
+Copy them as printed and mark the lines that disagree. In the documents read this time, the lines that disagree are these.
+
+| Item | Documents read | What disagrees |
+| --- | --- | --- |
+| Westell 432 splitter slots | datasheet 18, product page 14 | same model |
+| Westell 432 tail configuration | datasheet one 144F and one 288F, page one 144F and two 288F | totals 432 and 720 |
+| Westell 864 feeder | maximum feeder ports 128 and feeder tails 96 in one row | different basis |
+| Westell plinth | standard datasheet includes an 8 in plinth for the 288, 432, 576, 864 and 1152, the BABA datasheet only for the 288 | the two datasheets word it differently |
+| Clearfield 576 width | 33.20 in and 891.79 mm printed together | 33.20 in is about 843.28 mm, and the cross-connect table in the same manual prints 843.28 mm |
+| Clearfield thickness | 0.090 aluminum on page 1, in the table 0.125 for the 144 and 0.90 (2.286 mm) for the rest | 2.286 mm is 0.090 in, so 0.90 looks like a printing error (DMS interpretation) |
+| Tii FDH5 height | summary 18.1 in, web page 21.1 in | same model |
+| Tii FDH2 ports | summary 144 to 288, web page 72 to 288 | different starting value |
+| CommScope size range and weight | pole mount 24-432 and 24-576, in-cabinet splice 105 lb printed as 60 kg | 105 lb is about 47.6 kg (DMS conversion) |
+| Priority 864 feeder | manual 72 with room for an additional 144, brochure up to 144 | total and maximum differ |
+
+This material has limits. The documents read are manufacturer and supplier material, so performance and ratings are the manufacturer's claims. The texts of Telcordia GR-487 and GR-3125, the full NEMA 250 and UL 508A were not read, and only the short NEMA guidance documents were. The OCC FDH is a 19 in rack 13RU enclosure that shares only the name and was not compared with outdoor PON cabinets. An older web page, a catalog and third-party NEMA comparison pages were seen only as search excerpts and were not used, and the lines that disagree were not queried with manufacturers and were copied as printed. The calculations are DMS calculations and hypothetical assumptions, and no cabinet was tested.
+
+## Checklist
+
+- Did you copy distribution ports, feeder ports, pass-through ports and feeder tail fibers separately from your cabinet datasheet, and calculate splitter inputs as distribution ports divided by the split ratio?
+
+- Did you write the splitter slot count with the splitter ratio and whether pass-through fibers are allowed, and avoid comparing capacity from slot counts alone?
+
+- Did you write whether the dimensions and weight include the plinth and compare them on the same basis?
+
+- Did you confirm the entrance count, the cable diameter per entrance and the mounting method (pole, pad, vault) from the document, and write that it is absent when it is?
+
+- Did you avoid rewriting NEMA Type as IP rating or the reverse, and mark wording that says a rating was obtained apart from wording that says designed to meet?
+
+## Review questions
+
+### 1. A 288 port cabinet datasheet prints a maximum feeder and express port count of 48. At a 1x32 split, how many feeder fibers are needed for splitter inputs?
+
+Answer and explanation: 9. That is 288 divided by 32, and the remaining positions may be express or growth, but if the document does not say how they are used it needs further confirmation (DMS calculation, hypothetical condition).
+
+### 2. One datasheet prints 9 splitter slots for 288 ports and another prints 24. Can you say the second cabinet holds more splitters?
+
+Answer and explanation: No. The module size and split ratio per slot differ. Ports per slot are 32 for 288 divided by 9 and 12 for 288 divided by 24, and you can compare only after you confirm the splitter ratio per slot and whether pass-through fibers are allowed (DMS calculation).
+
+### 3. A cabinet datasheet says only IP55 case and your requirement is NEMA Type 4. Can you accept it as is?
+
+Answer and explanation: No, confirm the NEMA Type evidence. NEMA material says an IP degree rating cannot be stated as equivalent to a NEMA Type and that a NEMA Type can only be said to meet or exceed an IP degree (hypothetical condition).
+
+## Sources and editions
+
+- [Clearfield: FieldSmart Fiber Distribution Hub (FDH) 144, 288, 432, 576 and 864-Port PON Cabinet datasheet V05.24 (May 2024 edition (V05.24))](https://www.seeclearfield.com/assets/documents/data-sheets/fieldsmart-fdh-144-288-432-576-864-pon-cabinet.pdf) · five columns of 144, 288, 432, 576 and 864 ports: feeder and express ports 24, 48, 48, 96, 96, cable entrances 6, 6, 6, 12, 12, splitter slots 4, 9, 14, 18, 28, splitter staging capacity 72 and 144, dimensions and weight without riser, aluminum thickness printed 0.125 in for the 144 and 0.90 in (2.286 mm) for the rest against 0.090 in on page 1, and the 576 width printed as 33.20 in with 891.79 mm
+
+- [Clearfield: FieldSmart Fiber Distribution Hub (FDH) Installation Manual 019703 Rev E (January 2023 edition (Rev E, web metadata 2024-08-09))](https://www.seeclearfield.com/assets/documents/installation-manuals/019703-fieldsmart-fiber-distribution-hub-install.pdf) · the same specification table with the 144 port feeder and express ports printed as 12 or 24 and cable entrances as 6 bottom only, the 864 cross-connect cabinet sharing the 33.20 in width printed as 843.28 mm, splitter cage filled with the first four up to 1x32 splitter cassettes, mid-span feed-through plate kit wrapped with grommet tape to a 1 3/4 in outside diameter, and the vent filter rinsed or replaced every 6 months
+
+- [Westell Technologies: Fiber Distribution Hub Series 144, 288, 432, 576, 864 and 1152 FDH Cabinet Series datasheet (CNS-FDH-Series-CAB-DS_03072025) (March 2025 edition (CNS-FDH-Series-CAB-DS_03072025))](https://support.westell.com/documents/CNS-FDH-Series-CAB-DS.pdf) · six models 144 to 1152 with plinth dimensions and weight (144 without plinth), maximum feeder ports 24, 48, 48, 48, 128, 128, cable entrances 4, 5, 10, 10, 10, 10, splitter slots 5, 9, 18, 18, 36, 36, feeder tail count 24, 48, 48, 48, 96, 96, QSP tail counts (expansion not defined in the sheet), mounting options, and the sentence that an 8 in plinth is included with the 288, 432, 576, 864 and 1152
+
+- [Westell Technologies: BABA Fiber Distribution Hub Series datasheet (CNS-FDH-Series-BABA-CAB-DS_03072025) (March 2025 edition (CNS-FDH-Series-BABA-CAB-DS_03072025))](https://support.westell.com/documents/CNS-FDH-Series-BABA-CAB-DS.pdf) · the same table as the standard sheet with the plinth sentence reduced to the FDH 288 only and the same dimensions, slots and feeder values
+
+- [Westell Technologies: Fiber Distribution Hub Cabinet 432 Port FDH product page (read 2026-12-17) (undated, read 17 December 2026)](https://www.westell.com/products/fiber-distribution-hub-cabinet-432-port-fdh) · 432 port page with splitter slots 14 (datasheet 18), QSP tail count (1x) 144F and (2x) 288F (datasheet (1x) 144F and (1x) 288F), cable entrances 10, maximum feeder ports 48, feeder tail count 48, pad mount
+
+- [Westell Technologies: Fiber Distribution Hub Cabinet 864 Port FDH product page (read 2026-12-17) (undated, read 17 December 2026)](https://www.westell.com/products/fiber-distribution-hub-cabinet-864-port-fdh) · 864 port page with maximum feeder ports 128 and feeder tail count 96 in the same table, 36 splitter slots, cable entrances 10, 8 in plinth included, pad and vault mount
+
+- [Westell Technologies (CNS): 1152 Fiber Distribution Hub (FDH) page (read 2026-12-17) (undated, read 17 December 2026)](https://cns.westell.com/1152-fdh) · 1152 port page with the same 53.10 x 34.10 x 27.20 in size, weight 350 lb, 36 splitter slots, 128 maximum feeder ports and 96 feeder tails as the 864, door locks, no door alarm and no temperature alarm
+
+- [CommScope: Catalog: FDH 3000 Fiber Distribution Hub Solutions (web metadata 2025-01-02) (January 2025 edition (web metadata 2025-01-02))](https://webresources.commscope.com/download/assets/Catalog%3A+FDH+3000+Fiber+Distribution+Hub+Solutions/21f93d923bd311f0b87efaa31792deb3) · four ground-mount sizes (24-144, 72-288, 72-576, 72-1152 fibers) with splitter slots 18, 24, 30, 48 and pass-through fibers 18, 36, 36, 72, pole-mount and in-hub splice variants, the mini plug-and-play splitter module allowing up to 2 pass-through fibers per slot, pole mount limited to two distribution cables, size ranges printed as 24-432 and 24-576 on different pages, a 105 lb weight printed as 60 kg, and the footnote that 264 usable fibers means 192 via splitter inputs and 72 via pass-through
+
+- [Tii Technologies: FDH Summary (revised 2-20-24; PDF metadata 2026-07-23) (revised 20 February 2024 (PDF metadata 2026-07-23))](https://www.tiitech.com/pdfs/FDHsummary.pdf) · eight model columns with distribution ports 96, 144 to 288 (288 is LC only), 144, 144, 288, 432, 576, 864, feeder ports 12, 12, 12, 24, 48, 72, 96, 144, splitter slots 4, 5, 5, 5, 9, 14, 18, 28, FDH5 height 18.1 in, and the industry standards row (NEMA-3S and IP-55 for the FDH1 and FDH2, NEMA-4 and IP-66 for the HCCH, only GR standards for the FDH5 to FDH9)
+
+- [Tii Technologies: Fiber Distribution Hub Specifications: Tii FDH Series (12-864 Ports) (read 2026-12-17) (undated, read 17 December 2026)](https://tiitech.com/fdh-series/specifications) · model table with FDH5 height 21.1 in, FDH2 at 72 to 288 ports (288 with LC), the sentence that at a 1x32 split 288 distribution ports need 9 feeder fibers, splitter quantities 0-5, 0-9, 0-14, 0-18, 0-28, split ratios 1x16, 1x32 and 1x64, and HCCH3 NEMA-3 and HCCH4 NEMA-4 base models
+
+- [Priority Electronics: Fiber Distribution Hub FDH 288/432/576/864 brochure (Issue 0724) (July 2024 edition (Issue 0724))](https://priority.mb.ca/wp-content/uploads/Fiber-Distribution-Hub-FDH-1.pdf) · module bracket with room for 18 splitters and 36 in the 864, feeder panel up to 72 fibers in the 288, 432 and 576 and 144 in the 864, temperature range -40 to 75 C, and NEMA Type 3, 4 and 4X (Listed), UL508A and CSA Type 3, 4 and 4X with designed-to-meet Telcordia GR-487 and GR-63
+
+- [Priority Electronics: Outdoor Series Fiber Distribution Hubs brochure (Issue 01, web metadata 2023-11-15) (2023 edition (Issue 01, web metadata 2023-11-15))](https://priority.mb.ca/wp-content/uploads/Outdoor-Series-Fiber-Distribution-Hubs.pdf) · 288F mini pad-mount hub with 24 feeder ports and a splitter bracket for up to 9, 432F hub with 48 feeder ports and up to 18 splitters, 576 mini pole-mount hub with 72 feeder ports, 18 splitters and 95 lb, bolt-on hub with an 18 position splitter bracket, and the NEMA Type 3, 4 and 4X list
+
+- [Priority Electronics: 864 FDH User Manual (Issue 0724) (July 2024 edition (Issue 0724))](https://priority.mb.ca/wp-content/uploads/864-FDH-User-Manual.pdf) · 864 ports as 4 rows of 216, up to 36 splitters in two 18 position brackets with a 32 port parking lot each, 72 feeder ports with room for an additional 144, nominal size 44.5 x 32 x 20 in, and industry standards CSA Type 4, 4X and 12, UL 508A, NEMA/EEMAC Type 3, 4, 4X and IEC 60529 IP66
+
+- [STL: STL Aerial FDH Installation Instructions Document, Rev 1.7 (28042026) (Rev 1.7 of 28 April 2026)](https://stl.tech/wp-content/uploads/2026/07/STL-Aerial-FDH-Installation-Instructions-Document-Rev-1.7-28042026.pdf) · aerial strand-mounted FDH with 144 or 288 distribution ports, feeder 12 to 48, 10 splitter slots accepting 1x16, 1x32 or 1x64, 6 cable entrances, molded IP55 hinged case, 21 x 11 x 8 in and about 20 lb, 100 ft factory stubs
+
+- [Charles Industries (Amphenol): OHC3-288 Optical Hub Cabinet datasheet D-OSP175-J26 (2026 edition (D-OSP175-J26))](https://www.charlesindustries.com/wp-content/uploads/2021/04/OHC3-288-Datasheet-1.pdf) · 288 distribution adapters and 48 feed and pass-thru adapters, 22 splitter module holders, 28.3 x 23.8 x 15.8 in and 64 lb without plinth, 34.3 in and 76 lb with a 6 in plinth, bottom cable entry without a count, no NEMA or IP rating printed
+
+- [Multilink: Fiber Distribution Hubs category page (read 2026-12-17) (undated, read 17 December 2026)](https://www.gomultilink.com/categories/cabinets/fdh-cabinets) · Splice Hub names such as 144/288 and 288/576 carrying an SC and an LC capacity, nine 1x16 splitters in the 144/288, 18, 28, 36 and 56 splitter modules for the larger hubs, designed to meet NEMA 4 compliant ratings and Telcordia specifications, and a separate 19 in rack-rail hub
+
+- [Multilink: Splice Hub page (read 2026-12-17) (undated, read 17 December 2026)](https://www.gomultilink.com/technologies/splice-hub) · the 144 hub with 12 CT-X cassettes and 9 splitters, the 288 hub with 24 cassettes and 9 splitters, the 432 hub with 36 cassettes and 14 splitters, the 576 hub with 48 cassettes and 18 splitters, and a cassette holding 12 SC or 24 LC connectors
+
+- [Optical Cable Corporation (OCC): Fiber Distribution Hub (FDH) product page (web metadata 2021-11-23) (web metadata 23 November 2021)](https://www.occfiber.com/product/fiber-distribution-hub) · an FDH that is a 19 in rack 13RU enclosure with up to 48 cassette or adapter plate slots for hospitality, education, assisted living and campus use, shown as a naming collision with the outdoor PON cabinets and not compared with them
+
+- [NEMA: NEMA FAQ - Enclosures (web metadata 2021-01-12) (web metadata 12 January 2021)](https://www.nema.org/docs/default-source/standards-document-library/faq-enclosures.pdf?sfvrsn=56e20547_4) · answer 11: an IP degree rating cannot be stated as equivalent to a NEMA Type, a NEMA Type can meet or exceed an IP degree, and NEMA 250 Type ratings apply to fully installed enclosures ready for use while IP degrees may apply to partially completed installation
+
+- [NEMA: NEMA Enclosure Types (approved November 2005; web metadata 2008-05-20) (approved November 2005 (web metadata 2008-05-20))](https://www.nema.org/docs/default-source/products-document-library/nema-enclosure-types.pdf?sfvrsn=6) · general definitions of Type 3 (falling dirt and windblown dust, rain, sleet, snow, ice), Type 3R (falling dirt, rain, sleet, snow, ice), Type 4 (adds splashing and hose-directed water) and Type 4X (adds corrosion), with the note that NEMA 250 is the complete standard
+
+## Continue with
+
+- [Reading FTTH access terminal datasheets](/en/education/optical-training/ftth-access-terminal-datasheet-port-count-splitter-capacity-cable-entry-ip-rating-readout)
+
+- [Reading PLC splitter datasheets](/en/education/optical-training/plc-splitter-datasheet-loss-uniformity-readout)
+
+- [Optical field training course](/fttx-training)
