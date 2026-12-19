@@ -81,6 +81,7 @@ export function hasEnglishVersion(pathname: string): boolean {
     || path === "/education/optical-training/hdpe-innerduct-datasheet-sdr-inside-diameter-definition-safe-pull-strength-basis-bend-radius-friction-coefficient-readout"
     || path === "/education/optical-training/blowing-machine-datasheet-cable-duct-range-pushing-force-speed-pair-pressure-limit-airflow-unit-readout"
     || path === "/education/optical-training/outdoor-fdh-cabinet-datasheet-distribution-ports-feeder-ports-splitter-slots-cable-entrances-nema-rating-readout"
+    || path === "/education/optical-training/underground-handhole-pull-box-datasheet-nominal-size-inside-dimensions-tier-design-test-load-box-cover-weight-readout"
     || path === "/education/optical-training/01-fiber-types-link-design"
     || path === "/education/optical-training/02-fiber-market-infrastructure"
     || path === "/education/optical-training/01-rf-over-fiber-lecture"

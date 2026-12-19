@@ -1,0 +1,184 @@
+---
+title: "Reading Underground Handhole and Pull Box Datasheets: Nominal Size, Inside Dimensions, Tier Design and Test Loads, and Box and Cover Weights"
+date: "2026-12-19"
+desc: "A 10-minute lesson on reading underground handhole and pull box datasheets: what a nominal size such as 24x36x24 measures, how inside bottom dimensions and depth differ from it, how the design load and test load of Tier 22 differ, and why the box and the cover need separate ratings and weights. It compares the text of ANSI/SCTE 77 2023 with Hubbell Quazite, Jensen, NewBasis, HTZ, Charles, root Plastics and Channell (FDOT) documents and shows how to copy a datasheet in the order size, load and assembly."
+coverImage: "/images/education/optical-training/underground-handhole-pull-box-datasheet-nominal-size-inside-dimensions-tier-design-test-load-box-cover-weight-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+The numbers on an underground handhole or pull box (a box set flush with the ground where buried cable is pulled, spliced and stored as slack) datasheet count different things even when the labels look alike, so copying them onto one line gives the wrong answer. A name such as 24x36x24 is a call-out for the cover size and the box depth, not the working space inside. Tier 22 stands for a design load of 22,500 lb and a test load of 33,750 lb together. Weight changes with whether the figure covers the box alone or the cover as well, and for the same call-out it runs from 115 lb to 359.5 lb. In the documents read for this lesson, the inside bottom area of a 24x36x18 box was about 62% of its nominal area. When you copy a datasheet, record the nominal size and the inside dimensions, the design and test loads with the edition of the standard, and the rating and weight of the box and the cover separately, and mark the lines that disagree.
+
+Based on public documents checked on 19 December 2026.
+
+## Learning objectives
+
+- Copy the nominal size (cover size and nominal depth) and the inside bottom dimensions and inside depth separately, and calculate the inside area yourself.
+
+- Tell the design load, the test load and the test plate size apart for a Tier rating, and check which edition of ANSI/SCTE 77 the sheet cites.
+
+- Record the rating and weight of the box, the cover and the assembly separately, and mark the lines where documents disagree.
+
+## What size is a nominal dimension such as 24x36x24?
+
+A nominal dimension names the cover size and the box depth, and it is not the size of the working space inside. The Channell (Bulk-Shield) pull box drawing says so directly. It explains that the trade size is the nominal cover size (width x length) and the box depth is the nominal depth, and its 24x36 sheet prints a cover of 24 x 35 1/2 in, an outer top of 28 3/4 x 40 3/8 in and a section depth of 24 in. The outer top length of 40 3/8 in is 4 3/8 in longer than the nominal 36 in (DMS calculation). In the same drawing set the nominal depths 24, 30 and 36 are printed as section depths of 24, 30 1/4 and 35 3/4 in, so even the depth is not exactly the call-out. The Hubbell Quazite datasheets print only height, width and length with no inside dimensions, and the assembly sheet says all dimensions are nominal and tells you to consult the factory or the product drawing for verification.
+
+The inside is smaller than the call-out. The Jensen specification table lists the nominal dimensions and the inside bottom dimensions on separate lines. The 24x36x18 has an inside bottom of 18 x 29 5/8 in, the 13x24x18 has 9 1/2 x 19 in, and the 11x18x12 has 8 3/4 x 15 5/8 in. Dividing the inside bottom area by the nominal area (width x length) gives about 62%, 58% and 69% (DMS calculation). The NewBasis drawing for the 24x36x24 assembly prints two lines in its inside dimensions table, 33 9/16 x 21 15/16 in and 28 3/8 x 16 3/4 in, with a depth of 21 in. The table does not say which line is the top, and the two areas are about 55% to 85% of the nominal area (DMS calculation). A depth of 21 in is 87.5% of the nominal 24 in. The distributor page for a NewBasis 30x48x36 prints an inside depth of 33 in and a lower inside of 39 13/16 x 22 3/16 in, so the depth is about 92% of the nominal and the lower area about 61% (DMS calculation). When you check where slack cable or a closure will sit, use the inside bottom dimensions and the inside depth, not the call-out.
+
+| Document (model) | Nominal | What is printed for the inside | Against the nominal (DMS calculation) |
+| --- | --- | --- | --- |
+| Jensen HPC2436-18B | 24x36x18 | inside bottom 18 x 29 5/8 in | area about 62% |
+| Jensen HPC1324-18B | 13x24x18 | inside bottom 9 1/2 x 19 in | area about 58% |
+| Jensen HPC1118-12B | 11x18x12 | inside bottom 8 3/4 x 15 5/8 in | area about 69% |
+| NewBasis PCA243624-90330 | 24x36x24 | two lines 33 9/16 x 21 15/16 and 28 3/8 x 16 3/4 in, depth 21 in | area about 55% to 85%, depth 87.5% |
+| NewBasis 30x48x36 (distributor page) | 30x48x36 | lower 39 13/16 x 22 3/16 in, depth 33 in | area about 61%, depth about 92% |
+| Hubbell Quazite PG datasheet | 24x36x18 and others | no inside dimensions, nominal only | cannot be calculated |
+
+## What load does the number in Tier 22 stand for?
+
+Tier 22 stands for a vertical design load of 22,500 lb and a test load of 33,750 lb together, and datasheets often print only one of the two. Table 2 of ANSI/SCTE 77 2023 lists the vertical and lateral design loads and test loads for each Tier and defines the test load as the design load multiplied by a safety factor. The vertical design load for Tier 22 is 100.1 kN (22,500 lb) and the test load is 150.1 kN (33,750 lb), a ratio of 1.5 (DMS calculation). The Hubbell catalog also says the test load is 50% greater than the design load and explains that the Tier number is the design load in units of 1,000 lb. So Quazite prints 22,500 / 33,750 together, HTZ says it meets the 33,750 lb test load requirement, and NewBasis uses short forms such as T22/32K, T15/20K and Tier 15 / 22K. The NewBasis documents do not say which standard value each short form stands for (needs verification). The Hubbell PenCell brochure prints a 48x78 PG assembly with a design load of 12,000 lb and a test load of 24,000 lb instead of a Tier, a ratio of 2.0 against 1.5 for a standard Tier (DMS calculation). A line that prints a load in place of a Tier should not be copied as the same rating as a standard Tier.
+
+The standard also fixes the test method. In the cover vertical load test, Tier 15 and below load a 10 x 10 in plate and Tier 22 loads a 10 x 20 in plate. Dividing by the plate area, the Tier 15 test load of 22,500 lb is an average of 225 psi and the Tier 22 test load of 33,750 lb is an average of 168.75 psi (DMS calculation). A higher Tier number does not always mean a higher pressure on the plate, and this calculation uses only the plate sizes in the standard and is not a tire contact pressure. The pass conditions matter too. At the design load the deflection must stay within 13 mm (0.5 in) vertically and within 21 mm per meter of wall length (0.25 in per foot) laterally, and the enclosure is loaded ten times to the design load with the deflection recorded before it is taken up to the test load. The test temperature is 72 +/- 8 degrees Fahrenheit. The scope is areas with non-deliberate vehicular traffic, and clause 1.2 of the standard says deliberate traffic is covered by AASHTO H-20. Hubbell also says its Quazite products are not intended for deliberate traffic areas.
+
+| Tier | Vertical design / test (lb) | Lateral design / test (lb) | Cover test plate | Test load / plate area (DMS calculation) |
+| --- | --- | --- | --- | --- |
+| 5 | 5,000 / 7,500 | 1,800 / 2,700 | 10 x 10 in | 75 psi |
+| 8 | 8,000 / 12,000 | 1,800 / 2,700 | 10 x 10 in | 120 psi |
+| 15 | 15,000 / 22,500 | 2,400 / 3,600 | 10 x 10 in | 225 psi |
+| 22 | 22,500 / 33,750 | 2,400 / 3,600 | 10 x 20 in | 168.75 psi |
+
+Check the edition as well. The public release history of SCTE 77 lists 2002, 2007, 2010, 2013, 2017 and 2023 (2 November 2023). The Hubbell catalog (Rev. 01/2023) and the HTZ datasheets (2024) cite the 2017 edition, page 10 of the catalog cites 2017 in its text while its figure label says 2007, and the size table in the PenCell brochure (May 2024) also carries a 2007 figure label. The FDOT drawing says only the current revision. The text of the 2017 edition was not read, and the only thing confirmed is that the Tier 15 and 22 loads in the Hubbell catalog match the 2023 table (DMS comparison).
+
+## Are the rating and the weight printed separately for the box and the cover?
+
+Some documents print them separately and some print one assembly figure, and for the same call-out the weight differs by more than three times. The standard tests with a cover installed, so a Tier is the result of a box and cover pairing. The Hubbell catalog pairs Tier 8 assemblies with a standard cover (CA), Tier 15 with a heavy duty cover (HA) and Tier 22 with an extra heavy duty cover (HH), and lists the 24x36 covers separately at 100 lb for Tier 8, 115 lb for Tier 15 and 122 lb for Tier 22. The SMC (sheet molding compound) one-piece cover of the same call-out is 51 lb at Tier 22. The Jensen box page lists the box as Tier 22 and adds that it is rated for incidental traffic only if used with a properly rated lid. To carry a Tier 22 from a box datasheet over to an assembly, you must check the rating and the part number of the cover as well.
+
+Taking only 24x36 products at a depth of 24 in rated Tier 22, the total weights in the documents run from 115 lb to 359.5 lb, and the larger is about 3.1 times the smaller (DMS calculation). The HTZ H22 is 115 lb, a 46 lb HDPE lid and a 69 lb clamshell, and the Charles TRUE 22 is 122 lb, a 50 lb cover and a 72 lb base. The NewBasis 24x36x24 is 359.5 lb, a 114.7 lb cover and a 244.8 lb box. The Pillc table prints 200.6 lb for the NS243624T22 without saying what the weight includes. Adding the 122 lb HH cover to the 180 lb PG2436BA24 box in the Quazite catalog gives 302 lb (DMS calculation). The materials mix HDPE, polymer concrete and fiberglass composite, so weight alone is not a way to compare ratings. The documents give no limit for what a person can lift, so this lesson does not judge whether a unit can be handled by hand (needs verification).
+
+![Bars placing the datasheet total weights of 24x36x24 Tier 22 products side by side](/images/education/optical-training/underground-handhole-pull-box-datasheet-nominal-size-inside-dimensions-tier-design-test-load-box-cover-weight-readout/bars-en.svg)
+
+- Each bar is the total weight (lb) the document prints, and the line below is the composition it prints
+
+- The Quazite 302 lb is a DMS calculation adding the 180 lb box and the 122 lb HH cover in the catalog
+
+- The same call-out differs in material and in what is included, so do not read bar length as a ranking of performance
+
+The weight of the same Quazite box also differs by document edition. The PG2436BA18 is 141 lb in the catalog (Rev. 01/2023) and 150.15 lb on the datasheet (REV 9/2026), about 6.5% more, and the PG2436BA36 goes from 254 lb to 277.2 lb, about 9.1% more (DMS calculation). The 192, 231, 247 and 305 lb in the assembly sheet (August 2025) equal the catalog box weights of 141, 180, 196 and 254 lb plus the 51 lb cover (DMS calculation). Record the edition and date of the document beside each weight.
+
+## What should you check about inside volume, fasteners and markings?
+
+Check first whether a volume figure is the product of the nominal dimensions or a measured inside value. The Charles TRUE volumes for the 24x36 at depths of 18, 24, 30 and 36 in are 9.0, 12, 15.1 and 18.3 cubic feet, close to the products of the nominal dimensions, 9.0, 12.0, 15.0 and 18.0 cubic feet (DMS calculation). The HTZ H22, by contrast, prints an inside volume of 7.9 cubic feet with the lid installed for the same 24x36x24, about 66% of the 12.0 cubic feet product, and the HTZ T22 17x30x24 prints 5.2 cubic feet, about 73% of the 7.08 cubic feet product (DMS calculation). If you do not know how a volume figure is defined, do not compare it with another.
+
+Fasteners can share a name and differ in thread. The PGE approved list requires 3/8 in-16 UNC penta-head hardware, the FDOT drawing specifies a 3/8-7 lag thread penta-head stainless bolt, the Hubbell cover drawing shows a 3/8-7 x 4.00 hex bolt, and Jensen lists a 1/2-13 stainless nut with the box. The recommended torque table in ANSI/SCTE 77 prints 15 ft lb design and 23 ft lb test for a 3/8-16 UNC grade 2 bolt, and 37 ft lb design and 56 ft lb test for a 1/2-13 UNC grade 2 bolt. When you order replacement bolts or a lock-down tool, copy the thread type (UNC or lag) and the head shape as well as the size. For duct entry holes, Quazite recommends punching 1/8 to 1/4 in larger than the duct outside diameter, and the duct dimensions were covered on 15 December in the [HDPE innerduct datasheet lesson](/en/education/optical-training/hdpe-innerduct-datasheet-sdr-inside-diameter-definition-safe-pull-strength-basis-bend-radius-friction-coefficient-readout).
+
+The FDOT drawing is the most specific about markings that stay visible after installation. It calls for a permanent Tier 22 marking inside and outside the box and on the top of the cover, a date-of-manufacture code on the bottom of the cover, and the model number and date of manufacture inside the box near the top where you can see them when the cover is removed. The same drawing states that the cover impact, slip resistance and environmental tests were run on a representative box or cover and apply to every size on the list. Checking that the Tier marking you see in the field matches the datasheet is one line of an acceptance check.
+
+## In what order do you copy and compare a datasheet?
+
+Copy it in the order size, load and assembly.
+
+![Concept diagram for reading an underground handhole datasheet in the order size, load and assembly](/images/education/optical-training/underground-handhole-pull-box-datasheet-nominal-size-inside-dimensions-tier-design-test-load-box-cover-weight-readout/concept-en.svg)
+
+- Separate the nominal size, the inside bottom dimensions and the inside depth, and calculate the inside area yourself
+
+- Record the design load, the test load, the SCTE 77 edition and the Tier of the box and the cover separately
+
+- Put the box, cover and assembly weights, the fastener thread and the marking requirements on the same line
+
+This order does not evaluate a product, it is a way to copy datasheet numbers on a common basis. The trays and cable ports of a closure were covered on 9 November in the [splice closure datasheet lesson](/en/education/optical-training/splice-closure-datasheet-splice-capacity-tray-count-cable-port-readout), and cabinet ports and slots on 17 December in the [outdoor FDH cabinet lesson](/en/education/optical-training/outdoor-fdh-cabinet-datasheet-distribution-ports-feeder-ports-splitter-slots-cable-entrances-nema-rating-readout). The field training course is described on the [optical field training](/fttx-training) page.
+
+## How do you handle lines that disagree between datasheets?
+
+Copy what is printed and mark the lines that disagree. The lines that disagree in the documents read for this lesson are these.
+
+| Item | Documents read | What disagrees |
+| --- | --- | --- |
+| Quazite PG2436BA18 weight | catalog 141 lb, datasheet REV 9/2026 150.15 lb | same part number |
+| Quazite PG2436BA36 weight | catalog 254 lb, datasheet 277.2 lb | same part number |
+| Quazite SM2436Z503 assembly | table 231 lb, drawing in the same document 217 lb | same part number |
+| NewBasis PCA243624-90329 and -90330 | list table has -90329 as Tier 22 / 32K and -90330 as Tier 15 / 22K | the drawings print T15/20K on -90329 and T22/32K on -90330 |
+| NewBasis Tier 15 marking | list table 22K, drawing 20K | two short forms for one rating |
+| NewBasis 24x36x36 part number | list table PCA243636-90328, drawing PCA243636-90203 | the list also uses -90328 for the 30x48x36 |
+| Pillc NS243624T22 | same part number on the 24x36x24 at 200.6 lb and the 24x36x36 at 218.2 lb | the second line looks like a misprint of NS243636T22 (DMS interpretation) |
+| root Plastics 17x30 weight | one weight of 62 lb for the depth options of 18, 24 and 36 in | no weight per depth |
+| Quazite duct hole table | recommended clearance 1/8 to 1/4 in, the table prints a 1 3/8 in hole for a 1.315 in duct and a 4 3/4 in hole for a 4.350 in duct (telephone) | clearance about 0.06 in and 0.40 in (DMS calculation) |
+
+The material has limits too. The documents read are from manufacturers, suppliers and ordering agencies, so meeting a Tier is a manufacturer claim and no test reports were read. Only the 2023 edition of ANSI/SCTE 77 was read, and the text of the 2017 edition, the Western Underground Committee Guide 3.6, AASHTO H-20 and the US material and test standards was not. The Highline drawing was refused with a 403 and was left out of the evidence, and Korean and European standards were not read. The lines that disagree were not queried with manufacturers and were copied as printed, and the calculations are DMS calculations, not tests or measurements of an actual box.
+
+## Checklist
+
+- From the datasheet you use, did you copy the nominal size, the inside bottom dimensions and the inside depth separately and calculate the inside area against the nominal area?
+
+- Beside the Tier, did you mark whether the figure is the design load or the test load and which edition of SCTE 77 the sheet cites?
+
+- Did you record the Tier, part number and weight of the box and the cover separately and confirm what the assembly weight includes?
+
+- Did you confirm the fastener thread (UNC or lag), the head shape and the duct entry hole size in the documents?
+
+- Did you confirm that the Tier marking, date of manufacture and model number on the cover and box match the datasheet in the field, and mark the lines that disagree?
+
+## Review questions
+
+### 1. A datasheet says only 24x36x24 Tier 22 pull box. May you lay out slack cable as if the inside bottom were 24x36 in?
+
+Answer and explanation: No, you may not. 24x36 is the nominal cover size, and in the documents read the inside bottom of a 24x36x18 box was 18 x 29 5/8 in, about 62% of the nominal area. Check the inside bottom dimensions and the inside depth in the datasheet or drawing before the layout (DMS calculation, hypothetical conditions).
+
+### 2. One datasheet prints 33,750 lb for Tier 22 and another prints 22,500 lb. Are they different ratings?
+
+Answer and explanation: No, both are the same rating. In ANSI/SCTE 77 2023 the vertical design load of Tier 22 is 22,500 lb and the test load is 33,750 lb. Copy it with a mark for which value the sheet prints (DMS calculation).
+
+### 3. A box datasheet lists Tier 22 and the cover is a separate item where you plan to use a Tier 15 cover. May you write the assembly as Tier 22?
+
+Answer and explanation: Not yet. The standard tests with a cover installed, Hubbell pairs a Tier 22 assembly with an extra heavy duty (HH) cover, and Jensen says the rating holds only with a properly rated lid. Until you confirm the cover rating, do not fix the assembly Tier (hypothetical conditions).
+
+## Sources and editions
+
+- [SCTE: ANSI/SCTE 77 2023 Specifications for Underground Enclosure Integrity (2 November 2023 edition)](https://account.scte.org/documents/6916/ANSI_SCTE_77_2023.pdf) · release history from 2002 to 2023, scope clause 1.2 (non-deliberate traffic, AASHTO for deliberate traffic), definitions of design load and test load, Table 2 vertical and lateral design and test loads for Tier 5, 8, 15 and 22, cover and sidewall test plate sizes, Table 3 maximum deflection, ten loadings, 72 +/- 8 F test temperature, cover impact and friction, and the Table 4 recommended torque values; the 2017 and earlier editions were not read
+
+- [Hubbell Quazite: Underground Enclosures catalog CA07017E_UG_2023, Rev. 01/2023 (pages 3, 8 to 11, 40, 41, 69 and 76 of 226 read) (Rev. 01/2023 (only pages 3, 8 to 11, 40, 41, 69 and 76 of 226 read))](https://hubbellcdn.com/catalogfull/CA07017E_UG_2023.pdf) · page 10 Tier table citing ANSI/SCTE 77 2017 under a figure label of 2007, the statements that the test load is 50% greater than the design load and that the Tier number is the design load in units of 1,000 lb, Tier 8, 15 and 22 paired with CA, HA and HH covers, the 24x36 PG cover list at 100, 115 and 122 lb, the 24x36 PG box list PG2436BA18 to BA42 at 141, 180, 196, 254 and 293 lb, the SMC cover at 51 lb, and the page 76 duct hole table
+
+- [Hubbell Quazite: Box, Polymer Concrete, 24x36x18 PG2436BA18 specification sheet QUAZ-PG2436BA18-SPEC-EN REV 9/2026 (September 2026 revision (REV 9/2026))](https://hubbellcdn.com/specsheet/QUAZ-PG2436BA18-SPEC-EN.pdf) · Tier 22 open bottom straight wall box with weight 150.15 lb, height 18, width 24 and length 36 in, nominal only and no inside dimensions
+
+- [Hubbell Quazite: Box, Polymer Concrete, 24x36x24 PG2436BA24 specification sheet QUAZ-PG2436BA24-SPEC-EN REV 9/2026 (September 2026 revision (REV 9/2026))](https://hubbellcdn.com/specsheet/QUAZ-PG2436BA24-SPEC-EN.pdf) · Tier 22 box with weight 180.6 lb and nominal height 24, width 24 and length 36 in
+
+- [Hubbell Quazite: Box, Polymer Concrete, 24x36x36 PG2436BA36 specification sheet QUAZ_CA-PG2436BA36-SPEC-EN REV 9/2026 (September 2026 revision (REV 9/2026))](https://hubbellcdn.com/specsheet/QUAZ_CA-PG2436BA36-SPEC-EN.pdf) · Tier 22 box with weight 277.2 lb against 254 lb in the 2023 catalog
+
+- [Hubbell Quazite: Box, Polymer Concrete, 11x18x12 PG1118BA12 specification sheet QUAZ-PG1118BA12-SPEC-EN REV 9/2026 (September 2026 revision (REV 9/2026))](https://hubbellcdn.com/specsheet/QUAZ-PG1118BA12-SPEC-EN.pdf) · Tier 22 11x18x12 box with weight 40.95 lb and nominal dimensions only
+
+- [Hubbell Quazite: Quazite 24x36 Box with SMC Cover assembly sheet ENCL-QUAZ-SF-EN-03648 (August 2025 edition)](https://hubbellcdn.com/specsheet/ENCL-QUAZ-SF-EN-03648.pdf) · assemblies SM2436Z500 to Z507 at depths 18, 24, 30 and 36 in for Tier 15 and 22 with weights 192, 231, 247 and 305 lb, the SMC cover at 51 lb, the note that all dimensions are nominal, and the drawing of SM2436Z503 printing 217 lb
+
+- [Hubbell Quazite: Quazite, Quazite FRP and PenCell underground enclosures Canadian brochure H3957 Rev. 05/2024 (May 2024 revision (Rev. 05/2024))](https://hubbellcdn.com/brochure/H3957-Quazite-Pencell-Brochure-CanEN-V5.pdf) · size and depth tables for PG, PD, PC, PT, flared, corrugated and PenCell styles with Tier 5, 8, 15 and 22 and K ratings, the 48x78 PG row printed as design 12,000 lb and test 24,000 lb instead of a Tier, and figure labels citing ANSI/SCTE 77 2007
+
+- [HTZ Solutions: H22-243624 24x36x24 Tier 22 hand hole datasheet Rev. L (22 March 2024 (Rev. L))](https://htzsolutions.com/wp-content/uploads/2024/03/HTZ_H22_spec-sheet_Rev.L-20240322.pdf) · HDPE hand hole with lid 46 lb, clamshell 69 lb and 115 lb assembled, inside volume 7.9 cubic feet with the lid installed, and a statement that it meets ANSI SCTE 77 2017 with a 33,750 lb test load
+
+- [HTZ Solutions: T22-173024 17x30x24 Tier 22 hand hole datasheet Rev. 0B (12 August 2024 (Rev. 0B))](https://htzsolutions.com/wp-content/uploads/2025/03/HTZ_T22-173024_spec-sheet_Rev.B-20240812.pdf) · HDPE hand hole with lid 35 lb and 78 lb assembled against about 80 lb in the text, inside volume 5.2 cubic feet, and the 33,750 lb test load statement
+
+- [Jensen Infrastructure: Handhole Box HPC2436-18B 24x36x18 polymer concrete product page (web page (checked 19 December 2026, no date printed))](https://www.jensenprecast.com/products/hpc2436-handhole-box-polymer-concrete) · nominal 24x36x18, inside bottom 18 x 29 5/8 in, weight 138 lb, Tier 22, ANSI/SCTE 77 and WUC 3.6, hardware 1/2-13 stainless nut, and the sentence that it is rated for incidental traffic only if used with a properly rated lid
+
+- [Jensen Infrastructure: Handhole Box HPC1324-18B 13x24x18 polymer concrete product page (web page (checked 19 December 2026, no date printed))](http://www.jensenprecast.com/products/hpc1324x18-handhole-box-polymer-concrete) · nominal 13x24x18, inside bottom 9 1/2 x 19 in, weight 67 lb and Tier 22
+
+- [Jensen Infrastructure: Handhole Box HPC1118-12B 11x18x12 polymer concrete product page (web page (checked 19 December 2026, no date printed))](https://www.jensenprecast.com/products/hpc1118x12-handhole-box-polymer-concrete) · nominal 11x18x12, inside bottom 8 3/4 x 15 5/8 in, weight 34 lb and Tier 22
+
+- [root Plastics: 17x30 rootBOX Handhole Assembly, Tier 22 product page (web page (checked 19 December 2026, no date printed))](https://rootplastics.com/product/17x30-rootbox) · all-plastic HDPE assembly, a 22 lb cover, one weight of 62 lb for the depth options 18, 24 and 36 in, 3/8-16 UNC stainless hex bolts, and a statement of meeting ANSI/SCTE 77 Tier 22 and Western Underground Committee Guide 3.6
+
+- [Charles Industries (Amphenol): Tier Rated Underground Enclosures (TRUE) 15 and 22 product page (web page (checked 19 December 2026, no date printed))](https://www.charlesindustries.com/product/tier-rated-underground-enclosures-true) · TRUE 17x30 and 24x36 and 30x48 models with volume, cover, base and total weights for Tier 15 and 22, such as 24x36x24 at 12 cubic feet, a 50 lb cover, a 72 lb base and 122 lb total for Tier 22
+
+- [NewBasis: QuickShip Program brochure BRCH-NB013-2016 with drawings (file uploaded 2019-03) (2016 edition (BRCH-NB013-2016, file uploaded March 2019))](http://www.newbasis.com/wp-content/uploads/2019/03/QuickShip-Handout-with-Drawings.pdf) · the product list with Tier 15 / 22K and Tier 22 / 32K, and drawings of PCA243624-90329 and -90330 with inside dimensions, cover, box and assembly weights (114.7, 244.8 and 359.5 lb) and T15/20K and T22/32K descriptions that are swapped against the list
+
+- [Utility Pipe Supply: NewBasis 30x48x36 Polymer Concrete Handhole PCA304836-00012 listing (web page (metadata 2026-03-16))](https://utilitypipesupply.com/products/newbasis-30x48x36-polymer-concrete-handhole) · distributor listing with top inside 45 13/16 x 28 3/16 in, lower inside 39 13/16 x 22 3/16 in, inside depth 33 in and 690 lb assembled for a Tier 15 unit
+
+- [Portland General Electric: PGE-Approved Handhole Manufacturers and Part Numbers QR 2021-1-PUB (14 February 2024 edition)](https://assets.ctfassets.net/416ywc1laqmd/6oC9XBgLrjnrhepB9Xi7wa/4c8c0a81ffd3788004a98be39e4a78b8/PGE-Approved_Handhole_Manufacturers_and_Part_Numbers.pdf) · the requirement of 3/8 in-16 UNC penta-head hardware, the rule that Tier 22 may replace Tier 15 but other substitutions need approval, and part numbers per manufacturer for 17x30x18 and 13x24x18 handholes
+
+- [Channell Commercial for FDOT: Fiber Optic Pull Box Tier 22 drawing 2436-24, 2436-30 and 2436-36 (BULKU2436 series, 07/26) (July 2026 drawing (FDOT posting 2026-07-21))](https://path.fdot.gov/Resources/6dbb451e-bbd3-4e36-a45a-b3881efa098a.pdf) · trade size as the nominal cover size and box depth as the nominal depth, cover 24 x 35 1/2 in, outer top 28 3/4 x 40 3/8 in, section depths 24, 30 1/4 and 35 3/4 in, 3/8-7 lag penta-head bolts, Tier 22 marking inside and outside the box and on the cover, date and model markings, and the statement that cover impact, friction and environmental tests use a representative box or cover
+
+- [Channell Commercial for FDOT: Fiber Optic Pull Box Tier 22 drawing 3048-24 and 3048-36 (BULKU3048 series) (July 2026 drawing (FDOT posting 2026-07-30))](https://path.fdot.gov/Resources/51f1dfdc-8a2a-4b60-a1f1-11baa1693eb3.pdf) · cover 30 1/8 x 47 5/8 in, outer top 34 1/2 x 52 1/4 in and section depths 23 7/8 and 35 3/4 in for nominal depths 24 and 36 in
+
+- [Percipio Industries (Pillc): Polymer Concrete / Fiberglass Handhole product table (web page (metadata 2024-07-20))](https://pillc.net/product/polymer-concrete-fiberglass-handhole) · table of NS-series handholes with nominal size, Tier 15 or 22 and unit weight, such as NS243624T22 at 200.6 lb, with the part number NS243624T22 printed twice for the 24x36x24 and 24x36x36 rows
+
+## Continue with
+
+- [Reading HDPE innerduct datasheets](/en/education/optical-training/hdpe-innerduct-datasheet-sdr-inside-diameter-definition-safe-pull-strength-basis-bend-radius-friction-coefficient-readout)
+
+- [Reading outdoor FDH cabinet datasheets](/en/education/optical-training/outdoor-fdh-cabinet-datasheet-distribution-ports-feeder-ports-splitter-slots-cable-entrances-nema-rating-readout)
+
+- [Optical field training course](/fttx-training)
