@@ -1,0 +1,200 @@
+---
+title: "Reading Optical Cable Reel and Drum Datasheets: Flange and Drum Diameters, Traverse, Capacity Basis, Gross Weight, and Drum-to-Bend Diameter"
+date: "2026-12-20"
+desc: "A 10-minute lesson on reading optical cable reel and drum datasheets: how the order of three numbers such as 36 x 22 x 29.75 differs between documents, which clearance and winding assumptions a reel capacity rests on, what gross weight and length tolerance include, and how to check a drum diameter against the residual minimum bending diameter of the cable. It compares Prysmian, AFL, CommScope, Southwire, Panduit and ORCA documents with ANSI/ICEA S-87-640-2006 and 7 CFR 1755.902 and shows how to copy a datasheet in the order dimensions, capacity, then weight and bend."
+coverImage: "/images/education/optical-training/optical-cable-reel-datasheet-flange-drum-diameter-traverse-capacity-basis-gross-weight-drum-bend-diameter-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+The numbers on an optical cable reel or drum datasheet (the cylindrical spool a cable ships on) carry the same names but rest on different bases, so copying them straight into one line goes wrong. The same 36 x 22 x 29.75 is flange, drum, width in one catalog and flange, width, drum in another document. How much cable a reel holds is not a property of the reel alone: it depends on the cable diameter and on the clearance and winding assumptions, and in the documents read here the same reel and the same cable came out between 3,977 m and 5,522 m depending on the assumptions (DMS calculation). Standards and rules ask for a drum diameter at least equal to the residual minimum bending diameter, which is 20 times the cable outer diameter. When you copy a datasheet, write the dimension names and their order, the basis of the capacity, what the gross weight includes, and the drum diameter against the bend diameter as separate items, and mark the lines that disagree.
+
+This lesson is based on public documents read on 20 December 2026.
+
+## Learning objectives
+
+- Check that the names and the order of flange diameter, drum diameter, traverse and outside width differ between documents, and copy them as printed.
+
+- Tell which clearance and winding assumptions a reel capacity was calculated with, and compare only values on the same basis.
+
+- Check what gross weight and length tolerance include, check the drum diameter against the bend diameter, and mark the lines that disagree.
+
+## In what order do you read the three numbers on a reel datasheet?
+
+Read the table header for the names and the order before you copy any number. The AFL ADSS sheet (Revision 11, 2023) lists Reel A to E with Reel Height, Reel Width Outside, Reel Width Inside, Drum Diameter, Arbor Hole Diameter and Reel Weight with Lagging. AFL's own OPGW sheet (2015) lists the 66, 72 and 84 in reels as FL (flange diameter), TR (inside traverse width), DR (drum diameter) and OW (outside overall width), so Reel Height appears to be the flange diameter (DMS interpretation). The CommScope catalog (2006) prints sizes in the order Flange x Drum x Reel Traverse, so 36 x 22 x 29.75 is a 36 in flange, a 22 in drum and a 29.75 in traverse. The Southwire reel guide (file of 2019) uses the column order Flange, Traverse, Drum, Max overall width and Arbor hole, and RMT 84.36 means an 84 in flange with a 36 in traverse. Read 36 x 22 x 29.75 in the Southwire order and you get a 22 in traverse and a 29.75 in drum, which cuts the length a hypothetical 10 mm cable can hold from 2,538 m to 656 m, about 26% (DMS calculation, with the rigorous equation below and a clearance of 1 in).
+
+Width comes in two kinds as well: the traverse (the inside width between flanges where the cable actually winds) and the outside overall width (which includes the flange thickness and sets the shipping size). Prysmian prints an internal width b and an outer width B separately, 850 mm and 990 mm for the K12. Häfner prints a width L1, a winding width L2 and a flange thickness S. For Reel SI 235 the L1 of 108 mm minus two thicknesses of 6.5 mm gives the L2 of 95 mm, and the winding volume calculated from the 235 mm flange and the 158 mm barrel is about 2,258 cm3 against the printed 2,257 cm3, a 1 cm3 difference (DMS calculation). Southwire explains that the reel name A-99 stands for a volume of 99,000 cubic inches, so the name is a volume label and not a dimension.
+
+| Document | Names printed (in order) | What to check when reading |
+| --- | --- | --- |
+| AFL ADSS sheet (2023) | Reel Height, width outside, width inside, Drum Diameter | Reel Height appears to be the flange diameter (DMS interpretation) |
+| CommScope catalog (2006) | Flange x Drum x Reel Traverse | Three numbers share one cell, so confirm the order in the header |
+| Southwire reel guide | Flange, Traverse, Drum, Max overall width, Arbor hole | The drum comes after the traverse, and the reel name is a volume label |
+| Prysmian B06a | Flange D, Barrel d, Outer width B, Internal width b, Spindle bore | Internal and outer width are printed separately |
+| Prysmian Telstra guide (2024) | Nominal Internal Flange Width, Overall Width or Maximum External Width | Timber and metal drums use different width names |
+| Axjo spool tables (2025) | Flange, Barrel, Arbor, Overall Width, Traverse, Load capacity | Both widths are printed, plus a load capacity column |
+| Häfner reel table | width L1, winding width L2, flange thickness S, winding volume V | The winding width excludes the flange thickness |
+
+## Is reel capacity a property of the reel or of the cable?
+
+Reel capacity is set by the reel, the cable diameter and the clearance and winding assumptions together. Prysmian states that reel capacity cannot be given as a delivery length and offers a table of maximum cable length by cable diameter. For 8.0 mm cable it lists 1,100 m on the S60, 1,800 m on the S80, 3,100 m on the S10P and 4,600 m on the S10. The same CommScope reel of 36 x 22 x 29.75 holds 4,655 ft of 2 to 60 fiber non-armored loose tube cable and 1,371 ft of 218 to 288 fiber cable, a ratio of about 0.29 (DMS calculation). The tables are all stated with 2 in flange clearance.
+
+Clearance and winding assumptions differ between documents. The rigorous equation (A-1) in the Southwire installation guide (copyright 2016) builds in a 5% nesting factor and 95% traverse utilization and takes the clearance as 1 in or one cable diameter, whichever is larger. Its worked example (36 in flange, 18 in drum, 22 in traverse, 1 in cable) truncates the layers and the turns per layer to whole numbers and gives 1,089 ft, against about 1,198 ft without truncation (DMS calculation). The approximate equation (A-2) uses a clearance of 2 in or twice the cable diameter. Tech Optics states capacity as 75% of the theoretical maximum without defining the theoretical value. Against a simple geometric calculation with no clearance and no utilization factor, its CD2 figures are 34% to 61% depending on the cable diameter (DMS calculation).
+
+Some cells of the Prysmian table agree closely with this rigorous equation. With a clearance of 1 in and whole numbers, the S10 with 8.0 mm gives 4,600 m, the same as the table, the 6.0, 10.0 and 12.0 mm cells differ by -0.1% to -0.8%, the S80 with 8.0 mm by +0.4%, the S10P by -1.8% and the S60 by -2.8% (DMS calculation). Agreement means the calculation reproduced the table, not that Prysmian used this equation (further verification needed).
+
+![Bar chart of lengths calculated for the same reel and the same cable under different assumptions](/images/education/optical-training/optical-cable-reel-datasheet-flange-drum-diameter-traverse-capacity-basis-gross-weight-drum-bend-diameter-readout/bars-en.svg)
+
+- The bars are lengths (m) for the Prysmian S10 reel with 8.0 mm cable, and only the first bar is the manufacturer table
+
+- The others are DMS calculations comparing a clearance of 1 in and 2 in, the equation without truncation, the approximate equation and a simple geometry with no clearance
+
+- The simple geometry is an upper bound with no clearance and no nesting, so it is not a length you can actually wind
+
+Sometimes a capacity column is not a geometric limit. In the AFL OPGW sheet the wood reels of 72 in and 84 in both list 16,790 ft (5,120 m), but the same rigorous equation gives 7,451 m for the 84 in reel (35 in drum, 34 in traverse, 17.55 mm cable) (DMS calculation). The sheet describes the column as the longest lengths AFL offers and adds that longer lengths may be possible. Read this column as a supply length and not as the physical limit of the reel. The Telstra guide also prints 12,000 m as the maximum drum length of its contract items, and Panduit prints its 4 km reel as 4,000 m with a tolerance of -0/+10 m.
+
+| Assumption | What the document prints |
+| --- | --- |
+| Rigorous equation clearance | 1 in or one cable diameter, whichever is larger, nesting 5%, traverse utilization 95% (Southwire A-1) |
+| Approximate equation clearance | 2 in or twice the cable diameter, whichever is larger (Southwire A-2) |
+| Catalog clearance | 2 in flange clearance (all CommScope tables) |
+| 75% of theoretical maximum | no definition of the theoretical maximum (Tech Optics) |
+| Maximum supplied length | the longest length AFL offers, longer may be possible (AFL OPGW) |
+
+## What do gross weight and length tolerance include?
+
+Read gross weight as reel body, lagging (the protective wooden covering over the cable) and cable weight separately. The AFL OPGW sheet prints tare weight and capacity per reel type and gives the cable weight as 0.476 lb/ft in its PLS-CADD inputs. A wood 60 in reel carrying 9,740 ft holds about 4,636 lb of cable, and adding the 540 lb tare gives about 5,176 lb (2,348 kg) in total (DMS calculation). The Reel C weight of 685 lb on the AFL ADSS sheet (2023) is a weight with lagging, while the tare of the 66 in wood reel in the 2015 OPGW sheet is 573 lb, and neither sheet says the two are measured under the same condition (further verification needed). Prysmian states that reel weight may vary with moisture content, and the definitions in NEMA WC 26-2008 say that maximum strength capacity varies with wood species, moisture content and winding and should be used as a guide only.
+
+Panduit states its limits as total weight including the cable. The 12 fiber reel is no larger than 1000 x 730 mm and weighs no more than 350 kg. At 66 kg/km, 4,010 m of cable is about 264.7 kg, which leaves about 85 kg or less for the reel and packaging (DMS calculation). The 24 fiber reel is no larger than 1100 x 740 mm and 450 kg, and at 90 kg/km 4,010 m is about 360.9 kg, which leaves about 89 kg or less (DMS calculation). Length tolerances differ as well. The Panduit 4 km reel is -0/+10 m, while the ORCA data sheet prints plus or minus 5% for its 2,000 m and 4,000 m drums, which is plus or minus 100 m at 2,000 m (DMS calculation). How to reconcile a length with an OTDR reading or a jacket marking was covered in the 14 December lesson on [jacket length marking datasheets](/en/education/optical-training/optical-cable-jacket-length-marking-datasheet-tolerance-direction-print-interval-start-number-otdr-length-reconciliation-readout).
+
+Return conditions differ by document too. AFL supplies ADSS cable on non-returnable wooden reels, the Prysmian Telstra guide says Prysmian may charge for a metal drum not returned within 12 months of issue and that a pick-up request form may list only Prysmian drums that carried Telstra cable, and the Southwire reel guide titles its steel reel table as returnable reels with charges required and has a separate charges column. Cost and return terms were not compared this time.
+
+## How does the drum diameter relate to the bend diameter?
+
+The drum diameter must be at least the residual minimum bending diameter of the cable. ANSI/ICEA S-87-640-2006 sets the minimum bend diameters at 20 times the cable outer diameter after installation (residual) and 40 times during installation (loaded) (1.1.5), and says the reel drum diameter must be equal to or greater than the residual minimum bending diameter (6.5.4.1). The US RUS rule 7 CFR 1755.902(w)(1) also requires a drum diameter at least equal to the minimum bending diameter and asks for the minimum bending diameter in residual and loaded condition on the reel tag (w)(9). Do not confuse radius and diameter. The installation bend radius of 160 mm and the operation bend radius of 80 mm on the Panduit sheet are 20 and 10 times the 8.0 mm cable diameter, and as diameters they become 320 mm and 160 mm, the same relation as the 40 and 20 times of ICEA (DMS calculation).
+
+The 2023 Southwire guide copies the fiber optic row of NEMA WC 26 Table 3-1 as 20 times the cable outer diameter but in no case less than 12 in, and adds that these diameters are not to be used for installation. For cables of 15.2 mm or less in outer diameter, 12 in (305 mm) is larger than 20 times, so the floor governs in that range (DMS calculation). Table A-1 in the 2016 Southwire installation guide has no fiber optic row. The barrel of the Prysmian S40 reel is 175 mm, smaller than 12 in, and the reel is meant for 1.6 to 4.0 mm cords. Whether that floor applies to such small reels could not be confirmed because the text of NEMA WC 26 was not read (further verification needed).
+
+| Item | Cable outer diameter | Drum or barrel diameter | Against the outer diameter |
+| --- | --- | --- | --- |
+| ORCA 2,000 m drum | 7.2 mm | 400 mm | about 55.6 times (DMS calculation) |
+| ORCA 4,000 m drum | 7.2 mm | 580 mm | about 80.6 times (DMS calculation) |
+| AFL OPGW steel 60 in | 17.55 mm | 32 in (813 mm) | about 46 times (DMS calculation) |
+| AFL OPGW wood 60 in | 17.55 mm | 36 in (914 mm) | about 52 times (DMS calculation) |
+| Reference (ICEA residual) | outer diameter D | at least 20 times D | 20 times |
+
+The same applies when you rewind. Paragon Navigator says that when cable moves from a stock payout reel to a distribution take-up reel, the new drum must not be smaller than the original. The Tech Optics drum sheet also tells you to check the minimum bend radius of the cable before specifying a drum. The with-load 20xD and without-load 15xD on the ORCA data sheet are cable bend test values (IEC 60794-1-2-E11), and the sheet does not say whether they are radii or diameters. How to read bend radius and allowable limits on a cable datasheet was covered in the 14 November lesson on [loose tube cable datasheets](/en/education/optical-training/outdoor-loose-tube-cable-datasheet-tensile-load-bend-radius-installation-temperature-readout).
+
+## What reel markings and handling items should you check?
+
+Check the rolling direction marking, the cable ends and the storage position in the datasheet and on site together. ANSI/ICEA S-87-640 puts one continuous length in each package, requires both the inner and the outer end to be fastened, and requires each reel to be marked with the direction it should be rolled (6.5). The RUS rule requires sealed ends, a fastened outer end, an inner end brought through a flange slot, around a riser or into a recess, an arbor hole that admits a 63.5 mm (2.5 in) spindle without binding, and markings with the manufacturer name and the cable information. The arbor hole in the AFL OPGW sheet is 3-1/4 in for wood and 3 in for steel, and the Prysmian S series is 75 and 82 mm, all larger than 63.5 mm (DMS calculation).
+
+On handling, the Paragon Navigator guide and FOA agree in direction. Paragon says that rolling a reel against its roll direction arrows can cause unequal tensions in the cable, and it says not to store a reel on its side against one of the flanges. Hand tighten the flange bolts just before payout. Seal the ends with end caps or heat shrink products and not with tape (FOA). Paragon says to rotate outdoor storage every 30 to 60 days, and the AFL OPGW sheet recommends steel reels for long-term storage. These handling statements are manufacturer recommendations and not an acceptance criterion for a site.
+
+## In what order do you copy and compare a datasheet?
+
+Write it in the order dimensions, capacity, then weight and bend.
+
+![Concept diagram for reading a reel and drum datasheet in the order dimensions, capacity, weight and bend](/images/education/optical-training/optical-cable-reel-datasheet-flange-drum-diameter-traverse-capacity-basis-gross-weight-drum-bend-diameter-readout/concept-en.svg)
+
+- Copy the flange, drum, traverse and outside width using the names and the order of the table header
+
+- Write the capacity with the cable diameter, the clearance and winding assumptions, and the document date
+
+- Write what the gross weight includes, the drum diameter against the bend diameter, and the end and direction markings in one line
+
+This order is not a product evaluation but a way to copy the numbers of a datasheet on the same basis. The cable side was covered in the 14 November lesson on [loose tube cable datasheets](/en/education/optical-training/outdoor-loose-tube-cable-datasheet-tensile-load-bend-radius-installation-temperature-readout), and the on-site training course is described on the [optical training page](/fttx-training).
+
+## How do you handle lines that disagree between documents?
+
+Copy them as printed and mark the lines that disagree. The lines that disagreed in the documents read this time are these.
+
+| Item | Documents read | What disagrees |
+| --- | --- | --- |
+| AFL ADSS Reel D | 72 in and 167.6 cm, 710 lbs and 311 kg (2023) | 72 in is 182.9 cm and 710 lb is 322 kg (DMS calculation), and the same company loose tube sheet prints 182.8 cm and 320 kg |
+| AFL ADSS Reel A inside width | 32 in and 81.6 cm | the same 32 in of Reel B is 81.3 cm |
+| AFL 84 in reel outside width | 2015 sheet 41 in (104 cm) | 2023 sheet 40 in (101.6 cm), other dimensions the same |
+| AFL OPGW capacity | wood 72 in and 84 in both 16,790 ft | calculated value for the 84 in reel is 7,451 m (DMS calculation) |
+| Prysmian Table 1 | the K22 row has only the flange 2200 | the other dimensions and the weight are blank |
+| Tech Optics capacity | 75% of the theoretical maximum | no definition, and 34% to 61% of a simple geometry (DMS calculation) |
+| Length tolerance | ORCA plus or minus 5%, Panduit -0/+10 m | different widths for reels of the same 4,000 m class |
+| Southwire minimum drum table | 2023 guide has a fiber optic row, over 2000 V all others 12 | the 2016 guide Table A-1 has no fiber optic row and the same line is 14 |
+| Southwire reel guide | says package types comply with NEMA WC26-1984 | the NEMA 2008 edition replaces WC 26-2000 and others and does not mention the 1984 edition |
+
+There are limits to this material. The documents read are from manufacturers, standards bodies, regulators and suppliers, and the NEMA WC 26-2008 file held only the first 7 pages, so the text of Section 3 on minimum drum diameters and Section 7 on reel capacities was not read and only the table copied by Southwire was seen. The Corning documents could not be downloaded and were left out of the evidence. The calculations are DMS calculations, not measurements or winding trials of real reels, and agreement with the Prysmian table is for reference. Disagreeing lines were copied as printed without asking the manufacturers.
+
+## Checklist
+
+- Did you confirm and copy the names and the order of flange, drum, traverse and outside width from the table header of the datasheet you use?
+
+- Did you write the cable diameter, the clearance and winding assumptions and the document date next to the capacity, and compare only values on the same basis?
+
+- Did you write whether the gross weight includes the reel body, the lagging and the cable, and the length tolerance?
+
+- Did you check that the drum diameter is at least the residual minimum bending diameter in the cable datasheet, telling radius and diameter apart?
+
+- Did you check the rolling direction marking, end sealing, inner end handling and storage position in the datasheet and on site, and mark the lines that disagree?
+
+## Review questions
+
+### 1. A datasheet prints the reel size only as 36 x 22 x 29.75. Which number is the drum diameter?
+
+Answer and explanation: Do not decide before you check the table header. CommScope uses the order flange, drum, width, while the Southwire reel guide uses flange, traverse, drum. Reading the order the other way cuts the length a hypothetical 10 mm cable can hold from 2,538 m to 656 m (DMS calculation, hypothetical condition).
+
+### 2. One supplier prints 4,600 m of 8.0 mm cable on a reel and another source prints 5,500 m for the same reel. Is one of them wrong?
+
+Answer and explanation: Do not call either wrong at once, because the clearance and nesting assumptions may differ. On the same reel (Prysmian S10) a clearance of 1 in gave 4,600 m, 2 in gave 3,977 m, the approximate equation gave 4,797 m and a simple geometry with no clearance gave 5,522 m (DMS calculation). Match the assumptions of the two values first.
+
+### 3. May you wind cable of 13 mm outer diameter on a reel with a 250 mm barrel?
+
+Answer and explanation: Do not wind it. The residual minimum bending diameter in the ICEA standard is 20 times 13 mm, which is 260 mm, and a 250 mm barrel is smaller. If the cable datasheet gives a different value, the datasheet value takes priority, and if the 12 in floor copied by Southwire also applies the barrel must be larger still (DMS calculation, hypothetical condition).
+
+## Sources and editions
+
+- [Prysmian (Draka) Denmark: General Information cable reels, B06a_e Version 2.1 (Version 2.1 (2013-07-10))](https://www.prysmian.com/sites/default/files/atoms/files/B06a_e.pdf) · Table 1 of reel types F26 to K22 with flange diameter D, barrel diameter d, outer width B, internal width b, spindle bore and nominal weight; Tables 2a and 2b of maximum cable length by cable diameter (for example 8.0 mm: S60 1,100, S80 1,800, S10P 3,100, S10 4,600 m); the statements that capacity cannot be given as delivery length and that reel weight varies with moisture; the K22 row of Table 1 has only the flange diameter filled in
+
+- [AFL: All-Dielectric Self-Supporting (AFL-ADSS) Fiber Optic Cable, PP-1-00022 Revision 11 (Revision 11 (11.10.2023))](https://afl-delivery.stylelabs.cloud/api/public/content/9619680cedb74d6db40ec989df1e35c1?v=5b5e7492) · Reel Information table for Reel A to E (height, width outside, width inside, drum diameter, arbor hole, weight with lagging), including Reel D printed as 72 in, 167.6 cm and 710 lbs, 311 kg
+
+- [AFL: Aerial and loose tube fiber optic cable catalog PDF (catalog PDF (search metadata 2024-05-24; only the ADSS, Flex-Span, loose tube and LV reel pages read; PP-1-00010 Revision 11, 9.27.2022))](https://afl-delivery.stylelabs.cloud/api/public/content/AFL-Aerial-Fiber-Optic-Cable.pdf?v=cc2c63ba) · Flex-Span ADSS typical maximum length of 23,000 ft (7,000 m) for cable under 0.85 in, and the loose tube and LV series reel tables in which Reel D is printed as 72 in, 182.8 cm and 710 lbs, 320 kg
+
+- [AFL: AlumaCore Optical Ground Wire specification DNO-10583, Version 24.0 (attached to the City of Denton addendum) (Version 24.0 (3/19/2015))](https://lfpubweb.cityofdenton.com/MaterialsManagement/0/edoc/13486/7051%20-%20Supply%20of%20Fiber%20Optic%20Cable%20Installation%20Services,%20Addendum%201-%20Additional%20Specifications%20(3).pdf) · Shipping Reels table with flange diameter, inside traverse, drum diameter, outside width, tare and capacity for seven wood and steel reels, the statements that the capacities are the longest lengths AFL offers and that steel reels are recommended for long-term storage, the typical length distribution, the arbor hole sizes, and the PLS-CADD unit weight of 0.476 lb/ft
+
+- [CommScope: Broadband catalog, Fiber Optic Cable Packaging and Shipping Information (PDF pages 86 to 88 read) (catalog (2006-02-10, only PDF pages 86 to 88 read))](https://memorial.bellsystem.com/pdf/commscope_broadbandcatalog_0206.pdf) · tables of Flange x Drum x Reel Traverse sizes with reel weight and maximum feet by cable type and fiber count, all stated with 2 in flange clearance (for example 36 x 22 x 29.75 holds 4,655 ft of 2 to 60 fiber non-armored loose tube cable and 1,371 ft of 218 to 288 fiber)
+
+- [Prysmian Australia: Telstra Cable Guide, 2024 edition (printed pages 74, 75 and 80 to 83 read) (2024 edition (only printed pages 74, 75 and 80 to 83 read))](https://australia.prysmian.com/sites/australia.prysmian.com/files/media/documents/Prysmian_Telstra_Guide_A5__0.pdf) · drum dimension tables of plastic, timber and metal drums with nominal flange diameter, barrel diameter, spindle, internal flange width, overall or maximum external width and drum weight, a maximum drum length of 12,000 m on the contract items, and the rules for returning only drums supplied by Prysmian in reusable condition
+
+- [Panduit: Opti-Core Fibre Optic Indoor-Outdoor Cable with Tight Buffered Fibres, 4km Reels for EMEA, FBSP208--WW-ENG (specification sheet (12/2021))](https://www.panduit.com/content/dam/panduit/en/products/media/3/43/743/7743/110377743.pdf) · reel size and weight limits including the cable (1000 x 730 mm and 350 kg for 12 fiber, 1100 x 740 mm and 450 kg for 24 fiber), the 4 km reel of 4000 m with a tolerance of -0/+10 m, cable diameters of 8.0 and 9.3 mm, weights of 66 and 90 kg/km, and installation and operation bend radius values
+
+- [ORCA (Canale Group): OC-CVF-112211 Optical Cable Loose int/est CST arm 4 to 24 f.o. PE data sheet (data sheet (agg. 06/2025))](https://iot.canalegroup.it/wp-content/uploads/2026/06/OC-CVF-1122OZ-YX-OPTICAL-CABLE-ARM-PE-1.pdf) · drum length with a tolerance of 5% (2000 m and 4000 m), drum flange diameter 700 and 900 mm, drum core diameter 400 and 580 mm, outside width 780 and 860 mm, central hole 85 mm, the note that drum dimensions change with the cable length, the cable diameter of 7.2 and 7.7 mm, and the bend values of 20xD with load and 15xD without load
+
+- [Southwire: Power Cable Installation Guide (manual PDF, appendix pages A-1 and A-2 read as page images) (manual PDF (appendix pages A-1 and A-2 read as page images))](https://www.southwire.com/medias/Power-Cable-Installation-Guide-Southwire.pdf) · the rigorous reel capacity equation (A-1) with the 5% nesting factor, 95% traverse utilization and clearance of 1 in or one cable diameter, the worked example for a 36 in flange, 18 in drum, 22 in traverse and 1 in cable giving 1,089 ft after truncating layers and turns, the approximate equation (A-2) with a clearance of 2 in or twice the cable diameter, and the minimum drum diameter formula B = D x factor; Table A-1 of this edition has no fiber optic row
+
+- [Southwire CABLETECH: Wire and Cable Packaging guide (2309-CTS-Packaging-Guide) (guide (2023-09-20))](https://www.southwire.com/medias/2309-CTS-Packaging-Guide-WEB.pdf) · minimum drum diameter table reproduced from NEMA WC 26 Table 3-1 with the fiber optic row (20 x cable OD but in no case less than 12 in), the statement that these diameters are not to be used for installation, and the comparison of a 14 x drum diameter with a 12 x bending radius
+
+- [Southwire: Reel Packaging Information (Current-RPI-1-28) (guide (file dated 2019-01-28, copyright 2018))](https://www.southwire.com/medias/sys_master/pricing-pdfs/pricing-pdfs/hd0/hd2/8856241864734/Current-RPI-1-28.pdf) · steel reel table with the column order Flange, Traverse, Drum, Max overall width and Arbor hole, the reel size designation as thousands of cubic inches (A-99 is 99,000 in3), and the statement that package types comply with NEMA WC26-1984
+
+- [NEMA: NEMA WC 26-2008 / EEMAC 201-2008 Binational Wire and Cable Packaging Standard (only the first 7 pages were in the file) (standard PDF (the file held only the first 7 pages))](https://www.nema.org/docs/default-source/standards-document-library/nema-wc26-2008-final.pdf?sfvrsn=9693c96f_2) · scope 1.1, the list of replaced documents, the table of contents with Section 3 minimum drum diameters and Section 7 reel capacities, and the definitions of maximum overall width and maximum strength capacity, which the standard says vary with wood species, moisture content and winding and should be used as a guide only; Sections 3 and 7 were not in the file and were not read
+
+- [ICEA / ANSI: ANSI/ICEA S-87-640-2006 Standard for Optical Fiber Outside Plant Communications Cable (full text copy on archive.org) (2006 edition (full text copy on archive.org))](https://archive.org/stream/gov.law.icea.s-87-640.2006/icea.s-87-640.2006_djvu.txt) · 1.1.5 minimum bend diameters of 20 x cable OD residual and 40 x cable OD loaded, and 6.5.4 reel provisions: drum diameter equal to or greater than the residual minimum bending diameter, inner and outer ends fastened, rolling direction marked, one continuous length per package, labels
+
+- [US RUS / eCFR: 7 CFR 1755.902 Minimum performance specification for fiber optic cables, paragraph (w) Packaging and preparation for shipment (eCFR current text (read 2026-12-20))](https://www.ecfr.gov/current/title-7/subtitle-B/chapter-XVII/part-1755/section-1755.902) · paragraph (w): drum diameter at least the minimum bending diameter, ends sealed, outer end fastened and inner end through a flange slot, riser or recess, arbor hole admitting a 63.5 mm spindle, rolling direction marking, and the tag content including the minimum bending diameter in residual and loaded condition
+
+- [Paragon Navigator: Fiber Optic Cable Transportation and Handling Guidelines, Issue 2 (Issue 2 (August 2023))](https://www.paragonnavigator.com/wp-content/uploads/2023/11/CableTransportationAndHandling-Issue2-Aug-2023.pdf) · reel components, upright storage and transport, rolling only in the direction of the arrow, payout with the arrow opposite to the rotation, outdoor storage rotation of 30 to 60 days, hand tightening of flange bolts before payout, and the rule that a take-up reel drum must not be smaller than the payout reel drum
+
+- [FOA: The FOA Reference For Fiber Optics, Outside Plant Construction, Underground Cable Installation (web page (no date shown))](http://foa.org/tech/ref/OSP_Construction/Underground_Installation.html) · reel handling items: flange bolts tightened, nails and screws countersunk inside the flange, reel placed in line with the deployment direction, cable ends sealed with end caps or heat shrink and not with tape, rolling only along the arrow, and reels chocked on site
+
+- [Tech Optics: Fibre Optic Cable Drums CD range (product sheet (2018))](https://www.techoptics.com/media/2446/cable-drums-cd-range.pdf) · capacity chart in meters by cable diameter (for example CD2 150 m of 8 mm cable) stated as 75% of the theoretical maximum, drum flange, hub, width and weight, and the advice to check the minimum bend radius of the cable before specifying a drum
+
+- [TE Connectivity: Ruggedized Fiber Optic Connectors catalog 1308940 (pages 3-18 and 3-19), Cable Reels (catalog (Revised 9-14, pages 3-18 and 3-19))](https://www.te.com/content/dam/te-com/documents/aerospace-defense-and-marine/marine/global/fiber-documents/reels.pdf) · random lay capacities for 5.8 mm cable of 186, 247, 462, 816 and 1052 m on reels of flange 310 to 510 mm and the reel stand and backpack accessories
+
+- [Axjo America: Spools and reels brochure 2025 (pages 2 and 3 read) (brochure (2025, only pages 2 and 3 read))](https://www.axjo.com/hubfs/2025_Brochure_AxjoAmerica.pdf?hsLang=en) · spool tables with the column order Flange Diameter, Barrel, Arbor, Overall Width, Traverse and Load capacity, for example a 24 in flange, 10 in barrel, 20.75 in overall width and 18 in traverse spool with a load capacity of 650 lbs
+
+- [Haefner Spools (Haefner Spulen): Fibre optic cable reels product group (web page (no date shown))](https://www.hafner-spools.com/en/products/spools/fibre-optic-cable-reels) · Reel SI 235 with flange 235 mm, barrel 158 mm, width 108 mm, winding width 95 mm, flange thickness 6.5 mm and a winding volume of 2257 cm3, the table header that separates width L1 from winding width L2
+
+## Continue with
+
+- [Reading jacket length marking datasheets](/en/education/optical-training/optical-cable-jacket-length-marking-datasheet-tolerance-direction-print-interval-start-number-otdr-length-reconciliation-readout)
+
+- [Reading loose tube cable datasheets](/en/education/optical-training/outdoor-loose-tube-cable-datasheet-tensile-load-bend-radius-installation-temperature-readout)
+
+- [Optical training course overview](/fttx-training)

@@ -1,0 +1,200 @@
+---
+title: "광케이블 릴·드럼 사양서의 플랜지·드럼 지름·감김 폭·용량 기준·총중량·드럼 대 굽힘 지름 판독"
+date: "2026-12-20"
+desc: "광케이블 릴·드럼 사양서에서 36 x 22 x 29.75 같은 세 숫자의 순서가 문서마다 어떻게 다른지, 릴 용량이 어떤 여유와 감김 가정으로 계산되는지, 총중량과 길이 허용 오차가 무엇을 포함하는지, 드럼 지름을 케이블의 잔류 최소 굽힘 지름과 어떻게 대조하는지를 읽는 10분 교안입니다. Prysmian, AFL, CommScope, Southwire, Panduit, ORCA 자료와 ANSI/ICEA S-87-640-2006, 7 CFR 1755.902를 비교해 치수·용량·무게와 굽힘 순서로 옮기는 방법을 다룹니다."
+coverImage: "/images/education/optical-training/optical-cable-reel-datasheet-flange-drum-diameter-traverse-capacity-basis-gross-weight-drum-bend-diameter-readout/cover.svg"
+readTime: "10 min"
+lang: "ko"
+---
+
+광케이블 릴·드럼(reel·drum, 케이블을 감아 출하하는 원통형 감김틀) 사양서의 숫자는 이름이 같아도 기준이 달라서 한 줄로 옮기면 틀립니다. 같은 36 x 22 x 29.75가 어떤 카탈로그에서는 플랜지·드럼·폭 순서이고 다른 문서에서는 플랜지·폭·드럼 순서입니다. 릴의 수용 길이는 릴만의 성질이 아니라 케이블 지름과 여유·감김 가정이 함께 정하는 값이어서, 이번에 읽은 문서의 같은 릴과 같은 케이블이 가정에 따라 3,977 m에서 5,522 m까지 갈렸습니다(DMS 계산). 드럼 지름은 표준과 규정이 잔류 최소 굽힘 지름, 곧 케이블 외경의 20배 이상으로 요구합니다. 사양서를 옮길 때는 치수의 이름과 순서, 용량의 계산 기준, 총중량의 포함 범위, 드럼 대 굽힘 지름을 나누어 적고 서로 어긋나는 줄을 표시합니다.
+
+2026년 12월 20일 확인한 공개 자료 기준입니다.
+
+## 학습 목표
+
+- 플랜지 지름·드럼 지름·감김 폭·바깥 폭의 이름과 순서가 문서마다 다른 점을 확인하고 옮겨 적습니다.
+
+- 릴 용량이 어떤 여유와 감김 가정으로 계산된 값인지 구분하고 같은 기준끼리만 비교합니다.
+
+- 총중량·길이 허용 오차의 포함 범위와 드럼 지름 대 굽힘 지름을 점검하고 어긋나는 줄을 표시합니다.
+
+## 릴 사양서의 세 숫자는 어떤 순서로 읽습니까?
+
+릴 치수는 표 머리의 이름과 순서를 먼저 읽고 숫자를 옮깁니다. AFL의 ADSS 사양서(Revision 11, 2023년)는 Reel A에서 E까지를 Reel Height, Reel Width Outside, Reel Width Inside, Drum Diameter, Arbor Hole Diameter, Reel Weight with Lagging으로 적습니다. 같은 AFL의 OPGW 사양서(2015년)는 66, 72, 84인치 릴을 FL(플랜지 지름), TR(안쪽 폭), DR(드럼 지름), OW(바깥 전체 폭)로 적으므로, Reel Height는 플랜지 지름으로 보입니다(DMS 해석). CommScope 카탈로그(2006년)는 규격을 Flange x Drum x Reel Traverse 순서로 적어 36 x 22 x 29.75는 플랜지 36, 드럼 22, 폭 29.75인치입니다. Southwire의 릴 안내서(2019년 파일)는 열 순서가 Flange, Traverse, Drum, Max overall width, Arbor hole이고 RMT 84.36은 플랜지 84인치에 폭 36인치라는 뜻입니다. 같은 36 x 22 x 29.75를 Southwire 순서로 읽으면 폭 22인치에 드럼 29.75인치가 되어, 가상의 10 mm 케이블에서 감을 수 있는 길이가 2,538 m에서 656 m로 약 26%로 줄어듭니다(DMS 계산, 아래 정밀식과 여유 1인치 조건).
+
+폭에도 두 가지가 있습니다. 감김 폭(traverse, 케이블이 실제로 감기는 플랜지 안쪽 폭)과 바깥 전체 폭(플랜지 두께를 포함해 운송 크기를 정하는 값)입니다. Prysmian은 안쪽 폭 b와 바깥 폭 B를 나누어 적고, K12는 850 mm와 990 mm입니다. Häfner는 폭 L1, 감김 폭 L2, 플랜지 두께 S를 각각 적습니다. Reel SI 235는 L1 108 mm에서 두께 6.5 mm 두 개를 빼면 L2 95 mm이고, 플랜지 235 mm와 통 158 mm에서 계산한 감김 체적은 약 2,258 cm3로 인쇄된 2,257 cm3와 1 cm3 차이입니다(DMS 계산). Southwire는 릴 이름 A-99가 용량 99,000 입방인치를 뜻한다고 설명해 이름이 치수가 아닌 부피 표기입니다.
+
+| 문서 | 적힌 이름(순서) | 읽을 때 확인할 점 |
+| --- | --- | --- |
+| AFL ADSS 사양서(2023) | Reel Height, 바깥 폭, 안쪽 폭, Drum Diameter | Reel Height가 플랜지 지름으로 보임(DMS 해석) |
+| CommScope 카탈로그(2006) | Flange x Drum x Reel Traverse | 세 숫자가 한 칸에 들어 있어 순서를 표 머리로 확인 |
+| Southwire 릴 안내서 | Flange, Traverse, Drum, Max overall width, Arbor hole | 드럼이 폭 뒤에 있고 릴 이름은 부피 표기 |
+| Prysmian B06a | Flange D, Barrel d, Outer width B, Internal width b, Spindle bore | 안쪽 폭과 바깥 폭을 따로 적음 |
+| Prysmian Telstra 안내서(2024) | Nominal Internal Flange Width, Overall Width 또는 Maximum External Width | 목재와 금속 드럼의 폭 이름이 다름 |
+| Axjo 스풀 표(2025) | Flange, Barrel, Arbor, Overall Width, Traverse, Load capacity | 두 폭을 모두 적고 적재 용량 칸이 있음 |
+| Häfner 릴 표 | 폭 L1, 감김 폭 L2, 플랜지 두께 S, 감김 체적 V | 감김 폭에는 플랜지 두께가 빠짐 |
+
+## 릴 용량은 릴의 성질입니까, 케이블의 성질입니까?
+
+릴 용량은 릴과 케이블 지름, 그리고 여유와 감김 가정이 함께 정하는 값입니다. Prysmian은 릴 용량을 납품 길이로 정할 수 없다고 적고, 케이블 지름별 최대 길이 표를 줍니다. 8.0 mm 케이블은 S60이 1,100 m, S80이 1,800 m, S10P가 3,100 m, S10이 4,600 m입니다. CommScope의 같은 36 x 22 x 29.75 릴은 케이블 종류에 따라 비철갑 루즈튜브 2에서 60심이 4,655 ft이고 218에서 288심이 1,371 ft로, 두 값의 비는 약 0.29입니다(DMS 계산). 표는 모두 플랜지 여유 2인치 기준이라고 적습니다.
+
+여유와 감김 가정은 문서마다 다릅니다. Southwire 설치 안내서(저작권 2016)의 정밀식(A-1)은 5% 겹침 계수와 95% 폭 이용률을 넣고 여유를 1인치 또는 케이블 지름 하나 중 큰 값으로 잡습니다. 계산 예(플랜지 36인치, 드럼 18인치, 폭 22인치, 케이블 1인치)는 층과 한 층의 감김 수를 정수로 버려 1,089 ft이고, 버리지 않으면 약 1,198 ft입니다(DMS 계산). 근사식(A-2)은 여유를 2인치 또는 케이블 지름의 두 배로 잡습니다. Tech Optics는 용량을 이론 최대의 75%로 적지만 이론값의 정의는 적지 않습니다. 여유와 폭 이용률이 없는 단순 기하 계산에 대한 비는 CD2에서 케이블 지름에 따라 34%에서 61%였습니다(DMS 계산).
+
+Prysmian 표의 일부 칸은 이 정밀식과 가깝게 맞습니다. 여유 1인치와 정수 버림 조건으로 S10 8.0 mm는 4,600 m로 표와 같고, 6.0, 10.0, 12.0 mm는 -0.1%에서 -0.8%, S80 8.0 mm는 +0.4%, S10P는 -1.8%, S60은 -2.8%입니다(DMS 계산). 일치한다는 것은 이 계산이 표를 재현했다는 뜻이고 Prysmian이 이 식을 썼다는 근거는 아닙니다(추가 검증 필요).
+
+![같은 릴과 같은 케이블에 가정을 바꿔 계산한 길이를 나란히 놓은 막대 그림](/images/education/optical-training/optical-cable-reel-datasheet-flange-drum-diameter-traverse-capacity-basis-gross-weight-drum-bend-diameter-readout/bars-ko.svg)
+
+- 막대는 Prysmian S10 릴과 8.0 mm 케이블의 길이(m)이고 첫 막대만 제조사 표입니다
+
+- 나머지는 DMS 계산이며 여유 1인치와 2인치, 정수 버림 없는 정밀식, 근사식, 여유 없는 단순 기하를 비교합니다
+
+- 단순 기하는 여유와 겹침을 넣지 않은 상한이라 실제로 감을 수 있는 길이가 아닙니다
+
+용량 열이 기하학적 한계가 아닌 경우도 있습니다. AFL OPGW 사양서에서 나무 72인치와 84인치 릴은 둘 다 16,790 ft(5,120 m)인데, 84인치 릴(드럼 35인치, 폭 34인치)을 같은 정밀식으로 계산하면 7,451 m입니다(DMS 계산, 케이블 지름 17.55 mm). 시트는 이 열을 AFL이 공급하는 가장 긴 길이라고 설명하며 더 긴 길이도 가능할 수 있다고 적습니다. 이 열을 릴의 물리적 한계로 읽지 않고 공급 가능 길이로 읽습니다. Telstra 안내서의 계약 품목에도 드럼 길이 12,000 m가 최대 드럼 길이로 적혀 있고, Panduit는 4 km 릴을 4,000 m에 -0/+10 m 허용 오차로 적습니다.
+
+| 가정 | 문서가 적은 내용 |
+| --- | --- |
+| 정밀식 여유 | 1인치 또는 케이블 지름 하나 중 큰 값, 겹침 5%, 폭 이용률 95%(Southwire A-1) |
+| 근사식 여유 | 2인치 또는 케이블 지름의 두 배 중 큰 값(Southwire A-2) |
+| 카탈로그 여유 | 플랜지 여유 2인치(CommScope 표 전체) |
+| 이론 최대의 75% | 이론 최대의 정의 없음(Tech Optics) |
+| 최대 공급 길이 | AFL이 공급하는 가장 긴 길이, 더 긴 길이도 가능할 수 있음(AFL OPGW) |
+
+## 총중량과 길이 허용 오차는 어디까지 포함합니까?
+
+총중량은 릴 자체 무게, 래깅(lagging, 케이블을 보호하는 덮개 목재), 케이블 무게를 나누어 읽습니다. AFL OPGW 사양서는 릴 종류별로 자체 무게(tare)와 용량을 따로 적고, 케이블 무게는 같은 문서의 PLS-CADD 입력에서 0.476 lb/ft로 적습니다. 나무 60인치 릴에 9,740 ft를 감으면 케이블이 약 4,636 lb이고, 자체 무게 540 lb를 더해 총 약 5,176 lb(2,348 kg)입니다(DMS 계산). AFL ADSS 사양서(2023)의 Reel C 685 lb는 래깅을 포함한 무게이고, 2015년 OPGW 사양서의 같은 66인치 나무 릴 자체 무게는 573 lb여서 두 값이 같은 조건인지 적혀 있지 않습니다(추가 검증 필요). Prysmian은 릴 무게가 수분에 따라 달라질 수 있다고 적고, NEMA WC 26-2008의 정의는 최대 강도 용량이 나무 종류, 수분, 감김에 따라 달라지므로 참고용이라고 설명합니다.
+
+Panduit는 한도를 케이블을 포함한 총무게로 적습니다. 12심 릴은 1000 x 730 mm에 350 kg 이하입니다. 66 kg/km 케이블 4,010 m는 약 264.7 kg이므로 릴과 포장에 남는 무게는 약 85 kg 이하입니다(DMS 계산). 24심은 1100 x 740 mm에 450 kg 이하이고, 90 kg/km에서 4,010 m가 약 360.9 kg이므로 남는 무게가 약 89 kg 이하입니다(DMS 계산). 길이 허용 오차도 문서마다 다릅니다. Panduit 4 km 릴은 -0/+10 m이고, ORCA 데이터시트는 2,000 m와 4,000 m 드럼에 ±5%를 적어 2,000 m 기준 ±100 m입니다(DMS 계산). 길이를 OTDR 측정값이나 외피 표시와 대조하는 방법은 12월 14일 [외피 길이 표시 사양서 교안](/education/optical-training/optical-cable-jacket-length-marking-datasheet-tolerance-direction-print-interval-start-number-otdr-length-reconciliation-readout)에서 다뤘습니다.
+
+반환 조건도 사양서에 따라 다릅니다. AFL은 ADSS를 비반환(non-returnable) 나무 릴로 공급하고, Prysmian Telstra 안내서는 금속 드럼이 출하 후 12개월 안에 반환되지 않으면 요금을 청구할 수 있다고 적고 회수 요청서에는 Telstra 케이블을 실어 보낸 Prysmian 드럼만 담으라고 적으며, Southwire 릴 안내서의 강철 릴 표는 제목에 반환(returnable) 릴이며 요금이 필요하다고 적고 요금 열을 따로 둡니다. 비용과 반환 조건은 이번에 비교하지 않았습니다.
+
+## 드럼 지름은 굽힘 지름과 어떻게 이어집니까?
+
+드럼 지름은 케이블의 잔류 최소 굽힘 지름 이상이어야 합니다. ANSI/ICEA S-87-640-2006은 최소 굽힘 지름을 설치 후(잔류) 케이블 외경의 20배, 설치 중(하중 상태) 40배로 정하고(1.1.5), 릴 드럼 지름은 잔류 최소 굽힘 지름 이상이어야 한다고 적습니다(6.5.4.1). 미국 RUS 규정 7 CFR 1755.902(w)(1)도 드럼 지름이 최소 굽힘 지름 이상이어야 한다고 적고, 릴 표지에 잔류와 하중 상태의 최소 굽힘 지름을 쓰라고 요구합니다(w)(9). 반지름과 지름을 혼동하지 않습니다. Panduit 사양서의 설치 굽힘 반경 160 mm와 운용 굽힘 반경 80 mm는 케이블 지름 8.0 mm의 20배와 10배이고, 지름으로 바꾸면 320 mm와 160 mm로 ICEA의 40배와 20배와 같은 관계입니다(DMS 계산).
+
+Southwire의 2023년 안내서는 NEMA WC 26 표 3-1에서 광섬유 줄을 케이블 외경의 20배이면서 어떤 경우에도 12인치 이상으로 옮겨 적고, 이 지름을 설치에 쓰지 말라고 덧붙입니다. 12인치(305 mm)는 외경 15.2 mm 이하 케이블에서 20배보다 크므로 이 범위에서는 하한이 우선합니다(DMS 계산). 같은 Southwire의 2016년 설치 안내서(매뉴얼) 표 A-1에는 광섬유 줄이 없습니다. Prysmian S40 릴의 통 지름은 175 mm로 12인치보다 작은데, 이 릴은 1.6에서 4.0 mm 코드류 용입니다. 이 하한이 이런 작은 릴에 적용되는지는 NEMA WC 26 본문을 읽지 못해 확인하지 못했습니다(추가 검증 필요).
+
+| 대상 | 케이블 외경 | 드럼 또는 통 지름 | 외경 대비 |
+| --- | --- | --- | --- |
+| ORCA 2,000 m 드럼 | 7.2 mm | 400 mm | 약 55.6배(DMS 계산) |
+| ORCA 4,000 m 드럼 | 7.2 mm | 580 mm | 약 80.6배(DMS 계산) |
+| AFL OPGW 강철 60인치 | 17.55 mm | 32인치(813 mm) | 약 46배(DMS 계산) |
+| AFL OPGW 나무 60인치 | 17.55 mm | 36인치(914 mm) | 약 52배(DMS 계산) |
+| 기준(ICEA 잔류) | 외경 D | D의 20배 이상 | 20배 |
+
+옮겨 감을 때도 같습니다. Paragon Navigator는 재고 릴에서 배포용 릴로 옮겨 감을 때 새 릴의 드럼이 원래 릴보다 작으면 안 된다고 적습니다. Tech Optics 드럼 시트도 드럼을 정하기 전에 케이블의 최소 굽힘 반경을 확인하라고 적습니다. ORCA 데이터시트의 하중 상태 20xD와 무하중 15xD는 케이블 굽힘 시험(IEC 60794-1-2-E11) 값이며 반경인지 지름인지 적혀 있지 않습니다. 굽힘 반경과 허용 한계를 케이블 사양서에서 읽는 방법은 11월 14일 [루즈튜브 케이블 사양서 교안](/education/optical-training/outdoor-loose-tube-cable-datasheet-tensile-load-bend-radius-installation-temperature-readout)에서 다뤘습니다.
+
+## 릴 표시와 취급에서 확인할 줄은 무엇입니까?
+
+굴리는 방향 표시, 끝단 처리, 보관 자세를 사양서와 현장에서 함께 확인합니다. ANSI/ICEA S-87-640은 포장 하나에 연속 길이 하나만 담고, 안쪽과 바깥쪽 끝을 고정하고, 릴마다 굴리는 방향을 표시하라고 적습니다(6.5). RUS 규정은 끝단 밀봉, 바깥 끝 고정, 안쪽 끝을 플랜지 홈이나 라이저, 오목부로 통과시키는 방법, 63.5 mm(2.5인치) 스핀들이 걸림 없이 들어가는 아버 구멍, 제조사 이름과 케이블 정보 표지를 요구합니다. AFL OPGW 사양서의 아버 구멍은 나무 3-1/4인치, 강철 3인치이고, Prysmian S 시리즈는 75와 82 mm이며, 규정 값 63.5 mm보다 모두 큽니다(DMS 계산).
+
+취급 쪽은 Paragon Navigator 안내서와 FOA 설명이 같은 방향입니다. Paragon은 릴을 굴림 방향(roll direction) 화살표를 거슬러 굴리면 장력이 고르지 않게 될 수 있다고 적고, 보관할 때 릴을 한쪽 플랜지에 기대어 눕히지 말라고 적습니다. 풀기 직전에 플랜지 볼트를 손으로 조이고, 끝단은 테이프가 아니라 끝 캡이나 열수축 제품으로 밀봉합니다(FOA). Paragon은 야외 보관을 30에서 60일 단위로 순환하라고 적고, AFL OPGW 사양서는 장기 보관에는 강철 릴을 권합니다. 이런 취급 문구는 제조사 권고이며 현장 합격 판정의 기준이 아닙니다.
+
+## 사양서를 옮기고 비교하는 순서는 무엇입니까?
+
+치수, 용량, 무게와 굽힘 순서로 나누어 적습니다.
+
+![릴·드럼 사양서를 치수·용량·무게와 굽힘 순서로 읽는 개념도](/images/education/optical-training/optical-cable-reel-datasheet-flange-drum-diameter-traverse-capacity-basis-gross-weight-drum-bend-diameter-readout/concept-ko.svg)
+
+- 플랜지·드럼·감김 폭·바깥 폭을 표 머리의 이름과 순서대로 옮깁니다
+
+- 용량은 케이블 지름과 여유·감김 가정, 문서 날짜와 함께 적습니다
+
+- 총중량의 포함 범위와 드럼 지름 대 굽힘 지름, 끝단·방향 표시를 한 줄에 같이 적습니다
+
+이 순서는 제품을 평가하는 것이 아니라 사양서의 숫자를 같은 기준으로 옮기는 방법입니다. 케이블 쪽 사양서는 11월 14일 [루즈튜브 케이블 교안](/education/optical-training/outdoor-loose-tube-cable-datasheet-tensile-load-bend-radius-installation-temperature-readout)에서 다뤘고, 현장 교육 과정은 [광통신 현장 교육](/education/optical-training)에서 안내합니다.
+
+## 사양서끼리 맞지 않는 줄은 어떻게 처리합니까?
+
+문서에 적힌 대로 옮기고 어긋나는 줄을 표시합니다. 이번에 읽은 문서에서 어긋난 줄은 다음과 같습니다.
+
+| 대상 | 읽은 문서 | 어긋나는 점 |
+| --- | --- | --- |
+| AFL ADSS Reel D | 72인치에 167.6 cm, 710 lbs에 311 kg(2023) | 72인치는 182.9 cm, 710 lb는 322 kg(DMS 계산), 같은 회사 루즈튜브 시트는 182.8 cm와 320 kg |
+| AFL ADSS Reel A 안쪽 폭 | 32인치에 81.6 cm | Reel B의 같은 32인치는 81.3 cm |
+| AFL 84인치 릴 바깥 폭 | 2015년 사양서 41인치(104 cm) | 2023년 시트 40인치(101.6 cm), 나머지 치수는 같음 |
+| AFL OPGW 용량 | 나무 72인치와 84인치가 모두 16,790 ft | 84인치 릴의 계산값은 7,451 m(DMS 계산) |
+| Prysmian 표 1 | K22 줄에 플랜지 2200만 있음 | 다른 치수와 무게가 비어 있음 |
+| Tech Optics 용량 | 이론 최대의 75% | 이론값의 정의가 없고 단순 기하 대비 34%에서 61%(DMS 계산) |
+| 길이 허용 오차 | ORCA ±5%, Panduit -0/+10 m | 같은 4,000 m 급 릴의 허용 폭이 다름 |
+| Southwire 최소 드럼 표 | 2023 안내서 광섬유 줄 있음, 2000 V 초과 그 밖 12 | 2016 안내서 표 A-1에는 광섬유 줄이 없고 같은 줄이 14 |
+| Southwire 릴 안내서 | 포장 유형이 NEMA WC26-1984에 맞는다고 적음 | NEMA 2008판은 WC 26-2000 등을 대체한다고 적고 1984판은 언급하지 않음 |
+
+이번 자료의 한계도 있습니다. 읽은 문서는 제조사·표준·규정·공급사 자료이며, NEMA WC 26-2008 파일에는 앞 7쪽만 있어 3장 최소 드럼 지름과 7장 릴 용량 본문은 읽지 못했고 Southwire가 옮긴 표만 보았습니다. Corning 자료는 받아지지 않아 근거에서 뺐습니다. 계산은 DMS 계산이며 실제 릴을 측정하거나 감아 본 것이 아니고, Prysmian 표와의 일치는 참고입니다. 어긋난 줄은 제조사에 문의하지 않고 인쇄된 대로 적었습니다.
+
+## 업무 점검표
+
+- 쓰는 사양서 표 머리에서 플랜지·드럼·감김 폭·바깥 폭의 이름과 순서를 확인하고 옮겼습니까?
+
+- 용량 옆에 케이블 지름과 여유·감김 가정, 문서 날짜를 적었고 같은 기준끼리만 비교했습니까?
+
+- 총중량이 릴 자체, 래깅, 케이블 중 무엇을 포함하는지와 길이 허용 오차를 적었습니까?
+
+- 드럼 지름이 케이블 사양서의 잔류 최소 굽힘 지름 이상인지, 반지름과 지름을 구분해 확인했습니까?
+
+- 굴리는 방향 표시, 끝단 밀봉, 안쪽 끝 처리, 보관 자세를 사양서와 현장에서 같이 확인하고 어긋난 줄을 표시했습니까?
+
+## 확인 문제와 정답
+
+### 1. 사양서에 릴 규격이 36 x 22 x 29.75라고만 적혀 있습니다. 어느 숫자가 드럼 지름입니까?
+
+정답·해설: 표 머리를 확인하기 전에는 정하지 않습니다. CommScope는 플랜지 x 드럼 x 폭 순서이고 Southwire 릴 안내서는 플랜지, 폭, 드럼 순서입니다. 순서를 바꿔 읽으면 가상의 10 mm 케이블에서 감을 수 있는 길이가 2,538 m에서 656 m로 줄어듭니다(DMS 계산, 가상 조건).
+
+### 2. 한 공급사는 같은 릴에 8.0 mm 케이블 4,600 m, 다른 자료는 5,500 m라고 적습니다. 한쪽이 틀렸습니까?
+
+정답·해설: 곧바로 틀렸다고 보지 않습니다. 여유와 겹침 가정이 다를 수 있습니다. 같은 릴(Prysmian S10)에서 여유 1인치는 4,600 m, 2인치는 3,977 m, 근사식은 4,797 m, 여유 없는 단순 기하는 5,522 m였습니다(DMS 계산). 두 값의 가정을 먼저 맞춥니다.
+
+### 3. 외경 13 mm 케이블을 통 지름 250 mm 릴에 감아도 됩니까?
+
+정답·해설: 감지 않습니다. ICEA 기준의 잔류 최소 굽힘 지름은 13 mm의 20배인 260 mm이므로 250 mm 통은 그보다 작습니다. 케이블 사양서의 값이 다르면 사양서 값이 우선이며, Southwire가 옮긴 12인치 하한까지 적용하면 더 커야 합니다(DMS 계산, 가상 조건).
+
+## 출처와 판본
+
+- [Prysmian (Draka) Denmark: General Information cable reels, B06a_e Version 2.1 (Version 2.1(2013-07-10))](https://www.prysmian.com/sites/default/files/atoms/files/B06a_e.pdf) · 플랜지 지름 D, 통 지름 d, 바깥 폭 B, 안쪽 폭 b, 스핀들 구멍, 공칭 무게를 적은 F26에서 K22까지의 표 1, 케이블 지름별 최대 길이 표 2a·2b(예: 8.0 mm에서 S60 1,100, S80 1,800, S10P 3,100, S10 4,600 m), 용량을 납품 길이로 정할 수 없다는 문장, 릴 무게가 수분에 따라 달라진다는 문장, 표 1에서 K22 줄에 플랜지 지름만 적힌 점
+
+- [AFL: All-Dielectric Self-Supporting (AFL-ADSS) Fiber Optic Cable, PP-1-00022 Revision 11 (Revision 11(2023-11-10))](https://afl-delivery.stylelabs.cloud/api/public/content/9619680cedb74d6db40ec989df1e35c1?v=5b5e7492) · Reel A에서 E까지의 릴 정보 표(높이, 바깥 폭, 안쪽 폭, 드럼 지름, 아버 구멍, 래깅 포함 무게)와 Reel D가 72인치에 167.6 cm, 710 lbs에 311 kg으로 인쇄된 줄
+
+- [AFL: Aerial and loose tube fiber optic cable catalog PDF (카탈로그 PDF(검색 정보 2024-05-24, ADSS·Flex-Span·루즈튜브·LV 릴 쪽만 읽음; PP-1-00010 Revision 11, 2022-09-27))](https://afl-delivery.stylelabs.cloud/api/public/content/AFL-Aerial-Fiber-Optic-Cable.pdf?v=cc2c63ba) · 0.85인치 미만 케이블의 Flex-Span ADSS 대표 최대 길이 23,000 ft(7,000 m), Reel D가 72인치에 182.8 cm, 710 lbs에 320 kg으로 인쇄된 루즈튜브와 LV 시리즈 릴 표
+
+- [AFL: AlumaCore Optical Ground Wire specification DNO-10583, Version 24.0 (attached to the City of Denton addendum) (Version 24.0(2015-03-19))](https://lfpubweb.cityofdenton.com/MaterialsManagement/0/edoc/13486/7051%20-%20Supply%20of%20Fiber%20Optic%20Cable%20Installation%20Services,%20Addendum%201-%20Additional%20Specifications%20(3).pdf) · 나무 4종과 강철 3종 릴의 플랜지 지름, 안쪽 폭, 드럼 지름, 바깥 폭, 자체 무게, 용량 표, 용량이 AFL이 공급하는 가장 긴 길이라는 문장, 장기 보관에는 강철 릴을 권한다는 문장, 일반적인 길이 분포, 아버 구멍 크기, PLS-CADD 단위 무게 0.476 lb/ft
+
+- [CommScope: Broadband catalog, Fiber Optic Cable Packaging and Shipping Information (PDF pages 86 to 88 read) (카탈로그(2006-02-10, PDF 86에서 88쪽만 읽음))](https://memorial.bellsystem.com/pdf/commscope_broadbandcatalog_0206.pdf) · 케이블 종류와 심선 수에 따른 플랜지 x 드럼 x 릴 폭 규격, 릴 무게, 최대 피트 수 표와 모두 플랜지 여유 2인치 기준이라는 표기(예: 36 x 22 x 29.75는 비철갑 루즈튜브 2에서 60심 4,655 ft, 218에서 288심 1,371 ft)
+
+- [Prysmian Australia: Telstra Cable Guide, 2024 edition (printed pages 74, 75 and 80 to 83 read) (2024년판(인쇄 쪽 74, 75, 80에서 83만 읽음))](https://australia.prysmian.com/sites/australia.prysmian.com/files/media/documents/Prysmian_Telstra_Guide_A5__0.pdf) · 플라스틱·목재·금속 드럼의 공칭 플랜지 지름, 통 지름, 스핀들, 안쪽 플랜지 폭, 전체 폭 또는 최대 외부 폭, 드럼 무게 표, 계약 품목의 최대 드럼 길이 12,000 m, Prysmian이 공급한 재사용 가능한 드럼만 회수한다는 규칙
+
+- [Panduit: Opti-Core Fibre Optic Indoor-Outdoor Cable with Tight Buffered Fibres, 4km Reels for EMEA, FBSP208--WW-ENG (사양서(2021년 12월))](https://www.panduit.com/content/dam/panduit/en/products/media/3/43/743/7743/110377743.pdf) · 광케이블을 포함한 릴 크기와 무게 한도(12심 1000 x 730 mm와 350 kg, 24심 1100 x 740 mm와 450 kg), 허용 오차 -0/+10 m의 4,000 m 릴, 케이블 지름 8.0·9.3 mm, 무게 66·90 kg/km, 설치·운용 굽힘 반경 값
+
+- [ORCA (Canale Group): OC-CVF-112211 Optical Cable Loose int/est CST arm 4 to 24 f.o. PE data sheet (데이터시트(agg. 06/2025))](https://iot.canalegroup.it/wp-content/uploads/2026/06/OC-CVF-1122OZ-YX-OPTICAL-CABLE-ARM-PE-1.pdf) · 허용 오차 5%의 드럼 길이(2,000 m와 4,000 m), 드럼 플랜지 지름 700·900 mm, 드럼 코어 지름 400·580 mm, 바깥 폭 780·860 mm, 중앙 구멍 85 mm, 드럼 치수가 케이블 길이에 따라 바뀐다는 각주, 케이블 지름 7.2·7.7 mm, 하중 상태 20xD와 무하중 15xD 굽힘 값
+
+- [Southwire: Power Cable Installation Guide (manual PDF, appendix pages A-1 and A-2 read as page images) (매뉴얼 PDF(부록 A-1, A-2쪽을 쪽 그림으로 읽음))](https://www.southwire.com/medias/Power-Cable-Installation-Guide-Southwire.pdf) · 5% 겹침 계수, 95% 폭 이용률, 여유 1인치 또는 케이블 지름 하나를 적용한 정밀 릴 용량 식(A-1), 플랜지 36인치·드럼 18인치·폭 22인치·케이블 1인치의 계산 예(층과 감김 수를 버려 1,089 ft), 여유 2인치 또는 케이블 지름 두 배를 쓰는 근사식(A-2), 최소 드럼 지름 식 B = D x 계수, 이 판본의 표 A-1에는 광섬유 줄이 없다는 점
+
+- [Southwire CABLETECH: Wire and Cable Packaging guide (2309-CTS-Packaging-Guide) (안내서(2023-09-20))](https://www.southwire.com/medias/2309-CTS-Packaging-Guide-WEB.pdf) · NEMA WC 26 표 3-1을 옮긴 최소 드럼 지름 표와 광섬유 줄(케이블 외경의 20배이면서 12인치 이상), 이 지름을 설치에 쓰지 말라는 문장, 드럼 지름 14배와 굽힘 반경 12배의 비교 예
+
+- [Southwire: Reel Packaging Information (Current-RPI-1-28) (안내서(파일 2019-01-28, 저작권 표시 2018))](https://www.southwire.com/medias/sys_master/pricing-pdfs/pricing-pdfs/hd0/hd2/8856241864734/Current-RPI-1-28.pdf) · 플랜지, 폭(traverse), 드럼, 최대 전체 폭, 아버 구멍 순서의 강철 릴 표, 릴 크기 표기가 천 세제곱인치 단위(A-99는 99,000 in3)라는 설명, 포장 유형이 NEMA WC26-1984에 맞는다는 문장
+
+- [NEMA: NEMA WC 26-2008 / EEMAC 201-2008 Binational Wire and Cable Packaging Standard (only the first 7 pages were in the file) (표준 PDF(파일에는 앞 7쪽만 있음))](https://www.nema.org/docs/default-source/standards-document-library/nema-wc26-2008-final.pdf?sfvrsn=9693c96f_2) · 적용 범위 1.1절, 대체된 문서 목록, 3장 최소 드럼 지름과 7장 릴 용량이 있는 목차, 최대 전체 폭과 최대 강도 용량의 정의(나무 종류·수분·감김에 따라 달라지므로 참고용으로만 쓰라는 설명), 3장과 7장 본문은 파일에 없어 읽지 못함
+
+- [ICEA / ANSI: ANSI/ICEA S-87-640-2006 Standard for Optical Fiber Outside Plant Communications Cable (full text copy on archive.org) (2006년판(archive.org 전체 글 사본))](https://archive.org/stream/gov.law.icea.s-87-640.2006/icea.s-87-640.2006_djvu.txt) · 1.1.5의 최소 굽힘 지름(잔류 20배, 하중 상태 40배)과 6.5.4의 릴 조항(드럼 지름이 잔류 최소 굽힘 지름 이상, 안쪽·바깥쪽 끝 고정, 굴리는 방향 표시, 포장 하나에 연속 길이 하나, 표지)
+
+- [US RUS / eCFR: 7 CFR 1755.902 Minimum performance specification for fiber optic cables, paragraph (w) Packaging and preparation for shipment (eCFR 현재 본문(2026-12-20 확인))](https://www.ecfr.gov/current/title-7/subtitle-B/chapter-XVII/part-1755/section-1755.902) · (w)항: 드럼 지름은 최소 굽힘 지름 이상, 끝단 밀봉, 바깥 끝 고정과 안쪽 끝의 플랜지 홈·라이저·오목부 통과, 63.5 mm 스핀들이 들어가는 아버 구멍, 굴리는 방향 표시, 잔류·하중 상태 최소 굽힘 지름을 포함한 표지 내용
+
+- [Paragon Navigator: Fiber Optic Cable Transportation and Handling Guidelines, Issue 2 (Issue 2(2023-08-04))](https://www.paragonnavigator.com/wp-content/uploads/2023/11/CableTransportationAndHandling-Issue2-Aug-2023.pdf) · 릴 구성, 세워서 보관·운송, 화살표 방향으로만 굴리기, 풀 때 화살표와 회전 방향을 반대로 두기, 야외 보관 30에서 60일 순환, 풀기 직전 플랜지 볼트 손 조임, 옮겨 감는 릴의 드럼이 원래 릴보다 작으면 안 된다는 규칙
+
+- [FOA: The FOA Reference For Fiber Optics, Outside Plant Construction, Underground Cable Installation (웹 페이지(작성일 표시 없음))](http://foa.org/tech/ref/OSP_Construction/Underground_Installation.html) · 플랜지 볼트 조임, 플랜지 안쪽 못·나사 매립, 포설 방향과 일직선으로 릴 놓기, 끝단을 테이프가 아닌 끝 캡이나 열수축으로 밀봉, 화살표 방향으로만 굴리기, 현장에서 릴 고정
+
+- [Tech Optics: Fibre Optic Cable Drums CD range (제품 시트(2018년))](https://www.techoptics.com/media/2446/cable-drums-cd-range.pdf) · 케이블 지름별 용량 표(예: CD2에 8 mm 케이블 150 m)와 이 값이 이론 최대의 75%라는 표기, 드럼 플랜지·허브·폭·무게, 드럼을 정하기 전 케이블의 최소 굽힘 반경을 확인하라는 문장
+
+- [TE Connectivity: Ruggedized Fiber Optic Connectors catalog 1308940 (pages 3-18 and 3-19), Cable Reels (카탈로그(Revised 9-14, 3-18과 3-19쪽))](https://www.te.com/content/dam/te-com/documents/aerospace-defense-and-marine/marine/global/fiber-documents/reels.pdf) · 5.8 mm 케이블 기준 플랜지 310에서 510 mm 릴의 무작위 감김(random lay) 용량 186·247·462·816·1052 m와 릴 스탠드·백팩 부속
+
+- [Axjo America: Spools and reels brochure 2025 (pages 2 and 3 read) (브로슈어(2025년, 2와 3쪽만 읽음))](https://www.axjo.com/hubfs/2025_Brochure_AxjoAmerica.pdf?hsLang=en) · 플랜지 지름, 통, 아버, 전체 폭, 트래버스, 적재 용량 순서의 스풀 표(예: 플랜지 24인치, 통 10인치, 전체 폭 20.75인치, 트래버스 18인치에 적재 용량 650 lbs)
+
+- [Haefner Spools (Haefner Spulen): Fibre optic cable reels product group (웹 페이지(작성일 표시 없음))](https://www.hafner-spools.com/en/products/spools/fibre-optic-cable-reels) · 플랜지 235 mm, 통 158 mm, 폭 108 mm, 감김 폭 95 mm, 플랜지 두께 6.5 mm, 감김 체적 2257 cm3인 Reel SI 235와 폭 L1과 감김 폭 L2를 나누어 적은 표 머리
+
+## 다음에 볼 교안
+
+- [외피 길이 표시 사양서 판독](/education/optical-training/optical-cable-jacket-length-marking-datasheet-tolerance-direction-print-interval-start-number-otdr-length-reconciliation-readout)
+
+- [루즈튜브 케이블 사양서 판독](/education/optical-training/outdoor-loose-tube-cable-datasheet-tensile-load-bend-radius-installation-temperature-readout)
+
+- [광통신 현장 교육 과정 안내](/education/optical-training)
