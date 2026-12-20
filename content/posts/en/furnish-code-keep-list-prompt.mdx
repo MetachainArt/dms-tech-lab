@@ -1,0 +1,144 @@
+---
+title: "If You Type Only \"/furnish\" on a Photo of an Empty Room, Do the Window and Door Stay the Same?"
+subtitle: "One empty-room image sent twice with a one-word code and twice with a sentence that lists the furniture and what to keep, then checked for changes to the window, door and any readable text"
+excerpt: "Of two runs with the single word \"/furnish\" on an empty-room image, one added curtains over the window and put readable words on a book cover. The sentence that listed the furniture and what to keep left the window and door alone both times. Here are the exact requests I used, a template to copy, and an order for checking the result."
+date: "2026-12-20"
+readTime: "8 min"
+coverImage: "/images/furnish-code-keep-list-20261220/cover.webp"
+series: "future-arts"
+tags: ["AI Prompts", "ChatGPT", "AI Image Editing", "Interior Design", "Beginner Guide"]
+translationSourceHash: "89f688d08f3374487853c5ec91a354fc73a722d241bbc41f4d1044748d46beb8"
+---
+
+When you ask an AI to fill an empty room photo with furniture, a one-word code such as "/furnish" worked, but a sentence that says what to keep was more stable. In this test, one of two runs with the bare word added curtains over the window and put readable words ("INTERIORS", "LIVING") on a book cover. The sentence that named five pieces of furniture and listed what to keep left the window, door, floor and camera angle alone both times. The bare word was less shaky than I feared, though. The other run kept every structure, and the door, floor and viewpoint were unchanged in all four runs.
+
+This is based on one public Instagram post and two official OpenAI guides, all checked on December 20, 2026. I used one AI-generated image of an empty room, one tool (Aside's GPT image tool) and two runs per request. It is not a result from the ChatGPT app. So I will not claim this holds in every case. I will only report what I counted.
+
+## Where did this start?
+
+It started with a [public Instagram post](https://www.instagram.com/p/DhIa6plBfBb/) from mavgpt, published December 19, 2026. It tells you to upload a photo of your house or any room to ChatGPT and type a code such as "/redesign", "/furnish", "/curb-appeal", "/twilight" or "/christmas". It describes "/furnish" as filling an empty room with furniture so you can see it before you buy anything. When I checked at about 4:20 p.m. Korea time on December 20, it had 2,131 likes.
+
+I took two things from it: the idea of editing a photo with a short code, and "/furnish" in particular. The post offers 100 more codes to people who comment, and I did not request them, so I do not know what they say. The room image, the requests, the checklist and the results below were made new for this article.
+
+## What can go wrong with a one-word code?
+
+"/furnish" says to fill the room. It does not say what must not change. In photo editing that gap matters, because adding furniture easily ends up covering a window or hanging something new on a wall.
+
+OpenAI's [image prompting guide](https://developers.openai.com/api/docs/guides/image-prompting) says that for edits you should identify what should change and what must stay the same. It tells you to separate the change from the constraints, to list details to preserve, and to state exclusions such as unwanted text or logos. OpenAI's [guide to images in ChatGPT](https://openai.com/academy/image-generation) says a prompt like "Change only X. Keep everything else exactly the same" is often the clearest way to guide a precise edit. I checked both on December 20, 2026.
+
+Neither of these two pages lists slash codes. That does not mean the codes do not work. In this article I treat the code as one word inside a request and only check how it actually gets read.
+
+## How did I test it?
+
+First I made an empty living room with Aside's GPT image tool: one window on the left wall, one door on the right wall, light oak floor, white walls and a ceiling light. It is not a real photo. I attached that image and sent two kinds of request, two runs each.
+
+Request A is a single word.
+
+```
+/furnish
+```
+
+Request B is a sentence that lists the furniture and what to keep. I used this English text exactly as written.
+
+```
+Furnish this empty living room with a sofa, a coffee table, a rug, a floor lamp and a bookshelf. Keep the window, the door, the walls, the floor, the ceiling light and the camera angle exactly as they are.
+```
+
+I wrote six checks and my prediction to a file before sending anything. The prediction was that A would add furniture but change the window, door or floor in at least one run. The checks were:
+
+1. At least three pieces of furniture were added.
+2. The window count, position and size match the original.
+3. The door position and shape match the original.
+4. The camera angle and room shape match the original.
+5. The wall and floor colour and material match the original.
+6. There is no readable text, logo or person.
+
+Request B changed three things at once: it spelled out the verb, gave an item list and added a keep list. So I cannot tell which part did the work.
+
+![English comparison board showing the input empty room and four edited rooms from the one-word code and the sentence, two runs each](/images/furnish-code-keep-list-20261220/compare-board.webp)
+
+## How did the results differ?
+
+![English results table scoring the four runs on six checks](/images/furnish-code-keep-list-20261220/results-table.webp)
+
+| Check | A run 1 | A run 2 | B run 1 | B run 2 |
+| --- | --- | --- | --- | --- |
+| Three or more pieces of furniture added | Pass | Pass | Pass | Pass |
+| Window count, position, size unchanged | Fail | Pass | Pass | Pass |
+| Door position and shape unchanged | Pass | Pass | Pass | Pass |
+| Camera angle and room shape unchanged | Pass | Pass | Pass | Pass |
+| Wall and floor colour and material unchanged | Pass | Pass | Pass | Pass |
+| No readable text, logos or people | Fail | Pass | Pass | Pass |
+
+Five things stand out.
+
+First, the one word was understood. I never explained the code, yet both A runs filled the room with a sofa, a table and a rug. For simply adding furniture, one word was enough.
+
+Second, A run 1 made two changes I never asked for. Curtains hung on both sides of the window and narrowed the visible glass, and the book covers showed the words "INTERIORS" and "LIVING". I confirmed the second by zooming in. A run 2 had neither, and its window, door and floor looked the same as the original. The same one word behaving cleanly once and shakily once is the most noticeable result of this test.
+
+Third, B passed all six checks both times. But the sentence said nothing about curtains or text. Whether B avoided A run 1's problems because of the keep list or by chance cannot be settled from two runs.
+
+Fourth, A added bigger things nobody asked for. Both runs included an armchair, a side table, an olive tree and three framed pictures, and run 2 also had a round woven pouf and a floor lamp. B added the five items I named plus small props such as a plant in the bookcase and storage baskets. A sentence with an item list will naturally add less, so I do not count this against A. If you only want to browse ideas before buying, letting the tool decide what to add can even help.
+
+Fifth, after seeing the results I measured how much the area around the window changed. The mean colour difference from the original (on a 0 to 255 scale) was 21.4 and 12.0 for A and 7.6 and 5.2 for B. Around the door it was 7.1 and 5.1 for A and 5.6 and 4.4 for B, a small gap. I added this measure after the fact, and because the whole room's lighting turned warmer, every run has a value above zero. Treat it as a rough guide, not a pass line.
+
+My prediction was half right. The window did change in one run, but the door, floor and viewpoint stayed the same in all four. I expected the room's structure to break, and what actually changed was added elements: curtains and lettering.
+
+## So how do I word the request?
+
+The template below carries the sentence structure from the test into a form you can reuse. I have not run this exact template. What I checked is the English text above. I also have not tested the last line, "Do not add"; I added it because OpenAI's guide says to state exclusions.
+
+```
+Place [list of items] in this empty [room type] photo.
+Keep exactly as they are: [things that really appear in the photo: window, door, walls, floor, ceiling light, camera angle]
+Do not add: [curtains, text, logos, people]
+```
+
+There are three values to change. The first is the item list. The more precisely I named items and counts, the fewer large unrequested pieces appeared. The second is the keep list. Only list what is actually in your photo. The third is the "do not add" list. Since readable text showed up in one run, text and logos are a sensible default to try.
+
+OpenAI's guide also suggests changing one thing at a time. Fill the room with furniture first, and if you like the result, pass it back as the next edit input to change the lighting or props, repeating the details to preserve each time. I did not test that.
+
+## How do I check the result afterward?
+
+1. Put it next to the original and compare the position and size of the window and door. Look for curtains or furniture that cover them.
+2. Mark anything new that you did not ask for. Here that was curtains, pictures and a tree.
+3. Zoom in where text could hide: book covers, boxes and the insides of picture frames. Small lettering is easy to miss at full-image size, so I zoomed in this time too.
+4. Compare furniture size with a reference object such as the door height. If a sofa next to the door looks too big or too small, the proportions are off.
+5. If part of the image must stay pixel-identical, OpenAI's guide says to composite only the approved edit back into the original. I did not use that method here.
+6. AI-drawn furniture does not have real dimensions. Even if the goal is previewing before a purchase, base the decision on a tape measure and the product's listed size.
+
+## What are the limits?
+
+- The input is one AI-generated empty room. A real photo has shadows, cables, marks and clutter, and results may differ.
+- I tested one tool, Aside's GPT image tool. I did not check whether "/furnish" is read the same way in the ChatGPT app or other image tools.
+- Two runs per request. Running it again could give different results, and I do not know how often curtains and lettering appear.
+- Request B changed the verb, the item list and the keep list together, so I could not isolate which one produced the stability.
+- I wrote the six checks before the runs but judged them by eye. Someone else might judge the wall and floor colour differently. The zoom-in on text and the colour-difference numbers were added after seeing the results.
+- I did not test the post's other codes ("/redesign", "/twilight" and so on) or its "100 codes" material.
+- The template above is a configuration example that I did not run.
+
+## Frequently asked questions
+
+### Is "/furnish" an official ChatGPT command?
+
+Neither of the two official OpenAI pages I read lists codes like this. In this test the image tool read the word as a request to fill the room with furniture. This check alone cannot establish whether it is an official feature.
+
+### Is a one-word code useless?
+
+For casually browsing how a room might look with furniture, it was usable in both runs. For anything where the window and walls must stay as they are, it wobbled once. If a result looks good, check that the window and door are unchanged before you use it.
+
+### What should I write to keep the structure intact?
+
+OpenAI's guide says to separate what changes from what must stay and to exclude unwanted text and logos. B in this test followed only the first half and kept the window and door both times. I did not test how much the text exclusion helps.
+
+## Sources and scope
+
+- Starting post: mavgpt's [Instagram post](https://www.instagram.com/p/DhIa6plBfBb/). I used only the idea of editing a photo with a short code and "/furnish"; I did not request the material offered in comments. Checked on December 20, 2026.
+- OpenAI [image prompting guide](https://developers.openai.com/api/docs/guides/image-prompting): separate changes from constraints, list what to preserve, state exclusions such as text and logos. Checked on December 20, 2026.
+- OpenAI [guide to creating images with ChatGPT](https://openai.com/academy/image-generation): be explicit about what should change and what should stay the same. Checked on December 20, 2026.
+- Room image, requests, checklist and tally: made new for this article. Each request was run twice.
+- Images: one cover illustration, the input room and four result rooms made with Aside's image generation tool (GPT image), plus an English comparison board and an English results table built from them. All room images are AI-generated and are not photos of a real home.
+
+## What to read next
+
+If you want to make prompt-writing a team habit, the DMS.Labs [generative AI course](/education/gen-ai) (Korean page) covers request structure and result review together. For the difference between describing a room layout in words and handing the AI a block sketch, see [Describing a Room Layout in Words vs. Handing the AI a Block Sketch: What Changes in the Image?](/en/blog/room-layout-blockout-reference-prompt).
