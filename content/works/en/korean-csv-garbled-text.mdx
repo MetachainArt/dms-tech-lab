@@ -1,0 +1,140 @@
+---
+title: "When Korean Text Breaks in a CSV"
+excerpt: "The same CSV file can look fine in one program and show broken Korean in another. A practical guide checked against Microsoft, Unicode and Node.js documentation, with tests that read and wrote the same table saved as UTF-8 and CP949 in two PowerShell versions and Node, a test of whether broken text can be restored after re-saving, and a proposed five-box CSV saving rule card."
+date: "2026-12-21"
+readTime: "13 min"
+kind: "guide"
+tags: ["Work", "Workplace automation", "AX transformation"]
+---
+
+In my tests, Korean text in a CSV broke mostly because the program that saved the file and the program that read it used different character tables. The characters inside the file had not changed. In one case the text was lost at the saving step instead. I saved the same four-line table as UTF-8 and as CP949 (the character table Korean Windows used for a long time) and read it with two versions of PowerShell and with Node. Depending on how it was read, the file came out fine, or the first column name turned into garbage such as "�̸�". The more dangerous case was saving after a bad read. Once I did that, I could not get the original text back.
+
+This account is as of December 21, 2026. It rests on five pages I read that day (Microsoft Learn's [PowerShell character encoding page](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding) and [Export-Csv page](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-5.1), Microsoft Support's [note on opening UTF-8 CSV files in Excel](https://support.microsoft.com/en-us/office/opening-csv-utf-8-files-correctly-in-excel-8a935af5-3416-4edd-ba7e-3dfd2bc4a032), Unicode's [BOM FAQ](https://unicode.org/faq/utf_bom.html) and the [Node.js util documentation](https://nodejs.org/api/util.html)) and on tests I ran on one computer while writing, using Windows PowerShell 5.1, PowerShell 7.7.1 and Node 24.20.0. It is not a customer case, and nothing here measures whether the card below reduces mistakes.
+
+## Why does the same CSV break in one place and look fine in another?
+
+A file holds numbers (bytes), and the reader decides which characters those numbers stand for. The single character 가 was three bytes in UTF-8 (EA B0 80) and two bytes in CP949 (B0 A1). When the reader opens the wrong table, the same bytes become entirely different characters.
+
+The test table is four made-up lines. It has three columns (name, department, memo), the names 김하늘, 박나래 and 이도윤 are invented, and the memo column holds phrases such as ㈜디엠에스 견적 ("quote for DMS Co., Ltd."). Line breaks are CRLF, which is common on Windows. I saved it three ways.
+
+| File | How it was saved | Size | First bytes |
+|---|---|---|---|
+| utf8nobom.csv | UTF-8, no BOM | 136 bytes | EC 9D B4 EB |
+| utf8bom.csv | UTF-8, with BOM | 139 bytes | EF BB BF EC |
+| cp949.csv | CP949 | 97 bytes | C0 CC B8 A7 |
+
+A BOM is a three-byte mark, EF BB BF, at the very start of a file. Unicode's FAQ describes it as a signature that tells the reader an otherwise unmarked file is UTF-8. The CP949 file is smaller because a Korean syllable takes two bytes in CP949 and three in UTF-8.
+
+![A worn wooden desk by a sunlit window holds a compartmented wooden tray of small metal type blocks, and next to it two strips of cream paper lie at slight angles. The rows of dark printed marks on the two strips look different from each other, a pencil rests across them, and a green leaf shows at the right edge. No text is legible.](/images/works/korean-csv-garbled-text/wood-type-tray-and-mismatched-strips.webp)
+
+## How does the result change when the reading method changes?
+
+Reading with defaults gave a correct result for some files and a broken one for others. I checked each reading method against each of the three files. For Import-Csv and Node, I counted a read as correct when the column names came out as name, department and memo in Korean, the first name was 김하늘 and the memo on the second data line was ㈜디엠에스 견적. For Get-Content I checked whether the first two lines matched the original text.
+
+| Reading method | UTF-8, no BOM | UTF-8, with BOM | CP949 |
+|---|---|---|---|
+| PowerShell 7.7.1 Import-Csv, defaults | Correct | Correct | Broken |
+| Windows PowerShell 5.1 Import-Csv, defaults | Correct | Correct | Broken |
+| PowerShell 7.7.1 Get-Content, defaults | Correct | Correct | Broken |
+| Windows PowerShell 5.1 Get-Content, defaults | Broken | Correct | Correct |
+| Node 24.20.0 TextDecoder, utf-8 | Correct | Correct | Broken |
+| Node 24.20.0 TextDecoder, euc-kr | Broken | Broken | Correct |
+
+The same command name had different defaults by version. With Windows PowerShell 5.1, Get-Content read the BOM-less UTF-8 file as CP949, and the Korean word for "name" showed up as "?대쫫". With 7.7.1 the same file was correct and the CP949 file broke. Microsoft's page says that in 5.1 Get-Content falls back to the system's ANSI code page when there is no BOM, while Import-Csv assumes UTF-8. My results matched.
+
+No error appeared when it broke. Import-Csv read the CP949 file and finished normally, and only the column names turned into strings like "�̸�|�μ�|�޸�". Code that looks up the name column then gets an empty value, so later steps may carry on with an empty name. When Node read the CP949 file as utf-8, 58 replacement characters (�, U+FFFD) appeared.
+
+A BOM sometimes outranked the setting I gave. When I told Import-Csv to read as CP949, the UTF-8 file with a BOM still came out correct in both versions.
+
+## Can broken text be restored after it is saved again?
+
+No. I read cp949.csv as UTF-8 and saved it straight back as UTF-8. The 97-byte file became 213 bytes and contained 58 replacement characters. When I read that file as CP949, the first line came out as "占싱몌옙,占싸쇽옙,占쌨몌옙" and 김하늘 could not be found. A replacement character does not record which bytes it replaced, so I understood the information to be gone at the moment of the bad read.
+
+In automation this difference matters more. If a step reads a file, adds a column or sorts it and saves it again, a wrong first read hardens into the new file. That is why the original should be kept and the result saved under a new name.
+
+![A ledger page open on a light wooden desk shows four rows of short pencil marks, and the right half of each row has been rubbed into a grey smear. A pink eraser with a few crumbs sits to the right, and the edge of a closed laptop and a green leaf appear at the top. No text is legible.](/images/works/korean-csv-garbled-text/smudged-ledger-and-eraser.webp)
+
+## Should you add a BOM?
+
+It depends on where the file will be opened. Microsoft Support says a UTF-8 CSV saved with a BOM opens normally in Excel, and that without a BOM you should open it through Get Data from Text/CSV or the Text Import Wizard. This computer has no Excel, so I did not open anything in it. There is a counterpoint. Microsoft Learn recommends avoiding a BOM in UTF-8 files for overall compatibility and says Unix-heritage utilities do not support one. The Unicode FAQ also notes that some recipients do not expect a BOM.
+
+The problem I saw directly came up in Node. I read the file with a BOM using fs.readFileSync(path, 'utf8'), split the first line on commas and built column names. The first column name that should have had two characters had three. An invisible U+FEFF sat at the front, and looking up row['이름'] returned undefined. The file without a BOM gave 김하늘 with the same code. Reading the same BOM file with TextDecoder("utf-8") stripped the BOM by default, and there was no problem. The Node documentation says the same, that ignoreBOM defaults to false and the BOM is removed. JSON behaved similarly. A JSON string with a BOM, passed to JSON.parse as the fs 'utf8' string, raised an "Unexpected token" error, while the string decoded with TextDecoder parsed.
+
+Some tools strip a BOM and some do not, so I think it is safer to decide and write down whether each file has one.
+
+## What encoding does PowerShell use when it saves?
+
+It differed by version even for the same command. I saved a two-line string holding the name and department headings with each command and checked the first bytes and whether the Korean survived.
+
+| Saving command | Windows PowerShell 5.1 | PowerShell 7.7.1 |
+|---|---|---|
+| Out-File, redirect (>) | UTF-16LE (starts with FF FE) | UTF-8, no BOM |
+| Set-Content | CP949 | UTF-8, no BOM |
+| Export-Csv | Korean replaced with ? (3F) | UTF-8, no BOM |
+| The three commands with -Encoding utf8 | UTF-8, with BOM | UTF-8, no BOM |
+
+In 5.1, Export-Csv saved the word for "name" as "??". That fits Microsoft's 5.1 Export-Csv page, which lists ASCII as the default encoding. A file saved this way cannot give the original characters back, however you open it. The documentation's point that "utf8" means UTF-8 with a BOM in 5.1 and UTF-8 without one in 7.7.1 also matched my results.
+
+The 5.1 result for Set-Content follows the system's active code page. On this computer it was 949 (Korean), and a computer with another language setting may differ. I did not test that.
+
+## Are there characters CP949 cannot hold?
+
+Yes. I converted a few strings to CP949 and read them back to see whether they matched.
+
+| Result | Characters |
+|---|---|
+| Became a question mark and cannot be restored | Em dash (U+2014), en dash (U+2013), grinning face emoji (U+1F600), check mark (U+2713) |
+| Came back as the same character | ㈜, ①, middle dot, single and double curly quotes (U+2019, U+201C), ellipsis (U+2026), euro sign, right arrow (U+2192), the Chinese character 金, the kana あ, 똠, 뷁 |
+
+If a sentence written by a person or an AI contains an em dash or an emoji, a CP949 file cannot hold it and a question mark takes its place. In the table, 똠 and 뷁 are uncommon Korean syllables. Code page 949 held them, but strict EUC-KR (.NET code page 51949) turned 똠 into a question mark. So different character tables sit under the same name "EUC-KR".
+
+Something similar happened in Node. The Node documentation lists windows-949 as another name for euc-kr, yet in Node 24.20.0 on my computer, TextDecoder("euc-kr") read the CP949 bytes of 똠 (8C 63) as an invisible control character followed by the letter c instead of 똠. I did not test other Node versions. I took this to mean that an instruction to "read it as EUC-KR" can point to different character tables in different tools.
+
+## What rule can I set in advance?
+
+For automations that pass CSV files around, I propose a five-box saving rule card. The card below is my proposal from the documents and tests above, and I have not tried it in real work.
+
+| Box | What to write | Example |
+|---|---|---|
+| How to save | Save as UTF-8 and decide whether each file has a BOM. Think separately about files opened in Excel and files read by code | UTF-8, no BOM |
+| How to read | Do not rely on defaults. State the encoding when reading | Import-Csv -Encoding UTF8, TextDecoder("utf-8", fatal) |
+| Check line | At the start, read a line of Korean sample text and compare it with the original. Stop if it differs | 가나다 ㈜ |
+| When rewriting | Keep the original and save under a new name. Stop before saving if a replacement character (U+FFFD) or an unexpected question mark appears | members.csv, members-clean.csv |
+| Record | Next to the file name, note the encoding and BOM in one line | members.csv: UTF-8, no BOM |
+
+To help with the second and third boxes, I wrote a small check function in Node. If a strict UTF-8 read fails, it treats the file as not UTF-8. If a replacement character is present, it treats the file as already broken. If the column names differ from the agreed ones, it stops.
+
+```js
+function checkCsvBytes(bytes) {
+  const hasBom = bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF;
+  let text;
+  try {
+    text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+  } catch {
+    return { ok: false, reason: "not readable as UTF-8" };
+  }
+  if (text.includes("\uFFFD")) return { ok: false, reason: "contains broken characters (U+FFFD)" };
+  const header = text.replace(/^\uFEFF/, "").split(/\r?\n/)[0].split(",");
+  const want = ["이름", "부서", "메모"];
+  if (want.some((w, i) => header[i] !== w)) return { ok: false, reason: "column names differ from the agreement", header };
+  return { ok: true, hasBom };
+}
+```
+
+I ran it on the four files from earlier. utf8nobom.csv passed (no BOM), utf8bom.csv passed (BOM present), cp949.csv returned "not readable as UTF-8", and the file made by reading the CP949 file as UTF-8 and saving it again returned "contains broken characters". When I cut the agreed column names to two and fed it the Windows PowerShell 5.1 Export-Csv output, it flagged "column names differ from the agreement". It has limits. A file with only English letters and digits passes whichever table saved it, so the function is only meaningful alongside a check line that contains Korean. A successful strict UTF-8 read does not guarantee the file was saved the way its author intended.
+
+Here is an invented scene. A small tutoring academy with three staff downloads a student roster as a CSV and passes it to an attendance-notice automation. This is not a real customer case, and the scene and setup are examples I made up. Say an older management program exports CP949 and a newer one exports UTF-8. If the automation reads everything as UTF-8, the name column comes out empty for files from the older program. With the card, the run stops at the check line, the original rosters are untouched, and the note beside each file name shows at once which file was saved which way. The use of one-line records is covered in [One Line for Every Automation Run](/en/works/automation-run-record). Matching column names with wrong values is covered in [Right Format, Wrong Answer](/en/works/right-format-wrong-answer), and dates that change with the reader's settings in [When One Date Reads Two Ways](/en/works/one-date-two-readings).
+
+If a step has AI read the table, I think it is better to pass the file through the same check first. I did not test how an AI service works out the character table of a CSV file, though. What an AI reads in a file is covered separately in [How Much of a File Does AI Read?](/en/works/what-ai-reads-in-a-file).
+
+## What can't this guide tell you?
+
+The tests ran on one Windows computer, in Windows PowerShell 5.1, PowerShell 7.7.1 and Node 24.20.0. I did not test Excel, Google Sheets, Notepad, macOS, Linux, other Node versions or computers with other language settings. On December 21, 2026, Korean-language Google autocomplete showed suggestions meaning "csv Korean garbled Excel", "csv Korean garbled fix", "csv Korean garbled encoding", "csv Korean garbled convert" and "csv Korean garbled Mac". Excel and Mac were not part of these tests, so I cannot report results for them. What I say about Excel is carried over from Microsoft Support's note.
+
+The test table has four lines, so it does not represent the size or shape of real files. I did not investigate whether Korean text has ever actually broken in Reedo's own automations. The academy is an invented scene, and I did not test whether the five-box card reduces character-table mistakes in real work. The five documents are web pages and may change, and the content above is the version I read on December 21, 2026. I did not check search indexing, inquiries, sales or AI answer citations.
+
+## What to read next
+
+To design the whole path in workplace automation, including which format to accept, where to read it and what to record, see the [DMS.Labs automation page](/automation), which is Korean only. If you want to talk it over, use the [contact page](/en/contact). This guide is limited to five public documents and the small tests I ran, and it makes no promise about adoption cost, time saved, inquiries or revenue.
+
+The two images in this article are newly generated scenes made to illustrate the text. They are not photographs of a real work screen or a customer site.

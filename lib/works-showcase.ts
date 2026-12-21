@@ -8,6 +8,13 @@ export interface ShowcaseWorkItem {
 
 export const SHOWCASE_WORKS: ShowcaseWorkItem[] = [
   {
+    title: "한글 CSV가 깨질 때",
+    summary: "같은 CSV 파일이 어떤 프로그램에서는 멀쩡하고 어떤 곳에서는 한글이 깨지는 문제를 Microsoft, Unicode, Node.js 문서 다섯 곳으로 확인하고, UTF-8과 CP949로 저장한 같은 표를 PowerShell 두 버전과 Node로 읽고 쓴 시험, 깨진 글자를 다시 저장했을 때 되돌릴 수 있는지 본 시험을 보여 준 뒤 다섯 칸짜리 CSV 저장 규칙 카드를 제안하는 업무 자동화 실무 가이드입니다.",
+    tags: ["Work", "업무 자동화", "AX 전환"],
+    image: "/images/works/korean-csv-garbled-text/wood-type-tray-and-mismatched-strips.webp",
+    link: "/works/korean-csv-garbled-text",
+  },
+  {
     title: "같은 상품이 두 번 올라갔습니다",
     summary: "리도의 무신사 상품 글 자동화 장부 220행에서 같은 상품이 날짜를 달리해 두 번 올라간 세 건을 찾고, 글 주소·제목·상품 설명 문장·상품 번호·단축 링크 가운데 어느 열쇠가 중복을 잡았는지, 지침의 '최근'이 며칠이어야 했는지, 열쇠가 비어 있던 첫 열흘을 어떻게 볼지 정리한 업무 자동화 실무 가이드입니다.",
     tags: ["Work", "업무 자동화", "AX 전환"],
