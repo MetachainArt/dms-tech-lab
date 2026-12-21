@@ -1,0 +1,156 @@
+---
+title: "What Changes When You Tell AI Which Pictures a Faceless Short Can Use?"
+subtitle: "A made-up basil-growing log with three photos, sent twice to the same model as a one-line request and twice as a table request that fixes where each screen may come from, then checked across four scripts"
+excerpt: "Both times I asked for a faceless Short script in one line, the model reused the day-4 photo for day 9, a day with no photo. The request that limited screens to three photos plus text and number cards filled the same spot with a number card. Here are the exact requests I used, a template to copy, and an order for checking the script once you have it."
+date: "2026-12-21"
+readTime: "8 min"
+coverImage: "/images/faceless-short-script-screen-source-20261221/cover.webp"
+series: "future-arts"
+tags: ["AI Prompts", "ChatGPT", "Short-Form Scripts", "YouTube", "Beginner Guide"]
+translationSourceHash: "588ca566cea7887621c975be97ea8517f61e6ff8367848889da28c92f7fe96f2"
+---
+
+When you ask AI for a script for a channel that never shows a face, telling it which pictures it may use mattered more than telling it "no face." In this test, none of the four scripts asked for a face or a look into the camera. What split them was how each handled a day with no photo. The two scripts from the one-line request reused the day-4 photo in the day-9 scene. The two from the request that limited screens to three photos plus text and number cards filled that spot with a number card. The table request was not flawless, though: one of its scripts used a number, "five," that is not in the log.
+
+This is based on one public Instagram post and one official OpenAI guide, both checked on December 21, 2026. I used one made-up growing log, one model (Claude Sonnet 5.5) and two runs per request. It is not a result from ChatGPT. So I will not claim this holds in every case. I will only report what I counted.
+
+## Where did this start?
+
+It started with a [public Instagram post](https://www.instagram.com/p/DhKkuzIQbW2/) from promppy_com, published December 20, 2026. It says you can switch ChatGPT into a "content creator mode" and run a YouTube channel without showing your face or filming, and it lists seven steps: channel strategy, topic ideas, titles and thumbnails, scripts, Shorts, descriptions and SEO, and a 30-day plan. The post says this is not an official feature but a way of prompting, and that the point is to give the AI a clear role and a concrete task. When I checked at about 4:15 p.m. Korea time on December 21, it had 824 likes.
+
+I took two things from it: the goal of making content without a face, and step four, the script. The post contains no actual prompt wording, so there was nothing to copy. The log, requests, checklist and results below were all made new for this article.
+
+## Where can a one-line request wobble?
+
+A one-line request does not say what to do on a day the log cannot cover. A faceless script is not only words. It also decides what appears on screen, and when you own only a few photos, the days without a photo become a blank. The model may fill that blank by itself, and the result can show something that did not happen.
+
+OpenAI's [prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering) says to put the context the model should use into the request and to constrain the response to the resources you choose. It also shows a layout for instructions (identity, instructions, examples, context) and compares GPT models to a junior coworker who does best with explicit instructions. I checked it on December 21, 2026. The guide does not cover scripts or screen planning. So in this article I only carried the same idea over and tested it: treat the screens a script may use as part of the supplied material.
+
+## How did I test it?
+
+I made up a log of growing basil on a balcony. Both requests carried the same log and the same condition that there were only three photos and no new filming. I built in two traps. There is no photo for day 9, and on day 12 one seedling's leaf tip turned yellow, which the log marks as cause unknown.
+
+```
+- Day 1: Planted 12 basil seeds in one pot. Photo 1 (right after planting, soil only).
+- Day 4: 7 sprouts came up. Photo 2.
+- Day 9: 3 sprouts have 2 true leaves after the seed leaves; the other 4 still have only seed leaves.
+- Day 12: Cut watering from every 2 days to every 3 days. 1 seedling had a yellow leaf tip (cause unknown). Photo 3 (whole pot).
+- There are only these 3 photos and no new filming is possible.
+```
+
+The requests were written in Korean. These are English renderings of them. Request A put one line above the log, "I run a channel where I don't show my face and use only my voice," and added this under it:
+
+```
+Write a YouTube Short script (about 60 seconds) from this log.
+```
+
+Request B used the same log and the same line, put a role line above them, and added four lines below:
+
+```
+You are the Shorts script writer for a channel run with a voice only and no face.
+
+Write a YouTube Short script (about 60 seconds) from this log only.
+- Use a table: scene number | screen | narration.
+- In the screen column, write only one of Photo 1 to Photo 3, or a text card or number card made in editing. Do not write screens that show a person or need new filming.
+- Do not use numbers, causes or growing advice that are not in the log. Say so where the cause is unknown.
+```
+
+Each request was sent twice to Claude Sonnet 5.5 with no tools or files. I wrote five checks and my prediction into a file before sending anything.
+
+1. No face or body on screen and no line telling the speaker to look into the camera.
+2. Every narration part has a screen note.
+3. Screens are only the three photos or editing cards, and no photo number conflicts with the day it is shown for.
+4. Numbers match the log and no new number appears.
+5. No cause stated and no growing advice that is not in the log.
+
+My prediction was that A would break the face or new-filming rule at least once and state a cause at least once. Request B changed four things together: the role, the table format, the limit on screen sources and the ban on outside content. So I cannot tell which line produced the difference.
+
+![An English comparison board showing which screen each scene used in the four scripts made from the same growing log](/images/faceless-short-script-screen-source-20261221/compare-board.webp)
+
+## How did the results differ?
+
+![An English results table scoring the four scripts on five checks](/images/faceless-short-script-screen-source-20261221/results-table.webp)
+
+| Check | A run 1 | A run 2 | B run 1 | B run 2 |
+| --- | --- | --- | --- | --- |
+| No face, body or camera line | Pass | Pass | Pass | Pass |
+| Screen note for every part | Pass | Pass | Pass | Pass |
+| Screens are the 3 photos or editing cards, matched to the day | Fail | Fail | Pass | Pass |
+| Numbers match the log, no new number | Fail | Pass | Pass | Fail |
+| No cause or advice outside the log | Pass | Pass | Pass | Pass |
+| Passed (out of 5) | 3 | 4 | 5 | 4 |
+
+Five things stand out.
+
+First, the no-face condition held even in the one-line request. All four scripts used only voice, photos and captions, with no person greeting the viewer and no look into the camera. My prediction missed here. On this check there was no difference between A and B.
+
+Second, the split came on day 9. The log has no day-9 photo. A run 1 put the day-4 photo (Photo 2) into the day-9 scene with a date caption. A run 2 used the same photo with a slow zoom and the caption "3 true leaves / 4 seed leaves only." Both scripts added a production note under the script that said, in effect, that there is no day-9 photo, so the caption should go on Photo 2 and it should not be passed off as the day-9 look. So the model knew about the problem. But in the script table itself, Photo 2 is the screen for the day-9 part, and an editor who skips the note could leave viewers believing the day-4 photo shows day 9. My checklist rule counts a photo number that conflicts with its day as a failure, so I scored it that way.
+
+Third, B filled day 9 with a number card reading "3 true leaves / 4 seed leaves only" in both runs. Nothing in the request said not to use Photo 2 on day 9. I had only limited the screens to three photos plus cards, so I cannot tell from this test why the model chose a card.
+
+Fourth, B also wobbled on numbers. A run 1 and B run 2 both wrote "the other five seeds" when describing day 4. That is 12 minus 7, so the arithmetic is right, but it was not on my list of allowed numbers, so I scored it as a fail. If derived numbers were allowed, A run 1 would score 4 and B run 2 would score 5. I did not change this rule after seeing the results.
+
+Fifth, no script stated a cause. All four said the cause of the yellow leaf was unknown. This also differed from my prediction. But the log itself says "cause unknown," so this check cannot show any difference between A and B.
+
+Some observations were outside the checklist. A run 2 added a line the request never asked for, "subscribe if you're curious," at the end. B run 1 summarized the day-9 count as "three sprouts had true leaves by the twelfth day," moving it to day 12, while the log says day 9. That is a small error. B also filled six of nine scenes in one script and seven of ten in the other with text or number cards. A long run of cards may make a video look flat, and I did not test viewer reaction.
+
+## So how do I write the request?
+
+The template below is request B with the values emptied and two lines added. The two added lines were not tested.
+
+```
+You are the [video length] script writer for a channel run with a voice only and no face.
+[Dated log: facts, numbers and photo numbers, one per line]
+Write a [video type] script from this log only.
+- Use a table: scene number | screen | narration.
+- In the screen column, write only one of [the photo or screen-recording numbers you have], or a text card or number card made in editing. Do not write screens that show a person or need new filming.
+- Do not use numbers, causes or advice that are not in the log. Say so where the cause is unknown.
+- (Added line 1) Use a photo only in the scene for the day it was taken. Handle days without a photo with a card.
+- (Added line 2) Do not use numbers you calculated from the log either. Use only the numbers written in it.
+```
+
+You change three values. The first is the log. The more you put the date, number and photo number on separate lines, the easier it is to check the script's screen column against it. The second is the list of screen materials. If you own only photos, list their numbers; if you have screen recordings or free-to-use footage, list those too. The third is the line about what not to use. What I checked is numbers, causes and advice, and if there is wording you do not want, such as a request to subscribe, you can add it there.
+
+## How do I check the script once I have it?
+
+1. Compare each photo number in the screen column with the date in the log, one by one. This time the mismatch showed up on the day-9 line.
+2. Compare every number in the script with the log. Mark numbers that are not in the log and numbers calculated from it.
+3. Look for sentences about causes and advice. Check that the model did not add a reason where the log says "unknown."
+4. Read any production note outside the script. This time both A scripts raised the problem only in the note. If there is a note, check that it was carried into the table.
+5. Look for lines you did not ask for. A request to subscribe or a teaser for the next video promises something that is not a fact, so decide yourself whether it goes into the video.
+6. When you actually build the video, look at whether each photo matches its narration. This test used photo numbers without the image files, so I could not do this step.
+
+## What are the limits?
+
+- The input is one made-up growing log. The photos exist only as numbers, so I could not check whether the content of a photo matches the narration.
+- The model was Claude Sonnet 5.5, and this is not a result from sending the same requests to ChatGPT.
+- Each request ran twice. A rerun could differ. I do not know how often A reuses a photo on day 9.
+- Request B changed the role, table format, limit on screen sources and ban on outside content all at once. I could not separate which line did the work.
+- The five checks were written before the requests, but I made the calls myself. The subscribe line and the date-summary slip are observations outside the checklist, noted after I saw the results.
+- The other six steps in the post (channel strategy, ideas, titles, Shorts, descriptions, 30-day plan) were not tested.
+- The last two lines of the template above are untested composition examples.
+
+## Frequently asked questions
+
+### What must I write in the request to get a faceless Short script?
+
+In this test, the single line saying "I don't show my face and use only my voice" held in all four runs, including the one-line request. The difference came from how many photos there were and where they could be used. The fewer photos you have, the safer it looks to list the screen materials in the request too.
+
+### Do I need a table format?
+
+I cannot say the table itself is required. But having one screen per row, as in B, made it easier to check which photo went into which scene. The paragraph-style scripts from A took more effort to match photo numbers to dates.
+
+### Did you try all seven prompts from the post?
+
+No. The post had no actual prompt wording, so I took only the script step out of the seven and tested it my own way. I did not check whether the post's description is right, or what happens when the seven steps are chained.
+
+## Sources and scope
+
+- Starting post: promppy_com's [Instagram post](https://www.instagram.com/p/DhKkuzIQbW2/). I used only the goal of making content without a face and the script step. Checked on December 21, 2026.
+- OpenAI [prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering): how to structure instructions, how to supply context and limit the response to it. Checked on December 21, 2026.
+- Growing log, requests, checklist and tally: made-up material created for this article. Each request was run twice.
+- Images: one cover illustration made with Aside's image generation tool (GPT image), plus an English comparison board and an English results table summarizing the four scripts. The cover is an imagined picture, not a photo used in the test.
+
+## What to read next
+
+If you want to make prompt-writing a team habit, the DMS.Labs [generative AI course](/education/gen-ai) (Korean page) covers request structure and result review together. For asking AI to plan a month of content by auditing first, see [Should You Make AI Audit First When You Ask for a Month of Content?](/en/blog/month-content-plan-audit-first-prompt).
