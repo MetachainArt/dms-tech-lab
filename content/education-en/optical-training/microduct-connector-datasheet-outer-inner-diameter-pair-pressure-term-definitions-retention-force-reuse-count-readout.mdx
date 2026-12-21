@@ -1,0 +1,197 @@
+---
+title: "Reading Microduct Connector Datasheets: Outer and Inner Diameter Pairing, Pressure Terms, Retention Force, and Reuse Count"
+date: "2026-12-21"
+desc: "A 10-minute lesson on reading microduct connector datasheets: how to match an outside and inside diameter pair such as 10/8 to the duct, how blowing, working, installation, peak, leakage, proof and burst pressure differ by name, whether retention, insertion force and impact numbers are a required minimum or a measured maximum, and what supports a reuse count and a temperature range. It compares Hexatronic, Emtelle, Dura-Line, Plas-fit, FiberZip, FCST and Camozzi documents with the EN 50411-2-8 preview and shows how to copy them in the order name, pressure, force and impact, then reuse."
+coverImage: "/images/education/optical-training/microduct-connector-datasheet-outer-inner-diameter-pair-pressure-term-definitions-retention-force-reuse-count-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+A microduct connector (a push-fit fitting that joins the thin ducts used for air-blown fibre without tools) datasheet has to be read with outside and inside diameter as one pair, and every pressure number has to be copied together with its name, or the line will be wrong. In the documents read for this lesson, the value given as a working or installation pressure ran from under 10 bar to 30 bar, the burst-side value from 25 bar to over 50 bar, and the connector sheet and reducer sheet of one company printed their installation and operating pressure rows in opposite order. The reuse count was 5, 10 or 20 or more. When you copy a datasheet, write the duct outside and inside diameter, the pressure name and test condition, the meaning of the retention force, and the basis of the reuse count in separate cells, and mark the lines that disagree.
+
+Based on public documents checked on 21 December 2026.
+
+## Learning objectives
+
+- Match the outside and inside diameter pair in a connector name to the duct, and tell straight, reducer, end stop and gas block types apart.
+
+- Copy working, installation, blowing, peak, leakage, proof and burst pressure together with the name and test condition.
+
+- Separate the meaning of retention force, insertion force, impact, reuse count and temperature by document, and mark the lines that disagree.
+
+## How do you read the outside and inside diameter pair in a connector name?
+
+A connector named 10/8 is for a duct with a 10 mm outside diameter and an 8 mm inside diameter, and the same outside diameter with a different inside diameter is a different model. The Emtelle catalogue says an 8/6 connector is unsuitable for 8/3.5 microduct and tells the reader to check both diameters. The Camozzi Series V4000 sheet (distributed by Alcadon) gives the reason for a model per inside diameter as aligning the duct wall with the connector wall so there is no step on which a fibre could stop during blowing, and it shows that 12/10 (CV4580) and 12/8 (CV4581), with the same 12 mm outside diameter, have different internal passages. In that sheet the straight list for a 10 mm outside diameter has four inside diameters (5.5, 6, 7 and 8 mm) and the 16 mm outside diameter has four (10, 12, 13 and 14 mm) (DMS count). FiberZip lists 23 straight models. The cable side of the same blowing job, with fill ratio and duct inside diameter, was covered in the 22 November [air-blown micro cable lesson](/en/education/optical-training/air-blown-micro-cable-microduct-datasheet-fill-ratio-definition-duct-id-pressure-tension-bend-readout).
+
+Sheets also name things in different ways. The Emtelle T connector sheet lists its straight and reducer tables by one duct outside diameter and has no inside diameter column, while a catalogue page of the same company gives both diameters. The two documents may not describe the same product line, so do not order from one sheet alone; read the duct inside diameter first. Be careful near 12 mm. Cal Am sells 12/10 (red) and 12.7/10 (grey) under separate part numbers, and Plas-fit lists 12.7 X 12.7/8 separately. The Plas-fit direct buried sheet gives the allowed duct dimension for a 12 mm nominal duct as 11.9 to 12.2 mm, so a 12.7 mm duct is 0.5 mm over the upper limit (DMS calculation).
+
+The types are straight, reducer, end stop and gas block. EN 50411-2-8 defines the variant number by outside and inside diameter, and the Camozzi table writes it as EN50411-2-8 - 100/080 - 100/080 - STR - T, with outside and inside diameters in three digits of 0.1 mm, STR for straight, EST for end stop, ORE for outside diameter reducer and BRE for inside and outside diameter reducer.
+
+| Document | How the name is written | What to check |
+| --- | --- | --- |
+| Camozzi V4000 | variant number 100/080 - 100/080 - STR | a separate model per inside diameter, 12.7 and 12 listed separately |
+| Emtelle T connector | one duct outside diameter, impact rating and code | no inside diameter column, check against the catalogue |
+| Emtelle catalogue | outside and inside diameter, two pairs for reducers | 8/6 does not fit 8/3.5 |
+| FiberZip | 23 straight models such as MSC-10/8 | separate lists for straight and reducer |
+| Hexatronic gas block | 12/10 with a cable diameter range | three items for the same duct by cable diameter |
+| Cal Am | eight sizes such as 8.5/6, 12/10 and 12.7/10 | sizes marked by colour, no pressure or force values |
+
+## What is a pressure number the limit of?
+
+Copy the name and the test condition of a pressure before the number. The names used in the documents read here alone include blowing, working, operation, installation, peak, leakage, proof and burst. The pressure limit and airflow of the blowing machine itself were covered in the 16 December [blowing machine datasheet lesson](/en/education/optical-training/blowing-machine-datasheet-cable-duct-range-pushing-force-speed-pair-pressure-limit-airflow-unit-readout), so compare the connector value with the machine value only under the same name.
+
+| Document | Working, blowing or installation side | Burst or test side |
+| --- | --- | --- |
+| Hexatronic connectors (2023) | working under 15 bar | 25 bar printed as max pressure (burst), and a test line with burst minimum 30 bar |
+| Hexatronic Rev C | 3-7 mm under 10 bar, 10-20 mm under 15 bar | max 20 bar |
+| Hexatronic gas block (2024) | max 16 bar | no line |
+| Emtelle T connector | blowing max 16 bar | no line |
+| Dura-Line connector | installation 25 bar, operation 15 bar | no burst line |
+| Dura-Line reducer | installation 15 bar, working 25 bar | no burst line |
+| Plas-fit direct buried | continuous 16 bar, peak 20 bar | burst at least 25 bar |
+| FiberZip straight | blowing up to 16 bar | burst over 26 bar |
+| FiberZip reducer | operate at 15 bar | quick burst 25 bar, and over 26 bar in the list |
+| FCST LSZH | working 20 bar | burst 25 bar |
+| Camozzi V4000 | maximum installation 30 bar | measured burst over 50 bar (not required by the standard) |
+| Al Rowad | leakage pressure 15 bar | proof pressure 25 bar |
+
+The same 25 bar can carry a different margin. Dividing the burst value by the working value gives 1.25 for FCST at 25 and 20, about 1.67 for Hexatronic at 25 and 15, and about 1.56 for Plas-fit at 25 and 16 (DMS calculation). Both Dura-Line sheets are marked 11.26, but the connector sheet says installation 25 bar and operation 15 bar while the reducer sheet says installation 15 bar and working 25 bar, the reverse, so the sheets alone do not show which is right (further verification needed). Even inside one Hexatronic sheet, burst is 25 bar on the max pressure line and at least 30 bar on the test line. The Hexatronic Rev C sheet adds a footnote that its operation temperature range is a static condition with no pressure applied, so check the names of temperature and pressure together.
+
+The tightness test is defined differently too. Hexatronic writes 15 bar for 1 hour with a pressure loss p under 10 %, and Plas-fit writes pressurising at 15 bar for 30 minutes, sealing, and a drop of under 1.5 bar over the next hour. 10 % of 15 bar is 1.5 bar, so the numbers match, but I could not confirm that the pressurising and observation times are defined the same way (DMS calculation). For leakage rate, FiberZip writes 1 cc/min at 16 bar and says this equals one bubble every 3 seconds. That is 20 bubbles a minute, 50 mm3 per bubble, or a sphere about 4.6 mm across (DMS calculation; the sheet does not say at what pressure the volume is measured).
+
+For a gas block connector, read the moment of activation as well as the pressure. The Hexatronic sheet says not to activate the gas seal while blowing a cable and to activate it after installation, and it offers three items for the same 12/10 duct for cable diameters of 5.5 to 6.6, 6.6 to 7.2 and 7.2 to 8.2 mm. For reducers, the EN 50411-2-8 preview says it may not be possible to blow through reducer and enlarger products and that manual feeding may be required because of the pressure gradient step. For a connector inside a sealed closure, the standard requires a warning on the product or packaging that the closure must be able to be fitted with an over-pressure safety system that exhausts air to the atmosphere, and Camozzi prints the same warning.
+
+## Do retention force, insertion force and impact numbers mean the same thing?
+
+Retention numbers are named differently in each document. For a 10 mm connector, FiberZip writes a minimum retention of 125 N, Dura-Line a pull out force of 350 N, Plas-fit Microfit a pullout force (Max) of 400 N, Plas-fit direct buried a continuous 1-hour pull-out of over 450 N, and Camozzi 10/8 a measured tensile value of 400 N or more. A required minimum, a product value, a maximum and a measured value share one line, so do not compare by size alone. The 14 mm line also runs from the FiberZip minimum 155 N to the Plas-fit direct buried over 900 N, about 5.8 times (DMS calculation), but the names differ, so it is not a ranking.
+
+At the same outside diameter, the duct wall changes the value. The Camozzi table gives 450 N or more for 12/10 and 900 N or more for the thicker-wall 12/8, a factor of 2; 500 N or more for 14/12 and 900 N or more for 14/10, 1.8 times; and 400 N or more for 10/8 and 600 N or more for 10/6, 1.5 times (DMS calculation). Its footnote says the test is not required by the standard and the value might be higher with ducts of other producers. Plas-fit says its results are for PE100 duct and that the duct material affects the pull-out result through necking. In the Dura-Line table the 16 mm value of 585 N is lower than the 14 mm value of 600 N (DMS calculation, 97.5 %), and the sheet gives no reason. The Hexatronic retention 238/685 N looks like two values for the 7 mm and 16 mm typical samples, but the sheet does not say which value belongs to which size.
+
+The size bands for insertion force differ by document. Hexatronic writes 50/120 N under EN 50411-2-8, FCST writes 50 N up to 12 mm and 120 N from 14 mm, and Camozzi writes under 120 N from 14 mm but also under 120 N for the 12/8 model. Dura-Line writes 50 N or less, Plas-fit under 50 N and FiberZip 50 N max for all sizes. Impact also differs in condition. Emtelle writes 15 J for most straight sizes and 10 J for 3 mm; an untitled second table, which looks like end caps because its length is half (DMS interpretation), has 6 J at 5 mm and 10 J at 10 mm. Dura-Line writes 1 J, or 5 J with the cover, and FCST writes 1.5 J. Plas-fit describes a 1 kg weight dropped from a 1 J height after 4 hours at -15 and +45 C followed by a 15-minute test at 0.4 bar, with a high-impact version at 15 J. Camozzi gives measured maximum values of 0.7 to 2 J for a test the standard does not require. 15 J and 1 J come from different test conditions and are not compared (DMS interpretation).
+
+## How far can you trust reuse count, life and temperature?
+
+Write the reuse count together with its condition. FiberZip says the connector can be connected and disconnected 10 times and keep its performance, and Al Rowad also says 10 times. The Camozzi installation instructions say the connector can be installed and released up to 5 times with the correct procedure, while the release test table in the same document says 20 or more. It says not to reuse a connector released by twisting, and that cutting off the used duct end is advisable. The Plas-fit direct buried sheet says that after a pipe and connector have been under pressure the grip ring must be changed before reuse on another pipe. The Hexatronic, Dura-Line, Emtelle and Telenco sheets give no count.
+
+Life is a manufacturer claim. EN 50411-2-8 gives an anticipated service life of 20 years and says compliance does not guarantee reliability. Camozzi writes 25 years, Dura-Line over 25 years, FCST 25 years and Plas-fit direct buried over 30 years. Temperature should be copied with its name. The Hexatronic operation range is -40 to +65 C, but the test temperature in the connector sheet is -15 and +45 C, and Rev C gives installation as -20 to +50 C separately. Dura-Line gives -15 to +45 C for installation, operation and storage alike, Camozzi gives -20 to +50 C working, -15 to +50 C installation and -15 to +35 C recommended for blowing, and FiberZip gives -10 to +60 C. The Telenco sheet reads 20 C/+50 C for working temperature without a minus sign in the PDF text extraction, so I do not fix the value. The standard says it does not apply to microduct connectors used in direct sunlight, and Camozzi also says not to use its connectors in direct sunlight.
+
+## What do you check in the outer dimensions and installation conditions?
+
+Compare the outer dimensions with the maximum dimensions in the standard under the same column names. The EN 50411-2-8 preview gives maximum dimensions of straight connectors as diameter 18 and length 42 mm for a 7 mm outside diameter duct, 20 and 46 for 8 mm, 24 and 50 for 10 mm, 25 and 54 for 12 mm, and 29 and 62 for 14 mm. The straight connectors of Camozzi, Telenco and Dura-Line from 7 to 14 mm all fall inside these limits. The Emtelle 12 mm connector has an outer diameter of 25.0 mm, equal to the limit, and the 7 mm connector is 18.8 mm, which is 0.8 mm over the limit of 18 (DMS calculation, reading column E as a diameter). If the P and B columns of the Plas-fit direct buried sheet are read as outer diameter and length, the 10 mm length of 58.0 exceeds the limit of 50, but the columns are not defined and direct buried protected types may belong to another class, so I do not treat it as a violation and leave it as further verification needed. Even among 12 mm straight connectors the length differs by maker: 49.2 mm for Dura-Line and Emtelle, 51.7 mm for Camozzi, 52 mm for Telenco and 52.2 mm for FCST.
+
+The Camozzi instructions are the most specific on installation. The duct must be clean and free from burrs and damage, cut at 90 degrees within 3 degrees, and pushed in to the internal register. Straight and reducer connectors need at least 200 mm of alignment of the duct axis with the connector axis on each side, and the system must be depressurised before release. Hexatronic says to cut with an approved 90-degree cutter and to push the duct fully in to get a pressure-tight seal and a smooth transition for the fibre. Plas-fit says to look through the transparent body and check that the duct end has passed the O-ring and reached the centre of the fitting. A transparent body helps you see the duct position and whether a cable is inside, but it does not replace a pressure test.
+
+## In what order should you copy and compare a datasheet?
+
+Copy it in the order name, pressure, force and impact, then reuse and temperature.
+
+![Concept diagram for reading a connector datasheet in the order name, pressure, force and impact, reuse and temperature](/images/education/optical-training/microduct-connector-datasheet-outer-inner-diameter-pair-pressure-term-definitions-retention-force-reuse-count-readout/concept-en.svg)
+
+- Match the outside and inside diameter pair, the connector type and the cable diameter range with the duct datasheet
+
+- Write each pressure with its name, test condition and document date, and compare only under the same name
+
+- Write for retention, insertion force and impact whether the value is a required minimum or a measured maximum and which duct was used
+
+This order is not a product evaluation; it is a way to copy datasheet numbers on the same basis. The field training course is described on the [optical field training page](/fttx-training).
+
+![Bar chart of the lower and higher pressure values printed in each document with the names the documents give them](/images/education/optical-training/microduct-connector-datasheet-outer-inner-diameter-pair-pressure-term-definitions-retention-force-reuse-count-readout/bars-en.svg)
+
+- The name inside each bar is the name that document gives that number, and the two bars of one document are a pair
+
+- Each document uses its own names and test conditions, so do not compare the bars of different documents as the same limit
+
+- The two Dura-Line rows print the same 15 bar and 25 bar under opposite names
+
+## How do you handle lines that disagree between datasheets?
+
+Copy them as printed and mark the lines that disagree. These are the lines that disagreed in the documents read here.
+
+| Item | Document read | What disagrees |
+| --- | --- | --- |
+| Dura-Line pressure | connector sheet installation 25 and operation 15 bar | reducer sheet says installation 15 and working 25 bar, the reverse |
+| Hexatronic burst | max pressure (burst) 25 bar | the test line of the same sheet says burst at least 30 bar |
+| Hexatronic temperature | operation -40 to +65 C | test temperature -15 and +45 C, and Rev C footnotes it as a static condition |
+| FiberZip reducer | quick burst 25 bar | the list in the same sheet says burst over 26 bar |
+| Camozzi reuse | installation instructions up to 5 times | the release test table says 20 or more |
+| Camozzi variant numbers | on one row CV4580 reads 12.7/10 and V4580 reads 12/10, with variant number 120/100 | the next row has CV 12/10 and V 12.7/10 with 127/100, and the 8/6 and 8.5/6 rows do the same |
+| Camozzi 20/16 | dimension table inside diameter B 15.0 | the same value as 20/15, and 16/13 is missing from the variant number table |
+| Dura-Line pull out force | 16 mm 585 N | lower than 14 mm 600 N |
+| Telenco temperature | working 20 C/+50 C | the minus sign appears to be missing |
+| FiberZip and Plas-fit | burst, leakage and water head text is nearly the same | identical wording, so not counted as two independent sources |
+
+This material has limits. The documents read are manufacturer and supplier sheets and the 12-page public preview of EN 50411-2-8, and Tables 14 to 16, Annexes C to E and the burst pressure clause 4.2 of the standard were not read. No test reports were read, and manufacturer claims are kept as manufacturer claims. The full Emtelle catalogue and the Dura-Line guide were not read and were left out of the evidence. Calculations are DMS calculations, not tests of real connectors. The disagreeing lines were not raised with the manufacturers and are copied as printed.
+
+## Checklist
+
+- Does the outside and inside diameter in the connector name match the duct datasheet, and did you confirm whether it is straight, reducer, end stop or gas block?
+
+- Did you write each pressure with its name (blowing, working, installation, peak, leakage, proof or burst), test condition and document date, and compare only under the same name?
+
+- Did you write whether the retention force is a required minimum or a measured maximum, and the duct wall and material used?
+
+- Did you write the basis of the reuse count and the condition after pressure (grip ring replacement, release by twisting)?
+
+- Did you mark whether the temperature is operation, installation or storage and whether it is without pressure, and mark the lines that disagree separately?
+
+## Review questions
+
+### 1. A connector datasheet shows both 15 bar and 25 bar. Which is the blowing limit?
+
+Answer and explanation: Do not decide before checking the name and test condition. Dura-Line says installation 25 and operation 15 on the connector sheet and installation 15 and working 25 on the reducer sheet, the reverse. Compare it only with a blowing machine limit of the same name, and mark any disagreement as a disagreeing line.
+
+### 2. A 12/10 connector fits a 12 mm outside diameter duct. Can it be used on a 12 mm duct with an 8 mm inside diameter?
+
+Answer and explanation: No. Outside and inside diameter form one pair. The Emtelle catalogue says an 8/6 connector does not fit 8/3.5 duct, and Camozzi lists 12/10 and 12/8 as separate models with different internal passages. Read the inside diameter from the duct datasheet and choose the same pair.
+
+### 3. A connector marked 10 reuses has been pressurised once. May it be used again on another duct?
+
+Answer and explanation: Do not decide by the count alone. Plas-fit says the grip ring must be changed before reuse on another pipe after pressure, and Camozzi says not to reuse a connector released by twisting and to cut off the used duct end. Check the sheet and company procedure for whether any of these conditions applies (hypothetical condition).
+
+## Sources and editions
+
+- [Hexatronic: Microduct Connectors and End Stops, 28701-MPB30601+ (edition of 2023-11-18)](https://www.hexatronic.com/hubfs/datasheets/28701-MPB30601+_no_Hexatronic.pdf) · conformance lines (insertion force EN 50411-2-8 50/120 N, tightness 15 bar/1 h with p under 10 %, retention 238/685 N, burst min 30 bar, tests on typical 7 mm and 16 mm samples), operation temperature -40 to +65 C against test temperatures -15/+45 C, working pressure under 15 bar and Max pressure (burst) 25 bar in the same sheet, 38 articles
+
+- [Hexatronic: Gas- and Water Block Connectors, 28701-MPB30602+ (edition of 2024-03-04)](https://www.hexatronic.com/hubfs/datasheets/28701-MPB30602+_en-uk_Hexatronic.pdf) · gas block connectors for 5 to 14 mm ducts, one item per cable diameter range (for example 12/10 for 5.5-6.6, 6.6-7.2 and 7.2-8.2 mm), the note that the gas seal must not be activated while blowing and must be activated after cable installation, max pressure 16 bar, operation -25 to +60 C
+
+- [Hexatronic: Microduct Connectors and End Stop, 28701-HMPB30601 Uen Rev C (copy hosted by Solifos) (Rev C (copy hosted by Solifos, uploaded 2024-03))](https://solifos.com/wp-content/uploads/2024/03/hmpb30601_microduct-connectors.pdf) · working pressure 3-7 mm under 10 bar and 10-20 mm under 15 bar with a max pressure of 20 bar, operation -40 to +65 C marked as static with no pressure and installation -20 to +50 C marked as non-static, the list of EN 61300 tests
+
+- [Hexatronic US: Connector & End Stop Quick Guide (one-page guide (no date shown))](https://hexatronic.com/hubfs/6655624/pim_images/Connector%20%26%20End%20Stop%20Quick%20Guide_en.pdf) · use approved 90-degree cutters, push the microduct fully in to seal, remove the security locking ring and press the collet evenly to release
+
+- [Emtelle: TCONNECTOR Push & Lock, UK_DS_TCONNECTOR Issue L (Issue L (08/04/2021))](https://www.emtelle.com/Content/Uploads/UK_DS_TCONNECTOR.pdf) · blowing pressure max 16 bar, working temperature -20 to +50 C, straight and reducer tables listed by microduct outside diameter only with impact rating (3 mm 10 J, 5 mm 15 J, 8 mm 15 J, 20 mm 15 J for straight; 5 mm 6 J, 10 mm 10 J for end caps), outer diameter E and length L
+
+- [Emtelle (copy hosted by Tele Grup): Accessories, connectors page 72 (catalogue page 72 (copy hosted by Tele Grup, no date shown))](https://tele-grup.ro/wp-content/uploads/2016/09/Specificatii-tehnice-Conectori-microtuburi.pdf) · straight connector list by outer and inner diameter, the sentence that 8/6 connectors are unsuitable for 8/3.5 microduct and that both diameters must be checked, reducers by two outer and inner diameters
+
+- [Dura-Line: Micro Connector technical data sheet (marked 11.26) (marked 11.26)](https://duraline-europe.com/-/ods/Resource/2453/4350/Original/Micro%20Connector%20TDS%20-%20EN.pdf?version=1794950791) · pressure rows Installation 25 bar and Operation 15 bar, temperature -15 to +45 C, impact 1 J (5 J with cover), insertion force 50 N or less, pull out force by size (for example 14 mm 600 N and 16 mm 585 N), 0.5 mm duct gap shown in the drawing
+
+- [Dura-Line: Micro Reducer technical data sheet (marked 11.26) (marked 11.26)](https://duraline-europe.com/-/ods/Resource/2453/4348/Original/Micro%20Reducer%20TDS%20-%20EN.pdf?version=1794951343) · pressure rows Installation 15 bar and Working 25 bar, which are the reverse of the connector sheet, pull out force by size pair (for example 16 to 14 mm over 400 N), reducer dimension table D1, D2, E1, E2, A, B, L
+
+- [FiberZip: Microduct Straight Connectors product specification (uploaded 2020-05)](https://www.fiberzip.net/wp-content/uploads/2020/05/fiber-optic-microduct-straight-connector.pdf) · operate at 16 bar with 1 cc/min leakage equal to one bubble every 3 s, connected and disconnected 10 times, burst over 26 bar, insertion force 50 N max, retention force minimum 25 N for 3 mm up to 155 N for 14 mm, 23 straight models by OD/ID
+
+- [FiberZip: Microduct Reducer Connectors product specification (uploaded 2020-05)](https://www.fiberzip.net/wp-content/uploads/2020/05/Fiber-Optic-Microduct-Reducer-Connectors.pdf) · operate at 15 bar with quick burst rating 25 bar and also burst over 26 bar in the list below it, taper hole column, same retention list
+
+- [Plas-fit: Microfit MICRODUCT CONNECTORS product technical sheet REV 2.3 (REV 2.3 (05.12.2021))](https://www.plas-fit.com/wp-content/uploads/2022/11/microfit-REV-2.3.pdf) · blowing pressure up to 16 bar, burst over 26 bar, leakage 1 ml/min at 16 bar and 0.1 ml/min at 0.7 bar, 6 m water head, insertion force under 50 N, pullout force (Max) by size from 130 N at 5 mm to 1200 N at 20 mm, operating -10 to +60 C
+
+- [Plas-fit: Direct Buried micro-duct connectors product technical sheet REV K (REV K (14.2.2021))](https://www.plas-fit.com/wp-content/uploads/2022/11/direct-buried-data-sheet-rev_K.pdf) · test protocol of 15 bar for 30 min then sealed with a drop under 1.5 bar in 1 h, continuous 16 bar and peak 20 bar, burst at least 25 bar per Annex C, continuous and violent pull-out table, duct allowed dimensions (12 mm: 11.9 to 12.2), grip ring must be changed after pressure before re-use, dimension columns D, d, P, B
+
+- [Plas-fit: Fire Retardant Direct Buried micro-duct connectors REV G (REV G (04.02.2020))](https://www.plas-fit.com/wp-content/uploads/2022/11/FR-direct-buried-data-sheet-REV-G.pdf) · the fire retardant, low smoke and low halogen version with the same pressure and pull-out text, and the 18 mm column absent from the pull-out table
+
+- [FCST: LSZH Microduct Straight Connector FCST-L-SC technical information (marked October, 2026) (marked October, 2026)](http://jkrorwxhqplili5p.leadongcdn.com/ENG-FCST-L-SC+LSZH+Microduct+Straight+Connector-aidplBpjKpklmSRrnljoljmkp.pdf) · working pressure 20 bar and burst pressure 25 bar, insertion force 50 N for size up to 12 mm and 120 N for 14 mm and above, impact 1.5 J, UL94 V-0, list of EN 61300 test methods, dimension table with tolerances
+
+- [Camozzi (via Alcadon): FTTx Microduct Connectors DATASHEET Series V4000 (issued 04-05-2020) (issued 04-05-2020)](https://www.alcadon.dk/Admin/Public/Download.aspx?file=Files%2fFiles%2fDatasheets%2f26864.pdf) · maximum installation pressure 30 bar, a separate model for every inner diameter, variant numbers such as EN50411-2-8 - 100/080 - 100/080 - STR - T, up to 5 releases in the instructions against 20 or more in the release test table, tensile, impact, burst over 50 bar and insertion force tables, 200 mm alignment each side, 90 degree cut within 3 degrees, depressurise before release, warning for sealed closures
+
+- [Telenco: Microduct Connector Straight Clear datasheet (search metadata 2022-08-30)](https://www.telenco.uk/documents/Microduct%20Connectors%20%20Datasheet.pdf) · maximum installation 30 bar, working temperature printed as 20 C/+50 C without a minus sign, IP68, dimension table A, B, F, L for CV4581 models
+
+- [Cal Am Manufacturing: Microduct Straight Couplers cut sheet CS0015 (copyright 2025)](https://calam.net/wp-content/uploads/2025/09/CS0015-Microduct-Straight-Couplers-Cut-Sheet-2025_OCR.pdf) · the sentence to connect two same-sized microduct with the same outer diameter, product numbers for 8.5/6, 10/8, 12/10, 12.7/10, 14/10, 16/12, 18/14 and 22/16 mm with lengths 47 to 89 mm and colour coding, no pressure or force values
+
+- [Al Rowad: Technical File - Microduct (connector pages 12 to 15 read) (uploaded 2024 (only connector pages 12 to 15 read))](https://alrowadcomplex.com/wp-content/uploads/2024/08/technical.microduct.file_compressed.pdf) · connector re-usable 10 times, leakage pressure 15 bar, proof pressure 25 bar, negative pressure 750 mmHg, temperature -10 to +60 C, gas block and end cap pages
+
+- [CENELEC / iTeh preview: EN 50411-2-8:2009 Microduct connectors, for air blown optical fibres, Type 1 (preview pages 1 to 12 of the full text) (May 2009 edition (12-page preview))](https://cdn.standards.iteh.ai/samples/20808/c2a8a7dc27994e639296a2ffdd4d7d76/SIST-EN-50411-2-8-2009.pdf) · scope and definitions (connector types, reducer, close down, liquid block, end stop, insertion force), the 20-year anticipated service life that is not a guarantee, the mandatory over-pressure warning for sealed closures, the note that reducers may not allow blowing through, the straight-through maximum dimension table, the variant designation pattern; Tables 14 to 16, Annexes C to E and the burst pressure clause 4.2 are not in the preview
+
+## Continue with
+
+- [Blowing machine datasheet readout](/en/education/optical-training/blowing-machine-datasheet-cable-duct-range-pushing-force-speed-pair-pressure-limit-airflow-unit-readout)
+
+- [Air-blown micro cable datasheet readout](/en/education/optical-training/air-blown-micro-cable-microduct-datasheet-fill-ratio-definition-duct-id-pressure-tension-bend-readout)
+
+- [Optical field training course overview](/fttx-training)
