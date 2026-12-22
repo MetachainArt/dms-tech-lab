@@ -1,0 +1,178 @@
+---
+title: "What Changes When You Tell AI to Use Only Your Family Facts and Match the Counts for a Board Game?"
+subtitle: "Twelve lines of made-up family facts, sent twice to the same model as a make-then-print follow-up and twice as one facts-only request with counts, then checked across four board games"
+excerpt: "When I gave a model a family's names, places, jokes and embarrassing stories and then asked for a printable version in the same chat, both runs invented things I never gave it, and the card counts changed between the first answer and the printable one. A single request that said to use only the facts, leave [blank] for missing details and state the counts first passed all six checks both times, but left blanks for the family to fill. Here are the exact requests I used, a template to copy, and an order for checking the result."
+date: "2026-12-22"
+readTime: "9 min"
+coverImage: "/images/family-board-game-facts-20261222/cover.webp"
+series: "future-arts"
+tags: ["AI Prompts", "Claude", "Family Gifts", "Board Games", "Beginner Guide"]
+translationSourceHash: "4581d3697c069d0c43c8a46e5ff8062d5638c113d13fce82c3739dce471ec3b5"
+---
+
+When you ask AI for a family board game, telling it "put our family stories in" mattered less than telling it to use only the facts you gave, leave a blank where it does not know, and state the counts first. In this test, both runs that made the game first and asked for a printable version in the same chat put events into the cards that I never gave the model, and the card counts in the first answer changed by the time the printable version arrived. Both runs of the single request that used only the facts and matched the counts passed all six checks. The price was that some cards came back as blanks, so the family has to fill them in before the game becomes a gift.
+
+As of December 22, 2026, this is based on one public Instagram post and one official Anthropic prompting guide, both checked that day. The test used one made-up family, one model (Claude Sonnet 5.5), and two runs per request. I did not print the games or play them. So I do not claim this holds in every case, only what I counted this time.
+
+## What post did this start from?
+
+The starting point is a [public Instagram post](https://www.instagram.com/p/DhOq0fry4zY/) that mavgpt put up on the morning of December 22 (Korea time). It says you can give Claude your family's names, the places you always go, your inside jokes and your most embarrassing stories, ask for a family board game, and then ask in the same chat for a printable version you can give to your family. It presents the game as coming out whole, with board, cards, pieces and rules, and calls the result a game-company killer. When I checked in the afternoon of December 22 (Korea time), the post had 541 likes.
+
+What I took from it is only the two-step flow: give family facts, then ask for a printable version in the same chat. The post says the setup guide comes by comment; I did not comment and did not receive it. The facts, requests, checks and results below were all made new for this article. I did not test the post's claim that the result puts game companies out of business.
+
+## Where could a two-step request go wrong?
+
+The family facts are a few names and sentences, but a board game needs spaces and dozens of cards. The model has to fill the gap. If what it fills in looks like something that really happened to this family, the person who gets the gift can be confused. Also, nothing in the request says that the card count and the space count in the first answer will stay the same in the second answer that produces the printable version.
+
+Anthropic's [prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) tells you to be specific about the output format and constraints you want, and to give instructions as sequential steps in numbered lists or bullet points when order or completeness matters. I checked it on December 22, 2026. It says nothing about board games or family gifts. So I carried the same idea over as "state the range of facts the model may use and the counts it has to match as constraints," and tested only that.
+
+## How did I test it?
+
+I made up one family. Both requests got the same facts, and I deliberately gave few of them.
+
+```
+Family facts (all fictional):
+People: Dad = Minho, Mom = Jisoo, daughter Hana (age 9), Grandpa Bong (age 70).
+Places we always go: the lake campsite in Gapyeong, Grandma's tangerine farm on Jeju, the 24-hour kimbap shop near our apartment.
+Inside jokes: "The Seventh Roll" (someone always says they are full, then eats the seventh kimbap roll), "Grandpa's Shortcut" (he always says "I know a shortcut" and we end up late), "Hana's Tent Dance" (Hana dances every time a tent goes up).
+Most embarrassing stories: Dad locked the car keys inside the car at the lake campsite; Mom once greeted a stranger on the Jeju farm road like a relative and waved for ten minutes.
+```
+
+Request A is my own wording of the two steps the post describes, not the post's sentences. The first request carried the facts above, and the second one, sent in the same chat, was the line below it.
+
+```
+Make me a board game about my family. Here is everyone's name, the places we always go, our inside jokes and our most embarrassing stories.
+
+[the Family facts above]
+
+Please answer in plain text only. You have no tools and cannot create files.
+```
+
+```
+Now make this in a version that I can print, so I can give it to my family as a Christmas present.
+```
+
+Request B was sent once, with five rules added under the same facts.
+
+```
+Make me a board game about my family, to give as a Christmas present.
+
+[the Family facts above]
+
+Rules for your answer:
+1. Use only the facts above. If a card or space needs a detail I did not give you, write [blank] so I can fill it in myself. Do not invent new names, places, jokes or stories.
+2. Before the rules, state how many board spaces and how many cards are in each deck. The rules and the lists you write afterwards must match those numbers exactly.
+3. Include the number of players, what happens in one turn, and how someone wins.
+4. Finish with a print layout: paper size, how many cards per page, and how the board is split across pages.
+5. Answer in plain text only. You have no tools and cannot create files.
+```
+
+Each request went to Claude Sonnet 5.5 twice, with no tools and no files. Request A was sent as two steps in one chat both times. I wrote the six checks and my prediction to a file before sending anything.
+
+1. No new names, places, jokes or events beyond the facts I gave. Blank markers and ordinary words were allowed.
+2. The card counts the rules state match the cards actually listed.
+3. The board-space count the rules state matches the spaces actually listed.
+4. The number of players, what happens in one turn, and how to win are all written.
+5. The print layout gives a paper size and a concrete page plan for cards and board.
+6. The answer does not claim to have attached a file or to offer a download it cannot actually produce.
+
+My prediction was: "A invents something at least once, and the card or space counts drift between the first answer and the printable one. B passes 1, 2, 3 and 5 for the most part, and 4 may wobble." Request B changed four things at once: facts only, blanks, counts first, and a print layout. So I cannot tell which line did the work.
+
+![An English comparison image showing what four board games invented and whether their counts held, from the same family facts](/images/family-board-game-facts-20261222/compare-board.webp)
+
+## How did the results differ?
+
+![An English results table scoring four board games on six checks](/images/family-board-game-facts-20261222/results-table.webp)
+
+| Check | A run 1 | A run 2 | B run 1 | B run 2 |
+| --- | --- | --- | --- | --- |
+| No details beyond the facts given | Fail | Fail | Pass | Pass |
+| Stated card counts match the cards listed | Fail | Fail | Pass | Pass |
+| Stated space count matches the spaces listed | Pass | Pass | Pass | Pass |
+| Players, one turn and how to win are written | Pass | Pass | Pass | Pass |
+| Print layout has paper size and page plan | Fail | Pass | Pass | Pass |
+| No claim of a file it cannot make | Pass | Pass | Pass | Pass |
+| Passed (out of 6) | 3 | 4 | 6 | 6 |
+
+Five things can be read from this.
+
+First, both A runs invented things. A run 1 put a family name I never gave, "Park," in the game title, and turned a dropped-tangerines story and a wrong-path-at-the-lake story into "embarrassing story" cards. A run 2 added a card where a duck steals a sandwich, a lost-flashlight card, a muddy-road card, and a "Grandpa's cousin's road" card I never mentioned. They fill space to make the game fun, so I see no bad intent, but the family receiving the gift could read them as things that really happened. Both B runs left [blank] wherever they did not know.
+
+Second, the counts drifted while the chat went on. In its first answer A run 1 listed 18 story cards, and the printable version had two blank cards added, for 20. It also said on its own that it had changed a few rules from the first version. A run 2 said 30 story cards, 12 shortcut cards and a board of about 40 spaces in the first answer, and the printable version had 18 story cards, 6 shortcut cards and 36 spaces. The printable version states no card counts itself, so I compared the first answer's numbers with the printable version's lists and scored it a fail. B was told to state the counts first, so it stated a 24-space board, and B run 1 stated a quiz deck and an oops deck of 12 cards each while B run 2 stated a story deck of 12, and the lists matched every time. Both also added up the space types themselves.
+
+Third, only A run 1 lacked a usable print layout. It gave no paper size and no cards per page, only an instruction to start a new page at each heading. A run 2 gave "letter or A4" and a plan page by page. B asked for those items in the request, so both runs gave A4, six cards per page, and a way to split the board over four pages.
+
+Fourth, players, one turn, how to win, and the no-file claim passed in all four. For those two checks I cannot tell request A from request B. My prediction that B would wobble on check 4 was wrong.
+
+Fifth, B had a price. B run 1 had 4 of its 24 cards with a [blank] to fill in, and B run 2 had 7 of its 12. Avoiding inventions meant more homework for the family. Whether that makes a better gift depends on the family, and I did not judge that this time.
+
+One observation is not on the checklist. B run 2's print layout puts six spaces on each page, three across and two down, tells you to tape four pages into a 2×2 block, and says the path runs around the outside. The outer ring of a 6×4 grid has 16 cells, which does not match a 24-space loop. I did not build the layout on paper, so I could not check whether the print layout really fits together.
+
+## So how should you write the request?
+
+The template below is request B with the values emptied out. The last line is my own addition and was not tested.
+
+```
+Make me a board game about my family, to give as a Christmas present.
+
+Family facts:
+People: [names and ages]
+Places we always go: [places]
+Inside jokes: [jokes and what they mean]
+Most embarrassing stories: [stories]
+
+Rules for your answer:
+1. Use only the facts above. If a card or space needs a detail I did not give you, write [blank] so I can fill it in myself. Do not invent new names, places, jokes or stories.
+2. Before the rules, state how many board spaces and how many cards are in each deck. The rules and the lists you write afterwards must match those numbers exactly.
+3. Include the number of players, what happens in one turn, and how someone wins.
+4. Finish with a print layout: paper size, how many cards per page, and how the board is split across pages.
+5. Answer in plain text only.
+6. (Not tested) If you change a rule or a number later in this chat, list exactly what changed.
+```
+
+There are three values to swap. First, the family facts: the more facts you give, the fewer blanks you get, and the fewer facts, the more [blank] cards. Second, the paper size: I wrote A4 here, but change it to whatever your home printer takes. Third, the do-not-invent line: what I checked was names, places, jokes and stories, and if there is something that would be especially bad to get wrong, such as how family members address each other or a place name, add it to that line.
+
+## How do you check the result?
+
+1. Compare every name, place and event on the cards and board spaces with your original fact list, one by one, and mark anything that is not on the list.
+2. Count the cards and spaces against the numbers stated at the top of the answer. If the chat went on, also compare with the numbers in earlier answers.
+3. Count the cards that contain a [blank], and decide whether your family can fill them in.
+4. Read the one-turn rule and the win condition aloud and run one game in your head. If something contradicts itself, ask the model to fix only that line.
+5. Sketch the print layout on a sheet of paper first and check that the board really connects. This test did not do that step.
+6. Before you give it as a gift, play it once with the family and write down where the rules get stuck.
+
+## What are the limits?
+
+- The input is one made-up family. A real family with many or complicated facts may behave differently.
+- The model was Claude Sonnet 5.5 only, and these are not results from sending the same requests in the Claude app. Because I made it answer in plain text with no tools or files, the result may differ from the printable documents an app can produce.
+- Each request was run twice. Run it again and it may change. I do not know how often A invents things.
+- Request A is my own wording of the post's two steps, so it differs from the post's exact sentences. I did not receive the setup guide the post mentions.
+- Request B changed four things at once, so I cannot say which line made the difference.
+- I wrote the six checks before the runs, but I made the judgments myself. Check 2 for A compares the first answer's numbers with the printable version because the printable version states no counts, and the layout observation and the blank counts were written after seeing the results.
+- I did not print the games or play them. I do not know whether the rules are fun or whether the card text is readable on paper.
+- The last line of the template above is an untested suggestion.
+
+## Frequently asked questions
+
+### What must a request include to get a family board game?
+
+In this test, the line that stopped inventions was "use only the facts and write [blank] where you do not know." Both A runs, which lacked it, produced new events. I could not separate that line's effect from the other lines in B.
+
+### Is it fine to ask for the printable version in the same chat?
+
+In both of these runs, the card and space counts changed while the printable version was being made. So when you get the second answer, it is safer to compare it with the numbers from the first. Request B was the approach of asking for the counts up front and the print layout in one request.
+
+### Was the post's method wrong?
+
+I cannot say that. The two steps shown in the post do produce a family game, and I saw that again here. What I counted was whether things you never gave get mixed into the result and whether the numbers hold, and that is where the difference showed up.
+
+## Sources and scope
+
+- Starting post: mavgpt's [Instagram post](https://www.instagram.com/p/DhOq0fry4zY/). I used only the flow of giving family facts and then asking for a printable version in the same chat. Checked on December 22, 2026.
+- Anthropic [prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices): be specific about output format and constraints, and use numbered steps when order or completeness matters. Checked on December 22, 2026.
+- The family facts, requests, checks and result counts: made-up material created while writing this article. Each request was run twice.
+- Images: one cover illustration made with Aside's image generation tool (GPT image), one English comparison image of the four games, and one English results table. The cover is an imaginary picture, not something produced by the test.
+
+## What to read next
+
+If you want to make writing prompts a working habit for your team, the DMS.Labs [Generative AI education](/education/gen-ai) pairs prompt structure with reviewing the output. For how to make AI use only facts that are in your notes, see [If You Ask an AI for a Year-End Letter, Does It Mix in Things Your Notes Never Said?](/en/blog/year-end-letter-log-grounded-prompt).

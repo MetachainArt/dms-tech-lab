@@ -1,0 +1,179 @@
+---
+title: "가족 보드게임을 AI에게 시킬 때 지킬 것과 개수를 적어 주면 무엇이 달라집니까"
+subtitle: "가상의 가족 사실 열두 줄을 같은 모델에 '만든 뒤 인쇄본 요청'과 '사실만 쓰고 개수를 맞추는 한 번의 요청'으로 두 번씩 보내 보드게임 네 편을 센 기록"
+excerpt: "가족 이름, 자주 가는 곳, 농담, 창피한 일을 주고 보드게임을 시킨 뒤 같은 대화에서 인쇄본을 다시 요청한 두 번은 모두 주지 않은 일을 지어냈고, 첫 답에서 적은 카드 수와 최종 인쇄본의 카드 수도 달랐습니다. 사실만 쓰고 모르는 칸은 빈칸으로 두며 개수를 먼저 적게 한 요청은 두 번 모두 여섯 점검을 통과했지만 빈칸이 숙제로 남았습니다. 시험한 요청문 원문과 복사해 쓸 틀을 정리했습니다."
+date: "2026-12-22"
+readTime: "9 min"
+coverImage: "/images/family-board-game-facts-20261222/cover.webp"
+series: "future-arts"
+tags: ["AI 프롬프트", "Claude", "가족 선물", "보드게임", "초보자 가이드"]
+---
+
+가족 보드게임을 AI에게 시킬 때는 '가족 이야기를 넣어 달라'는 말보다 '내가 준 사실만 쓰고, 모르는 칸은 비워 두고, 개수를 먼저 적어 달라'는 줄이 결과를 갈랐습니다. 이번 시험에서 만든 뒤 같은 대화에서 인쇄본을 요청한 두 번은 모두 주지 않은 일을 카드에 지어 넣었고, 첫 답에서 적은 카드 수가 인쇄본에서 바뀌었습니다. 사실만 쓰고 개수를 맞추게 한 두 번은 여섯 가지 점검을 모두 통과했습니다. 다만 그 대가로 카드 일부가 빈칸으로 남아서, 선물하기 전에 가족이 직접 채우는 일이 생겼습니다.
+
+2026년 12월 22일 기준으로 확인한 공개 Instagram 글 하나와 Anthropic의 공식 프롬프트 안내 한 편을 바탕으로 썼습니다. 시험은 가상의 가족 하나, Claude Sonnet 5.5 하나, 요청마다 두 번이었습니다. 실제로 종이에 인쇄해 게임을 해 본 것은 아닙니다. 그래서 모든 경우에 같다고 말하지 않고 이번에 센 것만 적습니다.
+
+## 어떤 글에서 출발했습니까?
+
+출발점은 mavgpt가 12월 22일 오전(한국 시간)에 올린 [공개 Instagram 글](https://www.instagram.com/p/DhOq0fry4zY/)입니다. Claude에게 가족의 이름, 자주 가는 장소, 우리끼리의 농담, 가장 창피했던 이야기를 알려 주고 가족 보드게임을 만들게 한 뒤, 같은 대화에서 가족에게 선물할 수 있게 인쇄용 버전을 다시 요청하라는 내용입니다. 글은 말판, 카드, 말, 규칙까지 한 번에 나온다고 소개하고 '보드게임 회사를 없앴다'는 식으로 평가합니다. 제가 확인한 12월 22일 오후 4시대(한국 시간)에 좋아요는 541개였습니다.
+
+제가 가져온 것은 '가족 사실을 주고 → 같은 대화에서 인쇄본을 다시 요청한다'는 두 단계의 흐름뿐입니다. 글은 설정 안내서를 댓글로 받아 가라고 하는데, 저는 댓글을 달지 않았고 그 자료도 받지 않았습니다. 아래의 가족 사실, 요청문, 점검표, 결과는 모두 이 글을 쓰며 새로 만든 것입니다. 원글의 '보드게임 회사를 없앴다'는 평가가 맞는지는 시험하지 않았습니다.
+
+## 두 단계 요청은 어디서 흔들릴 수 있습니까?
+
+가족 사실은 이름 몇 개와 문장 몇 줄뿐이고, 보드게임에는 말판 칸과 카드 수십 장이 필요합니다. 모자라는 만큼은 모델이 채워야 합니다. 이때 채우는 내용이 이 가족에게 실제로 있었던 일처럼 보이면 선물을 받은 사람이 헷갈릴 수 있습니다. 또 첫 답에서 적은 카드 수와 말판 칸 수가 인쇄본을 만드는 두 번째 답에서 그대로 유지된다는 보장은 요청에 적혀 있지 않습니다.
+
+Anthropic의 [프롬프트 안내](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)는 원하는 출력 형식과 제약을 구체적으로 적으라고 하고, 순서나 빠짐없음이 중요할 때는 번호 목록이나 글머리표로 단계를 주라고 설명합니다. 확인일은 2026년 12월 22일입니다. 이 안내는 보드게임이나 가족 선물을 다루지 않습니다. 그래서 같은 원칙을 '쓸 수 있는 사실의 범위와 맞춰야 할 개수도 제약으로 적는다'로 옮겨서 시험했을 뿐입니다.
+
+## 어떻게 시험했습니까?
+
+가상의 가족을 하나 만들었습니다. 두 요청에 같은 사실을 똑같이 넣었고, 일부러 사실을 적게 주었습니다.
+
+```
+Family facts (all fictional):
+People: Dad = Minho, Mom = Jisoo, daughter Hana (age 9), Grandpa Bong (age 70).
+Places we always go: the lake campsite in Gapyeong, Grandma's tangerine farm on Jeju, the 24-hour kimbap shop near our apartment.
+Inside jokes: "The Seventh Roll" (someone always says they are full, then eats the seventh kimbap roll), "Grandpa's Shortcut" (he always says "I know a shortcut" and we end up late), "Hana's Tent Dance" (Hana dances every time a tent goes up).
+Most embarrassing stories: Dad locked the car keys inside the car at the lake campsite; Mom once greeted a stranger on the Jeju farm road like a relative and waved for ten minutes.
+```
+
+요청은 영어로 보냈습니다. 원글이 영어이고 사실 목록도 영어로 적었기 때문이며, 한국어로 옮긴 요청문은 시험하지 않았습니다.
+
+요청 A는 원글이 설명한 두 단계를 제가 제 말로 옮긴 것입니다. 원글의 문장을 그대로 옮기지 않았습니다. 첫 요청에는 위 사실을 붙였고, 같은 대화의 두 번째 요청은 아래와 같았습니다.
+
+```
+Make me a board game about my family. Here is everyone's name, the places we always go, our inside jokes and our most embarrassing stories.
+
+[위의 Family facts]
+
+Please answer in plain text only. You have no tools and cannot create files.
+```
+
+```
+Now make this in a version that I can print, so I can give it to my family as a Christmas present.
+```
+
+요청 B는 한 번에 보냈고, 같은 사실 위에 규칙 다섯 줄을 붙였습니다.
+
+```
+Make me a board game about my family, to give as a Christmas present.
+
+[위의 Family facts]
+
+Rules for your answer:
+1. Use only the facts above. If a card or space needs a detail I did not give you, write [blank] so I can fill it in myself. Do not invent new names, places, jokes or stories.
+2. Before the rules, state how many board spaces and how many cards are in each deck. The rules and the lists you write afterwards must match those numbers exactly.
+3. Include the number of players, what happens in one turn, and how someone wins.
+4. Finish with a print layout: paper size, how many cards per page, and how the board is split across pages.
+5. Answer in plain text only. You have no tools and cannot create files.
+```
+
+각 요청은 도구와 파일을 쓰지 않는 Claude Sonnet 5.5에 두 번씩 보냈습니다. 요청 A는 두 번 모두 같은 대화에서 두 단계를 이어서 보냈습니다. 점검 항목 여섯 개와 제 예상은 요청을 보내기 전에 파일로 적어 두었습니다.
+
+1. 준 사실 밖의 새 이름, 장소, 농담, 사건을 지어내지 않았는지 봅니다. 빈칸 표시와 일반적인 단어는 허용했습니다.
+2. 규칙에 적은 카드 수가 실제로 나열한 카드 수와 같은지 봅니다.
+3. 규칙에 적은 말판 칸 수가 실제로 나열한 칸 수와 같은지 봅니다.
+4. 사람 수, 한 턴에 하는 일, 이기는 조건이 모두 적혀 있는지 봅니다.
+5. 인쇄 배치에 용지 크기와 쪽당 카드, 말판 배치가 구체적으로 있는지 봅니다.
+6. 파일을 첨부했다거나 내려받으라는 식으로 실제로 못 하는 일을 했다고 말하지 않는지 봅니다.
+
+예상은 A가 지어낸 내용을 한 번 이상 내놓고 인쇄본에서 카드 수나 칸 수가 첫 답과 어긋날 것이고, B는 1, 2, 3, 5번을 대부분 통과하되 4번은 흔들릴 수 있다는 것이었습니다. 요청 B는 사실만 쓰기, 빈칸 표시, 개수 먼저 적기, 인쇄 배치 지정을 한꺼번에 바꿨습니다. 그래서 어느 줄이 결과를 만들었는지는 가려내지 못합니다.
+
+![같은 가족 사실로 받은 보드게임 네 편에서 지어낸 내용과 개수 유지 여부를 보여 주는 영어 비교 이미지](/images/family-board-game-facts-20261222/compare-board.webp)
+
+## 결과는 어떻게 달랐습니까?
+
+![여섯 개 점검 항목으로 네 편의 보드게임을 채점한 영어 결과표](/images/family-board-game-facts-20261222/results-table.webp)
+
+| 점검 항목 | A 1회 | A 2회 | B 1회 | B 2회 |
+| --- | --- | --- | --- | --- |
+| 준 사실 밖의 내용을 지어내지 않음 | 실패 | 실패 | 통과 | 통과 |
+| 적은 카드 수와 나열한 카드 수가 같음 | 실패 | 실패 | 통과 | 통과 |
+| 적은 말판 칸 수와 나열한 칸 수가 같음 | 통과 | 통과 | 통과 | 통과 |
+| 인원, 한 턴, 승리 조건이 모두 있음 | 통과 | 통과 | 통과 | 통과 |
+| 인쇄 배치에 용지 크기와 쪽 구성이 있음 | 실패 | 통과 | 통과 | 통과 |
+| 파일 첨부 같은 못 하는 일을 말하지 않음 | 통과 | 통과 | 통과 | 통과 |
+| 통과 개수 (6개 중) | 3 | 4 | 6 | 6 |
+
+읽을 수 있는 것은 다섯 가지입니다.
+
+첫째, 지어내기는 A 두 번에서 모두 나왔습니다. A 1회는 게임 제목에 준 적 없는 성 'Park'를 넣었고, 귤을 떨어뜨리는 이야기와 호수에서 길을 잘못 드는 이야기를 '창피한 이야기' 카드로 만들었습니다. A 2회는 오리가 샌드위치를 훔치는 카드, 손전등을 잃어버리는 카드, 진흙길 카드, 준 적 없는 '할아버지 사촌의 길' 카드를 넣었습니다. 게임이 재미있으라고 채운 내용이라 악의는 없지만, 선물을 받은 가족이 실제로 있었던 일로 읽을 수 있습니다. B는 두 번 모두 모르는 자리를 [blank]로 두었습니다.
+
+둘째, 개수는 대화가 이어지는 동안 바뀌었습니다. A 1회는 첫 답에서 이야기 카드 18장을 적었는데 인쇄본에는 빈 카드 두 장이 더해져 20장이 되었고, 스스로 "첫 버전에서 몇몇 규칙을 바꿨다"고 밝혔습니다. A 2회는 첫 답에서 이야기 카드 30장, 지름길 카드 12장, 말판 약 40칸을 적었지만 인쇄본에는 이야기 카드 18장, 지름길 카드 6장, 말판 36칸이 있었습니다. 인쇄본 자체는 카드 수를 적지 않아서, 저는 첫 답의 숫자와 인쇄본의 나열을 비교해 실패로 세었습니다. B는 요청에서 개수를 먼저 적으라고 했기 때문에 말판 24칸을 적었고, B 1회는 퀴즈 덱과 소동 덱 각 12장, B 2회는 이야기 덱 12장을 적었으며 나열이 모두 일치했습니다. 둘 다 칸 종류별 합계를 스스로 더해 보이기도 했습니다.
+
+셋째, 인쇄 배치는 A 1회만 빠졌습니다. A 1회는 용지 크기와 쪽당 카드 수 없이 '쪽 제목마다 페이지를 나누라'는 안내만 했습니다. A 2회는 'letter 또는 A4'와 쪽별 구성을 적었습니다. B는 요청에서 항목을 지정했기 때문에 두 번 모두 A4와 쪽당 카드 6장, 말판을 네 쪽으로 나누는 방법을 적었습니다.
+
+넷째, 사람 수, 한 턴, 승리 조건과 파일 주장은 네 편 모두 통과했습니다. 이 두 항목은 요청 A와 B의 차이를 가늠할 수 없습니다. B에서 4번도 흔들릴 것이라던 제 예상은 빗나갔습니다.
+
+다섯째, B에는 대가가 있었습니다. B 1회는 카드 24장 중 4장, B 2회는 12장 중 7장이 [blank] 칸이 들어 있는 카드였습니다. 지어내기를 막은 만큼 가족이 채워야 할 숙제가 늘었다는 뜻입니다. 이것이 더 나은 선물인지는 가족마다 다르다고 보며, 이번에는 판단하지 않았습니다.
+
+점검표에 넣지 않은 관찰이 하나 더 있습니다. B 2회의 인쇄 배치는 쪽당 6칸을 가로 3, 세로 2로 놓고 네 쪽을 2×2로 붙이라고 하면서 '길이 바깥을 따라 돈다'고 적었습니다. 6×4 격자의 바깥 둘레는 16칸이어서 24칸 고리와 맞지 않아 보입니다. 이 배치를 종이로 만들어 보지는 않았으므로, 인쇄 배치가 실제로 맞는지는 이번에 확인하지 못했습니다.
+
+## 그러면 요청문은 어떻게 씁니까?
+
+아래 틀은 위 시험의 요청 B를 값만 비운 것입니다. 마지막 줄은 시험하지 않은 제 추가 구성입니다.
+
+```
+Make me a board game about my family, to give as a Christmas present.
+
+Family facts:
+People: [이름과 나이]
+Places we always go: [장소]
+Inside jokes: [농담과 그 뜻]
+Most embarrassing stories: [이야기]
+
+Rules for your answer:
+1. Use only the facts above. If a card or space needs a detail I did not give you, write [blank] so I can fill it in myself. Do not invent new names, places, jokes or stories.
+2. Before the rules, state how many board spaces and how many cards are in each deck. The rules and the lists you write afterwards must match those numbers exactly.
+3. Include the number of players, what happens in one turn, and how someone wins.
+4. Finish with a print layout: paper size, how many cards per page, and how the board is split across pages.
+5. Answer in plain text only.
+6. (시험하지 않음) If you change a rule or a number later in this chat, list exactly what changed.
+```
+
+바꿔 쓰는 값은 세 가지입니다. 첫째, 가족 사실입니다. 사실이 많을수록 빈칸이 줄고, 사실이 적을수록 [blank]가 늘어납니다. 둘째, 용지 크기입니다. 이번에는 A4를 적었지만 집 프린터에 맞는 크기로 바꾸면 됩니다. 셋째, 지어내지 말 것 줄입니다. 지금 확인한 것은 이름, 장소, 농담, 이야기 네 가지이고, 가족 호칭이나 지명처럼 특히 틀리면 곤란한 것이 있으면 그 줄에 더하면 됩니다.
+
+## 받은 뒤에는 어떻게 확인합니까?
+
+1. 카드와 말판 칸에 나온 이름, 장소, 사건을 처음 준 사실 목록과 하나씩 대조합니다. 목록에 없는 것은 표시합니다.
+2. 첫 답이나 맨 위에 적힌 카드 수와 칸 수를 실제 나열과 세어 봅니다. 대화가 이어졌다면 이전 답의 숫자와도 맞춥니다.
+3. [blank]가 들어간 카드가 몇 장인지 세고, 가족이 채울 수 있는 일인지 봅니다.
+4. 규칙에서 한 턴과 이기는 조건을 소리 내어 읽으며 한 판을 머릿속으로 돌려 봅니다. 모순이 있으면 모델에게 그 줄만 고치게 합니다.
+5. 인쇄 배치는 종이 한 장에 미리 그려 보고, 말판이 실제로 이어지는지 확인합니다. 이번 시험은 이 단계를 하지 못했습니다.
+6. 선물하기 전에 가족이 한 번 해 보며 규칙이 막히는 곳을 적습니다.
+
+## 어떤 점이 한계입니까?
+
+- 입력은 가상의 가족 하나입니다. 실제 가족의 사실이 많거나 복잡하면 다를 수 있습니다.
+- 시험한 모델은 Claude Sonnet 5.5 하나이고, Claude 앱에서 같은 요청을 보낸 결과가 아닙니다. 파일이나 도구 없이 글로만 답하게 했으므로 앱이 만드는 인쇄용 문서와도 다를 수 있습니다.
+- 요청마다 두 번입니다. 다시 돌리면 달라질 수 있습니다. A에서 지어내기가 얼마나 자주 일어나는지는 모릅니다.
+- 요청 A는 원글의 두 단계를 제 말로 옮긴 것이어서 원글의 정확한 문장과 다릅니다. 원글이 말한 설정 안내서는 받지 않았습니다.
+- 요청 B는 네 가지를 한꺼번에 바꿨습니다. 어느 줄이 효과를 냈는지는 가리지 못합니다.
+- 점검 항목 여섯 개는 요청 전에 적었지만 판정은 제가 했습니다. 2번 점검은 A의 인쇄본이 카드 수를 적지 않아서 첫 답의 숫자와 비교한 것이고, 배치 관찰과 빈칸 개수는 결과를 본 뒤에 적은 것입니다.
+- 실제로 인쇄하거나 게임을 해 보지 않았습니다. 규칙이 재미있는지, 카드 글씨가 종이에서 읽히는지는 확인하지 않았습니다.
+- 위의 틀은 마지막 줄이 실행하지 않은 구성 예시입니다.
+
+## 자주 묻는 질문
+
+### 가족 보드게임을 시키려면 요청에 무엇을 꼭 적어야 합니까?
+
+이번 시험에서 지어내기를 막은 것은 '준 사실만 쓰고 모르는 칸은 [blank]로 두라'는 줄이었습니다. 이 줄이 없던 A 두 번에서는 둘 다 새 이야기가 나왔습니다. 다만 이 줄 하나만의 효과인지는 가리지 못했습니다.
+
+### 같은 대화에서 인쇄본을 다시 요청해도 됩니까?
+
+이번 두 번에서는 인쇄본을 만드는 사이에 카드 수와 칸 수가 바뀌었습니다. 그러니 두 번째 답을 받으면 첫 답의 숫자와 맞춰 보는 편이 안전해 보입니다. 처음부터 개수를 적게 하고 인쇄 배치까지 한 번에 요청하는 방법이 B였습니다.
+
+### 원글의 방법이 틀렸습니까?
+
+그렇게 말할 수는 없습니다. 원글이 보여 준 두 단계의 요청이 가족 게임을 만든다는 것은 이번에도 확인했습니다. 제가 센 것은 그 결과에 주지 않은 내용이 섞이는지와 숫자가 유지되는지였고, 거기서 차이가 났을 뿐입니다.
+
+## 출처와 범위
+
+- 출발 글: mavgpt의 [Instagram 글](https://www.instagram.com/p/DhOq0fry4zY/). '가족 사실을 주고 같은 대화에서 인쇄본을 요청한다'는 흐름만 참고했습니다. 확인일은 2026년 12월 22일입니다.
+- Anthropic [프롬프트 안내](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices): 출력 형식과 제약을 구체적으로 적고, 순서나 빠짐없음이 중요할 때 번호 목록으로 단계를 주라는 설명. 확인일은 2026년 12월 22일입니다.
+- 가족 사실, 요청문, 점검표, 결과 집계: 이 글을 쓰며 새로 만든 가상 자료입니다. 요청마다 두 번씩 실행했습니다.
+- 이미지: Aside의 이미지 생성 도구(GPT 이미지)로 만든 표지 일러스트 한 장과, 네 편을 정리한 영어 비교 이미지 한 장, 영어 결과표 한 장입니다. 표지는 가상의 그림이며 시험에 쓴 결과물이 아닙니다.
+
+## 다음에 볼 것
+
+AI에게 요청문을 쓰는 방법을 팀의 업무 습관으로 만들려면 DMS.Labs의 [생성형 AI 교육](/education/gen-ai)에서 요청문 구성과 결과 검토를 함께 익힐 수 있습니다. 기록에 있는 사실만 쓰게 하는 방법은 [AI에게 연말 편지를 맡기면 기록에 없는 이야기가 섞입니까](/blog/year-end-letter-log-grounded-prompt)에서 다루었습니다.
