@@ -1,0 +1,213 @@
+---
+title: "ADSS 데드엔드·현수 클램프 사양서의 지름 범위 경계·장력 등급·고정력 기준·경간과 선로 각도 판독"
+date: "2026-12-22"
+desc: "ADSS 데드엔드와 현수 클램프 사양서에서 케이블 지름 범위의 경계값이 어느 줄에 속하는지, 최대 설치 장력과 하중 시 장력이 부품 강도와 어떻게 다른지, 파단·고정·수직 하중 숫자가 어떤 이름과 경간에 묶여 있는지, 현수와 데드엔드가 갈리는 선로 각도 20·22·25·30도와 재사용·외피 호환 조건을 어떻게 옮기는지를 다루는 10분 교안입니다. PLP, AFL, Hubbell, Prysmian, Northern Powergrid와 중국 공급사 카탈로그를 비교해 지름 경계·장력 등급·하중 이름·경간과 각도 순서로 사양서를 옮기는 방법을 정리합니다."
+coverImage: "/images/education/optical-training/adss-dead-end-suspension-clamp-datasheet-diameter-range-boundary-tension-class-holding-strength-basis-span-line-angle-readout/cover.svg"
+readTime: "10 min"
+lang: "ko"
+---
+
+ADSS 케이블용 데드엔드(dead-end, 케이블 끝을 전주나 철탑에 붙잡아 매는 성형 와이어 부속)와 현수 클램프(suspension clamp, 직선 구간에서 케이블을 매다는 부속)의 사양서는 지름 범위, 장력 등급, 고정력 숫자, 경간, 선로 각도를 문서마다 다른 기준으로 적기 때문에 숫자만 옮기면 틀립니다. 이번에 읽은 자료에서는 같은 지름 경계값이 두 줄에 함께 들어 있거나 줄 사이가 비어 있었고, PLP는 데드엔드에 특정 고정 강도 등급을 줄 수 없다고 적는데 다른 카탈로그는 10 kN에서 100 kN 초과까지 파단·고정 강도를 적었습니다. 현수에서 데드엔드로 넘어가는 선로 각도는 20도, 22도, 25도, 30도로 갈렸습니다. 사양서를 옮길 때는 지름 경계가 속한 줄, 하중 숫자의 이름, 경간과 각도의 조건, 재사용과 외피 호환 조건을 나누어 적고 어긋나는 줄을 표시합니다.
+
+2026년 12월 22일 확인한 공개 자료 기준입니다.
+
+## 학습 목표
+
+- ADSS 데드엔드와 현수 클램프의 케이블 지름 범위에서 경계값이 어느 줄에 속하는지, 줄 사이에 빈틈이나 겹침이 있는지 확인합니다.
+
+- 장력 등급의 최대 설치 장력·하중 시 장력과 부품 강도, 파단 강도, 고정 강도, 수직 하중 숫자를 이름까지 함께 옮겨 적습니다.
+
+- 경간과 선로 각도, 재사용 횟수, 외피 호환 조건을 문서별로 나누고 어긋나는 줄을 표시합니다.
+
+## 케이블 지름 범위의 경계값은 어느 줄에 속합니까?
+
+경계값은 사양서만으로 어느 줄인지 정하지 않고 경계 줄로 표시합니다. ADSS 부속은 케이블 지름 구간마다 품번과 색이 나뉘고, 줄과 줄이 만나는 숫자가 문서마다 다르게 적혀 있습니다. PLP의 Limited Tension 데드엔드 2872001에서 2872005는 인치로 0.400-0.424, 0.425-0.451, 0.452-0.481, 0.482-0.510, 0.511-0.542입니다. 같은 줄의 mm 칸은 웹 페이지에서 10.1-10.7, 10.8-11.4, 11.5-12.2, 12.3-12.9, 13.0-13.7이고, 2019년 무렵 4쪽짜리 시트에서는 10.1-10.7, 10.7-11.4, 11.4-12.2, 12.2-12.9, 12.9-13.7로 앞줄의 끝과 다음 줄의 시작이 같은 숫자입니다. 0.425 in는 10.79 mm이므로 인치가 원래 값이고 mm 칸은 반올림해 환산한 값으로 보입니다(DMS 해석). 2019년 시트의 2872013은 .835-.889 in인데 mm 칸이 21.2-21.5로 인쇄돼 있습니다. 0.889 in는 22.58 mm이고 웹 페이지와 같은 시트의 Medium 표는 22.5라고 적습니다(DMS 계산).
+
+경계값이 두 줄에 모두 들어가는 예는 다른 제조사에도 있습니다. AFL의 Limited 데드엔드는 ADESE380/400C가 0.380-0.400 in이고 바로 다음 ADESE400/424C가 0.400-0.424 in입니다. AFL 현수 유닛은 ASN576/625가 14.6-15.9 mm, 다음 ASN626/675가 15.9-17.1 mm이며 마지막 줄은 0.960-0.1045로 인쇄돼 있습니다. Hubbell 현수 클램프 ASCF102는 10.0-15.0 mm, ASCF114는 15.0-20.0 mm이고 인치도 0.591이 두 줄에 모두 들어갑니다. 지름이 정확히 경계값인 케이블은 어느 쪽이 맞는지 문서에 없습니다. 케이블 사양서의 지름 허용 오차까지 더하면 두 줄에 걸칠 수 있으므로 경계 줄로 표시하고 선택 근거를 따로 적습니다(DMS 해석).
+
+반대로 줄 사이가 비어 있는 경우도 있습니다. Hubbell 2016년 카탈로그의 Lite Tension 데드엔드 AFWDEL100은 10-11 mm, AFWDEL101은 11.5-12.5 mm여서 11.0에서 11.5 mm 사이를 덮는 줄이 없고, 12.5-13 mm, 14-14.5 mm 사이도 비어 있습니다. 같은 카탈로그의 Limited Tension 줄은 AFWDEL108이 11.5-12.6, AFWDEL110이 12.5-13.6 mm로 12.5에서 12.6 mm가 겹치고, 111이 13.5-14.5, 112가 14.2-15.2 mm로 14.2에서 14.5 mm가 겹칩니다. 이 표에는 AFWDEL109가 없습니다. Xuchi의 현수 클램프 표는 12.1-12.7 mm 줄이 December 1–7로 인쇄돼 있습니다. 모델 번호가 1270이고 이웃 줄이 11.7-12.0과 12.8-12.9이며 TTF의 같은 줄이 12.1-12.7이므로 날짜 형식으로 바뀐 것으로 보입니다(DMS 해석). 같은 PLP 번호 체계처럼 보이는 MacLean 브라질의 IP-2875001에서 IP-2875007은 9.5에서 19.1 mm에 길이 28에서 49 in로 PLP Lite Tension 2875001에서 2875007 줄과 같지만, MacLean 쪽은 경간 200 m까지이고 PLP는 300 ft(91 m)까지입니다. 두 번호가 같은 제품인지는 문서만으로 알 수 없습니다(추가 검증 필요).
+
+| 문서 | 지름 줄에서 읽은 것 | 옮길 때 확인할 점 |
+| --- | --- | --- |
+| PLP 웹과 2019 시트 | mm 칸 시작값 10.8 대 10.7, 12.3 대 12.2 | 인치가 원본이고 mm는 환산값으로 보임 |
+| PLP 2872013 | .835-.889 in에 mm 21.2-21.5 | 22.6 mm와 맞지 않음(DMS 계산) |
+| AFL Limited·현수 | 0.400 in, 15.9 mm가 두 줄에 모두 있음 | 경계 줄로 표시 |
+| Hubbell 현수 | 15.0 mm가 ASCF102와 ASCF114 모두 | 허용 오차를 포함해 판단 |
+| Hubbell Lite·Limited | 11.0-11.5 mm 빈틈, 12.5-12.6 mm 겹침 | 줄 번호 109 없음 |
+| Xuchi | 12.1-12.7 mm가 December 1–7로 인쇄 | TTF의 12.1-12.7과 대조 |
+
+## 장력 등급의 숫자는 무엇에 대한 한도입니까?
+
+Limited, Medium 같은 장력 등급의 숫자는 케이블 시스템이 넘지 말아야 할 한도이며 부품이 끊어지는 값이 아닙니다. PLP의 FIBERLIGN 데드엔드는 Limited, Medium, Semi-High, High의 네 종류이고 2024년 카탈로그의 표는 Limited가 경간 600 ft(183 m), 최대 설치 장력(MIT, 포설·상시 축 방향 장력) 1,000 lb(4.4 kN), 최대 하중 시 장력(MLT, 작업·하중 축 방향 단기 장력) 2,500 lb(11.1 kN)이라고 적습니다. Medium은 2,000 lb와 4,000 lb(8.9 kN과 17.8 kN), Semi-High는 4,000 lb와 7,500 lb(17.8 kN과 33.4 kN), High는 2,000 lb 이상과 4,000 lb 이상입니다. 같은 표의 방전 흔적 방지(track-resistant) 케이블 호환 열은 Limited와 Semi-High가 아니오, Medium과 High가 예입니다. 2026년 카탈로그의 Lite Tension 데드엔드는 300 ft(91 m)에 MIT 600 lb(2.7 kN), MLT 800 lb(3.5 kN)입니다.
+
+PLP 2019년 시트는 이 등급에 고정 강도를 줄 수 없다고 적습니다. Limited와 Medium 모두 케이블 상표와 운용 조건에 따라 고정 성능이 달라지므로 특정 고정 강도 등급을 줄 수 없다는 문장입니다. 따라서 PLP 표의 2,500 lb를 부품 파단 값으로 읽지 않습니다. AFL은 같은 숫자를 쓰면서 부품 강도를 따로 적습니다. AFL의 Limited, Medium, Semi-High 성형 와이어 데드엔드는 MIT와 MLT가 1,000과 2,500, 2,000과 4,000, 4,000과 7,500 lb이고 부품 강도는 6,500, 6,500, 15,000 lb(28.9, 28.9, 66.7 kN)입니다. 부품 강도를 하중 시 장력으로 나누면 2.6배, 1.63배, 2.0배이고 Limited와 Medium의 부품 강도는 같습니다(DMS 계산). Hubbell은 Lite 300 ft에 600과 800 lb, Limited 500 ft(152 m)에 1,000과 2,500 lb, Medium 1,100 ft(335 m)에 최대 2,000과 4,000 lb라고 적어, 같은 이름의 Limited라도 PLP는 600 ft이고 Hubbell은 500 ft입니다. 이 숫자들이 제조사 주장인지 시험 성적서가 있는지는 문서에서 확인하지 못했습니다.
+
+케이블 쪽 숫자도 따로 봅니다. Prysmian의 ezSPAN 표에서 12-72심 케이블은 경간 500 ft까지 최대 정격 케이블 하중(MRCL) 1,025 lb, 600 ft에서 1,115 lb, 700 ft에서 1,295 lb이고, 쓰는 PLP 데드엔드는 600 ft까지 2872004C1E1, 700 ft부터 2872100C1E1입니다. PLP 표에서 2872004는 Limited 줄, 2872100은 Medium 줄입니다(DMS 대조). Prysmian 설치 지침은 데드엔드 선택이 케이블 지름과 경간뿐 아니라 최대 설치 장력과 MRCL에도 달려 있고 하드웨어 제조사 지침이 우선한다고 적습니다. AFL의 ADSS 설치 안내서는 포설 중 최대 장력을 케이블 정격 파단 강도(RBS)의 20%로 두고 MRCL을 어떤 기상 조건에서도 넘기지 말라고 적습니다. 케이블의 MRCL이나 RBS와 데드엔드 등급의 MIT·MLT는 이름이 다르므로 같은 열에 놓고 크기를 비교하지 않고 각각 따로 적습니다(DMS 해석).
+
+| 문서 | 등급 | 경간 | 최대 설치 장력과 하중 시 장력 |
+| --- | --- | --- | --- |
+| PLP 2024 | Limited | 600 ft | 1,000 lb와 2,500 lb |
+| PLP 2024 | Medium·Semi-High | 적혀 있지 않음 | 2,000과 4,000 lb, 4,000과 7,500 lb |
+| AFL | Limited·Medium·Semi-High | 적혀 있지 않음 | 같은 숫자에 부품 강도 6,500·6,500·15,000 lb |
+| Hubbell | Lite·Limited·Medium | 300·500·1,100 ft | 600과 800, 1,000과 2,500, 2,000까지와 4,000까지 |
+
+## 고정력과 파단 강도 숫자는 무엇의 기준입니까?
+
+숫자 앞의 이름이 파단인지 고정인지 수직 하중인지 정하고, 같은 이름끼리만 대조합니다. 한 중국 공급사 카탈로그(43쪽)는 장력 클램프에 고정 강도(grip force) 10, 20, 30, 40, 50, 70 kN을 적고 권장 경간을 100 m 이하, 200 m 이하, 400 m 이하, 400-600 m, 700 m 이하, 700-1,200 m로 붙입니다. 같은 카탈로그의 현수 클램프는 파단 강도 10, 20, 40, 50, 70, 100 kN 초과에 경간 100 m 이하에서 1,000 m 초과까지입니다. 같은 40 kN이 장력 클램프에서는 400-600 m이고 현수 클램프에서는 400 m 이하입니다. Henvcon은 고정 강도 20 kN을 경간 200-300 m, 40 kN을 400-500 m로 적고, BEH는 파단 강도 10 kN을 100-200 m로 적습니다. 위 카탈로그의 10 kN은 100 m 이하입니다. kN 숫자만으로 경간을 정하면 틀립니다.
+
+일부 제조사는 숫자 대신 비율을 적습니다. Sun Telecom은 현수 클램프의 고정 강도를 케이블 RTS의 10-20% 이상이라고 적고, Xuchi는 정격 인장 강도의 18% 초과라고 적습니다. 케이블 RTS가 40 kN인 가상 케이블이라면 10-20%는 4-8 kN, 18%는 7.2 kN입니다(DMS 계산, 가상 조건). 이 비율은 케이블의 RTS를 알아야 kN이 되므로 사양서의 숫자 하나로 옮기지 않습니다. AFL 웨지 데드엔드는 고정 강도를 MRCL의 100%로 적고, 2026년 2월 12일 Rev 7은 10 in 조립이 최대 1,500 lb, 16 in 조립이 최대 3,000 lb라는 한도를 붙입니다. 2025년 3월 19일 Rev 6은 고정 강도 줄에 이 한도가 없고 1,500 lb는 Mini-Span 적용 줄에, 3,000 lb는 16 in 이중 외피 주문 정보에 따로 적혀 있습니다. Rev 7은 한도를 고정 강도 줄로 옮기고 10 in 주문 정보에 1,500 lb를 추가했으며, Rev 6에 있던 웨지형이 나선형 데드엔드보다 안전하다는 문장은 Rev 7에 없습니다. Hubbell 웨지 데드엔드는 몸체 극한 강도를 750 lbf(6-10 mm)와 1,650 lbf(10-19 mm), 즉 3.3 kN과 7.3 kN으로 적고 경간은 325 ft(99 m)까지입니다. 같은 쪽 첫 줄은 0.236에서 0.787 in 케이블이라고 적지만 표의 마지막 줄은 0.748 in(19 mm)입니다.
+
+현수 클램프의 수직 쪽 숫자도 이름이 다릅니다. Hubbell ASCF102와 ASCF114는 몸체 극한 강도 3,000 lb(13.3 kN), AFL 현수 유닛은 수직 하중 정격 5,000 lb(22.2 kN), Sun Telecom은 수직 파단 하중 14 kN 이상(3,147 lb)과 50 kN 이상(11,240 lb)입니다. Hubbell 걸이형 클램프는 450 lbf(2.0 kN)입니다. AFL 현수 유닛 시트는 미끄럼 강도(slip strength)를 필요한 경우 문의하라고 적고 수치가 없습니다. 미끄럼 강도를 적지 않은 시트에서는 이 줄을 빈칸으로 두고 추가 검증 필요로 표시합니다.
+
+| 문서 | 숫자 | 이름 | 같이 적힌 경간 |
+| --- | --- | --- | --- |
+| 중국 공급사 카탈로그 | 40 kN | 장력 클램프 고정 강도 | 400-600 m |
+| 같은 카탈로그 | 40 kN | 현수 클램프 파단 강도 | 400 m 이하 |
+| Henvcon | 20 kN | 데드엔드 고정 강도 | 200-300 m |
+| BEH | 10 kN | 파단 강도 | 100-200 m |
+| Sun Telecom | 14·50 kN 이상 | 수직 파단 하중 | 100·200 m |
+| AFL 웨지 Rev 7 | MRCL의 100% | 고정 강도, 1,500 lb와 3,000 lb 한도 | 적혀 있지 않음 |
+| Hubbell 현수 | 3,000 lb | 몸체 극한 강도 | 600 ft |
+
+## 경간과 선로 각도에서 현수와 데드엔드는 어디서 갈립니까?
+
+경간은 하중 조건과 함께, 각도는 상한 숫자와 함께 옮깁니다. 현수 클램프의 각도 상한은 Hubbell이 20도 미만이고 그보다 크면 이중 데드엔드나 가짜 데드엔드를 쓰라고 적습니다. AFL 현수 유닛은 최대 선로 각도 30도이고, Siber는 직선 철탑이나 회전각 25도 이하 철탑이라고 적습니다. 데드엔드 쪽은 Northern Powergrid가 선로 각도가 30도를 넘거나 트러니언 클램프를 쓰면 22도를 넘는 곳, 도로·하천·철도 횡단에 쓴다고 적고 Prysmian도 30도를 넘는 곳이라고 적습니다. BEH 데드엔드는 최대 선로 모서리를 25도 미만으로 적습니다. 20도, 22도, 25도, 30도가 서로 다른 기준의 숫자이므로 어느 부속을 쓸지는 현수·데드엔드 각각의 상한을 같이 적어서 정합니다.
+
+경간은 AFL 현수 유닛이 NESC Heavy 600 ft(200 m), Medium 900 ft(274 m), Light 1,200 ft(365 m)로 하중 지역에 따라 다르게 적습니다. Hubbell 현수는 600 ft(183 m)까지이고 Sun Telecom은 100 m, 200 m, 300-600 m, TTF 단층 현수는 200-300 m와 300-400 m입니다. 같은 Xuchi 쪽 안에 현수 클램프는 100 m 이내, 단층 프리폼 현수는 100-200 m 또는 200-400 m, 이중 프리폼은 1,000 m까지라는 문장과 표의 200-300 m, 300-400 m가 함께 있습니다. 데드엔드는 PLP Limited가 600 ft이고 2019년 시트는 300-600 ft(91-183 m)를 일반적인 최대 경간으로 적으며, Hubbell은 Lite 300 ft, Limited 500 ft, Medium 1,100 ft, 웨지 325 ft입니다. MacLean은 200 m까지, TTF와 Henvcon의 중·장경간 줄은 200에서 500 m까지입니다. 예를 들어 200 m 경간은 약 656 ft이므로 AFL 현수의 Heavy 600 ft를 넘고 Medium 900 ft 안에 들어갑니다(DMS 계산). 하중 지역을 모르면 이 경간은 판정하지 않습니다.
+
+| 문서 | 현수 클램프의 각도 | 경간 |
+| --- | --- | --- |
+| Hubbell | 20도 미만 | 600 ft까지 |
+| AFL | 최대 30도 | 600·900·1,200 ft(NESC 하중 지역별) |
+| Siber | 25도 이하 | 300 m용 |
+| Northern Powergrid | 데드엔드는 30도 초과, 트러니언은 22도 | 적혀 있지 않음 |
+| BEH 데드엔드 | 모서리 25도 미만 | 200 m 미만 |
+
+## 재사용과 외피 호환, 연결 부품 정격은 어떻게 적혀 있습니까?
+
+재사용은 횟수와 목적이 같이 적혀야 합니다. PLP 2019년 시트는 설치한 구조 보강 로드와 데드엔드 부품을 위치를 바꾸는 용도로 한 번 풀어 다시 설치할 수 있고 그 뒤에는 재사용하지 말라고 적습니다. AFL은 데드엔드 부품이 최초 설치 중 한 번 재사용될 수 있다고 적고, Northern Powergrid는 접착과 모래알이 닳으므로 성형 데드엔드를 두 번까지만 적용하라고 적습니다. 같은 한 번이라도 PLP는 위치 조정용이고 AFL은 최초 설치 중이며 Northern Powergrid는 두 번이어서 현장 규칙으로 옮길 때 어느 문서의 기준인지 적습니다.
+
+외피 호환도 이름이 다릅니다. PLP는 Limited와 Semi-High를 방전 흔적 방지 케이블에 쓰지 못하는 줄로 표시하고, AFL 현수 유닛은 방전 흔적 방지 케이블에 쓰지 말라고 적으며 AFL 웨지는 폴리에틸렌 외피, 저전압 환경 전용이라고 적습니다. Hubbell 웨지는 이중 외피 케이블에 권장하고 단일 외피는 제조사에 문의하라고 적습니다. 연결 부품도 따로 확인합니다. PLP 카탈로그의 팀블 아이 TE-5는 15,000 lb와 67 kN, 팀블 클레비스 TC-FO는 13,000 lb와 58 kN으로 적혀 있어 숫자가 맞습니다. 그러나 연장 링크 E1과 5/8 in 아이 너트는 12,500 lb와 67 kN으로 적혀 있는데 12,500 lb는 55.6 kN입니다(DMS 계산). 같은 표의 E2는 25,000 lb와 111 kN으로 맞습니다. 어느 숫자가 맞는지는 문서만으로 알 수 없어 추가 검증 필요로 둡니다.
+
+## 사양서를 옮기고 비교하는 순서는 무엇입니까?
+
+지름 경계, 장력 등급, 하중 이름, 경간·각도·재사용의 순서로 나누어 적습니다.
+
+![ADSS 데드엔드와 현수 클램프 사양서를 지름 경계·장력 등급·하중 이름·경간과 각도 순서로 읽는 개념도](/images/education/optical-training/adss-dead-end-suspension-clamp-datasheet-diameter-range-boundary-tension-class-holding-strength-basis-span-line-angle-readout/concept-ko.svg)
+
+- 케이블 지름을 측정값과 허용 오차까지 적고 사양서 줄의 경계값과 빈틈, 겹침을 표시합니다
+
+- 장력 등급의 숫자는 최대 설치 장력과 하중 시 장력으로, 부품 강도는 따로 적고 케이블의 MRCL·RBS와 섞지 않습니다
+
+- 파단·고정·수직 하중·비율 숫자는 이름과 문서 날짜와 함께 적고 경간과 각도 상한을 같은 줄에 옮깁니다
+
+이 순서는 제품을 평가하는 것이 아니라 사양서의 숫자를 같은 기준으로 옮기는 방법입니다. ADSS 케이블 자체의 경간·하중 읽기는 11월 15일 [ADSS 케이블 사양서 교안](/education/optical-training/adss-cable-datasheet-span-loading-case-sag-allowable-tension-readout)에서, 포설 중 견인 그립은 12월 6일 [풀링 그립 사양서 교안](/education/optical-training/fiber-cable-pulling-grip-break-away-swivel-datasheet-diameter-range-breaking-strength-working-load-break-tolerance-readout)에서 다뤘습니다. 현장 교육 과정은 [광통신 현장 교육](/education/optical-training)에서 안내합니다.
+
+![AFL와 Hubbell 문서에서 같은 부속에 함께 적힌 서로 다른 하중 숫자와 그 이름을 나란히 놓은 막대 그림](/images/education/optical-training/adss-dead-end-suspension-clamp-datasheet-diameter-range-boundary-tension-class-holding-strength-basis-span-line-angle-readout/bars-ko.svg)
+
+- 각 줄의 위 막대와 아래 막대는 같은 문서에 함께 적힌 서로 다른 이름의 하중이며 이름이 막대 옆에 있습니다
+
+- AFL의 세 등급은 하중 시 장력보다 부품 강도가 크지만 두 숫자는 쓰임이 다르므로 한쪽을 다른 쪽의 여유로 읽지 않습니다
+
+- 문서가 다르면 이름과 조건이 다르므로 다른 문서의 막대를 같은 한계로 비교하지 않습니다
+
+## 사양서끼리 맞지 않는 줄은 어떻게 처리합니까?
+
+문서에 적힌 대로 옮기고 어긋나는 줄을 표시합니다. 이번에 읽은 문서에서 어긋난 줄은 다음과 같습니다.
+
+| 대상 | 읽은 문서 | 어긋나는 점 |
+| --- | --- | --- |
+| PLP 지름 mm | 웹은 10.8-11.4 | 2019 시트는 10.7-11.4로 앞줄 끝과 같은 숫자 |
+| PLP 2872013 | .835-.889 in | mm 칸이 21.2-21.5이고 웹과 Medium 표는 22.5 |
+| AFL 데드엔드·현수 | 0.400 in와 15.9 mm | 두 줄에 모두 들어감, 마지막 줄 0.960-0.1045 |
+| Hubbell Lite·Limited | 줄 번호 109 없음 | 11.0-11.5 mm 빈틈, 12.5-12.6 mm 겹침 |
+| Hubbell 웨지 | 본문 0.236-0.787 in | 표의 마지막 줄은 0.748 in |
+| Xuchi 표와 본문 | 12.1-12.7 mm가 December 1–7 | 경간 문구도 100 m 이내와 200-400 m가 함께 있음 |
+| AFL 웨지 | Rev 7은 고정 강도 줄에 1,500 lb·3,000 lb 한도 | Rev 6은 이 줄에 한도가 없고 적용·주문 정보에만 적음 |
+| PLP 연장 링크 E1 | 12,500 lb와 67 kN | 12,500 lb는 55.6 kN |
+| 같은 10 kN | 한 카탈로그 100 m 이하 | BEH 100-200 m |
+| 재사용 횟수 | PLP·AFL 한 번 | Northern Powergrid 두 번 |
+
+이번 자료의 한계도 있습니다. 읽은 문서는 제조사·공급사 카탈로그와 사업자 설치 지침 등 23건이며 IEEE 1222와 NESC 본문은 읽지 못했습니다. 시험 성적서와 부품별 파단 시험은 읽지 못했고 제조사 주장은 그대로 제조사 주장으로 적었습니다. AFL 부품 강도와 PLP 등급의 숫자가 같은 시험에서 나왔는지는 알 수 없습니다. 계산은 DMS 계산이며 실제 부속을 시험한 것이 아닙니다. 어긋난 줄은 제조사에 문의하지 않고 인쇄된 대로 적었습니다.
+
+## 업무 점검표
+
+- 케이블 지름의 측정값과 허용 오차를 적고 사양서 줄의 경계값, 빈틈, 겹침을 표시했습니까?
+
+- 장력 등급의 숫자를 최대 설치 장력과 하중 시 장력으로 옮기고 부품 강도, 케이블의 MRCL·RBS와 섞지 않았습니까?
+
+- 파단·고정·수직 하중·비율 숫자의 이름과 문서 날짜, 짝이 되는 경간을 한 줄에 적었습니까?
+
+- 현수와 데드엔드의 선로 각도 상한, NESC 같은 하중 지역 조건을 적고 20도·25도·30도를 한 기준으로 합치지 않았습니까?
+
+- 재사용 횟수의 목적, 방전 흔적 방지·외피 호환, 연결 부품(팀블·링크·아이 너트)의 정격 이름을 적고 어긋난 줄을 따로 표시했습니까?
+
+## 확인 문제와 정답
+
+### 1. 데드엔드 표에 2,500 lb라고 적혀 있습니다. 부품이 2,500 lb에서 끊어진다는 뜻입니까?
+
+정답·해설: 아닙니다. PLP와 AFL 모두 Limited의 2,500 lb를 최대 하중 시 장력으로 적고, AFL은 부품 강도를 6,500 lb로 따로 적으며 PLP는 특정 고정 강도 등급을 줄 수 없다고 적습니다. 숫자의 이름을 옮기고 케이블의 MRCL과 따로 대조합니다.
+
+### 2. 케이블 지름이 15.0 mm입니다. Hubbell ASCF102(10.0-15.0 mm)와 ASCF114(15.0-20.0 mm) 중 어느 쪽입니까?
+
+정답·해설: 사양서만으로 정하지 않습니다. 두 줄 모두 15.0 mm를 포함하고 경계값이 어느 줄인지 적혀 있지 않습니다. 케이블의 지름 허용 오차를 포함해 경계 줄로 표시하고 선택 근거를 적습니다(가상 조건).
+
+### 3. 200 m 경간에 선로 각도 25도인 구간이 있습니다(가상). Hubbell과 AFL 현수 클램프 중 어느 쪽을 쓸 수 있습니까?
+
+정답·해설: 문서만으로 정하지 않습니다. Hubbell은 20도 미만이고 그보다 크면 이중 데드엔드나 가짜 데드엔드라고 적습니다. AFL은 30도까지이지만 200 m는 약 656 ft로 NESC Heavy 600 ft를 넘고 Medium 900 ft 안이므로 하중 지역을 확인해야 하고 폴리에틸렌 외피 케이블 전용입니다. 각도와 경간, 외피 조건을 같은 줄에 옮겨 판단합니다.
+
+## 출처와 판본
+
+- [Preformed Line Products (PLP): FIBERLIGN Dielectric Dead-End web page (날짜 표시 없음(쪽 아래 © 2025, 2026-12-22에 읽음))](https://plp.com/energy/fiber-optics/adss-cable-solutions/dead-ends/fiberlign-dielectric-dead-end) · 4가지 이중층 데드엔드 종류(Limited·Medium·Semi-High·High), 카탈로그 번호별 케이블 지름 범위(인치·mm)와 색 구분, 2872000이 9.4-10.1 mm, 2872013이 21.2-22.5 mm, 표에 없는 케이블은 PLP에 문의하라는 각주
+
+- [Preformed Line Products (PLP): FIBERLIGN Dielectric Dead-end for ADSS, Fiber Networks Section 25 (4 pages, EN-CA-1016-2) (EN-CA-1016-2판(문서에 날짜 없음, 검색 정보상 2019-10))](https://plp.com/images/pdfs/Energy/Fiber_Optics/Hardware_for_ADSS/Fiberlign_Dielectric_Dead-end_ADSS/Fiberlign_Dielectric_Dead_ends_for_adss_FiberNetCat-Sec_25.pdf) · Limited·Medium·High 데드엔드에는 특정 고정 강도 등급을 줄 수 없다는 문장, Limited의 초기 1,000 lb·하중 시 2,500 lb 장력과 300-600 ft 경간, Medium 2,000·4,000 lb, 끝점이 겹치는 mm 지름 표(10.7·11.4·12.2·12.9)와 .835-.889 in인 2872013이 21.2-21.5 mm로 인쇄된 줄, 위치 조정용으로 한 번 풀어 다시 감을 수 있고 그 뒤에는 재사용하지 않는다는 문장
+
+- [Preformed Line Products (PLP): FIBERLIGN ADSS Hardware Product Catalog CO-CA-1023-4 (8 pages read) (CO-CA-1023-4판(검색 정보상 2024-04))](https://images.salsify.com/image/upload/s--Ajv7-FF4--/d732cf02696d2cb8b4ffb9bd4c63a474912e8e9a.pdf) · 데드엔드 종류 표(Limited 600 ft·1,000/2,500 lb, Medium 2,000/4,000 lb, Semi-High 4,000/7,500 lb, High 2,000+/4,000+ lb)와 방전 흔적 방지(track-resistant) 케이블 호환 열, 연장 링크 E1이 12,500 lb와 67 kN으로, E2가 25,000 lb와 111 kN으로 인쇄된 줄, 팀블 클레비스 정격
+
+- [Preformed Line Products (PLP): FIBERLIGN Lite Tension Dead-End, catalog CO-CA-1023-5 pages 16 to 19 (CO-CA-1023-5판 16–19쪽(검색 정보상 2026-04))](https://cdn-storage-product-mdm-dam-prod-eastus-01.azureedge.net/pdf/D12000156117261.pdf) · 300 ft·초기 600 lb·하중 시 800 lb용 Lite Tension 데드엔드, 9.5–19.6 mm를 덮는 2875001–2875007과 색 구분, 아이 너트와 연장 링크가 12,500 lb와 67 kN으로 인쇄된 줄
+
+- [AFL: Fiber Optic Cable Accessories catalog (146 pages, file dated 2026-12-08; pages 37 to 41 read) (2026-12-08 파일, 37–41쪽 판본 Rev 4·7·11·12(2026-02-12 또는 2025-06-25))](https://afl-delivery.stylelabs.cloud/api/public/content/AFL-Fiber-Cable-Accessories.pdf?v=83a7568c) · 웨지 데드엔드 Rev 7(10 in 조립은 최대 1,500 lb, 16 in는 최대 3,000 lb까지 MRCL의 100% 고정), 임시 그립 2,500 lb 또는 MRCL의 50%, Limited(Rev 11, 2025-06-25)·Medium(Rev 11)·Semi-High(Rev 12) 성형 와이어 데드엔드의 부품 강도 6,500·6,500·15,000 lb와 최대 초기·하중 시 장력, 한 번 재사용 문장, 케이블 지름 표
+
+- [AFL: ADSS hardware catalog file (25 pages, wedge dead end page at Rev 6) (Rev 6(2025-03-19), 파일 게시일 검색 정보상 2025-09-22)](https://afl-delivery.stylelabs.cloud/api/public/content/AFL-Fiber-Optic-Hardware-ADSS?v=7dc97acf) · 같은 웨지 데드엔드의 Rev 6 판(MRCL의 100% 고정, 파운드 한도 없음), Rev 7에는 없는 웨지형이 나선형 데드엔드보다 안전하다는 문장, MRCL 100%에서 최대 감쇠 변화 0.05 dB
+
+- [AFL: ADSS Suspension Unit web page and specification sheet PP-3-00004 Rev 6 (Rev 6(2025-06-25), 웹 쪽은 검색 정보상 2026-09)](https://www.aflglobal.com/en/products/conductor-accessories/fiber-optic-cable-hardware/adss-hardware/adss-suspension-unit) · 경간 정격 600 ft(NESC Heavy)·900 ft(Medium)·1,200 ft(Light), 수직 하중 5,000 lb, 최대 선로 각도 30도, 폴리에틸렌 외피 전용이며 방전 흔적 방지 케이블에는 쓰지 말라는 문구, 미끄럼 강도는 문의 요청, 15.9 mm가 한 줄의 끝이자 다음 줄의 시작인 ASN 지름 표와 0.960-0.1045로 인쇄된 마지막 줄
+
+- [AFL: ADSS Wedge Dead End web page (날짜 표시 없음(검색 정보상 2026-09, 2026-12-22에 읽음))](https://www.aflglobal.com/en/products/conductor-accessories/fiber-optic-cable-hardware/adss-hardware/adss-wedge-dead-end) · 13–22.6 mm 케이블에 MRCL의 100% 고정, 최대 감쇠 변화 0.05 dB, 표준 폴리에틸렌 케이블 전용이며 Rev 7의 파운드 한도는 없음
+
+- [AFL: Installing ADSS, Quick Reference Guide (3 pages) (2.07.23판)](https://learn.aflglobal.com/_pfcdn/assets/preprocessed/11221/ed3aeb11-8720-415b-8fbc-b9a316d73037/ed3aeb11-8720-415b-8fbc-b9a316d73037.ff1f6592-6f05-4606-ac5c-8bef8e392c77) · 하드웨어는 ADSS 케이블 지름 범위에 맞아야 한다는 문구, 최대 포설 장력 RBS의 20%, 데드엔드에서 데드엔드까지 새그·장력 작업 시 30도 넘는 선로 각도 회피, 가장 긴 경간 기준 새그, MRCL 초과 금지
+
+- [Hubbell Power Systems: ADSS Suspension Clamps SF_05_052_E (1 page) (SF_05_052_E(2015년판))](https://hubbellcdn.com/literature/SF05052E%20ADSS%20Suspension%20Clamps.pdf) · ASCF102는 10.0-15.0 mm, ASCF114는 15.0-20.0 mm, 몸체 극한 강도 3,000 lb, 600 ft까지 경간의 직선 현수, 선로 각도 20도 미만이고 그 이상은 이중 데드엔드나 가짜 데드엔드
+
+- [Hubbell Power Systems: ADSS Communication Hardware catalog, March 2016 (16 pages; pages 7 and 9 to 13 read) (2016년 3월판)](https://assetcloud.roccommerce.net/files/_smcelectric/4/8/2/hubbell_power_systems_afwsus104_catalog.pdf) · 웨지 데드엔드 몸체 극한 강도 750·1,650 lbf(325 ft까지 경간), 걸이형 클램프 450 lbf, Lite(300 ft·600/800 lb)·Limited(500 ft·1,000/2,500 lb)·Medium(1,100 ft·최대 2,000/4,000 lb) 성형 와이어 데드엔드, 빈틈이 생기거나 겹치는 지름 범위 줄
+
+- [Prysmian North America: ezSPAN ADSS cable web page (span, OD, MRCL and PLP hardware part number table) (검색 정보상 2023-03(2026-12-22에 읽음))](https://na.prysmian.com/product-center/digital-solutions/ezspan-adss-cable) · 경간별 케이블 MRCL(예: 12-72심 500 ft까지 1,025 lb, 700 ft에서 1,295 lb)과 줄마다 쓰는 PLP 데드엔드 번호(600 ft까지 2872004C1E1, 700 ft부터 2872100C1E1)
+
+- [Prysmian North America: All Dielectric Self Supporting (ADSS) Fiber Optic Cable Installation (15 pages) (2018-02-13판)](https://na.prysmian.com/sites/na.prysmian.com/files/media/documents/Install%2022%20ADSS%202018-02-13.pdf) · 하드웨어 제조사 지침이 우선한다는 문장, 데드엔드 선택이 최대 설치 장력과 최대 정격 케이블 하중에도 달려 있다는 문장, 케이블 각도가 30도를 넘는 곳의 데드엔드, SRL과 데드엔드 그립 구성
+
+- [Northern Powergrid: Code of Practice for the Installation of ADSS Fibre Optic Cable, NSP/004/125 version 1.0 (2024년 3월(1.0판))](https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/document_library/files/50c35514a9b0f1e884330ff9337aca67) · 선로 각도가 30도(트러니언 클램프를 쓰면 22도)를 넘거나 도로·하천·철도 횡단일 때의 데드엔드, 성형 데드엔드는 모래알과 접착제가 닳아 두 번까지만 적용한다는 문장, SRL·데드엔드 그립·팀블 클레비스 설명
+
+- [Battle Electrical Hardware (BEH): ADSS Fiber Optic Dead End, 200 m span (product page) (검색 정보상 2026-07(2026-12-22에 읽음))](https://usa-beh.com/en/producto/model-for-fiber-optical-adss-adss-span-200m) · 단층 유전체 장력 클램프, 파단 강도 10 kN, 경간 100-200 m와 최대 경간 200 m 미만, 최대 선로 모서리 25도 미만, 10.2–32.7 mm를 덮는 19개 모델과 색 구분
+
+- [TTF Power: Helical Deadend Clamps for ADSS Cable (product page) (검색 정보상 2022-08(2026-12-22에 읽음))](https://ttfpower.com/helical-deadend-clamps-for-adss-cable) · 9.0–17.0 mm용 단경간 SSD015 계열과 기준 경간 200-300·300-400·400-500 m인 중·장경간 MLSD020·030·040 계열
+
+- [TTF Power: Helical Suspension Set for ADSS (product page) (검색 정보상 2022-08(2026-12-22에 읽음))](https://ttfpower.com/helical-suspension-set-for-adss) · 경간 200-300·300-400 m용 단층 현수 세트 SLSS300·SLSS400과 12.1-12.7 mm 줄
+
+- [Guangdong Henvcon Electric Power Technology: Optical cable fittings product catalogue (39 pages) (검색 정보상 2019-10)](https://cdn.asp.events/CLIENT_CL_EE_E92EC48A_9F42_8E1E_7106D5CAFEEF513B/sites/Enlit-Europe-2022/media/libraries/exhibitor-brochures/27672-Product-Catalogue-of-Henvcon.pdf) · 단경간·중장경간 ADSS 데드엔드와 고정 강도(grip strength) 열(200-300 m는 20 kN, 400-500 m는 40 kN), 100 m 이내 직선 현수와 200 m 이내 단층 프리폼 현수
+
+- [Hebei Xuchi Electric Power Technology: ADSS Suspension Clamp (product page) (날짜 표시 없음(2026-12-22에 읽음))](https://www.xuchipower.com/products_details/ADSS-Suspension-Clamp.html) · 정격 인장 강도의 18% 초과 고정력, 한 쪽 안에 적힌 100 m 이내·100–200 m·200–400 m·1,000 m까지 경간 문구, 12.1-12.7 mm 줄이 December 1-7로 인쇄된 표
+
+- [Sun Telecom: SUN-ADSS-SC Series Suspension Clamp (product page) (날짜 표시 없음(2026-12-22에 읽음))](https://en.suntelecom.cn/SUN-ADSS-SC-Series-Suspension-Clamp.html) · 100·200·300-600 m에 수직 파단 하중 14·50·50 kN, 케이블 RTS의 10–20%인 고정 강도, 등급마다 다른 케이블 지름 범위(9.0-11.9 mm 대 11.2-13.3 mm)
+
+- [Globalso supplier file: ADSS and OPGW Fittings (43-page catalogue) (검색 정보상 2020-07, 파일 올림 2024-06)](https://file.globalso.com/file_manage/126/20240617/adss-and-opgw-fittings.pdf) · 고정 강도 10·20·30·40·50·70 kN 장력 클램프와 파단 강도 10·20·40·50·70·100 kN 초과 현수 클램프, 각각 권장 경간과 색 구분 케이블 지름 표, 25도 미만 모서리용 현수 클램프
+
+- [Siber Communication: ADSS suspension clamp (product page) (날짜 표시 없음(2026-12-22에 읽음))](https://en.sab-hey.com/product/84.html) · 300 m 경간용 프리폼 현수 클램프의 9.8–18.1 mm 구간 8단계(폭 1.0–1.2 mm), 직선 철탑 또는 회전각 25도 이하 철탑용, 지름 범위와 경간이 모델 번호에 들어감
+
+- [MacLean Power Systems Brazil: Dielectric Dead End for ADSS (product page and catalogue sheet 37_IP) (검색 정보상 2024-04(제품 쪽))](https://www.macleandobrasil.com/en/product/dielectric-dead-end-for-adss) · 200 m까지 경간의 ADSS 케이블 앵커링, 9.5–19.1 mm를 덮는 IP-2875001–IP-2875007과 PLP Lite Tension 2875001–2875007 줄과 같은 28–49 in 길이, 오른손 방향 감김이 표준
+
+## 다음에 볼 교안
+
+- [ADSS 케이블 사양서 판독](/education/optical-training/adss-cable-datasheet-span-loading-case-sag-allowable-tension-readout)
+
+- [풀링 그립·브레이크어웨이 스위벨 사양서 판독](/education/optical-training/fiber-cable-pulling-grip-break-away-swivel-datasheet-diameter-range-breaking-strength-working-load-break-tolerance-readout)
+
+- [광통신 현장 교육 과정 안내](/education/optical-training)

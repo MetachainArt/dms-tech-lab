@@ -1,0 +1,213 @@
+---
+title: "Reading ADSS Dead-End and Suspension Clamp Datasheets: Diameter Range Boundaries, Tension Class, Holding Strength Basis, Span, and Line Angle"
+date: "2026-12-22"
+desc: "A 10-minute lesson on reading ADSS dead-end and suspension clamp datasheets: which row a boundary value in the cable diameter range belongs to, how maximum installation and loaded tension differ from component strength, which name and span each breaking, grip and vertical load number is tied to, and how to copy the 20, 22, 25 and 30 degree line angles at which suspension changes to dead-end together with reuse and jacket conditions. It compares PLP, AFL, Hubbell, Prysmian, Northern Powergrid and Chinese supplier catalogues and shows how to copy a datasheet in the order diameter boundary, tension class, load name, then span and angle."
+coverImage: "/images/education/optical-training/adss-dead-end-suspension-clamp-datasheet-diameter-range-boundary-tension-class-holding-strength-basis-span-line-angle-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+An ADSS dead-end (a formed-wire fitting that anchors the end of a cable to a pole or tower) or suspension clamp (the fitting that hangs the cable along a straight run) datasheet states cable diameter range, tension class, holding strength, span and line angle on different bases in each document, so copying the numbers alone goes wrong. In the documents read for this lesson the same diameter boundary sometimes sits in two rows and sometimes falls into a gap between rows. PLP says no specific holding strength rating can be given for its dead-ends, while other catalogues print breaking or grip strength from 10 kN to over 100 kN. The line angle at which a design moves from suspension to dead-end was 20, 22, 25 or 30 degrees depending on the document. When you copy a datasheet, write down which row a boundary diameter belongs to, the name of every load number, the span and angle conditions, and the reuse and jacket conditions, and mark the lines that disagree.
+
+Based on public documents checked on 22 December 2026.
+
+## Learning objectives
+
+- Check which row a boundary value in the cable diameter range belongs to, and whether rows leave gaps or overlap.
+
+- Copy the maximum installation tension, loaded tension, component strength, breaking strength, grip strength and vertical load together with the name each document gives them.
+
+- Separate span, line angle, reuse count and jacket compatibility by document, and mark the lines that disagree.
+
+## Which row does a boundary value in the cable diameter range belong to?
+
+Do not decide a boundary value from the datasheet alone; mark it as a boundary row. ADSS fittings are split into part numbers and colours by cable diameter, and the numbers where one row meets the next are printed differently from document to document. PLP Limited Tension dead-ends 2872001 to 2872005 cover 0.400-0.424, 0.425-0.451, 0.452-0.481, 0.482-0.510 and 0.511-0.542 in. The mm column of the same rows reads 10.1-10.7, 10.8-11.4, 11.5-12.2, 12.3-12.9 and 13.0-13.7 on the web page, but 10.1-10.7, 10.7-11.4, 11.4-12.2, 12.2-12.9 and 12.9-13.7 in the four-page sheet of about 2019, where the end of one row equals the start of the next. Since 0.425 in is 10.79 mm, the inch value looks like the original and the mm column a rounded conversion (DMS interpretation). In that 2019 sheet row 2872013 is .835-.889 in with 21.2-21.5 mm printed, yet 0.889 in is 22.58 mm and the web page and the Medium table of the same sheet print 22.5 (DMS calculation).
+
+Other manufacturers also put a boundary into two rows. AFL Limited dead-end ADESE380/400C is 0.380-0.400 in and the next row ADESE400/424C is 0.400-0.424 in. The AFL suspension unit row ASN576/625 is 14.6-15.9 mm and the next, ASN626/675, is 15.9-17.1 mm, and the last row is printed 0.960-0.1045. Hubbell suspension clamp ASCF102 is 10.0-15.0 mm and ASCF114 is 15.0-20.0 mm, and 0.591 in is in both rows in inches too. For a cable whose diameter is exactly the boundary value the documents do not say which row applies. Once the diameter tolerance in the cable datasheet is added, it can straddle two rows, so mark it as a boundary row and write the reason for the choice separately (DMS interpretation).
+
+The opposite case, a gap between rows, also exists. In the March 2016 Hubbell catalogue the Lite Tension dead-end AFWDEL100 is 10-11 mm and AFWDEL101 is 11.5-12.5 mm, so no row covers 11.0 to 11.5 mm, and 12.5-13 mm and 14-14.5 mm are also empty. In the Limited Tension rows of the same catalogue AFWDEL108 is 11.5-12.6 mm and AFWDEL110 is 12.5-13.6 mm, overlapping by 12.5 to 12.6 mm, and 111 at 13.5-14.5 mm and 112 at 14.2-15.2 mm overlap by 14.2 to 14.5 mm. The table has no AFWDEL109. The Xuchi suspension clamp table prints the 12.1-12.7 mm row as December 1-7. The model number is 1270, the neighbouring rows are 11.7-12.0 and 12.8-12.9, and TTF prints the same row as 12.1-12.7, so it looks like a value converted to a date (DMS interpretation). MacLean Brazil catalogue numbers IP-2875001 to IP-2875007 cover 9.5 to 19.1 mm with lengths of 28 to 49 in, the same as PLP Lite Tension rows 2875001 to 2875007, but the MacLean page says spans up to 200 m while PLP says up to 300 ft (91 m). The documents alone do not show whether the two numbering schemes are the same product (further verification needed).
+
+| Document | What the diameter rows show | What to check when copying |
+| --- | --- | --- |
+| PLP web page and 2019 sheet | mm start values 10.8 against 10.7 and 12.3 against 12.2 | the inch value looks original and the mm value converted |
+| PLP 2872013 | .835-.889 in with 21.2-21.5 mm | does not match 22.6 mm (DMS calculation) |
+| AFL Limited and suspension | 0.400 in and 15.9 mm are in two rows | mark as a boundary row |
+| Hubbell suspension | 15.0 mm in both ASCF102 and ASCF114 | decide with the tolerance included |
+| Hubbell Lite and Limited | gap at 11.0-11.5 mm, overlap at 12.5-12.6 mm | row number 109 is missing |
+| Xuchi | 12.1-12.7 mm printed as December 1-7 | compare with TTF at 12.1-12.7 |
+
+## What is a tension class number a limit of?
+
+The numbers of classes such as Limited and Medium are limits the cable system must stay under, not the value at which the part breaks. The PLP FIBERLIGN dead-end comes in four types: Limited, Medium, Semi-High and High. The table in the 2024 catalogue gives Limited a span of 600 ft (183 m), a maximum installation tension (MIT, stringing or long-term axial tension) of 1,000 lb (4.4 kN) and a maximum loaded tension (MLT, working or loaded axial short-term tension) of 2,500 lb (11.1 kN). Medium is 2,000 and 4,000 lb (8.9 and 17.8 kN), Semi-High is 4,000 and 7,500 lb (17.8 and 33.4 kN), and High is 2,000 lb or more and 4,000 lb or more. The compatibility column for track-resistant cables says no for Limited and Semi-High and yes for Medium and High. The 2026 catalogue gives the Lite Tension dead-end 300 ft (91 m) with MIT 600 lb (2.7 kN) and MLT 800 lb (3.5 kN).
+
+The 2019 PLP sheet says no specific holding strength rating can be given for these classes. For Limited and Medium alike it says holding performance varies with the cable brand and operating conditions, so a specific holding strength rating is not possible. The 2,500 lb in the PLP table is therefore not read as a part breaking value. AFL uses the same numbers and prints the component strength separately. The AFL Limited, Medium and Semi-High formed wire dead-ends have MIT and MLT of 1,000 and 2,500, 2,000 and 4,000, and 4,000 and 7,500 lb, and component strengths of 6,500, 6,500 and 15,000 lb (28.9, 28.9 and 66.7 kN). Dividing component strength by loaded tension gives 2.6, 1.63 and 2.0, and Limited and Medium share the same component strength (DMS calculation). Hubbell gives Lite 300 ft with 600 and 800 lb, Limited 500 ft (152 m) with 1,000 and 2,500 lb, and Medium 1,100 ft (335 m) with up to 2,000 and 4,000 lb, so a Limited class is 600 ft at PLP and 500 ft at Hubbell. The documents read do not show whether these numbers are manufacturer claims or backed by test reports.
+
+Read the cable side separately. In the Prysmian ezSPAN table a 12-72 fibre cable has a maximum rated cable load (MRCL) of 1,025 lb up to 500 ft, 1,115 lb at 600 ft and 1,295 lb at 700 ft, and the PLP dead-end listed is 2872004C1E1 up to 600 ft and 2872100C1E1 from 700 ft. In the PLP tables 2872004 is a Limited row and 2872100 a Medium row (DMS cross-check). The Prysmian installation guide says dead-end selection depends not only on cable diameter and span but also on maximum installation tension and MRCL, and that the hardware manufacturer instructions take precedence. The AFL ADSS installation guide sets maximum stringing tension at 20% of the cable rated breaking strength (RBS) and says MRCL must never be exceeded under any weather condition. The MRCL or RBS of a cable and the MIT or MLT of a dead-end class carry different names, so they are not put in one column and compared by size; each is written separately (DMS interpretation).
+
+| Document | Class | Span | Maximum installation and loaded tension |
+| --- | --- | --- | --- |
+| PLP 2024 | Limited | 600 ft | 1,000 lb and 2,500 lb |
+| PLP 2024 | Medium and Semi-High | not stated | 2,000 and 4,000 lb, 4,000 and 7,500 lb |
+| AFL | Limited, Medium, Semi-High | not stated | same numbers, component strength 6,500, 6,500 and 15,000 lb |
+| Hubbell | Lite, Limited, Medium | 300, 500, 1,100 ft | 600 and 800, 1,000 and 2,500, up to 2,000 and up to 4,000 |
+
+## What is a holding or breaking strength number the basis of?
+
+Decide whether the number in front is breaking, holding or vertical load, and compare only under the same name. A Chinese supplier catalogue of 43 pages gives tension clamps a grip force of 10, 20, 30, 40, 50 and 70 kN with recommended spans of up to 100 m, up to 200 m, up to 400 m, 400-600 m, up to 700 m and 700-1,200 m. Its suspension clamps have breaking strengths of 10, 20, 40, 50, 70 and over 100 kN with spans from up to 100 m to over 1,000 m. The same 40 kN is 400-600 m on a tension clamp and up to 400 m on a suspension clamp. Henvcon gives a grip strength of 20 kN for 200-300 m and 40 kN for 400-500 m, and BEH gives a breaking strength of 10 kN for 100-200 m, while 10 kN in the catalogue above is up to 100 m. Choosing a span from the kN number alone goes wrong.
+
+Some manufacturers print a ratio instead. Sun Telecom gives the grip strength of its suspension clamp as 10 to 20% or more of the cable RTS, and Xuchi gives more than 18% of the rated tensile strength. For a hypothetical cable with an RTS of 40 kN, 10 to 20% is 4 to 8 kN and 18% is 7.2 kN (DMS calculation, hypothetical condition). Such a ratio becomes kN only when the cable RTS is known, so it is not copied as a single number. The AFL wedge dead-end gives holding as 100% of MRCL, and Rev 7 of 12 February 2026 adds limits of up to 1,500 lb for the 10 in assembly and up to 3,000 lb for the 16 in assembly. Rev 6 of 19 March 2025 has no limit in the Hold Strength row and prints 1,500 lb in the Mini-Span application rows and 3,000 lb in the 16 in double jacket ordering information. Rev 7 moves the limits into the Hold Strength row and adds 1,500 lb to the 10 in ordering line, and the sentence in Rev 6 that the wedge design is safer than spiral wrap dead-ends is not in Rev 7. The Hubbell wedge deadend gives an ultimate body strength of 750 lbf (6-10 mm) and 1,650 lbf (10-19 mm), that is 3.3 and 7.3 kN, with spans up to 325 ft (99 m). Its first bullet says cables from 0.236 to 0.787 in, but the last row of the table is 0.748 in (19 mm).
+
+The vertical side of suspension clamps also carries different names. Hubbell ASCF102 and ASCF114 give an ultimate body strength of 3,000 lb (13.3 kN), the AFL suspension unit a vertical load rating of 5,000 lb (22.2 kN), and Sun Telecom a vertical breaking load of 14 kN or more (3,147 lb) and 50 kN or more (11,240 lb). The Hubbell hanging clamp is 450 lbf (2.0 kN). The AFL suspension unit sheet says to contact AFL for slip strength and gives no value. Where a sheet gives no slip strength, leave that line empty and mark it as needing further verification.
+
+| Document | Number | Name | Span printed with it |
+| --- | --- | --- | --- |
+| Chinese supplier catalogue | 40 kN | tension clamp grip strength | 400-600 m |
+| Same catalogue | 40 kN | suspension clamp breaking strength | up to 400 m |
+| Henvcon | 20 kN | dead-end grip strength | 200-300 m |
+| BEH | 10 kN | breaking strength | 100-200 m |
+| Sun Telecom | 14 and 50 kN or more | vertical breaking load | 100 and 200 m |
+| AFL wedge Rev 7 | 100% of MRCL | holding, with 1,500 and 3,000 lb limits | not stated |
+| Hubbell suspension | 3,000 lb | ultimate body strength | 600 ft |
+
+## Where do suspension and dead-end separate by span and line angle?
+
+Copy a span together with its loading condition and an angle together with its upper limit. For suspension clamps Hubbell says less than 20 degrees and says to use a double dead-end or false dead-end beyond that. The AFL suspension unit has a maximum line angle of 30 degrees, and Siber says straight towers or towers with a rotation angle of 25 degrees or less. On the dead-end side Northern Powergrid uses dead-ends where the line angle is over 30 degrees (22 degrees with trunnion clamps) and at road, river and railway crossings, and Prysmian also says over 30 degrees. The BEH dead-end gives a maximum line corner of under 25 degrees. The 20, 22, 25 and 30 degrees are numbers on different bases, so the upper limit of each of suspension and dead-end is written on one line before choosing a fitting.
+
+For span, the AFL suspension unit prints NESC Heavy 600 ft (200 m), Medium 900 ft (274 m) and Light 1,200 ft (365 m), different by loading district. Hubbell suspension is up to 600 ft (183 m), Sun Telecom gives 100 m, 200 m and 300-600 m, and TTF single-layer suspension sets give 200-300 m and 300-400 m. The Xuchi page has sentences saying suspension clamps within 100 m, single preformed suspension 100-200 m or 200-400 m, and double preformed up to 1,000 m, together with table values of 200-300 m and 300-400 m. For dead-ends PLP Limited is 600 ft, and the 2019 sheet gives 300-600 ft (91-183 m) as the typical maximum span. Hubbell gives Lite 300 ft, Limited 500 ft, Medium 1,100 ft and wedge 325 ft. MacLean says up to 200 m, and the medium and long span rows of TTF and Henvcon run from 200 to 500 m. For example a 200 m span is about 656 ft, so it exceeds the AFL Heavy 600 ft and falls within Medium 900 ft (DMS calculation). Without the loading district this span is not judged.
+
+| Document | Line angle for suspension | Span |
+| --- | --- | --- |
+| Hubbell | under 20 degrees | up to 600 ft |
+| AFL | up to 30 degrees | 600, 900 and 1,200 ft by NESC loading district |
+| Siber | 25 degrees or less | for 300 m |
+| Northern Powergrid | dead-end above 30 degrees, 22 with trunnion | not stated |
+| BEH dead-end | corner under 25 degrees | under 200 m |
+
+## How are reuse, jacket compatibility and connecting-part ratings printed?
+
+A reuse count has to be written with its purpose. The 2019 PLP sheet says the installed structural reinforcing rods and dead-end parts may be removed and reinstalled once for repositioning and not reused after that. AFL says the dead-end component may be reused once during initial installation, and Northern Powergrid says to apply preformed dead-ends no more than two times because the grit and glue wear. Even "once" is for repositioning at PLP and during initial installation at AFL, and "twice" at Northern Powergrid, so write which document the field rule comes from.
+
+Jacket compatibility is also named differently. PLP marks Limited and Semi-High as not for track-resistant cables, the AFL suspension unit says not to use it on track-resistant cables, and the AFL wedge is for polyethylene jackets in low voltage environments only. Hubbell recommends its wedge for double jacket cables and says to contact the manufacturer for single jacket. Check the connecting parts separately. In the PLP catalogue thimble eye TE-5 is 15,000 lb and 67 kN and thimble clevis TC-FO is 13,000 lb and 58 kN, and these agree. Extension link E1 and the 5/8 in eye nut are printed as 12,500 lb and 67 kN, but 12,500 lb is 55.6 kN (DMS calculation). The E2 link in the same table is 25,000 lb and 111 kN, which agrees. The documents alone do not show which number is right, so it stays as needing further verification.
+
+## In what order should you copy and compare a datasheet?
+
+Copy in the order diameter boundary, tension class, load name, then span, angle and reuse.
+
+![Concept diagram for reading an ADSS dead-end and suspension clamp datasheet in the order diameter boundary, tension class, load name, span and angle](/images/education/optical-training/adss-dead-end-suspension-clamp-datasheet-diameter-range-boundary-tension-class-holding-strength-basis-span-line-angle-readout/concept-en.svg)
+
+- Write the measured cable diameter with its tolerance, and mark boundary values, gaps and overlaps in the rows of the datasheet.
+
+- Copy class numbers as maximum installation tension and loaded tension, write component strength separately, and do not mix them with the cable MRCL or RBS.
+
+- Write breaking, grip, vertical load and ratio numbers with their name and document date, and put the span and angle limit on the same line.
+
+This order does not rate a product; it is a way to copy the numbers of a datasheet on the same basis. Reading the span and loading of the ADSS cable itself was covered in the 15 November [ADSS cable datasheet lesson](/en/education/optical-training/adss-cable-datasheet-span-loading-case-sag-allowable-tension-readout), and the pulling grip used during installation in the 6 December [pulling grip datasheet lesson](/en/education/optical-training/fiber-cable-pulling-grip-break-away-swivel-datasheet-diameter-range-breaking-strength-working-load-break-tolerance-readout). The training course is outlined on the [optical field training page](/fttx-training).
+
+![Bar diagram placing the different load numbers printed together for one fitting in AFL and Hubbell documents beside the name each one carries](/images/education/optical-training/adss-dead-end-suspension-clamp-datasheet-diameter-range-boundary-tension-class-holding-strength-basis-span-line-angle-readout/bars-en.svg)
+
+- On each line the upper and lower bars are different loads printed together in one document, and the name is beside the bar.
+
+- For the three AFL classes the component strength is larger than the loaded tension, but the two numbers serve different purposes, so one is not read as the safety margin of the other.
+
+- Names and conditions differ between documents, so bars from different documents are not compared as one limit.
+
+## How do you handle lines that disagree between datasheets?
+
+Copy what the document prints and mark the lines that disagree. The lines that disagreed in the documents read are these.
+
+| Item | Document read | What disagrees |
+| --- | --- | --- |
+| PLP diameter in mm | the web page has 10.8-11.4 | the 2019 sheet has 10.7-11.4, the same number as the end of the row before |
+| PLP 2872013 | .835-.889 in | the mm column is 21.2-21.5, the web page and Medium table say 22.5 |
+| AFL dead-end and suspension | 0.400 in and 15.9 mm | in two rows, and the last row is 0.960-0.1045 |
+| Hubbell Lite and Limited | row number 109 is missing | gap at 11.0-11.5 mm, overlap at 12.5-12.6 mm |
+| Hubbell wedge | text says 0.236-0.787 in | the last row of the table is 0.748 in |
+| Xuchi table and text | 12.1-12.7 mm printed as December 1-7 | span sentences of within 100 m and 200-400 m on one page |
+| AFL wedge | Rev 7 puts 1,500 and 3,000 lb limits in the Hold Strength row | Rev 6 has no limit in that row and prints them only in application and ordering lines |
+| PLP extension link E1 | 12,500 lb and 67 kN | 12,500 lb is 55.6 kN |
+| The same 10 kN | one catalogue says up to 100 m | BEH says 100-200 m |
+| Reuse count | once at PLP and AFL | twice at Northern Powergrid |
+
+The material also has limits. The 23 documents read are manufacturer and supplier catalogues and utility installation guidance, and the text of IEEE 1222 and NESC was not read. No test reports or part-level break tests were read, and manufacturer claims are written as manufacturer claims. Whether the AFL component strength and the PLP class numbers come from the same test is not known. The calculations are DMS calculations, and no actual fitting was tested. Lines that disagree were not queried with the manufacturers and are written as printed.
+
+## Checklist
+
+- Did you write the measured cable diameter and tolerance, and mark boundary values, gaps and overlaps in the rows of the datasheet?
+
+- Did you copy tension class numbers as maximum installation and loaded tension, and keep them apart from component strength and the cable MRCL or RBS?
+
+- Did you write the name, document date and matching span of each breaking, grip, vertical load and ratio number on one line?
+
+- Did you write the line angle upper limit for suspension and dead-end and the loading district such as NESC, and not merge 20, 25 and 30 degrees into one basis?
+
+- Did you write the purpose of the reuse count, track-resistant and jacket compatibility, and the rating names of connecting parts (thimble, link, eye nut), and mark lines that disagree separately?
+
+## Review questions
+
+### 1. A dead-end table says 2,500 lb. Does it mean the part breaks at 2,500 lb?
+
+Answer and explanation: No. PLP and AFL both give the 2,500 lb of Limited as the maximum loaded tension, AFL prints the component strength separately as 6,500 lb, and PLP says no specific holding strength rating is possible. Copy the name of the number and compare it separately from the cable MRCL.
+
+### 2. The cable diameter is 15.0 mm. Is it Hubbell ASCF102 (10.0-15.0 mm) or ASCF114 (15.0-20.0 mm)?
+
+Answer and explanation: Do not decide from the datasheet alone. Both rows include 15.0 mm and the documents do not say which row owns the boundary value. Include the diameter tolerance of the cable, mark it as a boundary row and write the reason for the choice (hypothetical condition).
+
+### 3. A hypothetical section has a 200 m span and a line angle of 25 degrees. Can a Hubbell or an AFL suspension clamp be used?
+
+Answer and explanation: Do not decide from the documents alone. Hubbell says under 20 degrees and a double dead-end or false dead-end beyond that. AFL allows up to 30 degrees, but 200 m is about 656 ft, over the NESC Heavy 600 ft and within Medium 900 ft, so the loading district must be confirmed, and the unit is for polyethylene jacket cables only. Write angle, span and jacket on one line before judging.
+
+## Sources and editions
+
+- [Preformed Line Products (PLP): FIBERLIGN Dielectric Dead-End web page (no date shown (page footer (c) 2025, read on 22 Dec 2026))](https://plp.com/energy/fiber-optics/adss-cable-solutions/dead-ends/fiberlign-dielectric-dead-end) · four dual-layer dead-end types (Limited, Medium, Semi-High, High Tension), the Limited Tension table by catalog number with cable diameter range in inch and mm and colour code, 2872000 at 9.4-10.1 mm, 2872013 at 21.2-22.5 mm, footnote that cable applications not shown need PLP contact
+
+- [Preformed Line Products (PLP): FIBERLIGN Dielectric Dead-end for ADSS, Fiber Networks Section 25 (4 pages, EN-CA-1016-2) (EN-CA-1016-2 (no date in the document, 2019-10 per search metadata))](https://plp.com/images/pdfs/Energy/Fiber_Optics/Hardware_for_ADSS/Fiberlign_Dielectric_Dead-end_ADSS/Fiberlign_Dielectric_Dead_ends_for_adss_FiberNetCat-Sec_25.pdf) · statement that no specific holding strength rating is possible for Limited, Medium and High Tension dead-ends, typical Limited use of 1,000 lb initial and 2,500 lb loaded tension and 300-600 ft spans, Medium 2,000 and 4,000 lb, diameter tables with shared mm endpoints (10.7, 11.4, 12.2, 12.9) and 2872013 printed as 21.2-21.5 mm for .835-.889 in, the reuse sentence (removed and reinstalled once for repositioning, then not reused)
+
+- [Preformed Line Products (PLP): FIBERLIGN ADSS Hardware Product Catalog CO-CA-1023-4 (8 pages read) (CO-CA-1023-4 (2024-04 per search metadata))](https://images.salsify.com/image/upload/s--Ajv7-FF4--/d732cf02696d2cb8b4ffb9bd4c63a474912e8e9a.pdf) · dead-end class table (Limited 600 ft, 1,000/2,500 lb; Medium 2,000/4,000 lb; Semi-High 4,000/7,500 lb; High 2,000+/4,000+ lb) with a column for compatibility with track-resistant cables, the extension link E1 printed as 12,500 lb and 67 kN next to E2 25,000 lb and 111 kN, thimble clevis ratings
+
+- [Preformed Line Products (PLP): FIBERLIGN Lite Tension Dead-End, catalog CO-CA-1023-5 pages 16 to 19 (CO-CA-1023-5 pages 16 to 19 (2026-04 per search metadata))](https://cdn-storage-product-mdm-dam-prod-eastus-01.azureedge.net/pdf/D12000156117261.pdf) · Lite Tension dead-end for 300 ft, 600 lb initial and 800 lb loaded tension, 2875001 to 2875007 for 9.5 to 19.6 mm with colour codes, eye nut and extension link printed as 12,500 lb and 67 kN
+
+- [AFL: Fiber Optic Cable Accessories catalog (146 pages, file dated 2026-12-08; pages 37 to 41 read) (file dated 2026-12-08; pages 37 to 41 at Rev 4, 7, 11 and 12 (12 Feb 2026 or 25 Jun 2025))](https://afl-delivery.stylelabs.cloud/api/public/content/AFL-Fiber-Cable-Accessories.pdf?v=83a7568c) · wedge dead end Rev 7 (hold strength 100% of MRCL up to 1,500 lb for the 10 in assembly or 3,000 lb for the 16 in), temporary grip 2,500 lb or 50% of MRCL, Limited (Rev 11, 6.25.2025), Medium (Rev 11) and Semi-High (Rev 12) formed wire dead ends with component strength 6,500, 6,500 and 15,000 lb, maximum initial and loaded tension, the reuse-once sentence, and the cable OD tables
+
+- [AFL: ADSS hardware catalog file (25 pages, wedge dead end page at Rev 6) (Rev 6 (19 Mar 2025), file date 2025-09-22 per search metadata)](https://afl-delivery.stylelabs.cloud/api/public/content/AFL-Fiber-Optic-Hardware-ADSS?v=7dc97acf) · same wedge dead end at Rev 6 with hold strength 100% of MRCL and no pound limit, the sentence that the wedge design is safer than spiral wrap style dead ends that Rev 7 no longer carries, 0.05 dB maximum attenuation change at 100% MRCL
+
+- [AFL: ADSS Suspension Unit web page and specification sheet PP-3-00004 Rev 6 (Rev 6 (25 Jun 2025), web page 2026-09 per search metadata)](https://www.aflglobal.com/en/products/conductor-accessories/fiber-optic-cable-hardware/adss-hardware/adss-suspension-unit) · span rating 600 ft (NESC Heavy), 900 ft (Medium) and 1,200 ft (Light), vertical load rating 5,000 lb, maximum line angle 30 degrees, polyethylene jackets only and not for track-resistant cables, slip strength given on request, the ASN cable range table in which 15.9 mm ends one row and starts the next and the last row is printed 0.960-0.1045
+
+- [AFL: ADSS Wedge Dead End web page (no date shown (2026-09 per search metadata, read on 22 Dec 2026))](https://www.aflglobal.com/en/products/conductor-accessories/fiber-optic-cable-hardware/adss-hardware/adss-wedge-dead-end) · hold strength 100% of MRCL for 13 to 22.6 mm cable, 0.05 dB maximum attenuation change, standard polyethylene cable only, without the Rev 7 pound limits
+
+- [AFL: Installing ADSS, Quick Reference Guide (3 pages) (edition 2.07.23)](https://learn.aflglobal.com/_pfcdn/assets/preprocessed/11221/ed3aeb11-8720-415b-8fbc-b9a316d73037/ed3aeb11-8720-415b-8fbc-b9a316d73037.ff1f6592-6f05-4606-ac5c-8bef8e392c77) · hardware must be sized for the ADSS cable diameter range, maximum stringing tension 20% of RBS, sag and tension dead end to dead end avoiding line angles over 30 degrees, sag based on the longest span, MRCL never to be exceeded
+
+- [Hubbell Power Systems: ADSS Suspension Clamps SF_05_052_E (1 page) (SF_05_052_E (2015 edition))](https://hubbellcdn.com/literature/SF05052E%20ADSS%20Suspension%20Clamps.pdf) · ASCF102 for 10.0-15.0 mm and ASCF114 for 15.0-20.0 mm, ultimate body strength 3,000 lb, tangent suspension for spans up to 600 ft, less than 20 degrees line angle and double dead-end or false dead-end beyond that
+
+- [Hubbell Power Systems: ADSS Communication Hardware catalog, March 2016 (16 pages; pages 7 and 9 to 13 read) (March 2016 edition)](https://assetcloud.roccommerce.net/files/_smcelectric/4/8/2/hubbell_power_systems_afwsus104_catalog.pdf) · wedge deadend ultimate body strength 750 and 1,650 lbf for spans up to 325 ft, hanging clamp 450 lbf, Lite (300 ft, 600 and 800 lb), Limited (500 ft, 1,000 and 2,500 lb) and Medium (1,100 ft, up to 2,000 and 4,000 lb) formed wire deadends, diameter range rows that leave gaps or overlap
+
+- [Prysmian North America: ezSPAN ADSS cable web page (span, OD, MRCL and PLP hardware part number table) (2023-03 per search metadata (read on 22 Dec 2026))](https://na.prysmian.com/product-center/digital-solutions/ezspan-adss-cable) · cable MRCL by span (for example 12-72 fibre 1,025 lb up to 500 ft and 1,295 lb at 700 ft) and the PLP dead end part number used per row (2872004C1E1 up to 600 ft, 2872100C1E1 from 700 ft)
+
+- [Prysmian North America: All Dielectric Self Supporting (ADSS) Fiber Optic Cable Installation (15 pages) (edition of 13 Feb 2018)](https://na.prysmian.com/sites/na.prysmian.com/files/media/documents/Install%2022%20ADSS%202018-02-13.pdf) · the statement that hardware manufacturer instructions take precedence, that dead end selection also depends on maximum installation tension and maximum rated cable load, dead ends where the cable angle is greater than 30, the SRL and dead-end grip construction
+
+- [Northern Powergrid: Code of Practice for the Installation of ADSS Fibre Optic Cable, NSP/004/125 version 1.0 (March 2024 (version 1.0))](https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/document_library/files/50c35514a9b0f1e884330ff9337aca67) · dead ends at line angles over 30 degrees (22 degrees with trunnion clamps) or at road, river and railway crossings, preformed dead-end assemblies to be applied no more than two times because grit and glue degrade, SRL, dead-end grip and thimble clevis description
+
+- [Battle Electrical Hardware (BEH): ADSS Fiber Optic Dead End, 200 m span (product page) (2026-07 per search metadata (read on 22 Dec 2026))](https://usa-beh.com/en/producto/model-for-fiber-optical-adss-adss-span-200m) · single layer dielectric tension clamp, breaking strength 10 kN, span 100-200 m and maximum span less than 200 m, maximum line corner less than 25 degrees, 19 models for 10.2 to 32.7 mm with colour codes
+
+- [TTF Power: Helical Deadend Clamps for ADSS Cable (product page) (2022-08 per search metadata (read on 22 Dec 2026))](https://ttfpower.com/helical-deadend-clamps-for-adss-cable) · short span SSD015 series for 9.0 to 17.0 mm and medium and long span MLSD020, 030 and 040 series with reference spans of 200-300, 300-400 and 400-500 m
+
+- [TTF Power: Helical Suspension Set for ADSS (product page) (2022-08 per search metadata (read on 22 Dec 2026))](https://ttfpower.com/helical-suspension-set-for-adss) · single layer suspension sets SLSS300 and SLSS400 for 200-300 and 300-400 m with a 12.1-12.7 mm row
+
+- [Guangdong Henvcon Electric Power Technology: Optical cable fittings product catalogue (39 pages) (2019-10 per search metadata)](https://cdn.asp.events/CLIENT_CL_EE_E92EC48A_9F42_8E1E_7106D5CAFEEF513B/sites/Enlit-Europe-2022/media/libraries/exhibitor-brochures/27672-Product-Catalogue-of-Henvcon.pdf) · short and medium/long span ADSS dead-ends with a grip strength column (20 kN for 200-300 m, 40 kN for 400-500 m), tangent suspension for spans within 100 m and single preformed rod suspension for spans within 200 m
+
+- [Hebei Xuchi Electric Power Technology: ADSS Suspension Clamp (product page) (no date shown (read on 22 Dec 2026))](https://www.xuchipower.com/products_details/ADSS-Suspension-Clamp.html) · gripping force exceeding 18% of rated tensile strength, span statements of within 100 m, 100 to 200 m, 200 to 400 m and up to 1,000 m on one page, the table row for 12.1-12.7 mm printed as December 1-7
+
+- [Sun Telecom: SUN-ADSS-SC Series Suspension Clamp (product page) (no date shown (read on 22 Dec 2026))](https://en.suntelecom.cn/SUN-ADSS-SC-Series-Suspension-Clamp.html) · vertical breaking load 14, 50 and 50 kN for 100, 200 and 300-600 m, grip strength of 10 to 20% of the cable RTS, different cable diameter ranges per class (9.0-11.9 mm versus 11.2-13.3 mm)
+
+- [Globalso supplier file: ADSS and OPGW Fittings (43-page catalogue) (2020-07 per search metadata, uploaded 2024-06)](https://file.globalso.com/file_manage/126/20240617/adss-and-opgw-fittings.pdf) · tension clamps with grip force 10, 20, 30, 40, 50 and 70 kN and suspension clamps with breaking strength 10, 20, 40, 50, 70 and over 100 kN, each with a recommended span and a colour-coded cable diameter table, suspension clamp for corner angle smaller than 25 degrees
+
+- [Siber Communication: ADSS suspension clamp (product page) (no date shown (read on 22 Dec 2026))](https://en.sab-hey.com/product/84.html) · pre-twisted suspension clamp for a 300 m span in eight 1.0 to 1.2 mm wide diameter steps from 9.8 to 18.1 mm, for straight towers or towers with a rotation angle of 25 degrees or less, model number encoding the diameter range and span
+
+- [MacLean Power Systems Brazil: Dielectric Dead End for ADSS (product page and catalogue sheet 37_IP) (2024-04 per search metadata (product page))](https://www.macleandobrasil.com/en/product/dielectric-dead-end-for-adss) · anchoring of ADSS cable in spans of up to 200 m, catalogue numbers IP-2875001 to IP-2875007 for 9.5 to 19.1 mm with the same 28 to 49 in lengths as the PLP Lite Tension 2875001 to 2875007 rows, right-hand lay standard
+
+## Continue with
+
+- [ADSS cable datasheet readout](/en/education/optical-training/adss-cable-datasheet-span-loading-case-sag-allowable-tension-readout)
+
+- [Pulling grip and break-away swivel datasheet readout](/en/education/optical-training/fiber-cable-pulling-grip-break-away-swivel-datasheet-diameter-range-breaking-strength-working-load-break-tolerance-readout)
+
+- [Optical field training course overview](/fttx-training)
