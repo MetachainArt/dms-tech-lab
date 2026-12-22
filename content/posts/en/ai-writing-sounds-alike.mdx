@@ -1,0 +1,117 @@
+---
+translationSourceHash: "3f3cbb38e3293b4ea6acd3509c73077305b256d637e843de15e2548b0c8a341c"
+title: "When Writing With AI Starts to Sound Alike"
+subtitle: "A proposal: underline the sentences anyone else could have written"
+excerpt: "Stories written with an AI's ideas were rated more novel by readers, yet they looked more like each other. This article reads three studies and proposes a way to find the sentences in an AI draft that have nothing to do with your situation."
+date: "2026-12-22"
+readTime: "11 min"
+coverImage: "/images/posts/ai-writing-sounds-alike/row-of-eight-cups-one-different.webp"
+series: "homo-technicus"
+chapter: "15"
+tags: ["AI writing", "Content diversity", "AI education", "Critical thinking"]
+---
+
+Writing that starts from an AI's ideas is rated better one piece at a time, but a pile of such pieces looks more alike. In an experiment where 293 online participants based in the UK wrote eight-sentence stories, those who could request story ideas from GPT-4 were rated up to 8.1% higher on novelty and up to 9.0% higher on usefulness by readers, and their stories also became more similar to one another. The rise in similarity was about a tenth of the spread among stories written without AI, so the stories did not become identical. The check proposed in this article is a DMS.Labs proposal drawn from three studies. We have not tested whether it reduces sameness in anyone's writing.
+
+Chapter 14, [Confidence After Solving With AI](/en/blog/ai-confidence-after-solving), looked at how your confidence drifts from the result after working with an AI. Chapter 11, [Whose Taste Is It When Someone Else Picked the Options?](/en/blog/homo-technicus-taste-and-recommendation), asked where taste gets made when a system picks for you. This chapter asks how alike people's writing becomes when they accept the same tool's suggestions. Reading these chapters together is my own interpretation.
+
+Based on public sources checked on December 22, 2026. I read three papers. Anil Doshi and Oliver Hauser's paper appeared in Science Advances, volume 10, issue 28 (July 12, 2024), and I read the journal text but not the supplementary material. For Vishakh Padmakumar and He He's paper I read the first nine pages of the ICLR 2024 proceedings PDF, not the conclusion or appendix. Dhruv Agarwal, Mor Naaman, and Aditya Vashistha's paper appeared at CHI 2025. I read arXiv version 3 (March 12, 2025): the study design, results, and limitations sections, but not the discussion. All three studies are about writing in English.
+
+![A wooden shelf by a window with eight cream-colored cups in a row, one of them slightly different in shape](/images/posts/ai-writing-sounds-alike/row-of-eight-cups-one-different.webp)
+
+## Did getting an AI's ideas make the writing better?
+
+Readers rated it better, yes. In Doshi and Hauser's experiment, UK-based online participants wrote an eight-sentence story for teenage and young adult readers on a randomly assigned topic: an adventure on the open seas, in the jungle, or on a different planet. They were randomly placed in one of three conditions: no AI, the option to request one three-sentence story idea written by GPT-4, or the option to request up to five. The study ended with 293 stories. A separate group of 600 evaluators, who did not know whether AI had been involved, each read six stories and rated them.
+
+In the two conditions that offered AI ideas, 88.4% of participants requested at least one. Where up to five were available, people asked 2.55 times on average, and 24.5% took all five. The table shows how evaluators' scores differed from stories written without AI.
+
+| Condition | Novelty | Usefulness |
+| --- | --- | --- |
+| One AI idea available | 5.4% higher | 3.7% higher |
+| Up to five AI ideas available | 8.1% higher | 9.0% higher |
+
+Novelty measures how original and rare a story seems. Usefulness measures whether it suits the target readers, could grow into a book, and might interest a publisher. Evaluators also found the stories from the five-idea condition more enjoyable and better written. The writers' own ratings of their stories showed no clear difference between conditions.
+
+The gains were uneven. The team first had participants take a test that asks for ten words as different from each other as possible (the DAT) and used the score as a stand-in for inherent creativity. Writers with low scores gained 6.3% in novelty with one idea and 10.7% with five. Writers with high scores barely changed. The authors wrote that they found no evidence in this experiment that AI pushes up the ceiling for highly creative people.
+
+## Why did stories written with AI ideas look alike?
+
+They seem to have been written close to the idea the AI supplied. The researchers turned each story into an embedding (a list of numbers that represents its meaning) and scored, from 0 to 100, how close each story was to the average of the other stories in the same condition. Among stories written without AI, scores spread across a range of 8.10 points. With AI ideas, the score rose by 0.871 points in the one-idea condition and 0.718 in the five-idea condition, which is 10.7% and 8.9% of that range. The stories were also about 5% closer to the AI's idea than stories written without AI (5.2% with one idea, 5.0% with five).
+
+The authors read this as anchoring: writers stayed somewhat tied to the first story frame they were given. The change is a gradual drift toward the average. The paper compared it to a social dilemma, in which each writer gains while the range of new stories narrows overall. This experiment used three topics, eight sentences, and one request. It cannot say whether the same size of effect shows up in long documents or in repeated back-and-forth with an AI.
+
+## Does the sameness come from the AI's text or from the writer's?
+
+In this experiment, it came from the AI's text. Padmakumar and He hired 38 writers on Upwork, all native English speakers with writing or copyediting experience. They wrote about 300-word argumentative essays on ten questions from a US newspaper's student opinion series, producing 300 essays in total. There were three conditions: writing alone (Solo), writing with the base model GPT-3 (davinci), and writing with InstructGPT (text-davinci-003), a model further tuned with human feedback. Each time a writer pressed the Tab key, they received five possible continuations and could accept or ignore them.
+
+Both models were used in similar ways. Writers requested suggestions about 9 times per essay, accepted a little over 70% of them, and the model wrote about a third of the characters (32.45% for InstructGPT, 35.57% for GPT-3). Yet only one of the models made the essays more alike.
+
+| Measure | Solo | With GPT-3 | With InstructGPT |
+| --- | --- | --- | --- |
+| Similarity between essays (by key points; higher means more alike) | 0.1536 | 0.1578 | 0.1660 |
+| Share of distinct key points (higher means more varied) | 0.792 | 0.779 | 0.738 |
+| Share of distinct three-word sequences (higher means more varied) | 0.898 | 0.886 | 0.869 |
+
+Only the InstructGPT essays were significantly more alike and less varied than the other two conditions (p below 0.05). The GPT-3 essays did not differ significantly from Solo. When the team split each essay into the parts written by the person and the parts written by the model, the person's phrasing looked the same whether or not an AI was helping. Repeated phrases and similar key points clustered in the model's parts. Even the five suggestions InstructGPT gave at one time were more alike than GPT-3's (similarity 0.20 against 0.11).
+
+The authors took some comfort from the finding that the writer's own text was unaffected, but they noted that they observed a single writing session and that long-term use might differ. Because results split by model, this study cannot tell you whether the models you use today would give the same result.
+
+## Did AI suggestions also narrow the differences between writers from different countries?
+
+They did. The study by Agarwal, Naaman, and Vashistha had 118 participants, 60 of them from India. Each person wrote four pieces of at least 50 words: their favorite food, a favorite public figure, a favorite festival and how they celebrate it, and an email asking a boss for two weeks of leave. That produced 472 pieces. Sixty-five participants (36 from India, 29 from the US) received inline AI suggestions while writing.
+
+Most suggestions simply passed by. Participants were shown 12,015 suggestions and accepted 1,476 of them (12.3%). Of the ones they did not accept, 68.8% disappeared within half a second of appearing. The writing still changed. Pieces written with suggestions were more alike within each country, and similarity between the two countries' pieces rose from 0.48 to 0.54. A statistical model that guessed from the text alone whether an Indian or an American wrote it dropped from 90.6% to 83.5% accuracy. On the leave-request email alone it fell from 82.9% to 60%.
+
+The researchers analyzed whether the change was only due to culturally specific words such as food or celebrity names disappearing, and concluded it was not. They also found that grammar correction alone did not explain it. Indian participants' writing moved toward Americans' original writing (effect size 0.22) more than the reverse (0.12). The study has limits: 60 Indian participants is a small group, two countries stand in for two cultures, and each person did one session.
+
+## What do the three studies show when read together?
+
+When one tool offers suggestions to many people, the writing that accepts those suggestions drifts a little toward the average. Here are the designs and stated limits side by side.
+
+| Study | Writing and AI use | Change in sameness | Stated limits |
+| --- | --- | --- | --- |
+| Doshi and Hauser 2024 | Eight-sentence stories, up to five GPT-4 ideas, 293 stories | Similarity between stories rose (about 9% to 11% of the no-AI spread) | Short pieces, one request, three topics |
+| Padmakumar and He 2024 | About 300-word essays, continuation suggestions, 300 essays | Rose only with InstructGPT; sameness concentrated in the model's text | A single writing session, models of that time |
+| Agarwal et al. 2025 | Four short writing tasks, continuation suggestions, 472 pieces | Similarity between countries rose; accuracy of guessing the country fell | 60 Indian participants, two countries standing in for cultures |
+
+What none of them measured is also shared. They did not follow one person who uses the same tool for months to see how that person's writing changes. They also did not test Korean-language writing or work documents such as quotes, notices, and reports.
+
+## How can you check your own writing for sameness?
+
+The simplest check is to underline every sentence that another company could use after changing only the names, and count them. The table is a DMS.Labs proposal, not a method any of the studies tested. It leans on Padmakumar and He's finding that repeated phrasing sat in the model's text, so it narrows the check to the sentences the AI wrote.
+
+| If | Then | Study finding it connects to |
+| --- | --- | --- |
+| You are about to ask an AI to write something | First write down three facts that belong only in this piece (a customer name, a date, a number, or the reason for a refusal, whichever apply) | Stories written with an AI idea were about 5% closer to that idea (Doshi and Hauser) |
+| You have an AI draft | Underline each sentence that would still work if you swapped in another product or customer name, and write down how many | Repeated phrasing and similar key points clustered in the model's text (Padmakumar and He) |
+| Some sentences are underlined | Replace them with your own facts or delete them. If you have no fact to put in, first ask whether the sentence is needed | Indian participants' writing moved closer to Americans' original writing with AI suggestions (Agarwal et al.) |
+| You are asking an AI for ideas | Do not stop at one. Ask for three or more in different directions and pick the one that fits your situation | Ratings rose more in the condition with up to five ideas (Doshi and Hauser) |
+| You have written several pieces of the same kind (once a month) | Put the first and last sentences of three pieces side by side and see whether they follow one template | All three studies pooled many people's writing to measure sameness and did not follow one person over time |
+
+Many underlines do not make a piece bad. Some writing needs a greeting that anyone could have written. The count is there so you can watch how pieces of the same kind change over several weeks. This article has not confirmed that the method reduces sameness.
+
+## What does it look like in a hypothetical scene?
+
+![Eight blank sheets of paper laid out in two rows on a wooden table by a window, each with one pencil underline in the same spot](/images/posts/ai-writing-sounds-alike/eight-sheets-with-pencil-underlines.webp)
+
+Suppose a four-person travel agency has an AI draft the descriptions for eight tours. This is an illustrative scene, not a real case. The person in charge lays the eight opening sentences side by side on one sheet and underlines each that would still work with only the tour name swapped. Say five sentences get underlined.
+
+Next to each of the five, they write one fact that can be confirmed only for that tour: the months it departs, the maximum group size, how long it takes to get from the hotel to the first stop. A sentence with no fact to attach is deleted, and the second sentence moves up to open the description. In this scene a few sentences changed and the direction of each description stayed the same. Who does the final check, and against what standard, is covered separately in [Naming a Reviewer for AI Output](/en/works/ai-output-reviewer-card).
+
+## What can you try this week?
+
+Take three pieces where an AI wrote the draft, count the underlined sentences in each, and write the counts down with the date. If all three counts are zero, either the pieces were already full of your own facts or your underlining standard was generous, so both readings stay open.
+
+Here is what this article could not confirm. I did not read the supplementary material of the Doshi and Hauser paper, the conclusion and appendix of the Padmakumar and He paper, or the discussion section of the Agarwal et al. paper. The models used in these studies differ from today's, and none of them tested Korean writing or workplace documents. Follow-up studies from 2025 and 2026 on the same topic showed up in search, and I did not read them. We did not test whether this check reduces sameness. The table and the travel agency scene are DMS.Labs proposals and assumptions, not customer cases or field measurements.
+
+## What to read next
+
+Training in checking AI results as part of your work is on the DMS.Labs generative AI education page ([education/gen-ai](/education/gen-ai)), which is provided in Korean. How to set the standard for accepting an AI draft is also covered in [Acceptance Tests for an AI Skill](/en/works/ai-skill-acceptance-tests). If you are considering AI training for your team, describe your situation on the [contact page](/en/contact).
+
+## Sources
+
+Checked on December 22, 2026. The two photos in this article are AI-generated illustrations, not records of real work.
+
+- Anil R. Doshi, Oliver P. Hauser, "Generative AI enhances individual creativity but reduces the collective diversity of novel content," Science Advances 10(28), eadn5290, 2024: [publisher DOI](https://doi.org/10.1126/sciadv.adn5290)
+- Vishakh Padmakumar, He He, "Does Writing with Language Models Reduce Content Diversity?" ICLR 2024: [proceedings PDF](https://proceedings.iclr.cc/paper_files/paper/2024/file/02dec8877fb7c6aa9a79f81661baca7c-Paper-Conference.pdf)
+- Dhruv Agarwal, Mor Naaman, Aditya Vashistha, "AI Suggestions Homogenize Writing Toward Western Styles and Diminish Cultural Nuances," CHI 2025: [publisher DOI](https://doi.org/10.1145/3706598.3713564), version I read: [arXiv 2409.11360 v3](https://arxiv.org/abs/2409.11360v3)
