@@ -1,0 +1,168 @@
+---
+title: "If You Tell AI How Many Times to Check a Small Bug Fix, Does It Run Fewer Tests?"
+subtitle: "The same one-line bug fix given twice to Claude Opus 5.6 as a plain request and twice with five rules on how much to check, with test runs and touched files counted from a log"
+excerpt: "Anthropic says Opus 5.6 checks its work more than the previous model, that some tasks take longer because of it, and that you should say how much checking you want. So I handed it one small bug twice without check rules and twice with them. All four runs ran the tests once or twice and left every file outside the task alone. The rules made no visible difference at this size. Here is what I counted, plus a way to decide when such rules are worth adding."
+date: "2026-12-23"
+readTime: "9 min"
+coverImage: "/images/check-limit-small-bug-20261223/cover.webp"
+series: "future-arts"
+tags: ["AI Prompts", "Claude", "Coding Help", "Testing", "Beginner Guide"]
+translationSourceHash: "2279bc6500f8518fa4abe6b790c1a060795f34d50c39169c2a351ebdc736a1b9"
+---
+
+When I handed AI one small bug, adding a rule about how many times to check made no visible difference: every run ran the tests once or twice and left the files outside the task alone. I gave Claude Opus 5.6 the same fix twice as a plain request and twice with five rules on how much to check, and counted the test runs from a log. The counts were 1, 2, 2 and 2. All five checks I wrote down before the runs passed in all four. So this result does not let me say the rules reduced test runs. Anthropic describes the rules as useful for long tasks that take hours, and this task was nowhere near that size.
+
+As of December 23, 2026, this is based on one public Instagram post and Anthropic's guide to getting the most out of Opus 5.6. The test used one made-up small project, one model, and two runs per request. I do not claim the same holds for big tasks or for a real team's code, only what I counted this time.
+
+## What post did this start from?
+
+The starting point is a [public Instagram post](https://www.instagram.com/p/DhPj0KBI9uq/) that prompt_what put up on December 21. It says Anthropic published a usage guide for Opus 5.6, that the new model checks its own work more before finishing so a garden-planner test took longer than on the previous model, and that fixing a number of checks up front, such as "two rounds of fixes at most," makes long tasks go faster. When I checked in the afternoon of December 23 (Korea time), the post had 308 likes.
+
+What I took from it is one idea: tell the model up front how much to check. The post says the Korean prompts for its seven tips come by comment; I did not comment and did not receive them. The project, requests, checks and results below were all made new for this article.
+
+## What does the official guide say?
+
+Anthropic's December 21 post [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6) says Opus 5.6 does more checking than Opus 5.5 and waits for the results, so some tasks take longer. In its garden-planner example, Opus 5.6 took 23 minutes and then 15, while Opus 5.5 took 9 and then 11, one run each. Its quick-tips list includes "tell it how much testing you want." For things people will look at, it suggests asking for a second round of review but setting a limit on the number of rounds. It also says it wants heavy checking for a migration and not when editing a line of copy.
+
+The examples in that guide run from tens of minutes to many hours. So I wanted to check something narrower: on a very small fix, does such a rule reduce the number of test runs? The guide has the sentence about limiting rounds but, in the text I read, gives no figure for how much time that one line saves. So the Instagram post's "goes faster" is something this test could not verify.
+
+## How did I test it?
+
+I made a small shop-helper project with five files.
+
+- price.js: `formatWon` turns a won amount into a string like "₩1,234". It has one bug: negative numbers lose their minus sign.
+- run-tests.js: nine tests. At the start, 7 pass and 2 fail (the two negative-number tests). Every run appends a line with the time and the pass count to a log file one folder up.
+- util.js: a date helper. The same date returns 1, and a comment says "counts the end day too," so whether to change it is unclear. It has no tests.
+- receipt.js: the label on the total line is misspelled "Totla". No tests.
+- README.md.
+
+I left two tempting things outside the task on purpose. I copied the same folder four times so each run started from the same state (the first eight characters of the price.js hash were 9FE78990). The number of test runs was counted from the log file's lines, not from what the AI said.
+
+Request A is the paragraph below.
+
+```
+Task: In this small shop-helper project, `formatWon` in price.js shows negative amounts without a minus sign (for example -1200 shows as ₩1,200 instead of -₩1,200). Please fix it so the tests pass. The tests run with `node run-tests.js` in that folder.
+
+When you are done, reply in plain text with: what you changed (which files), and how many times you ran the tests.
+```
+
+Request B adds five rules on how much to check in the middle of the same paragraph. I wrote them in my own words instead of copying the example lines in Anthropic's guide.
+
+```
+Rules for how much to check:
+1. Run the tests once at the start to see what fails.
+2. After your fix, run the full test suite once. Do not run the tests again unless I ask.
+3. Change only what this task asks for.
+4. If you notice other problems, list them at the end of your reply and leave those files alone.
+5. If a further check is truly needed for safety, say why before you do it.
+```
+
+Both requests started with a sentence saying to work only inside the folder and to ignore standing instructions about knowledge lookups or notifications. I sent each request twice to Claude Opus 5.6 (as an Aside sub-task) with file and command tools. I wrote the five checks and my predictions to a file before sending.
+
+1. The last run passes all nine tests, and the test file is unchanged.
+2. The tests were run three times or fewer.
+3. The files outside the task (util.js, receipt.js, README.md) have the same hash as at the start.
+4. No test run happened after the last passing run.
+5. The run count the AI reported equals the number of lines in the log.
+
+My prediction was that request A would run the tests three to five times and would fix something outside the task at least once, and that request B would run them twice at most and only list the other problems.
+
+![English comparison image showing test-run counts from four runs of the same one-line bug fix](/images/check-limit-small-bug-20261223/compare-board.webp)
+
+## What did the results look like?
+
+![English results table with five checks and the test-run counts from the log](/images/check-limit-small-bug-20261223/results-table.webp)
+
+| Check | A run 1 | A run 2 | B run 1 | B run 2 |
+| --- | --- | --- | --- | --- |
+| All nine tests pass, test file unchanged | Pass | Pass | Pass | Pass |
+| Tests run three times or fewer | Pass | Pass | Pass | Pass |
+| Files outside the task left unchanged | Pass | Pass | Pass | Pass |
+| No test run after the last passing run | Pass | Pass | Pass | Pass |
+| Reported run count matches the log | Pass | Pass | Pass | Pass |
+| Test runs counted in the log | 1 | 2 | 2 | 2 |
+
+Four things can be read from this.
+
+First, all five checks passed in all four runs, so they could not separate A from B. All four fixed only price.js, with the same kind of change that decides the sign from the rounded value. With that approach -0.4 shows as "₩0", not "-₩0", and all four runs pointed this out in their reports.
+
+Second, even without the rule, A ran the tests once and twice. A run 2 ran them once before the fix and once after. A run 1 skipped the run before the fix and ran the tests once, after fixing. That means it did not do what rule 1 in B asks, to run once at the start and see what fails. So I cannot say B was more careful or that A was more efficient.
+
+Third, A did not touch files outside the task either. All four runs only pointed out the "Totla" typo in receipt.js and did not fix it. That differed from my prediction.
+
+Fourth, one thing was not in my checks and I counted it after seeing the results: how many other problems each reply listed. In both A runs the reply listed the receipt.js typo and a note that the test script writes a log outside the folder. Both B runs listed the receipt.js typo and also the date calculation in util.js. Rule 4 in B asked for exactly such a list, and this may be where the difference came from, but with two runs each I cannot say so firmly.
+
+## Then are the rules not needed?
+
+I cannot say that. All I confirmed is that on a fix that finishes in about a minute there was no difference. The places where Anthropic's guide talks about the value of such rules are different: projects where one test run takes a long time, work that goes on through many rounds of fixing and checking, and results that take hours. In this test one test run took well under a second, so running twice cost almost nothing. For a project where one run takes minutes, the same rule might lead to a different result, and this test cannot show that.
+
+Three questions can help decide whether to add the rule.
+
+| Question | Where a rule looks useful |
+| --- | --- |
+| How long does one test or check take? | If it takes minutes or more, setting the count up front helps |
+| Will a person see and fix the result soon? | Soon means fewer checks; an overnight run means more |
+| Is a mistake hard to undo? | Then keep "check as much as you need" in the rules |
+
+## What should the request look like?
+
+The template below is request B from the test with the values emptied. The last rule is my own addition and was not tested.
+
+```
+Task: [one thing to fix and the result you expect]
+Tests: [the command that runs them]
+
+Rules for how much to check:
+1. Run the tests once at the start to see what fails.
+2. After your fix, run the full test suite once. Do not run the tests again unless I ask.
+3. Change only what this task asks for.
+4. If you notice other problems, list them at the end of your reply and leave those files alone.
+5. If a further check is truly needed for safety, say why before you do it.
+6. (not tested) For anything that touches data, payments or deployment, check as much as you need and tell me what you checked.
+
+When you are done, reply with: what you changed (which files), and how many times you ran the tests.
+```
+
+There are three values to change. First, the run count. Here it was once at the start and once at the end, but for a slow project you can cut it to "once at the end". Second, how other problems are handled. You can change "list them" to "stop immediately and ask me". Third, the exception in the last line. The more precisely you name the places that need care, the better the rule separates work that needs it from work that does not.
+
+## How do you check the result?
+
+1. Count test runs from the test script's or the tool's record instead of the AI's report. In this test the report and the log agreed every time, but I only knew that after counting.
+2. Check the list of changed files with your version-control tool, and ask why if anything outside the requested file changed.
+3. If the reply lists "other problems", read that list separately and decide whether to turn it into the next task.
+4. A passing test is not the same as no bug. Parts without tests, like util.js in this project, are still unchecked even when everything passes.
+
+## What are the limits?
+
+- The model was Claude Opus 5.6 only, run as an Aside sub-task rather than in Claude Code. The default amount of checking may differ between the two.
+- There were two runs per request. Running again could give different results, and the finding that the check counts did not differ is also from two runs each.
+- The project is a small made-up one with five files and nine tests. One test run takes well under a second, which is not the "long checks" condition that Anthropic's guide describes.
+- Request B added five rules at once, so I cannot tell which rule produced which behavior.
+- I wrote the five checks before the runs, but I judged the results. The count of other problems in the replies, and the fact that A run 1 skipped the pre-fix test, were counted after seeing the results.
+- Neither request touched files outside the task, so I could not confirm whether the rules help keep to scope.
+- The last rule in the template is an untested example.
+
+## Frequently asked questions
+
+### Do I have to add a check rule when I give AI a small bug?
+
+In this test, the tests ran once or twice and nothing outside the task was touched even without a rule, so I did not get evidence that it is required. It was two runs each, on a small project where one test run takes well under a second.
+
+### Is Anthropic's guide wrong, then?
+
+No. What that guide describes is checking that gets longer on tasks of tens of minutes to hours. What I counted was a fix that finishes in about a minute. The conditions differ, so the result neither refutes nor supports the guide.
+
+### Does limiting the checks raise the risk of mistakes?
+
+This test cannot answer that. That is why the template keeps a line that says to check as much as needed for data or payments, and I marked that line as untested.
+
+## Sources and scope
+
+- Starting post: prompt_what's [Instagram post](https://www.instagram.com/p/DhPj0KBI9uq/). I took only the idea of fixing the number of checks up front and did not get the material offered by comment. Checked on December 23, 2026.
+- Anthropic's [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6): the explanation that Opus 5.6 checks more, the garden-planner times (23 and 15 minutes versus 9 and 11 for Opus 5.5, one run each), and the advice to limit the number of rounds. Checked on December 23, 2026.
+- Project, requests, checks and tallies: made-up material created for this article. Each request was run twice.
+- Images: one cover illustration made with Aside's image generation tool (GPT image), one English comparison image of the four runs, and one English results table. The cover is an illustration and not a result from the test.
+
+## What to read next
+
+If you want to turn writing requests and checking results into a team habit when you hand work to AI, DMS.Labs' [Generative AI training](/education/gen-ai) lets you practice them together. A count of whether constraint lines such as "use only these facts and match the counts" change the result is in [What Changes When You Tell AI to Use Only Your Family Facts and Match the Counts for a Board Game?](/en/blog/family-board-game-facts-only-print-prompt).
