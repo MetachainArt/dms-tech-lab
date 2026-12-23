@@ -85,6 +85,7 @@ export function hasEnglishVersion(pathname: string): boolean {
     || path === "/education/optical-training/optical-cable-reel-datasheet-flange-drum-diameter-traverse-capacity-basis-gross-weight-drum-bend-diameter-readout"
     || path === "/education/optical-training/microduct-connector-datasheet-outer-inner-diameter-pair-pressure-term-definitions-retention-force-reuse-count-readout"
     || path === "/education/optical-training/adss-dead-end-suspension-clamp-datasheet-diameter-range-boundary-tension-class-holding-strength-basis-span-line-angle-readout"
+    || path === "/education/optical-training/duct-plug-seal-datasheet-duct-inside-diameter-range-cable-port-range-pressure-name-time-re-entry-readout"
     || path === "/education/optical-training/01-fiber-types-link-design"
     || path === "/education/optical-training/02-fiber-market-infrastructure"
     || path === "/education/optical-training/01-rf-over-fiber-lecture"

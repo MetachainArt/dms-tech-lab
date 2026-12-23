@@ -1,0 +1,231 @@
+---
+title: "Reading Duct Plug and Seal Datasheets: Duct Inside Diameter Range, Cable Port Range, Pressure Name and Time, and Re-Entry Conditions"
+date: "2026-12-23"
+desc: "A 10-minute lesson on reading duct plug and seal datasheets: which name the duct inside diameter range and the cable port range carry, whether pressures such as 0.25, 0.5, 1.0 and 2.0 bar are tightness, operating, installation, burst or test pressure, how they differ from the 100 and 150 psi duct test before blowing, and how to copy colour, the last digits of a part number, divisible re-entry and pull-out force. It compares Cal Am, CommScope, Plas-fit, Dura-Line, Hexatronic, Filoform, Melbye and other documents and shows how to copy a datasheet in the order duct inside diameter, cable port range, pressure name and time, then re-entry."
+coverImage: "/images/education/optical-training/duct-plug-seal-datasheet-duct-inside-diameter-range-cable-port-range-pressure-name-time-re-entry-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+Duct plug and seal datasheets write the duct inside diameter range, the cable port range and the pressure number under different names from one document to the next, so choosing by part number or colour alone goes wrong. In the documents read for this lesson, the same 1.25 in plug fits a duct inside diameter of 1.28-1.36 in in one document and 1.22-1.36 in in another, and one datasheet gives the range of the opening the cable passes through under a column heading that says Duct OD Range. Small divisible seals are printed at 0.25 bar and at 0.5 bar, the same wall entry seal is printed at 1.0 bar and at 2.0 bar, and none of these numbers is the 100-150 psi (6.9-10.3 bar) that a duct must hold before cable blowing. When you copy a datasheet, write the names of the duct range and the port range, the name and test time of each pressure, and the re-entry condition on separate lines, and mark the lines that disagree.
+
+Based on public documents checked on 23 December 2026.
+
+## Learning objectives
+
+- Check which name a duct plug or seal datasheet gives to the duct inside diameter range and to the cable port range, and whether rows leave gaps or overlap.
+
+- Copy gas and water tightness, operating and installation pressure, burst pressure and duct test pressure with their names and test times, and do not mix them.
+
+- Separate colour, the last digits of a part number and the divisible re-entry conditions by document, and mark the lines that disagree.
+
+## Which name does a duct inside diameter or cable port range carry?
+
+A plug is chosen with two pairs of numbers, a duct inside diameter range and the diameter range of the opening the cable passes through, and the second pair is named differently in each document. A simplex plug (a divisible stopper that closes the end of a duct holding one cable) is chosen first by the inside diameter (ID) of the duct and then by the outside diameter of the cable. The CommScope datasheet and the Plas-fit installation instructions give this order, and the Cal Am sheet for the third quarter of 2026 says to select by the cable's outside diameter. Yet the CommScope table heads its columns Duct ID Range and Duct OD Range while the second column holds cable sizes such as 0.08-0.20 in and 2.0-5.1 mm. Cal Am calls the same column Port Diameter Range, Plas-fit calls it Cable Diameter Range, and Dura-Line says cable OD. Read the second column as the cable side, as the selection steps in the text say, even when the heading says duct outside diameter (DMS interpretation).
+
+Size names also differ by manufacturer. Cal Am gives the duct inside diameter for its 1.25 in (32 mm) plug as 32.51-34.54 mm, while the Plas-fit DN 32 plug covers a duct inside diameter of 25.4-29.0 mm and 31.0-34.5 mm belongs to DN 40. The CommScope 1.000 in plug is also 25.4-29.0 mm, so one range is called 1 in by one maker and DN 32 by another. Because the name 32 points to different ducts, order from the measured inside diameter checked against the range, not from the nominal name.
+
+Even the same named size has different ranges. The 1.00 in plug is 1.00-1.14 in (25.4-29.0 mm) at CommScope and 1.05-1.13 in (26.67-28.70 mm) at Cal Am and Dura-Line. The 1.25 in plug is 1.28-1.36 in at Cal Am and Dura-Line, but 1.22-1.36 in (31.0-34.5 mm) at CommScope, and inside Cal Am only the large-cable part 7112-071-090 is 1.22-1.36 in (30.98-34.54 mm). For the 1.25 in rows whose port range is the same 0.71-0.90 in, CommScope JM-SIM-12S090SB gives a duct inside diameter of 1.24-1.34 in (31.5-34.0 mm) and Cal Am 7112-071-090 gives 1.22-1.36 in. The Cal Am sheet says to confirm port sizing with Cal Am for JackMoon cross-reference products. A duct can also fall between ranges. A duct with a 30.0 mm inside diameter fits the CommScope 1.10 in row (28.4-32.0 mm) and the Cal Am 1.10 in row (28.70-31.24 mm), but Plas-fit has no row for 29.0-31.0 mm between DN 32 (25.4-29.0) and DN 40 (31.0-34.5) (DMS comparison).
+
+Port ranges overlap between rows. The Cal Am 1.25 in port ranges are 8.89-14.48, 12.95-18.03 and 18.03-22.86 mm, so a 13.5 mm cable fits both of the first two rows and an 18.03 mm cable fits both of the last two. The Cal Am 7112-071-090 drawing shows the port diameter as 0.900 in without split bushings, 0.830 in with one and 0.760 in with two, and the table lists a bushing quantity of 2. The port range moves with how many bushings are fitted, so write the bushing count as well. For the 2 in plug, the last cable row is 0.76-1.00 in at Dura-Line and 0.76-1.06 in (19.30-26.92 mm) for Cal Am 7120-076-100, whose part number ends in 100. When rows overlap, mark a boundary row and write down the reason for the choice (DMS interpretation).
+
+| Document | What was read | What to check when copying |
+| --- | --- | --- |
+| CommScope datasheet | Column heading Duct OD Range with cable sizes as values | Read by the cable outside diameter in the text |
+| Plas-fit DN 32 and DN 40 | Inside diameter 25.4-29.0 and 31.0-34.5 mm | Cal Am's 32 mm size is 32.51-34.54 mm |
+| 1.25 in plug | Cal Am and Dura-Line 1.28-1.36 in, CommScope 1.22-1.36 in | Measured inside diameter and boundary mark |
+| 1.25 in row with port 0.71-0.90 in | CommScope JM-SIM-12S090SB 31.5-34.0 mm, Cal Am 7112-071-090 30.98-34.54 mm | Cal Am says to confirm cross-reference parts |
+| Cal Am 1.25 in port ranges | 8.89-14.48, 12.95-18.03, 18.03-22.86 mm | A 13.5 mm cable fits two rows |
+| 2 in plug | Dura-Line 0.76-1.00 in, Cal Am 0.76-1.06 in | The part number ending 100 matches 1.00 |
+
+## What was the pressure number tested for?
+
+Decide first whether a pressure number is the gas and water tightness around the cable, the working pressure of an end cap or the burst pressure, then copy it with its test time. The gas and water tightness of small divisible seals is mostly 0.5 bar. Melbye, the Dura-Line divisible seal, the Filoform 5 mm mini seal, FCST, Fibrain MT-ZUD, HellermannTyton EZA-t and the Plas-fit simplex plug all print 0.5 bar. 0.5 bar is 7.25 psi (DMS calculation), and the UGA catalogue explains 0.5 bar as a water column of 5 m. Plas-fit adds that leakage at 0.5 bar gas pressure is about 1 ml per minute, which shows that gas tight does not mean zero leakage.
+
+Records for one manufacturer's divisible seal also diverge. A copy of a Hexatronic sheet posted by Solifos (2018) gives Type A (10-25 mm ducts) as 0.25 bar and Type B (5 mm and 7 mm ducts) as 0.5 bar, and the Hexatronic US product page for 5-8 mm gives 0.25 bar (about 4 psi). The global September 2025 sheet for 10-25 mm gives no pressure number and prints only IP68, 5 m. The documents do not show whether the 5 mm and 7 mm range changed from 0.5 bar to 0.25 bar or whether regional products differ (needs further verification).
+
+The wall entry seal Filoform MD1-FttH has two numbers for one product. Two powerandcables product pages dated 2017 print a 1.0 bar test, while the manufacturer page and the manufacturer datasheet posted by Alcadon print 2.0 bar. The resin test table in the manufacturer sheet lists no leakage at 1.0 bar for 30 days and at 2.0 bar for 24 hours, so the times differ. Copying only the numbers makes 2.0 bar look stronger, but the test time is shorter (DMS interpretation). For the 14-20 mm product, the introduction says cables up to 20 mm, the feature line says up to 18 mm and the table says 14-20 mm.
+
+End caps and connection parts work at a different scale. The Dura-Line micro end cap is approved for 232 psi (16 bar) and the Fibrain MT-ZUT gas block end plug lists a working pressure of 15 bar. The Dura-Line Micro GasBlock Connector sheet prints gas and water tightness 0.5 bar, installation 25 bar and operation 15 bar on one sheet, and on that sheet 25 bar is 50 times 0.5 bar (DMS calculation). HellermannTyton EZA-t prints tightness 0.5 bar and a burst test of 10 bar. When 0.5 and 25 appear together, separate them by name to see which one is the limit of the seal around the cable.
+
+The duct test before cable blowing is at a much higher pressure. Condux says the duct must withstand and hold 100 psi (6.9 bar) and must maintain 150 psi (10.3 bar) for the cable blower to work properly. 0.5 bar is about 7% and about 5% of those two pressures (DMS calculation). A 0.5 bar divisible seal therefore closes the space around the cable after blowing, and its number is not read as the rating of a test plug that holds blowing pressure (DMS interpretation). The Indian TEC test guide lists a separate air tightness test of 1 bar for 30 minutes for the end plug and 12 kg/cm2 (about 11.8 bar) for 2 hours for the coupler.
+
+IP68 is not a pressure number. The Hexatronic sheet prints IP68, 5 m, and Melbye prints IP68 without a depth. One explanatory article (a secondary source) says that digit 7 of IEC 60529 fixes a depth of at least 1 m for 30 minutes and that for digit 8 the manufacturer and the user agree the depth and time. The standard text itself was not read. A water head of 5 m is about 0.49 bar (DMS calculation), so IP68, 5 m and 0.5 bar describe a similar head, but that does not mean the gas tightness or the test time is the same (DMS interpretation).
+
+| Document | Number and name | Test condition printed with it |
+| --- | --- | --- |
+| Hexatronic copy by Solifos | Type A 0.25 bar, Type B 0.5 bar | No time |
+| Hexatronic US 5-8 mm | 0.25 bar (about 4 psi) | No time |
+| Hexatronic global 10-25 mm | No pressure number, IP68 5 m | No time |
+| Plas-fit plug | Leakage about 1 ml per minute at 0.5 bar | Temperature -40 to 60 C |
+| Filoform resin test table | 1.0 bar and 2.0 bar | No leakage for 30 days and for 24 hours |
+| Dura-Line Micro GasBlock | Tightness 0.5, installation 25, operation 15 bar | No time |
+| Dura-Line micro end cap | Approved at 232 psi (16 bar) | No time |
+| HellermannTyton EZA-t | Tightness 0.5, burst test 10 bar | No time |
+| Condux blowing duct | Test 100 psi, hold 150 psi | Whole duct |
+| TEC test guide | End plug 1 bar | 30 minutes air tightness |
+
+## Can colour and the last digits of a part number choose the size?
+
+Colour and the last digits of a part number are labels used inside one manufacturer, so use them only to confirm after you have copied the cable range numbers. On the Hexatronic 10-25 mm sheet, the blue seal for a 12 mm duct covers cables of 2.5-3.5, 6.5-8.0 and 7.0-8.5 mm, and the 6.5-8.0 and 7.0-8.5 rows share 7.0-8.0 mm. In Dura-Line Micro GasBlock, red means cables of 3-6 mm for 10, 12 and 14 mm ducts, and in the specification table of the same sheet red for a 7 mm duct means 3-5 mm while the item table prints the same row as 3-5,5 mm. Red on the Hexatronic 12 mm class is 5.0-6.5 mm, red on the Hexatronic US 5-8 mm seal is 1.2-1.5 mm and red on the Filoform 5 mm mini seal is 1.25 mm. There is no common rule for which cable range a colour stands for.
+
+Part numbers and tables also have lines that disagree. On the Dura-Line Micro GasBlock sheet, the SAP code of the 16 mm duct, 10-12 mm cable row is 20073110, the same code as the 14 mm duct, 10-12 mm row of that sheet, while the HQS product page prints the 16 mm row as 20073138. The Fibrain MT-ZUT 5 mm end plug has cables of 0.5-1.5 mm in the configuration table and 0.5-3.5 mm in the technical table. The FCST ordering table prints a cable of 3.5-5.0 mm on the row for a 4 mm duct outside diameter, which would put a cable larger than the duct, and whether the columns have shifted could not be checked (needs further verification). The Hexatronic sheet heads its size column [in] but the values such as 32 x 25 look like mm, which I could not confirm. When a label and a table disagree, give priority to the cable range numbers and mark the line that disagrees.
+
+## How do divisible seals and re-entry appear in the documents?
+
+Divisible means the seal goes around a cable that is already installed without cutting it, and whether it can be opened again is described differently for each construction. CommScope, Dura-Line and Yaoz say the simplex plug can be removed and reused, and Cal Am says its split construction fits around an installed cable without special tools. The Plas-fit installation instructions say to split the integral bushing sleeves in the field with scissors or snips, keep the splits in the bushings from overlapping the split in the main gasket, and finish by tightening with a strap wrench after hand tightening. The position of the splits and the tightening are installation conditions, not test numbers, so put them on the field checklist. The Hexatronic 10-25 mm seal is installed after blowing and compresses the rubber seal by pushing and screwing the main body toward the duct. The Dura-Line divisible duct seal is described for sealing a microduct after a mid-span cable installation or for repairing a damaged section.
+
+The Filoform MD1-FttH works the other way, with injected resin that expands and cures. The document has no reuse statement, so do not read it as easy to reopen (DMS interpretation). The sheets list two sets of resin times, start 20 seconds, end of expansion 2 minutes, cure 5 minutes, and start 60 seconds, end of expansion 5 minutes, cure 10 minutes.
+
+The pull-out force is named differently as well. The Filoform 5 mm mini seal prints the force that pulls the seal out of the duct as 10 N per mm of duct outside diameter, from 40 N or more at 4 mm to 100 N or more at 10 mm. The Dura-Line Micro GasBlock sheet prints a pull out force from more than 120 N for a 5 mm duct to more than 600 N for a 16 mm duct, and the Filoform resin lists a pull-out of FttH cable and microduct above 400 N. It is the force pulling the part out of the duct, so do not mix it with the cable pulling load.
+
+## How do wall entry seals and large duct seals differ?
+
+Wall entry seals and large duct seals reach 1 bar to 2.5 bar, but compare only the numbers printed with the port count and cable conditions. The HTS duct seal says models 50/11 and 50/13 are airtight and watertight up to 2 bar, and says the 4-port type is tested to 1 bar as standard. Cable Glands UK lists the Kraso mechanical seal at 2.5 bar, DuctSeal HG at 2 bar and DuctSeal LG for bundles of cables under 25 mm at 1 bar, and says the pressures are taken from each product page and that you should check the duct inside diameter and every cable outside diameter. The UGA catalogue says cable tolerances and ground settlement also affect leak tightness. The same seal can carry a different number depending on the port count and cable tolerance, so copy the pressure with these conditions. These large seals serve a different purpose from the 0.5 bar microduct seals, so do not compare their sizes on one line (DMS interpretation).
+
+## In what order do you copy and compare the datasheets?
+
+Copy in this order: duct inside diameter, cable port range, pressure name and time, then re-entry and labels.
+
+![Concept diagram for reading a duct plug and seal datasheet in the order duct inside diameter, cable port range, pressure name and time, and re-entry](/images/education/optical-training/duct-plug-seal-datasheet-duct-inside-diameter-range-cable-port-range-pressure-name-time-re-entry-readout/concept-en.svg)
+
+- Write the duct inside diameter with the measured value and tolerance, and mark the boundary, gap and overlap of each datasheet row and the range that the nominal name points to
+
+- Write the cable outside diameter and the port range on the same line, and check the selection steps in the text and the bushing count, not the column heading
+
+- Write each pressure with its name (tightness, operating, installation, burst or test), its time and its port count, and do not mix it with the duct test pressure
+
+This order does not evaluate a product. It is a way to copy datasheet numbers on the same basis. The connectors that join ducts were covered on 21 December in the [microduct connector datasheet lesson](/en/education/optical-training/microduct-connector-datasheet-outer-inner-diameter-pair-pressure-term-definitions-retention-force-reuse-count-readout), the inside diameter definition and safe pull strength of the duct itself on 15 December in the [HDPE innerduct datasheet lesson](/en/education/optical-training/hdpe-innerduct-datasheet-sdr-inside-diameter-definition-safe-pull-strength-basis-bend-radius-friction-coefficient-readout), and the pressure of the blowing machine on 16 December in the [blowing machine datasheet lesson](/en/education/optical-training/blowing-machine-datasheet-cable-duct-range-pushing-force-speed-pair-pressure-limit-airflow-unit-readout). The field training course is described under [Optical Communication Field Training](/fttx-training).
+
+![Bar chart of pressure numbers with different names printed in the documents, side by side in bar](/images/education/optical-training/duct-plug-seal-datasheet-duct-inside-diameter-range-cable-port-range-pressure-name-time-re-entry-readout/bars-en.svg)
+
+- In each row the top bar and the bottom bar are different named pressures printed in the same document, and the name is next to the bar
+
+- A 0.5 bar seal and a duct test pressure of 100-150 psi have different names, so one is not read as the margin of the other
+
+- Documents differ in name and test time, so do not compare a bar from one document with a bar from another as the same limit, and the horizontal axis is a log scale
+
+## How do you handle lines that disagree between datasheets?
+
+Copy what is printed and mark the lines that disagree. In the documents read here, these lines disagree.
+
+| Item | Document read | What disagrees |
+| --- | --- | --- |
+| Inside diameter of a 1.25 in plug | Cal Am and Dura-Line 1.28-1.36 in | CommScope 1.22-1.36 in, and inside Cal Am only 7112-071-090 is 1.22 |
+| 1.25 in row with port 0.71-0.90 in | CommScope JM-SIM-12S090SB 31.5-34.0 mm | Cal Am 7112-071-090 30.98-34.54 mm |
+| Last row of the 2 in plug | Dura-Line 0.76-1.00 in | Cal Am 7120-076-100 0.76-1.06 in |
+| CommScope column heading | Duct OD Range | The values are cable sizes |
+| Nominal 32 | Plas-fit DN 32 inside diameter 25.4-29.0 mm | Cal Am 32 mm size 32.51-34.54 mm |
+| Hexatronic divisible seal | Type A 0.25 bar, Type B 0.5 bar | The 2025 sheet has no pressure number and prints IP68 5 m |
+| Filoform MD1-FttH | 1.0 bar | 2.0 bar, test time 30 days against 24 hours |
+| Filoform 14-20 mm | Introduction says up to 20 mm | Feature line says up to 18 mm, table says 14-20 mm |
+| Dura-Line GasBlock 7 mm | Specification table cable 3-5 mm | Item table 3-5,5 mm |
+| Dura-Line GasBlock 16 mm | SAP 20073110 (sheet) | 20073138 (HQS product page) |
+| Fibrain 5 mm end plug | Configuration table cable 0.5-1.5 mm | Technical table 0.5-3.5 mm |
+| FCST 4 mm duct | Cable 3.5-5.0 mm | A cable larger than the duct, so the table columns need checking |
+
+The material also has limits. The documents read are 34 manufacturer, supplier and test guide documents, the text of EN 50411-2-8 and IEC 60529 was not read, and the IP rating explanation comes from a secondary source. The Cal Am web product page was blocked and not read, so only the third quarter 2026 PDF and the drawing were used. Test reports and actual leakage tests were not read, and manufacturer claims are written as manufacturer claims. Calculations are DMS calculations, and no seal was tested. Lines that disagree were not sent to the manufacturers as questions and are written as printed.
+
+## Checklist
+
+- Did you write the measured duct inside diameter and tolerance and mark the boundary, gap, overlap and the range the nominal name points to?
+
+- Did you write the cable outside diameter and the port range on one line and check the selection steps and the bushing count, not the column heading?
+
+- Did you write the name (tightness, operating, installation, burst, test), the test time and the port count of each pressure number, without mixing it with the duct test pressure?
+
+- Did you compare colour and the last digits of a part number with the cable range numbers and mark the lines that disagree?
+
+- Did you write the divisible re-entry and reuse conditions, the position of the bushing splits, the tightening method and the name of the pull-out force?
+
+## Review questions and answers
+
+### 1. A duct has an inside diameter of 30.0 mm (hypothetical). Do you use Plas-fit DN 32 or DN 40?
+
+Answer and explanation: Do not decide from the datasheet alone. DN 32 is 25.4-29.0 mm and DN 40 is 31.0-34.5 mm, so no row covers 29.0-31.0 mm. Measure again including the inside diameter tolerance, and mark the boundary together with the document date of another manufacturer's row that covers the range, for example the Cal Am 1.10 in row of 28.70-31.24 mm.
+
+### 2. A divisible seal is printed at 0.5 bar. May it serve as the plug for the duct pressure test before blowing?
+
+Answer and explanation: No. 0.5 bar is 7.25 psi, about 7% and about 5% of the 100 psi duct test and the 150 psi hold that Condux prints. The number is the limit of gas and water tightness around the cable, so for a test plug check the name and number of a part whose pressure rating is printed separately, such as an end cap.
+
+### 3. A 13.5 mm cable sits in a duct with a 33 mm inside diameter (1.25 in) (hypothetical). Is it Cal Am 7112-035-057 (8.89-14.48 mm) or 7112-051-071 (12.95-18.03 mm)?
+
+Answer and explanation: Do not decide from the datasheet alone. 13.5 mm falls in the overlap of both rows (12.95-14.48 mm). Include the cable diameter tolerance, mark a boundary row, and write the reason for the choice and the bushing count you checked.
+
+## Sources and editions
+
+- [Cal Am Manufacturing: Fiber Optic Simplex Duct Plug cut sheet CS0005 (3 pages) (Q3 2026 sheet (2026-07 per search metadata))](https://calam.net/wp-content/uploads/2026/10/Fiber-Optic-Simplex-Cut-sheet-Q3-2026_OCR.pdf) · 22 plug rows from 1.00 to 2.00 in with conduit inside diameter and port diameter ranges in inch and mm, selection by the cable outside diameter, the note to confirm port sizing for JackMoon cross-reference products, no pressure number
+
+- [Cal Am Manufacturing: Fiber Optic Simplex Plug 1.25 in 7112-071-090 specification drawing Rev B (drawing Rev B dated 2025-11-06)](https://calam.net/wp-content/uploads/2025/11/7112-071-090-MKT-Spec-Sheet-RevB_OCR.pdf) · conduit ID 1.22-1.36 in (30.98-34.54 mm), port OD 0.71-0.90 in (18.03-22.86 mm) with 2 bushings, drawing of 0.900 in without bushing, 0.830 in with one and 0.760 in with two, applicable conduit types
+
+- [CommScope (copy hosted by Raycom): Fiber Optic Simplex Plug product datasheet (2020-05 per search metadata (Raycom copy))](https://raycom.cz/templates/it-technologie/images/eye_products/106/pdf/cz/datasheet-simplex-plug.pdf) · selection steps by duct inside diameter and then cable or inner duct outside diameter, column headings Duct ID Range and Duct OD Range holding cable sizes, JM-SIM-12S090SB at 1.24-1.34 in, the 1.00 in plug at 1.00-1.14 in, retrofitable, removable and reusable
+
+- [Plas-fit: Simplex Plug Product technical sheet REV 2 (REV 2, 15 Sep 2019)](https://www.plas-fit.com/wp-content/uploads/2022/11/simplex-plug-REV-2.pdf) · DN 25, 32, 40 and 50 duct inside diameter and cable diameter ranges, leakage of about 1 ml per minute at 0.5 bar gas pressure, -40 to 60 C, installation steps (split bushing sleeves, split offset, strap wrench)
+
+- [Plas-fit: Simplex Plug product page (no date shown (read on 23 Dec 2026))](https://www.plas-fit.com/product_cat/simplexplug/) · the same 0.5 bar leakage and temperature statements, the divisible plug for installation after blowing and the dummy rod for an empty duct
+
+- [Dura-Line: Simplex Plugs product page (spec file DL_Simplex Plug_7.26) (spec file 7.26 (appears to be July 2026))](https://www.duraline.com/accessories/tools/simplex-plugs-2570) · plug size to conduit ID rows (1.00 in 1.05-1.13, 1.25 in 1.28-1.36, 1.50 in 1.46-1.56, 2.00 in 1.92-2.06) and cable OD rows such as the 2 in plug 0.76-1.00 in, reusable and removable, air and water resistant without a pressure number
+
+- [Innerduct (innerduct.com): Duct Plugs mechanical plug page (no date shown (read on 23 Dec 2026))](https://innerduct.com/duct-plugs) · water-tight and gas-tight wording for blank duct plugs without a pressure number, removable and reusable, rope tie device
+
+- [CDT Underground: Simplex Duct Plugs sheet (1 page) (2014-02 per search metadata)](http://cdtundergroundllc.com/PLUGS_CAPS/SIMPLEX%20DUCT%20PLUGS.pdf) · plug sizes from 1 to 8 in with cable ranges from .69 to 6.69 in under JackMoon part numbers, retrofitable, removable and reusable
+
+- [Yaoz Solutions: Micro duct plugs product page (2026-01 per search metadata)](https://yaozsolutions.com/products-archive/micro-duct-plugs) · DSDP size table pairing duct inside diameter and cable outside diameter (for example DSDP-32/8.9-14.5 at 25.5-27 mm), polyacetal body and silicon sealant, reusable
+
+- [Filoform: MD1-FttH single duct (manufacturer product page) (no date shown (read on 23 Dec 2026))](https://www.filoform.com/product/md1-ftth-single-duct) · tested 2.0 bar gas and watertight, DIN 18533 wall types, product table of duct 16-20, 22-25 and 32-40 mm with cables 4-12, 10-12 and 14-20 mm
+
+- [Power and Cables (distributor): Filoform MD1-FttH 1x4-12 mm product page (2017-07 per search metadata)](https://www.powerandcables.com/product/duct-seals/fibre-optic-cable-duct-seals-ftth) · tested 1.0 bar gas and watertight duct seal, cables up to 12 mm, DIN 18195 T4, vibration test 240 hours
+
+- [Power and Cables (distributor): Filoform MD1-FttH 1x14-20 mm product page (2017-07 per search metadata)](https://www.powerandcables.com/product/duct-seals/fibre-optic-cable-duct-sealing-ftth/) · tested 1.0 bar gas and watertight, introduction saying cables up to 20 mm, feature line saying up to 18 mm, table row 14-20 mm
+
+- [Filoform (datasheet hosted by Alcadon): MD1-FttH single duct datasheet (4 pages) (no date shown (read on 23 Dec 2026))](https://alcadon.be/Files/Images/Alcadon/Brands/Filoform/Alcadon-Filoform-MD1-FttH-single-duct.pdf) · resin test table with no leakage at 1.0 bar for 30 days and 2.0 bar for 24 hours, pull-out of cable and microduct above 400 N, two sets of resin start, expansion and cure times
+
+- [Filoform (datasheet hosted by Alcadon): Divisible mini/micro duct seal 5 mm datasheet (4 pages) (no date shown (read on 23 Dec 2026))](https://alcadon.be/Files/Images/Alcadon/Brands/Filoform/Alcadon-Filoform-Divisible-mini_micro-duct-seal-5mm.pdf) · gas and water tight up to 0.5 bar, force pulling the seal out of the duct 10 N per mm of duct outside diameter, colour-coded cable sizes such as red for 1.25 mm
+
+- [Melbye: DI Seals Divisible 10-20 mm print datasheet (printed 23 Dec 2026 (2026-11 per search metadata))](https://melbyefibre.com/products/complete-optical-fibre-solutions/microducts-and-accessories/di-seals-divisible-10-20mm?print=datasheet) · part list of divisible duct seals for 10, 12, 14, 16 and 20 mm ducts with cable OD ranges, without a pressure number
+
+- [Melbye: Divisible duct seal 12 mm cable with OD 3.5-5.0 mm product page (no date shown (read on 23 Dec 2026))](https://melbyefibre.com/products/complete-optical-fibre-solutions/microducts-and-accessories/di-seals-divisible-10-20mm/divisible-duct-seal-12mm-cable-with-od-3.5-5.0mm.) · gas and watertight up to 0.50 bar, sealing level 0.5 bar, IP68 without a depth
+
+- [Hexatronic: Divisible Seals for Microducts for 10-25 mm microducts (28701-N-MPB30608+, 5 pages) (printed 21 Sep 2025)](https://media.distributordatasolutions.com/42795/xlsx_hexatronic/8ce2b85f0c40aaf7e19d9aca66bd0c525770da0a.pdf) · IP rating IP68 5 m without a bar value, item list with colour and cable range per duct size (blue for 2.5-3.5, 6.5-8.0 and 7.0-8.5 mm in the 12 mm class), size column headed [in]
+
+- [Hexatronic (US): Divisible Seals for Microducts NPA10801+ product page for 5-8 mm (no date shown (read on 23 Dec 2026))](https://www.hexatronic.com/en-us/fiber-solutions/products?cat_id=10629&product=divisible-seals-for-microducts-npa10801-plus-) · water and gas tight up to 0.25 bar (about 4 psi) for 5-8 mm ducts, cable ranges 0.8-1.2 to 2.5-3.0 mm with purple, red, green, blue and yellow seals
+
+- [Solifos (copy of a Hexatronic sheet MPB30608): Divisible Seals for Microducts for 5-25 mm (2 pages) (2018-02 per search metadata (copy))](https://solifos.com/wp-content/uploads/2024/03/mpb30608_divisible-seals-for-microducts.pdf) · Type A at 0.25 bar for 10-25 mm and Type B at 0.5 bar for 5 and 7 mm, item list with Hexatronic cable types (the same product family as the Hexatronic sheet, not counted as independent)
+
+- [HellermannTyton: EZA-t Gas/Cable seal datasheet DS-EZA-t-R10 (1 page, read from the page image) (2022-10 per search metadata (read from the page image))](https://www.htdata.co.uk/binaries/content/assets/downloads/ht-data/data-sheets/gabocom/ds-eza-t-r10.pdf) · gas and water tight up to 0.5 bar, burst test 10 bar, reusable, table of 20 types with cable ranges from 0.8-2.5 to 15.5-18.0 mm
+
+- [Fibrain: Gas-water block end plug MT-ZUT product page (2021-12 per search metadata)](https://fibrain.com/product/zatyczka-gazo-wodoszczelna) · working pressure 15 bar in the technical table, 5 mm plug cable range 0.5-3.5 mm in the table against 0.5-1.5 mm in the configuration list
+
+- [Fibrain: Divisible microduct/duct seal MT-ZUD product page (2021-08 per search metadata)](https://fibrain.com/product/uszczelnienie-dwudzielne-mikrorury-10-25-mm) · gas and watertight up to 0.5 bar, cable sealing ranges for 10, 12, 14 and 16 mm microducts
+
+- [FCST: FCST-1DMDS Divisible Mini Micro Duct Seal 4-10 mm technical information (5 pages) (December 2025 technical information)](https://ijrorwxhqplili5p.leadongcdn.com/ENG-FCST-1DMDS+Divisible+Mini+Micro+Duct+Seal-410mm-aidpoBpjKpklmSRrnijkjpkkq.pdf) · gas and water tight up to 0.5 bar, ordering table with duct OD and cable OD columns including 3.5-5.0 mm on 4 mm duct rows
+
+- [Dura-Line Europe: Micro GasBlock Connector technical data sheet (3 pages) (sheet dated 11.26 (November 2026))](https://www.duraline-europe.com/-/ods/Resource/2452/4361/Original/Micro%20GasBlock%20Connector%20TDS%20-%20EN.pdf?version=1794941099) · gas and water tightness 0.5 bar with installation 25 bar and operation 15 bar on one sheet, seal colours by cable range, pull out force from over 120 N to over 600 N, SAP codes
+
+- [Dura-Line Europe: Micro GasBlock Connector HQS product page (no date shown (read on 23 Dec 2026))](https://www.duraline-europe.com/en/accessories/MicroDuct-Connection-and-Termination/micro-gasblock-connector-hqs-2452) · burst pressure 25 bar, impact 1 J, EN 50411-2-8:2009 wording, item list with the 16 mm duct 10-12 mm cable row at 20073138
+
+- [Dura-Line Europe: Divisible Duct Seal product page (no date shown (read on 23 Dec 2026))](https://www.duraline-europe.com/en/accessories/MicroDuct-Connection-and-Termination/Divisible%20Duct%20Seal-7250) · gas and water seal 0.5 bar, use after a mid-span cable installation or to repair a damaged microduct section
+
+- [Dura-Line: Micro End Caps product page (no date shown (read on 23 Dec 2026))](https://www.duraline.com/accessories/microaccessories/micro-end-caps-190) · approved for use at 232 psi (16 bar), sizes 5 to 27 mm, air and water tight
+
+- [Dura-Line: Micro End Caps flyer (1 page, 8.26) (flyer dated 8.26 (August 2026))](https://duraline.com/-/ods/Resource/190/2255/Original/DL_Micro%20End%20Caps%208.26.pdf?version=1788537545) · the same 232 psi / 16 bar approval and colour-coded sizes
+
+- [HTS (hts-mct.com): Duct Seal data sheet (2 pages) (2025-09 per search metadata)](https://hts-mct.com/documentation/datasheet/duct-seal-data-sheet-en.pdf) · models 50/11 and 50/13 airtight and watertight up to 2 bar, 4 port design tested to 1 bar as standard, up to 4 apertures
+
+- [Cable Glands UK: Utility Service Entry Seals and Duct Sealing Systems page (no date shown (read on 23 Dec 2026))](https://www.cableglandsuk.com/pages/utility-duct-sealing) · Kraso seal 2.5 bar, DuctSeal HG 2 bar and LG 1 bar, the statement that ratings come from each product page and that duct ID and every cable OD must be checked
+
+- [UGA: Product catalogue EN version 12-2024 (page 19 read) (catalogue 12-2024 (page 19 read))](https://uga.eu/hubfs/UGA_Product%20catalogue_EN_Version-12-2024_10MB.pdf?hsLang=de) · 0.5 bar water pressure corresponds to a water column of 5 m, cable tolerances and ground settlement also influence leak tightness
+
+- [Telecommunication Engineering Centre (TEC), India: Provisional test guide for micro-duct, TEC 72041:2025 (35 pages) (2025-10 draft test guide (per search metadata))](https://tec.gov.in/pdf/TSTP/Test%20Guide_MICRODUCT_FOR_INDOOR_OUTDOOR_TEC72040_2025.pdf) · end plug air tightness test of 1 bar for 30 minutes and coupler air pressure test of 12 kg/cm2 for 2 hours in clause 7.1
+
+- [Condux (copy hosted by Amace): Innerduct pressure test kits catalogue page 133 (2 pages) (2016-06 per search metadata (Amace copy))](https://amace.ca/files/products/innerduct-pressure-test-kits.pdf) · duct must withstand and hold 100 psi (6.9 bar) for the cable blower, must maintain 150 psi (10.3 bar), cable carrier tension chart at 90 to 150 psi
+
+- [NEMA4 Enclosure engineering team: Why IP68 immersion ratings have depth and time limits (secondary explanation) (published 2 Nov 2026 (secondary explanation))](https://nema4enclosure.com/articles/why-ip68-immersion-ratings-have-depth-and-time-limits) · explanation that IEC 60529 digit 7 fixes at least 1 m and 30 minutes and that digit 8 depth and time are agreed between manufacturer and user; the standard text itself was not read
+
+## Continue with
+
+- [Reading microduct connector datasheets](/en/education/optical-training/microduct-connector-datasheet-outer-inner-diameter-pair-pressure-term-definitions-retention-force-reuse-count-readout)
+
+- [Reading HDPE innerduct datasheets](/en/education/optical-training/hdpe-innerduct-datasheet-sdr-inside-diameter-definition-safe-pull-strength-basis-bend-radius-friction-coefficient-readout)
+
+- [Optical Communication Field Training](/fttx-training)

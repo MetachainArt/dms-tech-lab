@@ -1,0 +1,231 @@
+---
+title: "덕트 플러그·씰 사양서의 덕트 안지름 범위·케이블 구멍 범위·압력 이름과 시간·재진입 조건 판독"
+date: "2026-12-23"
+desc: "덕트 플러그와 씰 사양서에서 덕트 안지름 범위와 케이블 구멍 범위가 어느 이름의 숫자인지, 0.25·0.5·1.0·2.0 bar 같은 압력이 밀봉·작동·설치·파열·시험 압력 중 무엇인지, 블로잉 전 덕트 시험 압력 100·150 psi와 어떻게 다른지, 색과 품번 끝자리, 분할형 재진입과 빠짐 힘을 어떻게 옮기는지를 다루는 10분 교안입니다. Cal Am, CommScope, Plas-fit, Dura-Line, Hexatronic, Filoform, Melbye 등 문서를 비교해 덕트 안지름·케이블 구멍 범위·압력 이름과 시간·재진입 순서로 사양서를 옮기는 방법을 정리합니다."
+coverImage: "/images/education/optical-training/duct-plug-seal-datasheet-duct-inside-diameter-range-cable-port-range-pressure-name-time-re-entry-readout/cover.svg"
+readTime: "10 min"
+lang: "ko"
+---
+
+덕트 플러그와 씰(duct plug and seal) 사양서는 덕트 안지름 범위, 케이블 구멍 범위, 압력 숫자의 이름이 문서마다 다르게 적혀 있어서 품번이나 색만 보고 고르면 틀립니다. 이번에 읽은 자료에서는 같은 1.25 in 플러그가 한 문서에서는 덕트 안지름 1.28-1.36 in에, 다른 문서에서는 1.22-1.36 in에 맞는다고 적혔고, 케이블이 지나가는 구멍의 범위를 한 문서는 덕트 바깥지름 범위(Duct OD Range)라는 열 제목으로 적었습니다. 소형 분할형 씰은 0.25 bar와 0.5 bar로 갈렸고, 같은 벽 관통 씰이 1.0 bar와 2.0 bar로 적혔으며, 이 숫자들은 케이블 블로잉 전에 덕트가 견뎌야 하는 100-150 psi(6.9-10.3 bar)와 다른 종류의 값입니다. 사양서를 옮길 때는 안지름 범위와 케이블 구멍 범위의 이름, 압력의 이름과 시험 시간, 재진입 조건을 나누어 적고 어긋나는 줄을 표시합니다.
+
+2026년 12월 23일 확인한 공개 자료 기준입니다.
+
+## 학습 목표
+
+- 덕트 플러그와 씰의 덕트 안지름 범위와 케이블 구멍 범위가 어느 이름의 숫자인지, 줄 사이에 빈틈이나 겹침이 있는지 확인합니다.
+
+- 가스·물 밀봉, 작동·설치 압력, 파열 압력, 덕트 시험 압력을 이름과 시험 시간까지 함께 옮겨 적고 서로 섞지 않습니다.
+
+- 색·품번 끝자리·분할형 재진입 조건을 문서별로 나누고 어긋나는 줄을 표시합니다.
+
+## 덕트 안지름과 케이블 구멍 범위는 어느 이름의 숫자입니까?
+
+플러그는 덕트 안지름 범위와 케이블이 지나가는 구멍의 지름 범위, 두 쌍의 숫자로 고르며 두 번째 숫자의 이름이 문서마다 다릅니다. 심플렉스 플러그(simplex plug, 케이블 한 가닥이 든 덕트의 끝을 막는 분할형 마개)는 먼저 덕트의 안지름으로 크기를 고르고 그다음 케이블 바깥지름으로 구멍 범위를 고릅니다. CommScope 데이터시트와 Plas-fit 설치 지침이 이 순서를 적고, Cal Am의 2026년 3분기 시트는 케이블 바깥지름을 기준으로 고르라고 적습니다. 그런데 CommScope 표는 열 제목을 Duct ID Range와 Duct OD Range로 적으면서 두 번째 열 값은 0.08-0.20 in, 2.0-5.1 mm처럼 케이블 크기입니다. Cal Am은 같은 열을 Port Diameter Range, Plas-fit은 Cable Diameter Range, Dura-Line은 cable OD라고 부릅니다. 열 제목이 덕트 바깥지름이어도 본문의 선택 순서와 같이 케이블 쪽 숫자로 읽습니다(DMS 해석).
+
+크기 이름도 제조사마다 다릅니다. Cal Am은 1.25 in(32 mm) 플러그의 덕트 안지름을 32.51-34.54 mm로 적는데, Plas-fit의 DN 32 플러그는 덕트 안지름 25.4-29.0 mm이고 31.0-34.5 mm는 DN 40입니다. CommScope의 1.000 in 플러그도 25.4-29.0 mm이므로 같은 범위를 한쪽은 1 in, 다른 쪽은 DN 32라고 부릅니다. 호칭 32가 가리키는 덕트 크기가 달라서 호칭만으로 주문하지 않고 측정한 안지름을 범위와 대조합니다.
+
+같은 이름의 크기도 문서마다 범위가 다릅니다. 1.00 in 플러그는 CommScope가 1.00-1.14 in(25.4-29.0 mm)이고 Cal Am과 Dura-Line은 1.05-1.13 in(26.67-28.70 mm)입니다. 1.25 in 플러그는 Cal Am과 Dura-Line이 1.28-1.36 in인데 CommScope는 1.22-1.36 in(31.0-34.5 mm)이고, Cal Am 안에서도 큰 케이블용 7112-071-090만 1.22-1.36 in(30.98-34.54 mm)입니다. 구멍 범위가 같은 0.71-0.90 in인 1.25 in 줄도 CommScope JM-SIM-12S090SB는 덕트 안지름 1.24-1.34 in(31.5-34.0 mm)이고 Cal Am 7112-071-090은 1.22-1.36 in(30.98-34.54 mm)입니다. Cal Am 시트는 JackMoon 교차 참조 제품의 구멍 크기는 Cal Am에 확인하라고 적습니다. 덕트가 범위 사이에 걸리는 경우도 있습니다. 안지름 30.0 mm 덕트는 CommScope 1.10 in(28.4-32.0 mm)과 Cal Am 1.10 in(28.70-31.24 mm)에는 들어가지만, Plas-fit은 DN 32(25.4-29.0)와 DN 40(31.0-34.5) 사이의 29.0-31.0 mm에 해당하는 줄이 없습니다(DMS 대조).
+
+케이블 구멍 범위는 줄끼리 겹칩니다. Cal Am 1.25 in의 구멍 범위는 8.89-14.48, 12.95-18.03, 18.03-22.86 mm이므로 13.5 mm 케이블은 앞의 두 줄에 모두 들어가고 18.03 mm는 뒤의 두 줄에 모두 들어갑니다. Cal Am 7112-071-090 도면은 구멍 지름이 분할 부싱 없이 0.900 in, 부싱 1개 0.830 in, 부싱 2개 0.760 in으로 그려져 있고 표의 부싱 수량은 2개입니다. 구멍 범위가 부싱을 몇 개 끼우느냐와 함께 달라지므로 부싱 수량도 같이 적습니다. 2 in 플러그의 마지막 케이블 줄은 Dura-Line이 0.76-1.00 in이고 Cal Am 7120-076-100은 0.76-1.06 in(19.30-26.92 mm)이며 품번 끝자리는 100입니다. 줄이 겹치면 경계 줄로 표시하고 선택 근거를 따로 적습니다(DMS 해석).
+
+| 문서 | 읽은 것 | 옮길 때 확인할 점 |
+| --- | --- | --- |
+| CommScope 데이터시트 | 열 제목 Duct OD Range, 값은 케이블 크기 | 본문의 케이블 바깥지름 기준으로 읽음 |
+| Plas-fit DN 32·DN 40 | 안지름 25.4-29.0, 31.0-34.5 mm | Cal Am의 32 mm 크기는 32.51-34.54 mm |
+| 1.25 in 플러그 | Cal Am·Dura-Line 1.28-1.36 in, CommScope 1.22-1.36 in | 측정한 안지름과 경계 표시 |
+| 구멍 0.71-0.90 in인 1.25 in 줄 | CommScope JM-SIM-12S090SB 31.5-34.0 mm, Cal Am 7112-071-090 30.98-34.54 mm | Cal Am이 교차 참조 제품은 확인하라고 적음 |
+| Cal Am 1.25 in 구멍 범위 | 8.89-14.48, 12.95-18.03, 18.03-22.86 mm | 13.5 mm 케이블은 두 줄 |
+| 2 in 플러그 | Dura-Line 0.76-1.00 in, Cal Am 0.76-1.06 in | 품번 끝자리 100과 맞추면 1.00 |
+
+## 압력 숫자는 무엇을 시험한 값입니까?
+
+압력 숫자는 케이블 둘레의 가스·물 밀봉 한도인지, 끝마개의 사용 압력인지, 터지는 압력인지 이름을 먼저 정하고 시험 시간과 함께 옮깁니다. 소형 분할형 씰(divisible seal)의 가스·물 밀봉 숫자는 대부분 0.5 bar입니다. Melbye, Dura-Line의 분할형 씰, Filoform 5 mm 미니 씰, FCST, Fibrain MT-ZUD, HellermannTyton EZA-t, Plas-fit 심플렉스 플러그가 0.5 bar를 적습니다. 0.5 bar는 7.25 psi이고(DMS 계산) UGA 카탈로그는 0.5 bar를 물기둥 5 m에 해당한다고 설명합니다. Plas-fit은 0.5 bar 가스 압력에서 누설이 분당 약 1 ml라고 적어, 가스 밀봉이라는 말이 누설 0을 뜻하지 않음을 보여 줍니다.
+
+같은 제조사의 분할형도 기록이 갈립니다. 2018년 Solifos가 올린 Hexatronic 시트 사본은 Type A(10-25 mm 덕트)를 0.25 bar, Type B(5 mm와 7 mm 덕트)를 0.5 bar라고 적고, Hexatronic 미국 5-8 mm 제품 페이지는 0.25 bar(약 4 psi)라고 적습니다. 2025년 9월 글로벌 10-25 mm 시트는 압력 숫자 없이 IP68, 5 m만 적습니다. 5 mm와 7 mm 구간이 0.5 bar에서 0.25 bar로 바뀐 것인지, 지역별 제품이 다른 것인지는 문서만으로 알 수 없습니다(추가 검증 필요).
+
+벽 관통용 Filoform MD1-FttH는 한 제품에 두 숫자가 있습니다. powerandcables의 2017년 제품 페이지 두 곳은 1.0 bar 시험이라고 적고, 제조사 페이지와 Alcadon이 올린 제조사 시트는 2.0 bar라고 적습니다. 제조사 시트의 수지 시험표는 1.0 bar에서 30일, 2.0 bar에서 24시간 누설 없음이라고 적어 시간이 다릅니다. 숫자만 옮기면 2.0 bar가 더 강한 것처럼 보이지만 시험 시간이 짧습니다(DMS 해석). 14-20 mm 제품은 소개 문장이 케이블 20 mm까지, 특징 줄이 18 mm까지, 표가 14-20 mm라고 적습니다.
+
+끝마개와 연결 부품은 숫자의 규모가 다릅니다. Dura-Line 마이크로 엔드캡은 232 psi(16 bar) 사용 승인, Fibrain MT-ZUT 가스 블록 엔드 플러그는 작동 압력 15 bar를 적습니다. Dura-Line Micro GasBlock Connector 시트는 가스·물 밀봉 0.5 bar, 설치 25 bar, 사용 15 bar를 한 시트에 함께 적고 이 시트 안에서 25 bar는 0.5 bar의 50배입니다(DMS 계산). HellermannTyton EZA-t는 밀봉 0.5 bar에 파열 시험 10 bar를 적습니다. 한 시트에 0.5와 25가 같이 있으므로 어느 숫자가 케이블 둘레 밀봉 한도인지 이름으로 구분합니다.
+
+케이블 블로잉 전 덕트 시험은 이보다 훨씬 높은 압력입니다. Condux는 덕트가 100 psi(6.9 bar)를 견디고 유지해야 하며 케이블 블로어가 제대로 작동하려면 150 psi(10.3 bar)를 유지해야 한다고 적습니다. 0.5 bar는 이 두 압력의 약 7%와 약 5%입니다(DMS 계산). 그래서 0.5 bar 분할형 씰은 블로잉을 마친 뒤 케이블 둘레를 막는 용도이며, 블로잉 압력을 가두는 시험 마개의 정격으로 읽지 않습니다(DMS 해석). 인도 TEC 시험 지침은 끝 플러그를 1 bar 30분 공기 기밀 시험, 커플러를 12 kg/cm²(약 11.8 bar) 2시간으로 따로 적습니다.
+
+IP68은 압력 숫자가 아닙니다. Hexatronic 시트는 IP68, 5 m를 적고 Melbye는 IP68만 적고 깊이가 없습니다. 한 해설 글(2차 자료)은 IEC 60529의 일곱째 숫자 7은 깊이 1 m 이상 30분이 정해져 있고, 8은 깊이와 시간을 제조사와 사용자가 합의한다고 설명합니다. 표준 본문은 읽지 못했습니다. 물 5 m의 수두는 약 0.49 bar여서(DMS 계산) IP68, 5 m와 0.5 bar가 비슷한 수두를 말하지만 가스 밀봉과 시험 시간이 같다는 뜻은 아닙니다(DMS 해석).
+
+| 문서 | 숫자와 이름 | 같이 적힌 시험 조건 |
+| --- | --- | --- |
+| Hexatronic Solifos 사본 | Type A 0.25 bar, Type B 0.5 bar | 시간 없음 |
+| Hexatronic 미국 5-8 mm | 0.25 bar(약 4 psi) | 시간 없음 |
+| Hexatronic 글로벌 10-25 mm | 압력 숫자 없음, IP68 5 m | 시간 없음 |
+| Plas-fit 플러그 | 0.5 bar에서 누설 분당 약 1 ml | 온도 -40 에서 60 ℃ |
+| Filoform 수지 시험표 | 1.0 bar, 2.0 bar | 30일, 24시간 누설 없음 |
+| Dura-Line Micro GasBlock | 밀봉 0.5, 설치 25, 사용 15 bar | 시간 없음 |
+| Dura-Line 마이크로 엔드캡 | 232 psi(16 bar) 사용 승인 | 시간 없음 |
+| HellermannTyton EZA-t | 밀봉 0.5, 파열 시험 10 bar | 시간 없음 |
+| Condux 블로잉 덕트 | 시험 100 psi, 유지 150 psi | 덕트 전체 |
+| TEC 시험 지침 | 끝 플러그 1 bar | 30분 공기 기밀 |
+
+## 색과 품번 끝자리만으로 크기를 정해도 됩니까?
+
+색과 품번 끝자리는 제조사 안에서만 쓰는 이름표이므로 케이블 범위 숫자를 옮긴 뒤 확인용으로만 씁니다. Hexatronic 10-25 mm 시트에서 12 mm 덕트용 파란색 씰은 케이블 2.5-3.5, 6.5-8.0, 7.0-8.5 mm 세 가지이고, 6.5-8.0과 7.0-8.5 줄은 7.0-8.0 mm가 겹칩니다. Dura-Line Micro GasBlock에서 빨강은 10, 12, 14 mm 덕트에서 케이블 3-6 mm이고 같은 시트의 규격 표에서 7 mm 덕트의 빨강은 3-5 mm인데 품목 표는 같은 줄을 3-5,5 mm로 적습니다. Hexatronic 12 mm급의 빨강은 5.0-6.5 mm, Hexatronic 미국 5-8 mm 씰의 빨강은 1.2-1.5 mm, Filoform 5 mm 미니 씰의 빨강은 1.25 mm입니다. 색이 케이블 범위를 가리키는 공통 규칙은 없습니다.
+
+품번과 표에도 어긋난 줄이 있습니다. Dura-Line Micro GasBlock 시트에서 16 mm 덕트 10-12 mm 케이블 줄의 SAP 코드는 20073110인데 같은 시트의 14 mm 덕트 10-12 mm 줄도 같은 코드이고, HQS 제품 페이지는 16 mm 줄을 20073138로 적습니다. Fibrain MT-ZUT 5 mm 엔드 플러그는 구성 표에서 케이블 0.5-1.5 mm, 기술 표에서 0.5-3.5 mm입니다. FCST 주문 표는 덕트 바깥지름 4 mm 줄에 케이블 3.5-5.0 mm를 적어 덕트보다 큰 케이블이 되는데 표의 열이 어긋났는지 확인하지 못했습니다(추가 검증 필요). Hexatronic 시트는 치수 열 제목이 [in]인데 값이 32 x 25처럼 mm로 보이지만 확인하지 못했습니다. 이름표가 표와 맞지 않으면 케이블 범위의 숫자를 우선하고 어긋난 줄을 표시합니다.
+
+## 분할형과 재진입은 어떻게 적혀 있습니까?
+
+분할형은 케이블을 끊지 않고 이미 설치된 케이블 둘레에 씌우는 구조이며, 다시 열 수 있는지는 구조마다 다르게 적혀 있습니다. CommScope, Dura-Line, Yaoz는 심플렉스 플러그를 제거하고 재사용할 수 있다고 적고, Cal Am은 분할 구조여서 설치된 케이블 둘레에 도구 없이 설치할 수 있다고 적습니다. Plas-fit 설치 지침은 일체형 부싱 슬리브를 현장에서 가위나 스니퍼로 갈라 쓰고, 부싱의 갈라진 틈이 본체 개스킷의 갈라진 틈과 겹치지 않게 하며, 손으로 조인 뒤 스트랩 렌치로 마무리하라고 적습니다. 갈라진 틈의 위치와 조임은 시험 숫자가 아니라 설치 조건이어서 현장 점검표에 따로 넣습니다. Hexatronic 10-25 mm 씰은 블로잉을 마친 뒤 설치하고 본체를 덕트 쪽으로 밀며 돌려 고무 씰을 누르는 방식입니다. Dura-Line 분할 덕트 씰은 미드스팬 케이블 설치 뒤 덕트를 막거나 손상된 구간을 고치는 용도로 적습니다.
+
+반대로 Filoform MD1-FttH는 주입한 수지가 팽창해 굳는 방식입니다. 문서에 재사용 문구가 없으므로 다시 열기 쉬운 구조로 읽지 않습니다(DMS 해석). 시트에는 시작 20초·팽창 끝 2분·경화 5분과 시작 60초·팽창 끝 5분·경화 10분, 두 줄의 수지 시간이 있습니다.
+
+빠짐 방지 힘도 이름이 다릅니다. Filoform 5 mm 미니 씰은 덕트에서 씰이 빠지는 힘을 덕트 바깥지름 mm당 10 N, 즉 4 mm 40 N 이상에서 10 mm 100 N 이상으로 적습니다. Dura-Line Micro GasBlock 시트는 빠짐 힘(pull out force)을 5 mm 덕트 120 N 초과에서 16 mm 덕트 600 N 초과로 적고, Filoform 수지는 케이블·마이크로덕트 인발 400 N 초과를 적습니다. 덕트에서 빠지는 힘이므로 케이블 당김 하중과 섞지 않습니다.
+
+## 벽 관통 씰과 큰 덕트 씰은 무엇이 다릅니까?
+
+벽 관통 씰과 큰 덕트 씰은 압력 숫자가 1 bar에서 2.5 bar까지 올라가지만 포트 수와 케이블 조건이 같이 적힌 숫자만 비교합니다. HTS 덕트 씰은 50/11과 50/13 모델이 2 bar까지 기밀·수밀이라고 적으면서 4포트 형은 표준으로 1 bar까지 시험했다고 적습니다. Cable Glands UK는 Kraso 기계식 씰을 2.5 bar, DuctSeal HG를 2 bar, 25 mm 미만 케이블 다발용 DuctSeal LG를 1 bar라고 적고, 압력은 각 제품 페이지에서 가져온 값이니 덕트 안지름과 모든 케이블 바깥지름을 확인하라고 적습니다. UGA 카탈로그는 케이블 공차와 지반 침하도 누수에 영향을 준다고 적습니다. 같은 씰도 포트 수와 케이블 공차에 따라 숫자가 달라지므로 압력은 이 조건과 함께 옮깁니다. 이런 큰 씰은 마이크로덕트의 0.5 bar 씰과 용도가 달라 한 줄에서 크기를 비교하지 않습니다(DMS 해석).
+
+## 사양서를 옮기고 비교하는 순서는 무엇입니까?
+
+덕트 안지름, 케이블 구멍 범위, 압력 이름과 시간, 재진입과 이름표 순서로 나누어 적습니다.
+
+![덕트 플러그와 씰 사양서를 덕트 안지름·케이블 구멍 범위·압력 이름과 시간·재진입 순서로 읽는 개념도](/images/education/optical-training/duct-plug-seal-datasheet-duct-inside-diameter-range-cable-port-range-pressure-name-time-re-entry-readout/concept-ko.svg)
+
+- 덕트 안지름을 측정값과 허용 오차까지 적고 사양서 줄의 경계, 빈틈, 겹침과 호칭이 가리키는 범위를 표시합니다
+
+- 케이블 바깥지름과 구멍 범위를 같은 줄에 적고 부싱 수량과 열 제목이 아니라 본문의 선택 순서를 확인합니다
+
+- 압력은 밀봉·작동·설치·파열·시험 압력 중 어느 이름인지와 시간, 포트 수를 함께 적고 덕트 시험 압력과 섞지 않습니다
+
+이 순서는 제품을 평가하는 것이 아니라 사양서의 숫자를 같은 기준으로 옮기는 방법입니다. 덕트를 잇는 연결구는 12월 21일 [마이크로덕트 연결구 사양서 교안](/education/optical-training/microduct-connector-datasheet-outer-inner-diameter-pair-pressure-term-definitions-retention-force-reuse-count-readout)에서, 덕트 자체의 안지름 정의와 안전 인장은 12월 15일 [HDPE 이너덕트 사양서 교안](/education/optical-training/hdpe-innerduct-datasheet-sdr-inside-diameter-definition-safe-pull-strength-basis-bend-radius-friction-coefficient-readout)에서, 블로잉 장비의 압력은 12월 16일 [에어블로잉 장비 사양서 교안](/education/optical-training/blowing-machine-datasheet-cable-duct-range-pushing-force-speed-pair-pressure-limit-airflow-unit-readout)에서 다뤘습니다. 현장 교육 과정은 [광통신 현장 교육](/education/optical-training)에서 안내합니다.
+
+![문서에 적힌 서로 다른 이름의 압력 숫자를 bar 단위로 나란히 놓은 막대 그림](/images/education/optical-training/duct-plug-seal-datasheet-duct-inside-diameter-range-cable-port-range-pressure-name-time-re-entry-readout/bars-ko.svg)
+
+- 각 줄의 위 막대와 아래 막대는 같은 문서에 함께 적힌 서로 다른 이름의 압력이며 이름이 막대 옆에 있습니다
+
+- 0.5 bar 씰과 100-150 psi 덕트 시험 압력은 이름이 달라서 한쪽을 다른 쪽의 여유로 읽지 않습니다
+
+- 문서가 다르면 이름과 시험 시간이 다르므로 다른 문서의 막대를 같은 한계로 비교하지 않으며 가로축은 로그 눈금입니다
+
+## 사양서끼리 맞지 않는 줄은 어떻게 처리합니까?
+
+문서에 적힌 대로 옮기고 어긋나는 줄을 표시합니다. 이번에 읽은 문서에서 어긋난 줄은 다음과 같습니다.
+
+| 대상 | 읽은 문서 | 어긋나는 점 |
+| --- | --- | --- |
+| 1.25 in 플러그 안지름 | Cal Am·Dura-Line 1.28-1.36 in | CommScope 1.22-1.36 in, Cal Am 안에서도 7112-071-090만 1.22 |
+| 구멍 0.71-0.90 in인 1.25 in 줄 | CommScope JM-SIM-12S090SB 31.5-34.0 mm | Cal Am 7112-071-090 30.98-34.54 mm |
+| 2 in 플러그 마지막 줄 | Dura-Line 0.76-1.00 in | Cal Am 7120-076-100 0.76-1.06 in |
+| CommScope 열 제목 | Duct OD Range | 값은 케이블 크기 |
+| 호칭 32 | Plas-fit DN 32 안지름 25.4-29.0 mm | Cal Am 32 mm 크기 32.51-34.54 mm |
+| Hexatronic 분할형 | Type A 0.25 bar, Type B 0.5 bar | 2025 시트는 압력 숫자 없이 IP68 5 m |
+| Filoform MD1-FttH | 1.0 bar | 2.0 bar, 시험 시간 30일 대 24시간 |
+| Filoform 14-20 mm | 소개 문장 20 mm까지 | 특징 줄 18 mm까지, 표 14-20 mm |
+| Dura-Line GasBlock 7 mm | 규격 표 케이블 3-5 mm | 품목 표 3-5,5 mm |
+| Dura-Line GasBlock 16 mm | SAP 20073110(시트) | 20073138(HQS 제품 페이지) |
+| Fibrain 5 mm 엔드 플러그 | 구성 표 케이블 0.5-1.5 mm | 기술 표 0.5-3.5 mm |
+| FCST 4 mm 덕트 | 케이블 3.5-5.0 mm | 덕트보다 큰 케이블이라 표 열 확인 필요 |
+
+이번 자료의 한계도 있습니다. 읽은 문서는 제조사·공급사 자료와 시험 지침 34건이며 EN 50411-2-8과 IEC 60529 표준 본문은 읽지 못했고 IP 등급 설명은 2차 자료입니다. Cal Am 웹 제품 페이지는 접근이 막혀 읽지 못했고 2026년 3분기 PDF와 도면으로만 확인했습니다. 시험 성적서와 실제 누설 시험은 읽지 못했고 제조사 주장은 제조사 주장으로 적었습니다. 계산은 DMS 계산이며 실제 씰을 시험한 것이 아닙니다. 어긋난 줄은 제조사에 문의하지 않고 인쇄된 대로 적었습니다.
+
+## 업무 점검표
+
+- 덕트 안지름의 측정값과 허용 오차를 적고 사양서 줄의 경계, 빈틈, 겹침, 호칭이 가리키는 범위를 표시했습니까?
+
+- 케이블 바깥지름과 구멍 범위를 같은 줄에 적고 열 제목이 아니라 선택 순서와 부싱 수량을 확인했습니까?
+
+- 압력 숫자의 이름(밀봉·작동·설치·파열·시험)과 시험 시간, 포트 수를 적고 덕트 시험 압력과 섞지 않았습니까?
+
+- 색과 품번 끝자리를 케이블 범위 숫자와 대조하고 어긋난 줄을 따로 표시했습니까?
+
+- 분할형 재진입과 재사용 조건, 부싱 갈라진 틈의 위치와 조임 방법, 빠짐 힘의 이름을 적었습니까?
+
+## 확인 문제와 정답
+
+### 1. 덕트 안지름이 30.0 mm입니다(가상). Plas-fit DN 32와 DN 40 중 어느 쪽을 씁니까?
+
+정답·해설: 문서만으로 정하지 않습니다. DN 32는 25.4-29.0 mm, DN 40은 31.0-34.5 mm여서 29.0-31.0 mm에 해당하는 줄이 없습니다. 안지름 허용 오차를 포함해 측정을 다시 하고, 해당 범위를 적은 다른 제조사 줄(예: Cal Am 1.10 in의 28.70-31.24 mm)의 문서 날짜와 함께 경계로 표시합니다.
+
+### 2. 분할형 씰에 0.5 bar라고 적혀 있습니다. 블로잉 전 덕트 압력 시험의 마개로 써도 됩니까?
+
+정답·해설: 아닙니다. 0.5 bar는 7.25 psi로, Condux가 적은 덕트 시험 100 psi와 유지 150 psi의 약 7%와 약 5%입니다. 이 숫자는 케이블 둘레의 가스·물 밀봉 한도이므로 시험용 마개는 끝마개처럼 압력 정격을 따로 적은 부품의 이름과 숫자를 확인합니다.
+
+### 3. 13.5 mm 케이블이 안지름 33 mm 덕트(1.25 in)에 있습니다(가상). Cal Am 7112-035-057(8.89-14.48 mm)과 7112-051-071(12.95-18.03 mm) 중 어느 쪽입니까?
+
+정답·해설: 사양서만으로 정하지 않습니다. 13.5 mm는 두 줄에 모두 들어가는 겹침 구간(12.95-14.48 mm)입니다. 케이블 지름의 허용 오차를 포함해 경계 줄로 표시하고 선택 근거와 확인한 부싱 수량을 적습니다.
+
+## 출처와 판본
+
+- [Cal Am Manufacturing: Fiber Optic Simplex Duct Plug cut sheet CS0005 (3 pages) (2026년 3분기 시트(검색 정보상 2026-07))](https://calam.net/wp-content/uploads/2026/10/Fiber-Optic-Simplex-Cut-sheet-Q3-2026_OCR.pdf) · 1.00에서 2.00 in까지 22개 플러그 줄의 덕트 안지름과 구멍 지름 범위(in·mm), 케이블 바깥지름 기준 선택 문구, JackMoon 교차 참조 제품의 구멍 크기 확인 문구, 압력 숫자 없음
+
+- [Cal Am Manufacturing: Fiber Optic Simplex Plug 1.25 in 7112-071-090 specification drawing Rev B (2025-11-06 도면 Rev B)](https://calam.net/wp-content/uploads/2025/11/7112-071-090-MKT-Spec-Sheet-RevB_OCR.pdf) · 덕트 안지름 1.22-1.36 in(30.98-34.54 mm), 부싱 2개일 때 구멍 0.71-0.90 in(18.03-22.86 mm), 부싱 없음 0.900 in·1개 0.830 in·2개 0.760 in 도면, 적용 덕트 종류
+
+- [CommScope (copy hosted by Raycom): Fiber Optic Simplex Plug product datasheet (검색 정보상 2020-05(Raycom 사본))](https://raycom.cz/templates/it-technologie/images/eye_products/106/pdf/cz/datasheet-simplex-plug.pdf) · 덕트 안지름 다음 케이블 또는 이너덕트 바깥지름으로 고르는 순서, 케이블 크기를 담은 열 제목 Duct ID Range·Duct OD Range, JM-SIM-12S090SB 1.24-1.34 in, 1.00 in 플러그 1.00-1.14 in, 재설치·제거·재사용 가능 문구
+
+- [Plas-fit: Simplex Plug Product technical sheet REV 2 (REV 2, 2019-09-15)](https://www.plas-fit.com/wp-content/uploads/2022/11/simplex-plug-REV-2.pdf) · DN 25·32·40·50의 덕트 안지름과 케이블 지름 범위, 0.5 bar 가스 압력에서 분당 약 1 ml 누설, -40에서 60 ℃, 설치 순서(부싱 슬리브 분할, 갈라진 틈 어긋남, 스트랩 렌치)
+
+- [Plas-fit: Simplex Plug product page (날짜 표시 없음(2026-12-23에 읽음))](https://www.plas-fit.com/product_cat/simplexplug/) · 같은 0.5 bar 누설·온도 문구, 블로잉 뒤 설치하는 분할형 플러그, 빈 덕트용 더미 로드
+
+- [Dura-Line: Simplex Plugs product page (spec file DL_Simplex Plug_7.26) (사양 파일 7.26(2026-07로 보임))](https://www.duraline.com/accessories/tools/simplex-plugs-2570) · 플러그 크기별 덕트 안지름(1.00 in 1.05-1.13, 1.25 in 1.28-1.36, 1.50 in 1.46-1.56, 2.00 in 1.92-2.06)과 2 in 플러그 0.76-1.00 in 같은 케이블 바깥지름 줄, 재사용·제거 가능, 공기·물 저항 문구와 압력 숫자 없음
+
+- [Innerduct (innerduct.com): Duct Plugs mechanical plug page (날짜 표시 없음(2026-12-23에 읽음))](https://innerduct.com/duct-plugs) · 압력 숫자 없이 수밀·기밀 문구만 있는 빈 덕트 플러그 설명, 제거·재사용 가능, 로프 고정 장치
+
+- [CDT Underground: Simplex Duct Plugs sheet (1 page) (검색 정보상 2014-02)](http://cdtundergroundllc.com/PLUGS_CAPS/SIMPLEX%20DUCT%20PLUGS.pdf) · JackMoon 품번 아래 1에서 8 in 플러그와 .69에서 6.69 in 케이블 범위, 재설치·제거·재사용 가능
+
+- [Yaoz Solutions: Micro duct plugs product page (검색 정보상 2026-01)](https://yaozsolutions.com/products-archive/micro-duct-plugs) · 덕트 안지름과 케이블 바깥지름을 짝지은 DSDP 크기표(예: DSDP-32/8.9-14.5는 25.5-27 mm), 폴리아세탈 몸체와 실리콘 씰, 재사용 가능
+
+- [Filoform: MD1-FttH single duct (manufacturer product page) (날짜 표시 없음(2026-12-23에 읽음))](https://www.filoform.com/product/md1-ftth-single-duct) · 2.0 bar 가스·물 밀봉 시험, DIN 18533 벽 종류, 덕트 16-20·22-25·32-40 mm와 케이블 4-12·10-12·14-20 mm 제품표
+
+- [Power and Cables (distributor): Filoform MD1-FttH 1x4-12 mm product page (검색 정보상 2017-07)](https://www.powerandcables.com/product/duct-seals/fibre-optic-cable-duct-seals-ftth) · 1.0 bar 가스·물 밀봉 시험, 케이블 12 mm까지, DIN 18195 T4, 진동 시험 240시간
+
+- [Power and Cables (distributor): Filoform MD1-FttH 1x14-20 mm product page (검색 정보상 2017-07)](https://www.powerandcables.com/product/duct-seals/fibre-optic-cable-duct-sealing-ftth/) · 1.0 bar 가스·물 밀봉 시험, 소개 문장 케이블 20 mm까지, 특징 줄 18 mm까지, 표 14-20 mm
+
+- [Filoform (datasheet hosted by Alcadon): MD1-FttH single duct datasheet (4 pages) (날짜 표시 없음(2026-12-23에 읽음))](https://alcadon.be/Files/Images/Alcadon/Brands/Filoform/Alcadon-Filoform-MD1-FttH-single-duct.pdf) · 수지 시험표의 1.0 bar 30일·2.0 bar 24시간 누설 없음, 케이블·마이크로덕트 인발 400 N 초과, 수지 시작·팽창·경화 시간 두 줄
+
+- [Filoform (datasheet hosted by Alcadon): Divisible mini/micro duct seal 5 mm datasheet (4 pages) (날짜 표시 없음(2026-12-23에 읽음))](https://alcadon.be/Files/Images/Alcadon/Brands/Filoform/Alcadon-Filoform-Divisible-mini_micro-duct-seal-5mm.pdf) · 0.5 bar 가스·물 밀봉, 덕트 바깥지름 mm당 10 N인 씰 빠짐 힘, 빨강이 케이블 1.25 mm 같은 색 구분 크기
+
+- [Melbye: DI Seals Divisible 10-20 mm print datasheet (인쇄일 2026-12-23(검색 정보상 2026-11))](https://melbyefibre.com/products/complete-optical-fibre-solutions/microducts-and-accessories/di-seals-divisible-10-20mm?print=datasheet) · 10·12·14·16·20 mm 덕트용 분할형 덕트 씰의 케이블 바깥지름 범위 목록, 압력 숫자 없음
+
+- [Melbye: Divisible duct seal 12 mm cable with OD 3.5-5.0 mm product page (날짜 표시 없음(2026-12-23에 읽음))](https://melbyefibre.com/products/complete-optical-fibre-solutions/microducts-and-accessories/di-seals-divisible-10-20mm/divisible-duct-seal-12mm-cable-with-od-3.5-5.0mm.) · 0.50 bar까지 가스·물 밀봉, 밀봉 수준 0.5 bar, 깊이 없는 IP68
+
+- [Hexatronic: Divisible Seals for Microducts for 10-25 mm microducts (28701-N-MPB30608+, 5 pages) (2025-09-21 출력본)](https://media.distributordatasolutions.com/42795/xlsx_hexatronic/8ce2b85f0c40aaf7e19d9aca66bd0c525770da0a.pdf) · bar 숫자 없이 IP68 5 m, 덕트 크기별 색과 케이블 범위 목록(12 mm급 파랑이 2.5-3.5·6.5-8.0·7.0-8.5 mm), [in]으로 적힌 크기 열
+
+- [Hexatronic (US): Divisible Seals for Microducts NPA10801+ product page for 5-8 mm (날짜 표시 없음(2026-12-23에 읽음))](https://www.hexatronic.com/en-us/fiber-solutions/products?cat_id=10629&product=divisible-seals-for-microducts-npa10801-plus-) · 5-8 mm 덕트용 0.25 bar(약 4 psi) 가스·물 밀봉, 보라·빨강·초록·파랑·노랑 씰의 케이블 범위 0.8-1.2에서 2.5-3.0 mm
+
+- [Solifos (copy of a Hexatronic sheet MPB30608): Divisible Seals for Microducts for 5-25 mm (2 pages) (검색 정보상 2018-02(사본))](https://solifos.com/wp-content/uploads/2024/03/mpb30608_divisible-seals-for-microducts.pdf) · 10-25 mm Type A 0.25 bar와 5·7 mm Type B 0.5 bar, Hexatronic 케이블 종류가 붙은 품목 목록(Hexatronic 시트와 같은 제품군이라 독립 출처로 세지 않음)
+
+- [HellermannTyton: EZA-t Gas/Cable seal datasheet DS-EZA-t-R10 (1 page, read from the page image) (검색 정보상 2022-10(쪽 그림으로 읽음))](https://www.htdata.co.uk/binaries/content/assets/downloads/ht-data/data-sheets/gabocom/ds-eza-t-r10.pdf) · 0.5 bar까지 가스·물 밀봉, 파열 시험 10 bar, 재사용 가능, 0.8-2.5에서 15.5-18.0 mm까지 20개 형식 표
+
+- [Fibrain: Gas-water block end plug MT-ZUT product page (검색 정보상 2021-12)](https://fibrain.com/product/zatyczka-gazo-wodoszczelna) · 기술 표의 작동 압력 15 bar, 5 mm 플러그 케이블 범위가 표 0.5-3.5 mm 대 구성 목록 0.5-1.5 mm
+
+- [Fibrain: Divisible microduct/duct seal MT-ZUD product page (검색 정보상 2021-08)](https://fibrain.com/product/uszczelnienie-dwudzielne-mikrorury-10-25-mm) · 0.5 bar까지 가스·물 밀봉, 10·12·14·16 mm 마이크로덕트의 케이블 밀봉 범위
+
+- [FCST: FCST-1DMDS Divisible Mini Micro Duct Seal 4-10 mm technical information (5 pages) (2025-12 기술 자료)](https://ijrorwxhqplili5p.leadongcdn.com/ENG-FCST-1DMDS+Divisible+Mini+Micro+Duct+Seal-410mm-aidpoBpjKpklmSRrnijkjpkkq.pdf) · 0.5 bar까지 가스·물 밀봉, 4 mm 덕트 줄에 케이블 3.5-5.0 mm가 들어간 덕트·케이블 바깥지름 주문표
+
+- [Dura-Line Europe: Micro GasBlock Connector technical data sheet (3 pages) (2026-11 시트(표기 11.26))](https://www.duraline-europe.com/-/ods/Resource/2452/4361/Original/Micro%20GasBlock%20Connector%20TDS%20-%20EN.pdf?version=1794941099) · 한 시트에 가스·물 밀봉 0.5 bar와 설치 25 bar·사용 15 bar, 케이블 범위별 씰 색, 120 N 초과에서 600 N 초과까지의 빠짐 힘, SAP 코드
+
+- [Dura-Line Europe: Micro GasBlock Connector HQS product page (날짜 표시 없음(2026-12-23에 읽음))](https://www.duraline-europe.com/en/accessories/MicroDuct-Connection-and-Termination/micro-gasblock-connector-hqs-2452) · 파열 압력 25 bar, 충격 1 J, EN 50411-2-8:2009 문구, 16 mm 덕트 10-12 mm 케이블 줄이 20073138인 품목 목록
+
+- [Dura-Line Europe: Divisible Duct Seal product page (날짜 표시 없음(2026-12-23에 읽음))](https://www.duraline-europe.com/en/accessories/MicroDuct-Connection-and-Termination/Divisible%20Duct%20Seal-7250) · 가스·물 밀봉 0.5 bar, 미드스팬 케이블 설치 뒤나 손상된 마이크로덕트 구간 수리용
+
+- [Dura-Line: Micro End Caps product page (날짜 표시 없음(2026-12-23에 읽음))](https://www.duraline.com/accessories/microaccessories/micro-end-caps-190) · 232 psi(16 bar) 사용 승인, 5에서 27 mm 크기, 공기·물 기밀
+
+- [Dura-Line: Micro End Caps flyer (1 page, 8.26) (2026-08 시트(표기 8.26))](https://duraline.com/-/ods/Resource/190/2255/Original/DL_Micro%20End%20Caps%208.26.pdf?version=1788537545) · 같은 232 psi / 16 bar 승인과 색 구분 크기
+
+- [HTS (hts-mct.com): Duct Seal data sheet (2 pages) (검색 정보상 2025-09)](https://hts-mct.com/documentation/datasheet/duct-seal-data-sheet-en.pdf) · 50/11·50/13 모델 2 bar까지 기밀·수밀, 4포트 형은 표준으로 1 bar 시험, 최대 4개 구멍
+
+- [Cable Glands UK: Utility Service Entry Seals and Duct Sealing Systems page (날짜 표시 없음(2026-12-23에 읽음))](https://www.cableglandsuk.com/pages/utility-duct-sealing) · Kraso 씰 2.5 bar, DuctSeal HG 2 bar·LG 1 bar, 압력이 각 제품 페이지 값이며 덕트 안지름과 모든 케이블 바깥지름을 확인하라는 문구
+
+- [UGA: Product catalogue EN version 12-2024 (page 19 read) (2024-12 카탈로그(19쪽을 읽음))](https://uga.eu/hubfs/UGA_Product%20catalogue_EN_Version-12-2024_10MB.pdf?hsLang=de) · 0.5 bar 수압이 물기둥 5 m에 해당한다는 설명, 케이블 공차와 지반 침하도 누수에 영향을 준다는 문구
+
+- [Telecommunication Engineering Centre (TEC), India: Provisional test guide for micro-duct, TEC 72041:2025 (35 pages) (2025-10 시험 지침 초안(검색 정보상))](https://tec.gov.in/pdf/TSTP/Test%20Guide_MICRODUCT_FOR_INDOOR_OUTDOOR_TEC72040_2025.pdf) · 7.1절 끝 플러그 1 bar 30분 공기 기밀 시험과 커플러 12 kg/cm2 2시간 공기 압력 시험
+
+- [Condux (copy hosted by Amace): Innerduct pressure test kits catalogue page 133 (2 pages) (검색 정보상 2016-06(Amace 사본))](https://amace.ca/files/products/innerduct-pressure-test-kits.pdf) · 케이블 블로어를 위해 덕트가 100 psi(6.9 bar)를 견디고 유지해야 하며 150 psi(10.3 bar)를 유지해야 한다는 문구, 90에서 150 psi 케이블 캐리어 장력 표
+
+- [NEMA4 Enclosure engineering team: Why IP68 immersion ratings have depth and time limits (secondary explanation) (2026-11-02 게시(2차 해설 자료))](https://nema4enclosure.com/articles/why-ip68-immersion-ratings-have-depth-and-time-limits) · IEC 60529의 숫자 7은 1 m 이상 30분이 정해져 있고 8은 깊이와 시간을 제조사와 사용자가 합의한다는 설명, 표준 본문은 읽지 못함
+
+## 다음에 볼 교안
+
+- [마이크로덕트 연결구 사양서 판독](/education/optical-training/microduct-connector-datasheet-outer-inner-diameter-pair-pressure-term-definitions-retention-force-reuse-count-readout)
+
+- [HDPE 이너덕트 사양서 판독](/education/optical-training/hdpe-innerduct-datasheet-sdr-inside-diameter-definition-safe-pull-strength-basis-bend-radius-friction-coefficient-readout)
+
+- [광통신 현장 교육 과정 안내](/education/optical-training)
