@@ -1,0 +1,126 @@
+---
+title: "The Published Caption Was Not the Approved One"
+excerpt: "In Reedo's Benefit Compass post automation, the image captions approved on December 23, 2026 were compared with the captions on the published posts. Once a different sentence had gone in, and once the closing disclosure sentence was cut off. This practical guide lays out both cases and proposes a five-box card for what to compare, and when, just before publishing."
+date: "2026-12-24"
+readTime: "10 min"
+kind: "guide"
+tags: ["Work", "Workplace automation", "AX transformation"]
+---
+
+An approved caption file does not guarantee that the published post carries the same words, so just before publishing, compare the sentence in the file with the sentence typed into the editor, image by image, character for character. In Reedo's Benefit Compass post automation, the 6 p.m. run on December 23, 2026 published two of three approved image captions as different sentences, and the 8 p.m. run the same evening published two captions on a metacint post without their final disclosure sentence. Both problems showed up only after the posts were public.
+
+Checked on December 24, 2026, this account rests on five things read directly while writing: the approved caption file and the after-publication audit record in each run's working folder, the file holding the original wording of two of the images, the hand-over notes of both runs, the image captions on the live Naver and metacint posts, and the W3C guidance on text alternatives for images. I re-ran the comparison between approved and published text character by character myself this time. The results and cause explanations for the December 24 runs are reports left by those runs, and they are marked as such below. This is not a customer case. It is Reedo's own post automation.
+
+Benefit Compass checks public data such as Korea's Gov24 service portal and publishes benefit guides to a Naver blog, to metacint, to Threads and to X. Each post carries three images, and each image has a caption saying, in effect, that it is an AI-made picture and not a real photograph.
+
+## What was different about the published captions?
+
+On the 6 p.m. run's Naver post, two of the three image captions did not match the approved sentences.
+
+The three captions were already written in the approved file when the images were made. Comparing that file with the three captions on the live Naver post, character by character, only the first matched.
+
+| Image | What the approved caption says | What the published caption says | Identical? |
+|---|---|---|---|
+| Lead image | Bus model, ramp and stop props; not a real vehicle or bus stop | Same sentence | Yes |
+| Diagram A | Free use for riders with limited mobility and their companions; boarding at stops without a separate application | The 8 a.m. to 5 p.m. service hours differ from the last-bus times at each stop | No |
+| Diagram B | Weekday service, no service on weekends and holidays, check each stop's timetable | The order for checking each route's stops and last trip | No |
+
+The source file of Diagram A shows how far apart they are. The words in the picture are the heading "Who can use it, and how?" and the lines "Riders with limited mobility and companions," "The fare is free" and "Use the stops without a separate application." The approved caption described exactly that. The published caption talks about service hours and last buses, so a reader who cannot see the picture learns something different about what it shows. Diagram B has the same gap: its picture says the service is a standing notice but does not run every day, and separates weekdays from weekends, while the published caption talks about routes and last trips.
+
+Both published sentences still said the picture was AI-generated. The approved wording was "an AI background diagram." So this was not a case of a missing AI label. The part that failed was the description of what the picture is.
+
+The audit that found the mismatch after publication gave the cause as "the approved caption file was not used as it was; the operator typed new captions by hand." That is the record's explanation, and I did not reproduce it. I could not find where the two published sentences came from in the records I read. The same record also says Diagram B's caption appeared twice, under the image and in the body text. I did not check that part again.
+
+![Three framed prints lean side by side on a wooden desk, and of the blank name cards in front of them, two sit slightly crooked from where the first was placed](/images/works/approved-caption-vs-published/three-frames-labels-shifted.webp)
+
+## What went wrong in the second case that evening?
+
+On the 8 p.m. run's metacint post, no sentence had been swapped. The last sentence was missing.
+
+This time the approved file ended its second and third captions with "This is not a photo of a real shop or an official certification mark" and "This is not a photo of a real shop or an official map." At 2 p.m. on December 24 I opened the live metacint post and read the visible captions and the alternative text. Both places lacked that last sentence.
+
+| Image | Approved length | Published length | What is missing |
+|---|---|---|---|
+| Lead image | Same | Same | Nothing |
+| Diagram A | 137 characters | 110 characters | The whole last sentence |
+| Diagram B | 152 characters | 127 characters | The whole last sentence |
+
+These counts are in characters, spaces included, of the Korean text. The published text matched the front of the approved text exactly. Only the final sentence was gone. The "AI background diagram" label remained. What was lost is the part that tells readers it is not a real photograph.
+
+I could not establish the cause. The run's own hand-over note said "cause not confirmed." An identical front part points toward a cut-off more than a rewrite, but nothing in the records says where the cut happened. The same run reported that all three captions on its Naver post matched. I did not check that again.
+
+## Why can the published text differ from an approved file?
+
+Making the file and typing its sentences into an editor are two separate steps, and without a comparison after the second step, a correct input is assumed rather than known.
+
+The two problems that evening look different. At 6 p.m. a different sentence went in, and at 8 p.m. the ending was cut. Both are caught by the same check: compare the approved file with the published caption, character by character. Neither is caught well by a person skimming. The cut caption from 8 p.m. still ends like a normal sentence. The swapped caption from 6 p.m. is fine grammatically, and the mismatch shows only when you set it beside the picture.
+
+A second check exists that string comparison cannot do. Whether the approved sentence actually conveys what the picture means is a separate question. The W3C images tutorial says a text alternative for an informative image should convey the meaning or content shown visually (read on December 24, 2026: [W3C, Informative Images](https://www.w3.org/WAI/tutorials/images/informative/)). In the 6 p.m. case the approved sentence met that standard and the published one did not. This is not an accessibility audit. The question here is whether the published text matches the approved text, and whether the approved wording is the best wording is a separate judgment.
+
+So there are two layers. At approval, a person looks once and asks whether the caption fits the picture. Just before and just after publishing, code asks, image by image, whether the published caption equals the approved one. With the first check right and the second missing, you get 6 p.m. and 8 p.m.
+
+![Two blank paper strips lie side by side, one cut visibly shorter at the end, with scissors, a wooden ruler and a few paper trimmings beside them](/images/works/approved-caption-vs-published/card-strip-cut-short.webp)
+
+## What changed in the pre-publication check afterwards?
+
+According to those runs' records, a step that compares the approved caption file with the captions in the editor, the preview and the live page, image by image, became a required check before publishing.
+
+The 6 p.m. audit record says that new runs must compare the approved caption file with the three captions in the editor before publishing. The 8 p.m. hand-over note goes further: the next metacint post is published only if the approved file's text matches all three captions and alternative texts in the draft, compared again just before publishing.
+
+The hand-over notes of the December 24 runs say the step actually ran. The 8 a.m. run compared three captions each in the draft, the preview and the anonymous public view of its metacint post. For the Naver post it re-compared the three captions after typing them and checked that no sentence had landed in the body by mistake. The 10 a.m. run said it compared the approved file, the editor and the live captions separately. These reports say the captions matched. I did not open those posts myself.
+
+Details of the typing step are also on record. When the code checked whether a caption box was empty, the placeholder text and toolbar words inside the box were read as typed text, so a box could be judged non-empty when it was not. The 8 p.m. run therefore wrote that it checks only the part where real text goes. The noon run wrote down the order of steps it used to recover a caption box. Both experiences come from one editor, and I do not know whether they carry over to another one.
+
+The comparison itself is short. This is the kind of code I ran myself while writing this piece:
+
+```js
+const approved = JSON.parse(await fs.readFile("media-captions.json", "utf8"));
+// published: captions read from the editor or the live page
+const report = approved.map((text, i) => ({
+  image: i + 1,
+  exact: text === published[i],
+  missingTail: published[i] && text.startsWith(published[i])
+    ? text.slice(published[i].length).trim()
+    : null,
+}));
+```
+
+If `exact` is false, stop. If `missingTail` has a value, the caption was cut off at the end. The code is a proposal, and I have not confirmed that Reedo uses it as written.
+
+## Should you fix a caption after it is published?
+
+Whoever is assigned to fix it should fix it in the agreed way, and in this case that decision had not yet been made.
+
+Reedo's automation does not let a working run edit, delete or republish a post that is already public. Neither post was changed, and the audit record carries a blocked mark: "editing the captions on this published post needs a separate decision from the user." At 2 p.m. on December 24 I opened both posts. The second and third captions on the Naver post still differed from the approved ones, and the Diagram A and B captions on the metacint post still lacked their last sentence.
+
+This choice has a cost. While nothing is fixed, readers see the wrong caption. A quiet fix by the run, on the other hand, could blur what changed, when and how. Which is better depends on the kind of post and the team's agreement, and this piece does not set a general rule. Unless you decide beforehand who judges a mismatch once it is found, the run has to decide on the spot whether to fix it.
+
+## What does this look like as a card for your own work?
+
+If your automation puts image captions or disclosure sentences on public posts, start by writing these five boxes on one page. The right column shows what was and was not confirmed in this case.
+
+| Box | What to write | In the Reedo case |
+|---|---|---|
+| Source file | One file with the approved captions in image order; at approval, a person checks once that each fits its picture | The three captions were already in the file when the images were made; the 6 p.m. Diagram A caption matched the words in the picture |
+| What to compare | Visible captions and alternative text in the editor, the preview and the live page | The mismatch surfaced on the live Naver post at 6 p.m. and the live metacint post at 8 p.m. |
+| How | Character-for-character comparison; if the front matches, show the missing end separately | One case swapped a sentence, the other cut the end |
+| When | Just before and just after publishing | Both cases surfaced only after publication |
+| If it differs | Who decides, and whether the live post is edited | The live posts were not edited, and the user's decision is pending |
+
+This card is a DMS.Labs proposal and not a form validated in a customer project. Suppose, as a made-up case, a six-person bakery that automatically posts two new-menu pieces a week and puts a line under each photo saying it is not a real product photo. The source file would hold the disclosure sentence for each photo number, and the owner looks once to confirm each fits its photo. Just before posting, code compares the sentence in the editor with the file and stops if any one differs. After posting, it compares again on the live page. If a wrong disclosure does go public, the owner fixes it personally and writes one line in the ledger with the time of the fix. This bakery is invented and not a real client.
+
+## What can this record not tell you?
+
+This is two problems on two posts in one day. It does not measure what the mismatched captions did to readers' understanding or to search visibility. I could not confirm whether the 6 p.m. and 8 p.m. problems came from the same cause, or whether the person running 8 p.m. had been told the 6 p.m. lesson. Whether every run on December 24 matched is what those runs reported, and I did not reopen their public posts.
+
+The cause of the 6 p.m. problem is the audit record's explanation, and the cause of the 8 p.m. problem is not known. Whether every sentence in the approved files is accurate is outside this piece. I did not assess the accessibility quality of the caption wording, and I did not generalize an input problem from one editor to other tools.
+
+What I checked directly is the two approved files and the character comparison of approved against published text, the captions on the two live posts at 2 p.m. on December 24, the original wording of the two images, and the W3C guidance. The cause explanations and the results of the December 24 runs are those runs' own reports.
+
+## Where to go next
+
+To design, task by task, a step that compares what was approved with what actually went out in anything that publishes or sends, the existing [DMS.Labs work automation](/automation) page gives an overview. That page is currently presented in Korean. If you want to talk it through, there is the [contact page](/en/contact). This account covers Reedo's own automation records and a public document, and it does not promise implementation costs, time savings, or effects on inquiries or revenue.
+
+Reading the real result again after a success message is in [Read It Back After Success](/en/works/read-back-after-success), the line between a public post and its record is in [Why Publication and Records Are Separate](/en/works/reedo-publication-ledger-gap), and naming who reviews an output is in [Naming a Reviewer for AI Output](/en/works/ai-output-reviewer-card).
+
+The two images were newly generated to illustrate the topic. They are not photographs of a real working screen or a customer site.
