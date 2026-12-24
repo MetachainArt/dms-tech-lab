@@ -86,6 +86,7 @@ export function hasEnglishVersion(pathname: string): boolean {
     || path === "/education/optical-training/microduct-connector-datasheet-outer-inner-diameter-pair-pressure-term-definitions-retention-force-reuse-count-readout"
     || path === "/education/optical-training/adss-dead-end-suspension-clamp-datasheet-diameter-range-boundary-tension-class-holding-strength-basis-span-line-angle-readout"
     || path === "/education/optical-training/duct-plug-seal-datasheet-duct-inside-diameter-range-cable-port-range-pressure-name-time-re-entry-readout"
+    || path === "/education/optical-training/compressor-air-dryer-datasheet-free-air-delivery-reference-conditions-aftercooler-correction-factor-direction-dew-point-class-readout"
     || path === "/education/optical-training/01-fiber-types-link-design"
     || path === "/education/optical-training/02-fiber-market-infrastructure"
     || path === "/education/optical-training/01-rf-over-fiber-lecture"

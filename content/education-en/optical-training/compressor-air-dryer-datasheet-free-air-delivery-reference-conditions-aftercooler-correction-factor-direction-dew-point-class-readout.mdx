@@ -1,0 +1,239 @@
+---
+title: "Reading Compressor and Air Dryer Datasheets: Airflow and Reference Conditions, Aftercooler, Correction Factor Direction and Dew Point Class"
+date: "2026-12-24"
+desc: "A 10-minute lesson on reading compressor and air dryer datasheets: which pressure and reference condition the airflow (FAD) belongs to, whether an aftercooler is included, how to compare a blower requirement with the compressor on the same pressure row, whether a dryer correction factor multiplies the rated capacity or divides the air to be treated, and how to copy the kind of dew point and the ISO 8573-1 water class. It compares Atlas Copco, Chicago Pneumatic, Kaeser, Sullair, Parker, Champion, Donaldson, SMC, Condux and Jetting documents with ISO 1217, 7183 and 8573-1 and shows the order for copying a datasheet."
+coverImage: "/images/education/optical-training/compressor-air-dryer-datasheet-free-air-delivery-reference-conditions-aftercooler-correction-factor-direction-dew-point-class-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+A compressor and air dryer datasheet changes meaning with the pressure and reference condition a flow number belongs to, with whether a correction factor multiplies the dryer rating or the air you need to treat, and with the pressure at which a dew point was measured and the ISO 8573-1 class it falls in. Choosing by model name alone therefore goes wrong. In the documents read for this lesson, the free air delivery (FAD) of the same compressor fell by 6% to 42% as pressure rose, and the supplier web page and the brochure of the same model printed values 3% to 4% apart in m3/min and cfm. For dryers, two Parker documents print correction factors that run in opposite directions, one multiplied by the system flow and one by the nominal capacity. The blower datasheets and manuals ask for dry air but not one prints a dew point number or an ISO 8573-1 class. Copy a datasheet by separating the name and pressure pair of the airflow, whether an aftercooler is included, the reference conditions, the direction of the correction factor, and the kind and class of the dew point, then mark the lines that disagree.
+
+This is based on public documents read on 24 December 2026.
+
+## Learning objectives
+
+- Check which pressure and which reference condition a compressor airflow is printed for, and whether the value is without an aftercooler.
+
+- Tell apart whether a dryer correction factor multiplies the nominal capacity or the air flow to be treated, and what its reference conditions are.
+
+- Copy whether a dew point is a pressure dew point, which ISO 8573-1 class it falls in, and compare it with what the blower datasheet asks for.
+
+## Which pressure and which reference condition is the airflow number for?
+
+Read a compressor airflow as a pair with the working pressure, because the same machine prints a smaller number at higher pressure. On diesel portable compressors the airflow is printed as FAD. The words found in the body of ISO 1217:2009 are actual volume flow rate and free air (the unaffected air around the compressor), and the phrase free air delivery was not found in the text read. Treat FAD as the manufacturer's name and check the footnote for the standard behind it.
+
+Rows differ by pressure. The Atlas Copco XAVS 378 prints 786 cfm (22.3 m3/min) at 7-10.3 bar(g), 737 cfm (20.9) at 12 bar and 691 cfm (19.6) at 14 bar. With the 7-10.3 bar value as 100%, 12 bar is about 94% and 14 bar about 88% (DMS calculation). The Kaeser M27PE prints 92 cfm at 100 psig, 74 at 145 psig, 67 at 175 psig and 57 at 200 psig, so 200 psig is about 62% of 100 psig. The Kaeser M17 prints 60 cfm at 100 psig and 35 cfm at 217 psig, about 58%. The Chicago Pneumatic CPS 400-200 MP prints 400 cfm at 100 psi and 350 cfm at 200 psi. Check which pressure the number in a model name refers to against the pressure row of the table.
+
+The reference condition and footnote differ by document. The Chicago Pneumatic CPS 400 leaflet says "ISO 1217 ed.3 1996 annex D", and the CP range guide for the same family says "ISO 1217, Ed. 3, Annex C - 1996". The Atlas Copco XAVS 378 and XAHS 408 leaflet says "ISO 1217, Annex C, latest edition" and gives inlet conditions of 1 bar absolute and 20°C. In the ISO 1217:2009 text read, Annex C is the simplified acceptance test for electrically driven packaged compressors, Annex D is the one for internal-combustion-engine-driven packaged compressors, and the reference inlet conditions in Annex F are 100 kPa (absolute), 20°C and zero relative water vapour pressure. The 1996 edition was not read, so which annex letter is right is not decided here and the lines are copied as printed (needs further verification).
+
+A tolerance comes with the number. Table D.2 of ISO 1217:2009 gives the permissible deviation of volume flow in the simplified engine-driven test as 7% up to 8.3 L/s, 6% up to 25 L/s, 5% up to 250 L/s and 4% above 250 L/s, and says the values include manufacturing tolerances and measurement tolerances. A compressor of 82 L/s falls in the 5% band, giving 77.9-86.1 L/s (DMS calculation). None of the seven compressor datasheets read printed a tolerance for airflow.
+
+Unit lines may not be conversions of each other. The Atlas Copco brochure prints the XAS 88-7 as 5 m3/min, 82 l/s and 174 cfm, but 82 l/s is 4.92 m3/min and 174 cfm is 4.93 m3/min (DMS calculation), so the 5 looks rounded. The Chicago Pneumatic European brochure prints 2 m3/min as 75 cfm, but 2 m3/min is 70.6 cfm, so 75 cfm is about 6% larger (DMS calculation). The 75 in the model name CPS 75-100 is cfm, so the value looks matched to the name, but the document does not explain it.
+
+| Document | What was read | What to check when copying |
+| --- | --- | --- |
+| Atlas Copco XAVS 378 | 786, 737, 691 cfm at 7-10.3, 12, 14 bar | a different value on each pressure row |
+| Kaeser M27PE | 92, 74, 67, 57 cfm at 100, 145, 175, 200 psig | 145 psig and above are optional-pressure models |
+| Chicago Pneumatic CPS 400 | ISO 1217 ed.3 1996 annex D | the range guide of the same family says Annex C |
+| Atlas Copco XAVS 378 | ISO 1217 Annex C latest edition, inlet 1 bar(a) 20°C | a footnote that does not name the edition |
+| ISO 1217:2009 | Annex C electric, Annex D engine-driven | the 1996 edition was not read |
+| Atlas Copco XAS 88-7 | 5 m3/min, 82 l/s, 174 cfm | 82 l/s is 4.92 m3/min |
+
+## What if the web page and the brochure of the same model print different numbers?
+
+Copy both and mark each with its document date. The Atlas Copco UK web page prints the XAS 58-7 as 3.0 m3/min and 110 cfm and the XAS 68-10 as 3.6 m3/min and 130 cfm. The brochure (October 2024 edition per search metadata) prints the XAS 58-7 as 3 m3/min, 50 l/s and 106 cfm and the XAS 68-10 as 3.5 m3/min, 58.9 l/s and 125 cfm. The 110 cfm on the web page is 3.11 m3/min, about 4% above the 3.0 on the same line, and the 3.6 of the XAS 68-10 differs from the 3.5 of the brochure by about 3% (DMS calculation).
+
+The PACE model differs more in pressure range and flow. The XAS 88-10 PACE reads 5 to 10.3 bar with 5 to 3.5 m3/min, 82 to 56.3 l/s and 174 to 120 cfm in the brochure, and 7 to 10.3 bar with 5.0 to 3.6 m3/min and 175 to 130 cfm on the web page. Inside the brochure the high-pressure end is 3.5 m3/min, 56.3 l/s (3.38 m3/min) and 120 cfm (3.40 m3/min) (DMS calculation). The web page has no date and the brochure is one edition, so which one is the corrected value cannot be told from the documents (needs further verification).
+
+## How do you tell values with and without an aftercooler apart?
+
+If the airflow row says whether an aftercooler is included, copy it, and if not, look for the air temperature separately. The row title in the Atlas Copco brochure is "Actual Free Air Delivery (no aftercooler)". The aftercooler and water separator are options, and with an aftercooler the maximum ambient temperature is printed as 45°C instead of 50°C. The Chicago Pneumatic CPS 400 prints the air outlet temperature without an aftercooler as about 200°F (93°C), and the European brochure offers an aftercooler with water separator only as an option for the CPS 125-150, 145-100 and 180-100. Kaeser says the optional external aftercooler of the M17 removes moisture and recommends the higher-pressure version for optic fibre cable moles. Sullair lists aftercooled and filtered air with a condensate management system as a customization.
+
+Blowers set a limit on inlet air temperature. The Condux GS350+ manual says inlet air must be between -5 and 60°C and that an air cooler or dryer is recommended and may be required. The 93°C outlet of a compressor without an aftercooler is above that 60°C limit (DMS comparison). The Condux air cooler page says air that enters a compressor at 100°F (37°C) leaves at 350°F (176°C), that the cooler brings it to within 20°F (11°C) of ambient while removing moisture, and that it is recommended at ambient temperatures of 90°F (32°C) or more or when the duct sits in direct sunlight.
+
+Dryers also have an inlet temperature limit. The maximum inlet temperatures printed in the dryer documents read are 50°C for Atlas Copco F, 49°C (120°F) for Champion, 49-50°C for Parker, 65°C (149°F) for Sullair, 60°C operating temperature for FF-DRY and 70°C for Donaldson Boreas. The 93°C air of a compressor without an aftercooler is above even the highest of these, 70°C, so the air has to be cooled before the dryer (DMS comparison).
+
+## How do you match the flow a blower needs with the compressor number?
+
+A blower's flow requirement is a minimum with pressure and duct conditions attached, so compare it with the same pressure row of the compressor. The Condux GS400 datasheet prints an air pressure of 100-130 psi (7-9 bar) and a flow of 185-500 cfm (5-14 m3/min), and says these depend on the size of the duct and cable. The product page of the same model that the 16 December lesson read prints the pressure as 10-14 bar together with 100-130 psi, but 10 bar is 145 psi, so the two lines disagree (DMS conversion). The GS350+ manual asks for up to 215 psi (15 bar) and 35-375 SCFM, and says more flow may be needed beyond 3,500 ft (1,067 m). The GS350+ datasheet and product page print a minimum of 100 psi (7 bar), a recommended 150-205 psi (10-14 bar) and a minimum flow of 35 cfm (1.0 m3/min) for microduct, and a minimum of 100 psi, a recommended 115-150 psi (7-10 bar) and a recommended flow of 185-375 cfm (5-11 m3/min) for traditional duct. The same 100 psi is a minimum on the datasheet and a maximum in the GS350+ column of the GS400 product page, as the 16 December lesson showed, and the documents alone cannot say which is right (needs further verification). A 2016 Condux note recommends 175-275 SCFM for 1-1¼ in innerduct and 275-375 SCFM for 1½-2 in, and says to double the flow beyond 6,000-8,000 ft.
+
+The Jetting V4 prints a maximum air pressure of 16 bar and a flow of 0.14-12 m3/min (5-423 cfm), and describes the air as "dry, cool, clean, and oil-free". The V3 prints 0.14-11 m3/min for the same item and "dry, clean, and oil-free", without "cool". The V3 manual says to use a compressor with a water separator or dryer, and the V4 manual lists a water separator part on the machine and a draining procedure. None of the six blower datasheets, manuals and web pages read gives a dew point number or an ISO 8573-1 class. The number behind the word dry has to come from the dryer datasheet, not from the blower.
+
+A hypothetical comparison. If a blower requires 185 cfm or more at 100 psi and a compressor brochure prints 174 cfm (no aftercooler) at 7 bar, it is about 6% short (DMS calculation). Reading the 175 cfm of the web page still does not reach 185. Before calling it short, check the same pressure row and whether an aftercooler is included.
+
+| Document | What was read | Printed with it |
+| --- | --- | --- |
+| Condux GS400 datasheet | 100-130 psi, 185-500 cfm | depends on duct and cable size |
+| Condux GS400 product page (16 December lesson) | 10-14 bar, 100-130 psi | 10 bar is 145 psi |
+| Condux GS350+ manual | up to 215 psi, 35-375 SCFM | more flow beyond 3,500 ft |
+| Condux GS350+ datasheet | microduct minimum 100 psi, recommended 150-205 psi | minimum 35 cfm, traditional duct recommended 185-375 cfm |
+| Jetting V4 and V3 | up to 16 bar, 0.14-12 and 0.14-11 m3/min | dry, clean, oil-free, cool only in V4 |
+
+## Do you multiply or divide by the dryer correction factor?
+
+Read first what the document says to multiply, and separate a table that multiplies the nominal capacity from one that multiplies the air flow to be treated. A dryer's rated flow is a value at reference conditions. ISO 7183:2007 sets the volume reference at 20°C, 100 kPa (absolute) and zero relative water vapour pressure, and gives standard rating values of inlet 35°C, 7 bar, 100% relative humidity and ambient 25°C for Option A1, inlet 38°C and ambient 38°C for Option A2, and inlet 45°C and ambient 35°C for Option B. Which option a document corresponds to is found from the reference conditions it prints.
+
+Atlas Copco F prints a reference of 7 bar, inlet 35°C, room 25°C and pressure dew point 7°C, the same values as Option A1 (DMS comparison). It multiplies the ambient, inlet temperature and inlet pressure factors into K and divides the air you need by K to pick a size. The example is 50 L/s at 30°C ambient, 40°C inlet and 10 bar, with K = 0.92 × 0.82 × 1.08 = 0.815 and a required size of 61.3 L/s. The recommended model is the F 60 with a nominal 60 L/s, but the capacity of the F 60 corrected by the same K is 48.9 L/s, about 2% below the 50 L/s needed (DMS calculation). The F 70 is listed as oversized.
+
+Champion CGD prints a table with 100°F inlet, 100 psig and 100°F ambient as factor 1.00, and multiplies the rated flow by the value from the pressure and inlet temperature table and the value from the ambient temperature table. The example CGD100 multiplies 1.08 at 150 psig and 0.94 at 110°F ambient to get 100 × 1.08 × 0.94 = about 102 scfm. The 1.08 is the value in the table that sets inlet pressure and inlet temperature together, at the 100°F, 150 psig cell.
+
+Donaldson Boreas divides the air flow to be treated, V, by a factor f. The example is 1,800 m3/h, inlet 40°C, ambient 35°C, 9 bar and pressure dew point +3°C, where V is the compressor intake volume flow. The calculation is 1,800 ÷ (1.06 × 0.83 × 0.90 × 1.00) = 2,273 m3/h, giving a DV 2300. In the table of the same document the factor for 9 bar is 1.10, and using 1.10 gives 2,191 m3/h, which is also a DV 2300 (DMS calculation). The 0.90 used corresponds to 35°C in the ambient row of the table.
+
+Parker runs in opposite directions inside one family of documents. The HL dryer flow is stated at 7 bar g, 20°C, 1 bar (absolute) and zero relative water vapour pressure, and the minimum drying capacity (MDC) is the system flow multiplied by the inlet temperature, ambient temperature, pressure and dew point factors. The pressure factor runs from 1.60 at 4 bar g to 0.47 at 16 bar g, and the -70°C dew point is 2.00. The twin tower desiccant dryer brochure says to multiply the nominal capacity by a temperature factor C1 and a pressure factor C2 to get the capacity at the new conditions, with 0.83 at 80 psig and 1.26 at 130 psig. FF-DRY multiplies the nominal capacity, with 0.63 at 4 bar and 2.13 at 16 bar. These are close to the inverses of the Parker HL values 1.60 and 0.47 (DMS calculation). Because the direction of the numbers differs by document, copying only the factor makes you pick a model one step too small.
+
+The Sullair non-cycling dryer tables are titled capacity correction factors, and the values move from 0.64 at 80°F to 2.81 at 149°F inlet, from 0.96 at 60°F to 1.28 at 122°F ambient, and from 1.44 at 45 psi to 0.85 at 203 psi. The values grow with hot air and low pressure, so they move like factors that multiply the load. The formula under the table, however, reads "Air Flow Capacity = Operating Pressure x Inlet Air Temperature", names only two factors and does not explain the direction (needs further verification).
+
+| Document | What the factor multiplies | Values read |
+| --- | --- | --- |
+| Atlas Copco F | air needed is divided by K | inlet 40°C 0.82, 10 bar 1.08 |
+| Champion CGD | multiplies the rated flow | 150 psig 1.08, ambient 110°F 0.94 |
+| Donaldson Boreas | air is divided by f | 9 bar 1.10 (the example uses 1.06) |
+| Parker HL | multiplies the system flow | 4 bar g 1.60, -70°C 2.00 |
+| Parker twin tower | multiplies the nominal capacity | 80 psig 0.83, 130 psig 1.26 |
+| FF-DRY | multiplies the nominal capacity | 4 bar 0.63, 16 bar 2.13 |
+
+## Which kind of dew point is it, and which class?
+
+Copy whether a dew point is a pressure dew point or an atmospheric dew point and the pressure it was measured at, then match it to the ISO 8573-1:2010 water class. In Table 2 the water classes are -70°C or lower for class 1, -40°C or lower for 2, -20°C or lower for 3, +3°C or lower for 4, +7°C or lower for 5 and +10°C or lower for 6. The class is written as [A:B:C] for particles, water and oil, and the numbers are not merged into a single class. The Parker white paper explains 1:2:1 as particles 1, water 2 and oil 1.
+
+Dryers print dew point and class in different ways. Atlas Copco F prints a pressure dew point of 7°C, which is class 5, and the FD and FX leaflet prints +3°C, which is class 4. Champion prints classes 4 to 5, and Sullair prints a standard outlet pressure dew point of 37-45°F with classes 4-5. 37°F is 2.8°C and 45°F is 7.2°C, which straddles classes 4 and 5 (DMS conversion). Parker HL prints class 2.2.2 or 2.2.0 at -40°C, 2.3.2 or 2.3.0 at -20°C and 2.1.2 or 2.1.0 at -70°C. FF-DRY prints water classes 1 to 3 and explains that nominal conditions give 2. For the -70°C dew point of a desiccant dryer, Parker separately notes that the dry-down period may take several days or weeks.
+
+SMC prints pressure dew point and atmospheric dew point side by side. At 0.7 MPa inlet pressure and 35°C inlet temperature, a pressure dew point of 10°C is -17.6°C as an atmospheric dew point. The same number, -17.6, read as a pressure dew point is class 4, and read as an atmospheric dew point it is a +10°C pressure dew point, which is class 6 (DMS interpretation). A number such as -17.6 with no stated kind should be marked without deciding the class.
+
+![Concept diagram for reading a compressor and air dryer datasheet in the order airflow and pressure pair, aftercooler and air temperature, dryer reference conditions and correction factor direction, then dew point kind and class](/images/education/optical-training/compressor-air-dryer-datasheet-free-air-delivery-reference-conditions-aftercooler-correction-factor-direction-dew-point-class-readout/concept-en.svg)
+
+## In what order do you copy and compare the datasheets?
+
+Copy the airflow and pressure pair, the aftercooler and air temperature, the dryer reference conditions, the direction of the correction factor, and the kind and class of the dew point, in that order.
+
+- For compressor airflow, copy the name (FAD, actual flow), the pressure row, the standard and annex in the footnote, whether an aftercooler is included, and whether a tolerance is printed
+
+- For a blower's requirement, copy whether the flow and pressure are minimum or recommended values and compare them with the same pressure row of the compressor
+
+- For a dryer, copy the reference conditions of the rated flow (pressure, inlet temperature, ambient temperature, dew point) and what the factor multiplies, and work through the example once yourself
+
+- For dew point, copy the kind, the pressure measured at and the class, and leave the cell empty when the blower datasheet prints no number
+
+This order is not a product evaluation. It is a way to move datasheet numbers onto the same footing. The pressure and airflow units of blowers were covered in the [16 December lesson on blowing machine datasheets](/en/education/optical-training/blowing-machine-datasheet-cable-duct-range-pushing-force-speed-pair-pressure-limit-airflow-unit-readout), and the pressure names of the plugs and seals that close the duct end in the [23 December lesson on duct plug and seal datasheets](/en/education/optical-training/duct-plug-seal-datasheet-duct-inside-diameter-range-cable-port-range-pressure-name-time-re-entry-readout).
+
+![Bar chart showing, for each compressor, the airflow at higher pressures as a percentage of its lowest pressure row](/images/education/optical-training/compressor-air-dryer-datasheet-free-air-delivery-reference-conditions-aftercooler-correction-factor-direction-dew-point-class-readout/bars-en.svg)
+
+- Each bar is the airflow of one compressor with its lowest pressure row as 100%, and the pressure is written beside the bar
+
+- Pressure ranges differ by model, so read only how far one model falls and do not compare the bars of different models
+
+- The percentages are DMS calculations from the datasheet numbers and are not test values
+
+## How do you handle lines that disagree between datasheets?
+
+Copy them as printed and mark the lines that disagree. The lines that disagree in the documents read were the following.
+
+| Item | Document read | What disagrees |
+| --- | --- | --- |
+| ISO 1217 annex | CP 400 leaflet Annex D | the range guide of the same family and Atlas XAVS say Annex C |
+| XAS 58-7 | web 3.0 m3/min, 110 cfm | brochure 3 m3/min, 106 cfm |
+| XAS 68-10 | web 3.6 m3/min, 130 cfm | brochure 3.5 m3/min, 125 cfm |
+| XAS 88-10 PACE | web 5.0-3.6 m3/min at 7-10.3 bar | brochure 5-3.5 at 5-10.3 bar, 56.3 l/s |
+| XAS 88-7 | 5 m3/min | 82 l/s is 4.92 m3/min |
+| Atlas F example | required size 61.3 L/s | the recommended F 60 has a 48.9 L/s capacity |
+| Donaldson example | 1.06 for 9 bar | the table gives 1.10 for 9 bar |
+| Parker HL pressure | the factor is on the maximum inlet pressure row | the text says to select by minimum pressure |
+| Condux GS400 product page (16 December lesson) | 10-14 bar | the same line 100-130 psi (10 bar is 145 psi) |
+| Condux GS350+ pressure | datasheet minimum 100 psi, a table on another page maximum 100 psi | the manual says up to 215 psi |
+| FF-DRY | the °F value for -70°C is 94 | the minus sign looks missing |
+| FF-DRY flow table | inlet 1,200, outlet 936 Nm3/h | outlet is 78% of inlet, and the meaning of the column footnotes is not in the text read (DMS calculation) |
+
+The limits of this material are as follows. The documents read were 28 manufacturer and supplier datasheets and guides, and public text and previews of standards. The 1996 edition of ISO 1217 and the full texts of ISO 8573-1 and ISO 7183 were not read; the public copy of ISO 1217:2009 was read in text, and public previews of ISO 8573-1 and ISO 7183. The Atlas Copco XAS 188 product reference, the XAS 1800 reference and a Hankison datasheet did not open, and the Corning guide on microcable blowing could not be read. The blower documents print no dew point number, so this lesson does not set how dry blowing air has to be. Calculations are DMS calculations and no real compressor or dryer was tested. Lines that disagree were not sent to manufacturers and are copied as printed.
+
+## Checklist
+
+- Did you write the name of the compressor airflow (FAD, actual flow), the pressure row, the ISO 1217 edition and annex in the footnote, and whether an aftercooler is included?
+
+- Did you write whether the blower's flow and pressure are minimum or recommended values and compare them with the compressor airflow on the same pressure row?
+
+- Did you write the reference conditions of the dryer rated flow (pressure, inlet temperature, ambient temperature, dew point) and what the factor multiplies (capacity or the air to be treated)?
+
+- Did you work through the dryer example once yourself and check it against the result in the datasheet?
+
+- Did you write the kind of dew point (pressure or atmospheric), the pressure measured at and the ISO 8573-1 water class, and mark empty cells where no number is printed?
+
+## Review questions and answers
+
+### 1. A blower datasheet requires 185 cfm or more at 100 psi. A compressor brochure prints 174 cfm (no aftercooler) at 7 bar. Is it enough?
+
+Answer and explanation: Not by the datasheet numbers alone. 174 cfm is about 94% of 185 cfm, about 11 cfm short. The 175 cfm printed on the web page of the same model still does not reach 185. The requirement is a minimum that can grow with duct and cable size and with distance, so check the same pressure row and whether an aftercooler is included.
+
+### 2. A Parker HL dryer is used at 45 L/s with 40°C inlet, 40°C ambient, 5 bar g and a -40°C dew point (hypothetical). The factors are 1.04 for inlet, 1.00 for ambient, 1.33 for pressure and 1.00 for dew point. Which model?
+
+Answer and explanation: The HL 085. The minimum drying capacity is 45 × 1.04 × 1.00 × 1.33 × 1.00 = about 62.2 L/s, the rated 61 L/s of the HL 080 is below that, and the HL 085 is 83 L/s. Parker HL multiplies the factors into the system flow, so computing it the way a document that multiplies the rated capacity does would pick a model one step too small.
+
+### 3. A dryer datasheet says only "dew point -17.6°C". Does it meet class 3 (-20°C or lower)?
+
+Answer and explanation: Do not write that it does. -17.6°C is not -20°C or lower, so even as a pressure dew point it is class 4 (+3°C or lower). In the SMC material, a pressure dew point of 10°C at 0.7 MPa corresponds to an atmospheric dew point of -17.6°C, so if this is an atmospheric dew point it is a +10°C pressure dew point and class 6. Until the kind and measuring pressure are confirmed, mark it without deciding the class.
+
+## Sources and editions
+
+- [Chicago Pneumatic: CPS 400-150 and CPS 400-200 MP portable compressor leaflet (2022-08 (search metadata 2022-08-05))](https://chicago-pneumatic.s3.amazonaws.com/CPS+400-150+Brochure.pdf) · FAD 400 and 375 cfm at 100 and 150 psi, 400 and 350 cfm at 100 and 200 psi, air outlet about 93 C (200 F) not aftercooled, footnote ISO 1217 ed.3 1996 annex D
+
+- [Chicago Pneumatic: Towable diesel air compressors brochure CPS 75-100 to CPS 180-100 (EU) (2026-10 (search metadata 2026-10-28))](https://power-technique.cp.com/content/dam/brands/Chicago%20Pneumatic/construction-technique/portable-air-division/documents/compressors/compressors-eu/small-range/towable-diesel-air-compressors-brochure-en.pdf) · 2 to 5 m3/min printed with 75 to 180 cfm, optional aftercooler with water separator for CPS 125-150, 145-100 and 180-100
+
+- [Chicago Pneumatic: CP range guide LRC (English) (2020-08 (search metadata 2020-08-04))](https://power-technique.cp.com/content/dam/brands/Chicago%20Pneumatic/construction-technique/portable-air-division/documents/compressors/compressors-lrc/CP-range-guide-LRC-EN.pdf) · footnote unit performance measured according to ISO 1217 Ed. 3 Annex C 1996
+
+- [Atlas Copco: XAVS 378 PACE and XAHS 408 PACE portable air compressors leaflet (2026-01 (search metadata 2026-01-20))](https://www.atlascopco.com/content/dam/atlas-copco/construction-technique/portable-energy/documents/1_compressors/belgium/size-2-lp-stage-v/m-air-xavs378-xahs408-stv-2026-en.pdf) · FAD 786, 737, 691 cfm at 7-10.3, 12, 14 bar for XAVS 378 and 847, 784, 742 cfm for XAHS 408, footnote ISO 1217 Annex C latest edition with inlet 1 bar absolute and 20 C
+
+- [Atlas Copco: Small mobile air compressors Stage V brochure (8 series) (2024-10 (search metadata 2024-10-01))](http://www.atlascopco.com/content/dam/atlas-copco/construction-technique/portable-energy/documents/1_compressors/diesel-range/8-series-st-v/small-air-st-v-range-brochure-v2024.pdf) · Actual Free Air Delivery (no aftercooler) in m3/min, l/s and cfm for XAS 38 to XAS 88-10 PACE, ambient 45/50 C with and without aftercooler
+
+- [Atlas Copco UK: Small mobile air compressors Stage V web page (8 series) (undated (read on 24 Dec 2026))](https://www.atlascopco.com/en-uk/construction-equipment/products/mobile-air-compressors/ready-to-go-compressor-range/8-series-small-portable-diesel-air-compressors) · web table FAD XAS 58-7 3.0 m3/min 110 cfm, XAS 68-10 3.6 and 130, XAS 88-10 PACE 5.0-3.6 m3/min and 175-130 cfm at 7-10.3 bar
+
+- [KAESER: MOBILAIR portable compressors catalogue (M17, M27PE) (2026-03 (search metadata 2026-03-04))](http://pr.kaeser.com/en/download.ashx?id=tcm:164-37412) · M17 60 cfm at 100 psig and 35 cfm at 217 psig, M27PE 92, 74, 67, 57 cfm at 100, 145, 175, 200 psig, optional external aftercooler, higher pressure version for optic fiber cable moles
+
+- [Sullair: Mid-Range Series portable compressor brochure (2024-03 (search metadata 2024-03-19))](https://america.sullair.com/sites/default/files/2024-03/LIT_Sullair%20Midrange%20Series%20Brochure_PAPMIDRANGE202403-3_EN.pdf) · aftercooled and filtered air with integrated condensate management listed as a customization
+
+- [Parker: CDAS HL / OFAS HL / FBP HL 050-085 medium flow dryer user guide (2017-02 (search metadata 2017-02-01))](https://www.parker.com/content/dam/Parker-com/Literature/Hiross-Zander-Division/PDF-Files/Operating-Manuals/Parker-CDAS-OFAS-050-085-Userguide-178730000_00.pdf) · flow rates at 7 bar g and 20 C 1 bar a, minimum drying capacity formula, correction factors, classes 2.2.2 and 2.2.0 at -40 C, dry-down days or weeks at -70 C
+
+- [Parker: FBP HL 050-085 adsorption dryers product information sheet (undated (search metadata 2026-08-20))](https://www.parker.com/content/dam/Parker-com/Literature/Hiross-Zander-Division/PDF-Files/PIS/PISFBPHL50-85-05-EN.pdf) · dryer family description used only to confirm the HL model range
+
+- [Parker: Twin tower desiccant dryers TW, TWP, TWB brochure (2025-06 (search metadata 2025-06-10))](https://distranet.blob.core.windows.net/assets/parker/Literature%20and%20Reference%20Materials/Brochures%20%26%20Datasheets/BRO_ATK-TW-TWB-TWP-NEXTGEN%20TW_042024_Reduced.pdf) · multiply nominal capacity by temperature factor C1 and pressure factor C2, pressure factor 0.83 at 80 psig and 1.26 at 130 psig
+
+- [Parker: White Paper: Introduction to ISO 8573-1 (2020-01 (search metadata 2020-01-14))](https://www.parker.com/content/dam/Parker-com/Literature/IGFG/PDF-Files/WP_PKR_ISO8573-1-00-EN_NA_012020.pdf) · ISO 8573-1:2010 class table and the writing of [A:B:C] with the 1:2:1 example
+
+- [Sullair: Refrigerated compressed air dryers brochure (SRN series) (2025-05 (search metadata 2025-05-02))](https://america.sullair.com/sites/default/files/2025-05/LIT_Refrigerated%20Dryer%20Brochure_en.pdf) · capacity correction factors for ambient, inlet and pressure, outlet pressure dew point 37-45 F, class 4-5, maximum inlet 149 F
+
+- [FF-DRY (Product data sheet): Adsorption dryer FF-DRY 1200-6500 product data sheet v1.02 (2020-07 (search metadata 2020-07-23))](https://compressor-parts-usa.com/wp-content/uploads/2020/11/Product_data_sheet_Adsorption_Dryer_FF-DRY_1200-6500_v1.02.pdf) · pressure factor 0.63 at 4 bar to 2.13 at 16 bar, dew point factors, inlet 1,200 and outlet 936 Nm3/h, operating temperature up to 60 C
+
+- [Donaldson: Boreas refrigeration compressed air dryer (2025-04 (search metadata 2025-04-15))](https://www.donaldson.com/content/dam/donaldson/compressed-air-and-process/literature/emea/compressed-air-and-gas/dryers/refrigeration/boreas/f117083/eng/Boreas-Refrigeration-Compressed-Air-Dryer.pdf) · correction factors fp, fti, ftc, fta, worked example 1,800 m3/h to DV 2300, maximum inlet 70 C
+
+- [Champion (Gardner Denver): CGD series refrigerated dryer brochure CA-CGD 2nd Ed. 9/20 (September 2020 (2nd edition))](https://www.compressorworld.com/assets/Champion-CGD-Dryer-Datasheet.pdf) · capacity correction factor tables and CGD100 example 100 x 1.08 x 0.94, ISO 8573-1 class 4 to 5 pressure dew point
+
+- [SMC: Compressed air purification products catalogue (NC161D) (2018-04 (search metadata 2018-04-04))](https://content2.smcetech.com/pdf/NC161D.pdf) · atmospheric pressure dew point -17.6 C at 0.7 MPa inlet pressure and 35 C inlet temperature beside pressure dew point, ISO 8573-1:2010 purity classes
+
+- [Atlas Copco: Refrigerant air dryers FD VSD, FD and FX leaflet (2020-07 (search metadata 2020-07-27))](http://www.atlascopco.com/content/dam/atlas-copco/compressor-technique/industrial-air/documents/leaflets/air-and-gas-treatment/refrigerant-dryers/FD-FX_EN.pdf) · pressure dew point as low as +3 C, constant purity class 4, reference conditions inlet 35 C ambient 25 C 7 bar
+
+- [Atlas Copco: F series refrigerant dryers leaflet (F 5-130) (2016-09 (search metadata 2016-09-29))](https://www.atlascopco.com/content/dam/atlas-copco/compressor-technique/industrial-air/documents/brochures/air-treatment/dryers/F_dryers_leaflet_EN.pdf) · correction factors A, B, C, K factor example 50 L/s to 61.3 L/s with F 60 recommended, pressure dew point 7 C class 5
+
+- [ISO: ISO 1217:2009 Displacement compressors, Acceptance tests (public copy) (July 2009 (4th edition))](https://law.resource.org/pub/us/cfr/ibr/inc/iso/iso.1217.2009.pdf) · Annex C electric, Annex D engine-driven, Table D.2 deviation, Annex F reference conditions 100 kPa 20 C; the 1996 edition was not read
+
+- [ISO: ISO 7183:2007 Compressed-air dryers, Specifications and testing (public preview) (December 2007 (2nd edition))](https://standards.iteh.ai/catalog/standards/sist/3b262cf8-94f3-4758-b935-42d1a512d5b2/iso-7183-2007) · preview of reference conditions and Option A1, A2, B rating values
+
+- [ISO: ISO 8573-1:2010 Compressed air, Contaminants and purity classes (public preview) (April 2010 (3rd edition))](https://ecommerce.sist.si/catalog/standards/sist/735d3481-9ad3-4c92-943a-729fbf366bee/iso-8573-1-2010) · preview of the purity class table with water classes -70, -40, -20, +3, +7, +10 C
+
+- [Condux International: Gulfstream GS350+ user and safety manual (PN 91000070 Rev 1.0) (2026-07 (search metadata 2026-07-20))](https://condux.com/wp-content/uploads/2025/09/91000070-Rev-1_0.pdf) · inlet air -5 to 60 C with air cooler or dryer recommended, up to 215 psi (15 bar), 35 to 375 SCFM, more flow beyond 3,500 ft
+
+- [Condux International: Gulfstream 350+ fiber optic cable blower spec sheet (2025-09 (search metadata 2025-09-25))](https://condux.com/wp-content/uploads/2024/06/GS350Spec-Sheet.pdf) · microduct minimum 100 psi, recommended 150-205 psi, minimum 35 cfm; traditional duct minimum 100 psi, recommended 115-150 psi and 185-375 cfm
+
+- [Condux International: Gulfstream 400 spec sheet (GS400) (undated)](https://condux.com/wp-content/uploads/2024/06/GS400-Spec-Sheet-1.pdf) · air pressure 100-130 psi (7-9 bar), flow 185-500 cfm (5-14 CMM), values depend on duct and cable size
+
+- [Condux International (Amace copy): Fiber optic cable blowing method and compressed air cooler (catalog pages) (2016-06 (search metadata 2016-06-15))](https://amace.ca/files/products/gulfstream-400.pdf) · 175-275 SCFM for 1 to 1-1/4 in innerduct, 275-375 SCFM for 1-1/2 to 2 in, double beyond 6,000-8,000 ft; air cooler 350 F to within 20 F of ambient, moisture removed, recommended at 90 F or more
+
+- [Jetting AB: V4 Grizzon user guide and safety manual (2026-04) (April 2026)](https://jetting.se/wp-content/uploads/2026/04/Manual-V4-EN-2026-04-1.pdf) · air pressure 16 bar max, flow 0.14-12 m3/min (5-423 cfm), air conditions dry, cool, clean and oil-free, water separator part and draining procedure
+
+- [Jetting AB (Fiber Optic Center copy): V3 user guide and safety manual (May 2026 (copy updated 2026-05-06))](https://media.focenter.com/CMP1007/files/1/JettingV3NEFiberBlowingMachine_V3-CAN_UserGuide_fiberopticcenter.pdf) · air flow 0.14-11 m3/min, air conditions dry, clean and oil-free, compressor with water separator or dryer
+
+## Continue with
+
+- [Reading blowing machine datasheets](/en/education/optical-training/blowing-machine-datasheet-cable-duct-range-pushing-force-speed-pair-pressure-limit-airflow-unit-readout)
+
+- [Reading duct plug and seal datasheets](/en/education/optical-training/duct-plug-seal-datasheet-duct-inside-diameter-range-cable-port-range-pressure-name-time-re-entry-readout)
+
+- [Optical Communication Field Training](/fttx-training)
