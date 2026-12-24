@@ -1,0 +1,165 @@
+---
+title: "How Much Is 1.234?"
+excerpt: "The string 1.234 can mean one point two three four or one thousand two hundred thirty-four, depending on the reader's settings. A practical guide checked against documents from Unicode, the international metrology conference, the IETF, MDN and Microsoft, with tests that read the same strings in Node and two PowerShell versions, a made-up quotation total, and a proposed five-box number notation card."
+date: "2026-12-24"
+readTime: "14 min"
+kind: "guide"
+tags: ["Work", "Workplace automation", "AX transformation"]
+---
+
+The string 1.234 is 1.234 if the reader treats the dot as a decimal point, and 1234 if the reader treats it as a thousands separator. On my computer, Node, Windows PowerShell 5.1 and PowerShell 7.7.1 produced both values from that same string depending on how it was read, and none of them raised an error. When numbers from countries that use the comma and the dot the opposite way end up in one table, an automation can be off by a factor of a thousand and keep running.
+
+This account is as of December 24, 2026. It rests on seven pages I read that day (MDN's [Intl.NumberFormat page](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat), Unicode's [CLDR numbers specification, UTS #35 part 3](https://www.unicode.org/reports/tr35/tr35-numbers.html), the General Conference on Weights and Measures' [2003 Resolution 10](https://www.bipm.org/en/committees/cg/cgpm/22-2003/resolution-10), Microsoft Learn's [.NET page on parsing numeric strings](https://learn.microsoft.com/en-us/dotnet/standard/base-types/parsing-numeric) and [Import-Csv page](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/import-csv?view=powershell-7.5), Microsoft Support's [note on changing the thousands and decimal separators in Excel](https://support.microsoft.com/en-us/office/change-the-character-used-to-separate-thousands-or-decimals-c093b545-71cb-4903-b205-aebb9837bd1e) and the IETF's [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.txt)) and on tests I ran on one computer while writing, using Node 24.20.0, Windows PowerShell 5.1 and PowerShell 7.7.1. It is not a customer case, and nothing here measures whether the card below reduces mistakes.
+
+## How do different countries write the same number?
+
+The decimal separator and the thousands separator differ by country and language, and no international rule makes them uniform. In its 2003 resolution, the General Conference on Weights and Measures declared that the decimal marker shall be either the point on the line or the comma on the line, and it restated a 1948 sentence: numbers may be divided into groups of three, but neither dots nor commas are inserted in the spaces between groups. The Unicode CLDR specification defines the decimal symbol and the group symbol separately for each locale (a language and region setting) and says the grouping size is not the same everywhere. Its example, "12,34,56,789", groups the last three digits and then pairs of digits.
+
+I formatted the same numbers for several locales with Intl.NumberFormat in Node 24.20.0 (ICU 78.3).
+
+| Locale | 1234.56 | 1234 | 1234567.891 |
+|---|---|---|---|
+| ko-KR, en-US, ja-JP | 1,234.56 | 1,234 | 1,234,567.891 |
+| de-DE | 1.234,56 | 1.234 | 1.234.567,891 |
+| fr-FR | 1[U+202F]234,56 | 1[U+202F]234 | 1[U+202F]234[U+202F]567,891 |
+| de-CH | 1'234.56 | 1'234 | 1'234'567.891 |
+| en-IN | 1,234.56 | 1,234 | 12,34,567.891 |
+| es-ES | 1234,56 | 1234 | 1.234.567,891 |
+| pl-PL | 1234,56 | 1234 | 1[U+00A0]234[U+00A0]567,891 |
+| sv-SE | 1[U+00A0]234,56 | 1[U+00A0]234 | 1[U+00A0]234[U+00A0]567,891 |
+
+[U+202F] and [U+00A0] are invisible space characters. The same comma is the decimal separator in Germany (de-DE) and a thousands separator in Korea (ko-KR). Spain (es-ES) and Poland (pl-PL) put no separator in a four-digit number, and India (en-IN) groups the last three digits and then pairs. A single dot or comma, on its own, cannot tell you whether it is a decimal separator or a thousands separator.
+
+![A light wooden desk by a sunny window with two printed sheets lying side by side, each carrying vertical rows of blurred marks that suggest figures, a pencil resting across the right-hand sheet, a small calculator with blank keys and a green leaf at the right edge, and a pencil cup at the upper left. No letters or digits are legible.](/images/works/comma-and-point-in-numbers/two-printed-sheets-and-calculator.webp)
+
+## How does 1.234 change depending on how it is read?
+
+I read four strings with six methods and collected the results. NaN is the "not a number" value, and "error" means an exception was raised while reading.
+
+| Reading method | 1,234.56 | 1.234,56 | 1.234 | 1,234 |
+|---|---|---|---|---|
+| Node Number() | NaN | NaN | 1.234 | NaN |
+| Node parseFloat() | 1 | 1.234 | 1.234 | 1 |
+| PowerShell [double] cast | 1234.56 | error | 1.234 | 1234 |
+| .NET Parse, ko-KR | 1234.56 | error | 1.234 | 1234 |
+| .NET Parse, de-DE | error | 1234.56 | 1234 | 1.234 |
+| .NET Parse, fr-FR | error | error | error | 1.234 |
+
+PowerShell 5.1 and 7.7.1 gave identical results in every cell. The row that stands out is parseFloat. Given "1,234.56" it returned 1 and dropped the rest, with no error and no NaN. The string "1.234" came out as 1.234 when the dot was a decimal point and as 1234 when read as de-DE, so the same string differed by a factor of a thousand.
+
+Microsoft's documentation says the string form of a number varies by culture and that Parse uses the current culture when no format provider is given. Its example reads "1,094" as en-US and gets 1094. In my test, the similar-looking "1,234" read as fr-FR gave 1.234.
+
+A NaN or an error gets noticed by a person. The hard case is 1.234 versus 1234, where both results are ordinary numbers.
+
+## Does a wrong value pass the total check?
+
+I tried it with four made-up quotation lines. Assume amounts written in the German style: 1.234,56, 987,00, 12.000,00 and 45,50, with a stated total of 14.267,06. All of these values are mine, not from a real quotation. Reading the dot as a thousands separator and the comma as the decimal separator, the four lines add up to 14,267.06, matching the stated total.
+
+Next I used a common shortcut, deleting every comma and reading the result with Number. The values became [1.23456, 98700, 12, 4550]. "987,00" lost only its comma and became 98700. The sum was 103,263.23456, about 7.2 times the right total. Reading with parseFloat gave [1.234, 987, 12, 45], which sums to 1,045.234, about 7.3% of the right total. Neither method raised an error.
+
+![A pale wooden kitchen table beside a sunny window with a small clear glass spice jar standing in front of a much larger clear glass storage jar, both holding coarse white salt, a small wooden scoop next to the small jar and a sprig of green leaves at the right edge. There are no labels or text.](/images/works/comma-and-point-in-numbers/small-and-large-salt-jars.webp)
+
+A range check that only asks whether each line is between 0 and 100,000 let all four comma-stripped values through. A check that compares the sum of the lines with the total printed on the document did catch the problem, because the total read the same way came out as 14.26706 and did not match the sum of the lines. This test covers only one case, where the total cell is processed with the same reading method, so I will not claim that a total check always catches it.
+
+## Does my computer's regional setting change reading and saving?
+
+In some cases it does and in others it does not. Inside the test process only, I switched the culture to de-DE and ran the same commands in PowerShell 5.1 and 7.7.1. These are the results of five ways of turning 1234.56 into text.
+
+| Way of making text | Result under de-DE |
+|---|---|
+| Putting it in a string ("$x") | 1234.56 |
+| The -f operator | 1234,56 |
+| .ToString() | 1234,56 |
+| Out-String | 1234,56 |
+| ConvertTo-Csv | "1234,56" |
+
+The same PC and the same script wrote a dot in one place and a comma in another. Going the other way, the [double] cast from text to number gave the same values as the reading table above under ko-KR, de-DE and fr-FR alike. The call that followed the current culture was [double]::Parse. The cast ignores the setting and Parse follows it, so results on the same PC depend on which of the two the code happens to use.
+
+In CSV the delimiter moves too. The Import-Csv documentation says -UseCulture uses the current culture's list separator as the delimiter. I made a two-line made-up file separated by semicolons and read it. Plain Import-Csv read it as a one-column table whose column name was "name;amount", with no error. With -UseCulture under de-DE it read two rows, "A=1.234,56" and "B=987,00". Under ko-KR, -UseCulture gave a single column again. Conversely, saving with ConvertTo-Csv -UseCulture under de-DE used a semicolon delimiter and wrote the number as "1234,56". Both PowerShell versions behaved the same.
+
+According to Microsoft Support, Excel by default uses the system separators from the regional settings in Control Panel, and you can clear "Use system separators" in the options to set the decimal and thousands symbols yourself. This computer has no Excel, so I could not open a CSV file there.
+
+## Is it fine to read a displayed number back as data?
+
+I would not. A shortened display number has rounding built in and carries unit characters. I printed 123456789 and two other numbers in compact notation.
+
+| Locale | 123456789 | 1234 | 12345 |
+|---|---|---|---|
+| ko-KR | 1.2억 | 1.2천 | 1.2만 |
+| en-US | 123M | 1.2K | 12K |
+| de-DE | 123 Mio. | 1234 | 12.345 |
+| ja-JP | 1.2億 | 1234 | 1.2万 |
+
+Turning the ko-KR "1.2억" back into a value gives 120,000,000, about 2.8% below the original 123,456,789. Number("1.2억") was NaN, and parseFloat("1.2억") dropped the unit and returned 1.2. Under de-DE, 12345 printed as "12.345", so a dot that was a decimal separator in the earlier table is a thousands separator here. Currency behaved similarly. Formatting 1234.56 as Korean won printed "₩1,235", with the fractional part gone.
+
+## Which notation is safer when machines exchange data?
+
+The format with one fixed notation was the least shaky in this test. It helps to think separately about tables people read and files programs exchange. [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.txt) sets the JSON number grammar with the dot (U+002E) as the only decimal point and no thousands separator in the grammar. My tests agreed. In Node, JSON.parse('1,234.56') and JSON.parse('1.234,56') both raised errors, while a quoted "1.234,56" came back as a string unchanged. JSON.stringify(1234.56) gave '1234.56' under this computer's default settings.
+
+The risks are arrays and CSV. JSON.parse('[1,234.56]') raised no error and produced an array of two values, 1 and 234.56. A thousands comma typed by a person becomes an item separator inside an array. CSV was similar. Splitting the unquoted line 'A,1,234.56,B' on commas gave four items, so a single cell, '1,234.56', was split in two. Even with quotes, as in 'A,"1,234.56",B', code that splits on every comma again gave four. I did not test how a CSV reader that understands quotes handles this case.
+
+From these tests I put one convention into the card below: exchange numbers with a dot as the decimal point and no thousands separator, and adjust only the numbers shown to people to the display settings.
+
+## What rules should be set in advance?
+
+For automations that carry numbers, I propose a five-box number notation card. The card is my proposal built from the documents and tests above, and I have not tried it in real work.
+
+| Box | What to write | Example |
+|---|---|---|
+| Notation agreement | For each file or column, the decimal and thousands symbols. Saving with a dot as the decimal point and no thousands symbol is recommended | Dot is decimal, comma is thousands |
+| How to read | Do not leave it to the current culture. The reader states the notation | [double]::Parse(text, [cultureinfo]'de-DE') |
+| Ambiguous values | A value with one symbol followed by exactly three digits is not read automatically, and the job stops | 1.234, 1,234 |
+| Total check | Read the sum of the lines and the total printed on the document with the same rule and compare them | 14.267,06 |
+| Record | One line next to the file name giving its number notation | quote-germany.csv: comma is decimal |
+
+I wrote a Node check function to help with the second and third boxes. If a dot and a comma both appear, the one that comes last is the decimal point. If only one kind appears several times, it is a thousands separator. If it appears once with three digits after it, the function does not decide and stops.
+
+```js
+function readNumber(text) {
+  const s = text.trim().replace(/[\s\u00A0\u202F’']/g, "");
+  if (!/^-?\d[\d.,]*$/.test(s)) return { ok: false, reason: "숫자 모양이 아님" };
+  const dots = s.split(".").length - 1;
+  const commas = s.split(",").length - 1;
+  if (dots && commas) {
+    const dec = s.lastIndexOf(".") > s.lastIndexOf(",") ? "." : ",";
+    const grp = dec === "." ? "," : ".";
+    const [whole, frac] = s.split(dec);
+    const groupsOk = new RegExp("^-?\\d{1,3}(\\" + grp + "\\d{3})+$").test(whole);
+    if (s.split(dec).length !== 2 || !groupsOk) return { ok: false, reason: "기호 배치가 맞지 않음" };
+    return { ok: true, value: Number(whole.split(grp).join("") + "." + frac) };
+  }
+  const sep = dots ? "." : commas ? "," : null;
+  if (!sep) return { ok: true, value: Number(s) };
+  const parts = s.split(sep);
+  if (parts.length > 2) {
+    const groupsOk = parts.slice(1).every(p => p.length === 3) && parts[0].replace("-", "").length <= 3;
+    return groupsOk ? { ok: true, value: Number(parts.join("")) } : { ok: false, reason: "천 단위 묶음이 세 자리씩이 아님" };
+  }
+  if (parts[1].length === 3 && parts[0].replace("-", "").length <= 3) {
+    return { ok: false, ambiguous: true, ifDecimal: Number(parts[0] + "." + parts[1]), ifGroup: Number(parts.join("")) };
+  }
+  return { ok: true, value: Number(parts[0] + "." + parts[1]) };
+}
+```
+
+The reason strings in the code are Korean. In English they say "does not look like a number", "symbols are misplaced" and "thousands groups are not three digits each".
+
+I ran it on fifteen strings. "1,234.56" and "1.234,56" both read as 1234.56, "1,234,567" and "1.234.567" as 1234567, "987,00" as 987, "45.50" as 45.5, "1 234,56" and "1’234.56" as 1234.56, and "0,5" as 0.5. "1.234" and "1,234" were not read: the function stopped and returned both candidate values, 1.234 and 1234. It rejected "12,34,567.89" (Indian-style grouping) and "1.234,5,6" as misplaced symbols, and "abc" and "1,234원" as not looking like numbers. The four quotation lines above, read with this function, summed to 14267.06, equal to the stated total.
+
+It has limits. The function accepts only three-digit groups as thousands, so other groupings such as the Indian one are rejected. A value with one symbol followed by three digits stays unresolved until a person decides. If there is an agreement that the whole column uses one notation, reading by that agreement is better, and this function is closer to a safety stop for the case with no agreement.
+
+Here is an invented scene. A four-person trading office collects quotation figures from three partners into one table by automation and adds them up. Two partners use the dot as the decimal point and one writes in the German style. This is not a real customer case. If the German file is read by deleting commas, the total can swell several times over and the job still runs to the end. With the card, the notation of each partner's file is written next to the file name, the job stops at an ambiguous value, and it stops when the sum of the lines and the printed total disagree. The use of a one-line run record is covered in [One Line for Every Automation Run](/en/works/automation-run-record). Values that are wrong in a correct format are covered in [Right Format, Wrong Answer](/en/works/right-format-wrong-answer), dates that change with the reader's settings in [When One Date Reads Two Ways](/en/works/one-date-two-readings), and character table problems in files in [When Korean Text Breaks in a CSV](/en/works/korean-csv-garbled-text).
+
+## What can't this guide tell you?
+
+The tests ran on one Windows computer with Node 24.20.0, Windows PowerShell 5.1 and PowerShell 7.7.1. I did not test Excel, Google Sheets, macOS, Linux, other Node versions or computers with other language settings. Switching the culture to de-DE and fr-FR happened only inside the test process; I did not change the computer's regional settings. In Windows PowerShell 5.1, after switching to de-DE, Get-Culture showed a comma as the list separator while ConvertTo-Csv -UseCulture saved with a semicolon. I could not find out why.
+
+I also did not test which way an AI reads "1.234", or how these numbers behave once uploaded to an AI. What I wrote about Excel is carried over from Microsoft Support's note, and I could not confirm that the note applies the same way when a CSV file is opened. On December 24, 2026, Google autocomplete showed "엑셀 소수점 쉼표" in Korean and "excel csv decimal separator" and "csv decimal comma" variants in English, which says nothing about real search volume or exposure of this guide.
+
+I read the Unicode specification mainly for its definitions of the decimal and group symbols, not in full. The four quotation lines and the four-person office are invented examples. I did not test whether the five-box card reduces number mistakes in real work. The seven documents are web pages and may change, and the content above is the version I read on December 24, 2026. I did not check search indexing, inquiries, sales or AI answer citations.
+
+## What to read next
+
+To design the whole path in workplace automation, including which format to accept, where to read it and what to record, see the [DMS.Labs automation page](/automation), which is Korean only. If you want to talk it over, use the [contact page](/en/contact). This guide is limited to seven public documents and the small tests I ran, and it makes no promise about adoption cost, time saved, inquiries or revenue.
+
+The two images in this article are newly generated scenes made to illustrate the text. They are not photographs of a real work screen or a customer site.

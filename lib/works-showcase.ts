@@ -8,6 +8,13 @@ export interface ShowcaseWorkItem {
 
 export const SHOWCASE_WORKS: ShowcaseWorkItem[] = [
   {
+    title: "1.234는 얼마입니까",
+    summary: "'1.234'가 읽는 쪽 설정에 따라 일 점 이삼사도 되고 천이백삼십사도 되는 문제를 Unicode, 국제도량형총회, IETF, MDN, Microsoft 문서 일곱 곳으로 확인하고, Node와 PowerShell 두 버전으로 같은 문자열을 여러 방식으로 읽어 본 시험과 가상의 견적 합계 시험을 보여 준 뒤 다섯 칸짜리 숫자 표기 카드를 제안하는 업무 자동화 실무 가이드입니다.",
+    tags: ["Work", "업무 자동화", "AX 전환"],
+    image: "/images/works/comma-and-point-in-numbers/two-printed-sheets-and-calculator.webp",
+    link: "/works/comma-and-point-in-numbers",
+  },
+  {
     title: "한글 CSV가 깨질 때",
     summary: "같은 CSV 파일이 어떤 프로그램에서는 멀쩡하고 어떤 곳에서는 한글이 깨지는 문제를 Microsoft, Unicode, Node.js 문서 다섯 곳으로 확인하고, UTF-8과 CP949로 저장한 같은 표를 PowerShell 두 버전과 Node로 읽고 쓴 시험, 깨진 글자를 다시 저장했을 때 되돌릴 수 있는지 본 시험을 보여 준 뒤 다섯 칸짜리 CSV 저장 규칙 카드를 제안하는 업무 자동화 실무 가이드입니다.",
     tags: ["Work", "업무 자동화", "AX 전환"],
