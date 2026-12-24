@@ -8,6 +8,13 @@ export interface ShowcaseWorkItem {
 
 export const SHOWCASE_WORKS: ShowcaseWorkItem[] = [
   {
+    title: "승인한 설명이 공개본과 달랐습니다",
+    summary: "리도의 혜택나침반 글 자동화에서 2026년 12월 23일에 승인한 그림 설명과 공개된 글의 설명을 글자 단위로 대조해, 한 번은 다른 문장이 들어갔고 한 번은 마지막 고지 문장이 잘렸던 두 사례를 정리하고, 게시 직전에 무엇을 어떻게 대조할지 다섯 칸 카드로 제안하는 업무 자동화 실무 가이드입니다.",
+    tags: ["Work", "업무 자동화", "AX 전환"],
+    image: "/images/works/approved-caption-vs-published/three-frames-labels-shifted.webp",
+    link: "/works/approved-caption-vs-published",
+  },
+  {
     title: "1.234는 얼마입니까",
     summary: "'1.234'가 읽는 쪽 설정에 따라 일 점 이삼사도 되고 천이백삼십사도 되는 문제를 Unicode, 국제도량형총회, IETF, MDN, Microsoft 문서 일곱 곳으로 확인하고, Node와 PowerShell 두 버전으로 같은 문자열을 여러 방식으로 읽어 본 시험과 가상의 견적 합계 시험을 보여 준 뒤 다섯 칸짜리 숫자 표기 카드를 제안하는 업무 자동화 실무 가이드입니다.",
     tags: ["Work", "업무 자동화", "AX 전환"],
