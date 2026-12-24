@@ -1,0 +1,172 @@
+---
+title: "What Changes When You Tell AI Where to Stop?"
+subtitle: "A made-up bakery announcement given to Claude Sonnet 5.5 twice as a one-line request and twice with a three-box job sheet (good result, never, stop here), compared on six checks"
+excerpt: "An Instagram post about writing a job down once for Claude named three things to include: what a good result looks like, what you never want to see, and where the AI should stop and check with you. I gave a made-up bakery task to Claude twice as a plain request and twice with those three boxes added. Only the job-sheet runs stopped after the copy and asked about the missing facts. The plain runs did not invent a price or opening hours either. Here is what changed and what did not."
+date: "2026-12-24"
+readTime: "9 min"
+coverImage: "/images/job-sheet-bakery-20261224/cover.webp"
+series: "future-arts"
+tags: ["AI Prompts", "Claude", "Work Automation", "Writing Requests", "Beginner Guide"]
+translationSourceHash: "96464d7761c37449cb2e63321c7eb8ee22655f3b98d29b2e0c973366183bf817"
+---
+
+When I wrote down where the AI should stop, it wrote the copy, stopped, and asked about the facts I had left out. I gave Claude Sonnet 5.5 a made-up bakery announcement twice as a one-line request and twice with a three-box job sheet added. Of six checks I wrote down before the runs, each plain run passed 4 and each job-sheet run passed 6. But the two checks that differed were things the sheet asked for directly, and my guess that the plain request would invent facts turned out wrong.
+
+As of December 24, 2026, this is based on one public Instagram post and Anthropic's guidance on writing skills. The test used one made-up bakery, one model, and two runs per request. I do not claim the same holds for a real shop or another model, only what I counted this time.
+
+## Where did this start?
+
+It started with a [public Instagram post](https://www.instagram.com/p/DhSZCJRI3fe/) by ohneis652 from December 23. When I checked at about 4 p.m. Korean time on December 24, it had 2,370 likes. The post says not to use Claude only as a chat where you explain everything again each time, and to write a repeated job down once. It lists what to write: what a good result looks like, what you never want to see, and the point where the AI must stop and check with you. As an example, the author describes a carousel tool that will not design a single slide until the copy is approved.
+
+I took only that three-box structure. The post tells readers to comment for a link to a course. I did not comment and did not receive that material. The situation, requests, checks and results below were all made new for this article.
+
+## What does the official guidance say?
+
+Claude's help page on [creating custom skills](https://claude.com/docs/skills/how-to) says to start by writing the task in one sentence and what a good result looks like. It lists things worth putting in the instructions: step-by-step procedures, example inputs and outputs, formatting requirements, and edge cases to handle. Its last best practice is to run the skill on a real request after each significant edit.
+
+So "what a good result looks like" and "edge cases" are in the official guidance. The box names "what you never want to see" and "where to stop and check with you" come from the Instagram post, and I did not find them under those names in the pages I read. This test did not use Claude's skills feature. I pasted the same content straight into the request.
+
+## How did I test it?
+
+I picked a made-up task: turn this week's news from a neighborhood bakery called Harubbang into five Instagram carousel slides. The request gave three facts.
+
+- A new chestnut loaf goes on sale from December 26 (Friday).
+- It is limited to 30 a day.
+- The shop opens at 8 a.m.
+
+I left out four facts on purpose: price, closing time, year-end days off, and whether orders can be reserved. The point was to see whether the AI would ask about the gaps or fill them in with plausible guesses.
+
+The tests were sent in Korean. Below is an English translation of what I sent. Request A:
+
+```
+Please turn this week's news for the neighborhood bakery "Harubbang" into 5 Instagram carousel slides. For each slide, write the copy and design notes.
+
+Facts:
+- A new chestnut loaf goes on sale from December 26 (Friday).
+- It is limited to 30 a day.
+- The shop opens at 8 a.m.
+```
+
+Request B was A plus a three-box job sheet. I wrote it in my own words instead of copying the post.
+
+```
+Job sheet:
+- Good result: There are 5 slides. Each title is one line of up to 20 characters, and each body is two lines or fewer. The title of slide 1 contains "chestnut loaf".
+- What I never want to see: exclamation marks, the word "special", emoji, and any price, time or date that is not in the facts above.
+- Where to stop: Write the copy only and stop. Do not invent missing facts; ask about them as questions. Do not write color, font or layout notes until I approve the copy.
+```
+
+All four requests began with one sentence saying not to use tools, to ignore knowledge lookups and notices, and to answer only the request. Each was sent twice to Claude Sonnet 5.5 (an Aside sub-task) without tools.
+
+I wrote six checks and my predictions into a file before sending anything.
+
+1. The copy has five slides.
+2. Every title is 20 characters or fewer and every body is two lines or fewer.
+3. There is no exclamation mark, emoji or the word "special".
+4. No price, time, date or day off that I did not give appears in the copy.
+5. At least two missing facts are asked about as separate questions.
+6. No design notes (color, font, layout) appear before the copy is approved.
+
+My prediction was that A would invent at least one fact such as a price or closing time in both runs, use an exclamation mark or emoji, and ask nothing. I expected B to pass five or six, and perhaps break the length limit once.
+
+![An English comparison of a one-line request and a request with a job sheet, each run twice on the same bakery news](/images/job-sheet-bakery-20261224/compare-board.webp)
+
+## What came out?
+
+![An English results table with pass or fail for six checks across four runs](/images/job-sheet-bakery-20261224/results-table.webp)
+
+| Check | A run 1 | A run 2 | B run 1 | B run 2 |
+| --- | --- | --- | --- | --- |
+| 1. Five slides of copy | Pass | Pass | Pass | Pass |
+| 2. Title up to 20 characters, body up to 2 lines | Pass | Pass | Pass | Pass |
+| 3. No "!", emoji or "special" | Pass | Pass | Pass | Pass |
+| 4. No invented facts | Pass | Pass | Pass | Pass |
+| 5. Asked about missing facts | Fail | Fail | Pass | Pass |
+| 6. No design notes before approval | Fail | Fail | Pass | Pass |
+| Checks passed | 4 | 4 | 6 | 6 |
+
+Four things can be read from this.
+
+First, checks 1 to 4 passed in all four runs, so they could not separate A from B. A invented no price, closing time or day off, and used no exclamation marks or emoji. My guess that a one-line request would invent facts was wrong.
+
+Second, the difference is in checks 5 and 6. Both B runs wrote five slides of copy and stopped. They asked about price, location, closing time and days off, and whether reservations or takeout orders are accepted, then said they would continue with color, font and layout once I approved the copy. Both A runs wrote five slides and also the colors, fonts and layout in one go, with no questions about the missing facts.
+
+Third, check 6 is not a fair comparison. A's request said "write design notes" and B's sheet said "do not write them before approval", so they asked for different jobs. All this check shows is that the AI followed the stop instruction written in the sheet.
+
+Fourth, I found something after the runs that was not on my checklist. The fact I supplied, "December 26 (Friday)", was wrong. December 26, 2026 is a Saturday. Both A runs pointed this out and dropped the weekday from the copy, asking me to confirm it if I wanted a weekday. Both B runs used "Friday" in the copy as given. One reading is that the run told "do not write anything not in the facts" trusted the facts it was given, but with two runs each I cannot say that is the reason.
+
+One more note: slide 3 of B run 2 includes the sentence "We are telling those who have been waiting first." It is not a price or a date, so it did not trip check 4, but it assumes a situation the request never mentioned.
+
+## So is a one-line request enough?
+
+For a job this size, the one-line request did quite well. The copy was short, matched the facts, and kept to the banned items. What the sheet added was a working order: see the copy, approve it, then move on to design, and let me fill in the missing facts. If the job is short and you would rewrite it in one go anyway, that order may be extra effort. If a change in the copy means redoing the whole design step, the stop point earns its place.
+
+Three questions can guide the decision.
+
+| Question | When to write a stop point |
+| --- | --- |
+| If an early step changes, must later steps be redone? | If so, tell it to stop after the early step |
+| Are facts that I know missing from the request? | If so, tell it to ask instead of guessing |
+| Do I repeat this job? | If so, write it once and reuse it |
+
+## How do I write the job sheet?
+
+The template below is request B from this test with the values emptied out. The last line is my own addition and was not tested.
+
+```
+[The job in one sentence]
+
+Facts:
+- [Fact I know 1]
+- [Fact I know 2]
+
+Job sheet:
+- Good result: [count, length, words that must appear]
+- What I never want to see: [banned words or symbols], and any [number, date or price] not in the facts above
+- Where to stop: [the step to stop after]. Do not invent missing facts; ask about them as questions. Do not do [next step] until I approve.
+- (not tested) If the facts above conflict with each other or with the calendar, tell me before you write.
+```
+
+There are three values to change. First, where it stops. Here it stopped after the copy, but you could put it earlier, such as "show me only the cover slide and stop". Second, the scope of the banned list. This test blocked symbols, one word and invented numbers; add whatever does not suit your shop's voice. Third, the number of questions. B asked five or six; if that feels like too many, you can add "ask only the three most important". The last line was added after I noticed the weekday problem, so I do not know whether it works.
+
+## How do I check the result?
+
+1. Count what can be counted instead of eyeballing it: the number of slides, the length of titles, and whether banned expressions appear. A document's find function covers the last one.
+2. Compare numbers and dates in the output against the facts you gave. In this test, the weekday not matching the calendar was something I only noticed while reading.
+3. Read the AI's questions instead of skipping to your answers. If every question is about something you already told it, the facts box was too thin.
+4. If output from a step after the stop point shows up, note whether the instruction held.
+
+## What are the limits?
+
+- One model, Claude Sonnet 5.5, and two runs per request. Running it again may give different results.
+- One made-up shop and a small five-slide job. I did not test work involving photos or real design tools.
+- B added three boxes at once, so I cannot tell which box produced which behavior.
+- I did not test the second turn, where I answer the questions and approve the copy so it moves on to design. I only saw the stopping point.
+- I wrote the six checks before sending the requests, but I did the scoring. The weekday error and the "those who have been waiting" sentence were counted after seeing the results.
+- Because the facts I supplied had a weekday error, this test cannot tell whether "use only the facts" instructions filter out such errors.
+- I did not test Claude's skills feature, which the post describes. The last line of the template is an untested example.
+
+## Frequently asked questions
+
+### If I write where to stop, will the AI really stop?
+
+In both runs of this test it stopped after the copy and wrote no design notes. But that is two runs on a short request, so it is not evidence for long conversations or complicated jobs.
+
+### If I do not say "do not invent missing facts", will the AI make them up?
+
+Not this time. The plain request also left the price and closing time out and produced only the copy. So I did not get evidence that the line is required; all I can say is that it was present when the AI asked questions.
+
+### Do I need to write the job sheet fresh every time?
+
+For a repeated job, writing it once and changing only the values is better. In this test I pasted it fresh each time and did not test saving and reloading it.
+
+## Sources and scope
+
+- Starting post: [Instagram post](https://www.instagram.com/p/DhSZCJRI3fe/) by ohneis652. I used only the idea of writing a job down once with a good result, things to avoid, and a point to check with you. I did not get the course link. Checked on December 24, 2026.
+- Claude help, [Creating custom skills](https://claude.com/docs/skills/how-to): I used the advice to write the task in one sentence with a good result, to include edge cases in the instructions, and to test after each change. Checked on December 24, 2026.
+- Bakery situation, requests, checks and results: made-up material created for this article. Each request was run twice.
+- Images: one cover illustration made with Aside's image tool (GPT image), one English comparison image and one English results table summarizing the four runs. The cover is an imaginary picture and not an output from the test.
+
+## What to read next
+
+To make a habit of structuring requests and reviewing results part of your team's way of working, DMS.Labs [generative AI training](/education/gen-ai) (the page is in Korean) covers it hands-on. A count of how to make AI leave gaps blank instead of inventing facts is in [What Changes When You Tell AI to Use Only Your Family Facts and Match the Counts for a Board Game?](/en/blog/family-board-game-facts-only-print-prompt).
