@@ -1,0 +1,237 @@
+---
+title: "Reading Optical Cable Datasheet Crush, Impact and Torsion Lines: Load Unit and Duration, Impact Energy and Striking Radius, Twist Angle and Sample Length, Attenuation Limit"
+date: "2026-12-25"
+desc: "A 10-minute lesson on what changes behind the same E3, E4 and E7 numbers in optical cable datasheets: whether a crush load is newtons per 100 mm and for how long, whether an impact energy comes with a striking radius and count, how a twist angle divided by sample length becomes degrees per metre, whether the attenuation limit is read during or after the test, and which edition of the test method document a number points to. It compares Prysmian, R&M, Belden, Siemon, Comtec and YOFC datasheets with the IEC 60794-3-70 preview and the IEC webstore listing and shows the order for copying a datasheet."
+coverImage: "/images/education/optical-training/optical-cable-datasheet-crush-impact-torsion-load-unit-duration-impact-energy-striking-radius-twist-angle-sample-length-attenuation-limit-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+The crush, impact and torsion lines of an optical cable datasheet cite the same test method numbers (E3, E4, E7), yet the load unit and duration, the impact energy and striking surface radius, and the twist angle and sample length differ from one document to the next, so copying the numbers alone gives rows that cannot be compared. In the datasheets read for this lesson, the crush load runs from 300 N to 6,000 N per 100 mm and the impact energy from 1 J to 30 N·m, and the same 1 J appears with a 300 mm striking radius in one document and a 12.5 mm radius in another. The acceptance limit splits into 0.05 dB, 0.1 dB, 0.15 dB and 0.4 dB, and documents also differ on whether attenuation is read during the test or only after it. When you copy a datasheet, write down the method number and edition, the unit and conditions of each number, and the attenuation limit and when it is read, and compare only rows with the same conditions.
+
+Based on public documents checked on 25 December 2026 (2026-12-25).
+
+## Learning objectives
+
+- Copy a crush load as newtons per 100 mm and note how long it is applied.
+
+- Write an impact energy together with the striking radius, number of impacts and positions, and a torsion line together with angle, sample length, load and cycles.
+
+- Record the acceptance limit, when it is read, and the edition of the test method, then compare only rows with the same conditions.
+
+## What unit and duration sit behind a crush number?
+
+Read a crush number as a value with a length unit and a load time attached, and when the length units differ, convert to newtons per 100 mm. A crush test presses a cable between two plates and looks at the attenuation change and the sheath. A 1998 Lightwave article by a Siecor author, read for this lesson, says the FOTP-41 plates are 10 cm long and that the load, the loading rate, the time under load, the number of fibres to monitor and the attenuation measurements are left to the user rather than set by the test procedure. That is why the same test method can carry different loads and times in different documents.
+
+The unit alone comes in at least three forms. N/100 mm and N/10 cm describe the same length, so the numbers match. A kN/m figure is converted by multiplying by 1,000 for N/m and dividing by 10 for N/100 mm. In the Belden datasheet read here, 15 kN/m for installation (short term) is 1,500 N/100 mm and 7.5 kN/m for operation (long term) is 750 N/100 mm (DMS calculation). A drop cable datasheet quotes ICEA S-110-717 in N/cm, 50 N/cm for 10 minutes and 100 N/cm for 1 minute, which is 500 N and 1,000 N per 100 mm (DMS calculation).
+
+The same load with a different time is a different row. In Prysmian datasheets alone, 500 N/100 mm comes with 1 minute, 1000 N/100 mm with a maximum of 5 minutes, and 2000 N/100 mm with 10 minutes. One indoor drop cable datasheet prints 500 N/100 mm for 1 minute and 300 N/100 mm for 5 minutes on two lines. Some lines lose the length unit entirely: the Maxeta copy of a YOFC universal cable datasheet gives crush as 500 N for 10 minutes, and the document does not say per how many millimetres. The Siemon datasheet gives 2200 N/100 mm and 1100 N/100 mm under the same label (Crush Short Term) without saying which one is the long-term value.
+
+| Document | Line read | What to check when copying |
+| --- | --- | --- |
+| Prysmian TC05017 (2020) | 300 N/100 mm, 3×500 mm spacing | Spacing of three test positions is printed |
+| Prysmian Sirocco HD, JN-TRX | 500 N/100 mm, 1 min | Duration printed |
+| Prysmian TV04123 (2020) | 1000 N/100 mm, max. 5 min | Duration is prefixed with a maximum |
+| Prysmian TC09421 (2024) | 2000 N/100 mm, 10 min | Ten times the duration |
+| Prysmian E19, E20 | 2,200 N/10cm, 3,500 N/10cm | 10 cm is 100 mm; E19 has no duration, E20 says 1 min |
+| R&M CLT-dry | long term 2000, short term 3000 N/100 mm | Read before release for long term, after test for short term |
+| Belden GPRJF20 | installation 15 kN/m, operation 7.5 kN/m | 1,500 and 750 N/100 mm (DMS calculation), no duration |
+| Siemon fibre cable | 2200 and 1100 N/100 mm | Both lines carry the same label |
+| YOFC universal (Maxeta copy) | 500 N, 10 min | No length unit |
+| YOFC drop (ICEA S-110-717) | 50 N/cm 10 min, 100 N/cm 1 min | 500 and 1,000 N/100 mm (DMS calculation) |
+| Prysmian Australia F2-144 | short term 6.0, long term 3.0 kN/100 mm | High-strength direct-burial cable |
+| IEC 60794-3-70:2021 | plate/plate 8 000 N, 1 min | Family specification for rapid deployment cables |
+
+![Bar chart of the crush loads printed in datasheets, converted to newtons per 100 mm](/images/education/optical-training/optical-cable-datasheet-crush-impact-torsion-load-unit-duration-impact-energy-striking-radius-twist-angle-sample-length-attenuation-limit-readout/bars-en.svg)
+
+- The bars are DMS calculations that convert the printed load to newtons per 100 mm and are not test values
+
+- Rows with the same label differ in duration and acceptance limit, so bar length alone does not rank how strong a cable is
+
+- Rows with no printed duration are marked no duration beside the bar
+
+The datasheets alone do not show whether these loads represent field loads. The same 1998 article reports that, in one buried-cable experiment that varied the backfill and included a parked vehicle, the highest compressive load on the cable was 33 N/cm and the average 26 N/cm. This is an old experiment by one manufacturer, so it is not applied to today's installations; it only reminds the reader that a datasheet load is a test level.
+
+## Is energy the only number to read in an impact test?
+
+Energy alone is not enough: copy the striking surface radius, the number of impacts and the positions with it. 1 J and 1 N·m are the same energy, so whether a sheet prints J or N·m does not matter. What matters is which surface applied that energy, how many times and where. Reading a smaller striking radius as concentrating the load on a narrower area, and so changing the condition the sheath sees at equal energy, is a DMS interpretation, and this lesson does not rank which is harsher.
+
+In the lines read here, the same 1 J with 3 impacts is printed with a 300 mm radius (Prysmian Sirocco HD) and with 12.5 mm (Prysmian indoor drop TV00695 and TC05017, and the Maxeta copy of the YOFC universal cable). The Comtec datasheet gives 1 Nm at 3 points, 1 impact per point, with a 300 mm radius. Energy spans a factor of 30 from 1 J to 30 N·m, and the two largest lines (30 N·m in Prysmian E19 and 20 N·m in E20) print neither a radius nor a count; the Siemon 10 Nm line is the same. The Belden datasheets print only the family specification name on the impact line, with no number.
+
+| Document | Energy | Radius, number, position |
+| --- | --- | --- |
+| Prysmian Sirocco HD | 1 J | R=300 mm, 3 impacts |
+| Prysmian TV00695, TC05017 | 1 Nm | r=12.5 mm, 3 impacts |
+| YOFC universal (Maxeta copy) | 1 J | hammer radius 12.5 mm, 3 impacts |
+| Comtec air-blown cable | 1 Nm | 300 mm, 3 points, 1 impact each |
+| Prysmian TV04123 | 2 J | R=300 mm, 3 impacts |
+| R&M CLT-dry | 3 Nm | R=300 mm, 3 impacts |
+| Prysmian JN-TRX | 3 J | R=300 mm, 3 impacts |
+| Prysmian TC09421 | 5 J | R=300 mm, 3 impacts |
+| Prysmian Flextube in the Focabex file | 5 N m | R=200 mm, 3 spots |
+| YOFC GYFS | 10 J | 300 mm, 3 points, 1 impact each |
+| Prysmian Australia F2-144 | 20 J | anvil radius 300 mm, no count |
+| Prysmian E19, E20 | 30, 20 N·m | no radius, no count |
+| Siemon fibre cable | 10 Nm | no radius, no count |
+| YOFC drop (ICEA S-110-717) | at least 2.94 N·m | 2 impacts, 3 locations, 150 mm apart |
+| IEC 60794-3-70:2021 | 22 J | R=300 mm, 1 each in 3 places, at least 500 mm apart |
+
+## How do angle and sample length read together in a torsion test?
+
+Divide the angle by the sample length to get degrees per metre, and write the load and the number of cycles beside it. ±180° over a 1 m section is 180° per metre, while ±180° over 2 m is 90° per metre, so the same angle on a longer sample is half the twist per length (DMS calculation). Prysmian Sirocco HD gives ±360° over 2 m and TC05017 does too, which is 180° per metre, the same twist per length as the ±180° over 1 m printed by R&M, JN-TRX, YOFC and Comtec. Prysmian TC09421, TV00695 and Belden print ±180° over 2 m, which is 90° per metre. The Belden line prints 180° without a plus-minus sign.
+
+The load also changes from line to line. The weight hung on the sample is printed as 20 N (TV00695), 50 N (Comtec), 100 N (TC09421, TC05017, TV04123), 150 N (YOFC GYFS) and 200 N (the Flextube in the Focabex file), and many lines print none. Prysmian E19, E20 and D10e give only ±1 turn and 5 cycles with no sample length, and D10e carries a footnote saying the standard torsion test uses a 39 N weight to reflect a real installation. Siemon prints only ±180°. The IEC 60794-3-70:2021 preview gives the sample length as 125×d (reading d as the cable diameter is a DMS interpretation) and 10 cycles, and says other lengths can be agreed between customer and supplier. With d read as the cable diameter, a 7.8 mm cable is about 975 mm and a 13.5 mm cable about 1.69 m (DMS calculation).
+
+| Document | Angle, sample length | Load, cycles | Degrees per metre |
+| --- | --- | --- | --- |
+| Prysmian Sirocco HD | ±360°, 2 m | no load, no cycles | 180°/m |
+| Prysmian TC05017 | ±360°, 2 m | 100 N, 20 cycles | 180°/m |
+| R&M, Prysmian JN-TRX | ±180°, 1 m | 10 cycles | 180°/m |
+| YOFC GYFS | ±180°, 1 m | 150 N, 10 cycles | 180°/m |
+| Comtec | ±180°, 1 m | 50 N, 10 cycles | 180°/m |
+| Flextube in the Focabex file | ±180°, 1 m | 200 N, 3 cycles | 180°/m |
+| Prysmian TC09421 | ±180°, 2 m | 100 N, 5 cycles | 90°/m |
+| Prysmian TV00695 | ±180°, 2 m | 20 N, 10 cycles | 90°/m |
+| Belden GPRJF20 | 180°, 2 m | 10 cycles | 90°/m (no plus-minus sign) |
+| Prysmian TV04123 | ±180°, 2 m | 100 N, no cycles | 90°/m |
+| Prysmian E19, E20, D10e | ±1 turn | 5 cycles, no length | cannot be calculated |
+| Siemon fibre cable | ±180° | no length | cannot be calculated |
+| IEC 60794-3-70:2021 | length 125×d | 10 cycles, no angle in the lines read | cannot be calculated |
+| YOFC drop (ICEA S-110-717) | length 2.0 m or less | 10 cycles, no angle | cannot be calculated |
+
+## When and in what state is the acceptance limit read?
+
+Copy the limit number, the wavelength and the reading point together: during the test, after the test, or after the load is released. The attenuation limits in the lines read are 0.05 dB (Prysmian, R&M, YOFC universal), 0.1 dB (Comtec, and the Prysmian TV04123 impact line), 0.15 dB (Prysmian TV00695) and 0.4 dB (YOFC GYFS and the YOFC drop). The footnotes of Prysmian TC09421 and TV00695 say the values are for single-mode fibres with all optical measurements at 1550 nm. The YOFC drop datasheet gives its limit at 1550 nm.
+
+The reading point varies more. R&M prints before release (prior release) on the long-term load line and after test on the short-term line. Prysmian TC09421 prints reversible on the crush line, Comtec prints 0.1 dB during and after the test, and the crush line of TV00695 prints 0.15 dB both after and during the test. Other lines read only after the test. The 1998 article explains that reading attenuation both under load and after release is the most practical method, and warns that a continuity-only criterion can pass a cable whose attenuation rose by 10 dB or more. For the rapid-deployment family, IEC 60794-3-70:2021 says there shall be no change in attenuation after the short-term load is removed, and that the imprint of the plate or striking surface is not considered damage.
+
+![Concept diagram for copying the crush, impact and torsion lines of an optical cable datasheet in the order of method, conditions and acceptance criteria](/images/education/optical-training/optical-cable-datasheet-crush-impact-torsion-load-unit-duration-impact-energy-striking-radius-twist-angle-sample-length-attenuation-limit-readout/concept-en.svg)
+
+## Can the E3, E4 and E7 numbers still be read as they stand?
+
+Write the document name and edition year behind each number, and check which edition the datasheet points to. The datasheets read cite the same tests as IEC 60794-1-21-E3, IEC 60794-1-2-E3, IEC 60794-1-21: E3A and CEI EN 60794-1-21-E3. Prysmian's TC05017 of January 2020 and TV04123 of February 2020 use 1-2, while TV00695 of October 2020, JN-TRX of 2021 and TC09421 of 2024 use 1-21.
+
+The IEC webstore page for IEC 60794-1-104:2024 (impact, method E4) says it partially cancels and replaces IEC 60794-1-21:2015, which will be withdrawn, and gives a publication date of 3 May 2024. The secondary TTI Fiber guide (updated 24 December 2026) says tensile E1 moved to 60794-1-101:2024, impact E4 to 1-104:2024 and torsion E7 to 1-107:2025, that 1-103 for crush E3A and E3B was still a draft when the guide was written, and that a test method does not state a pass mark because the product specification does. This lesson did not read the text of IEC 60794-1-21 or of the new single-subject documents, so it does not claim that the same number means the same test conditions. Do not merge two datasheet numbers into one test until you have checked the document name and edition year.
+
+## In what order do you copy and compare a datasheet?
+
+Copy the method and edition, then crush, impact, torsion and the acceptance criteria, in that order.
+
+- For the method, write the number, document name and edition year, and the product family specification the datasheet points to (for example IEC 60794-3-10)
+
+- For crush, write the load and length unit (converted to newtons per 100 mm), the duration, the plate arrangement (for example E3A plate/plate) and the number of test positions
+
+- For impact, write the energy (J or N·m), the striking radius, the number of impacts, and the positions and spacing
+
+- For torsion, write the angle (±), the sample length, the degrees per metre, the load and the cycles
+
+- For the acceptance criteria, write the limit (dB), the wavelength, the reading point and the appearance criterion (no damage), and link them to the same line as the method number
+
+This order is a way to copy datasheet numbers on one basis, not a way to rate a product. The tensile, bend radius and installation temperature lines were covered in the 14 November lesson on [outdoor loose tube cable datasheets](/en/education/optical-training/outdoor-loose-tube-cable-datasheet-tensile-load-bend-radius-installation-temperature-readout) and the tensile lines by diameter range in the 16 November lesson on [FTTH drop cable datasheets](/en/education/optical-training/ftth-drop-cable-datasheet-short-long-term-tensile-bend-radius-span-readout). The field training course is described under [Optical Network Field Training](/fttx-training).
+
+## How do you handle rows that disagree between datasheets?
+
+Copy what is printed and mark the rows that disagree. The rows that disagree in the documents read are these.
+
+| Item | Document read | Where it disagrees |
+| --- | --- | --- |
+| Crush line label | Siemon, both lines Crush Short Term | 2200 and 1100 N/100 mm, no line says which is long term |
+| Crush length unit | YOFC universal (Maxeta copy) 500 N, 10 min | No plate length or length unit |
+| Crush duration | Prysmian E19 2,200 N/10cm | E20 says 1 min, E19 has no duration |
+| Impact 1 J | Prysmian Sirocco HD R=300 mm | TV00695, TC05017 and YOFC universal use 12.5 mm |
+| Impact radius | Prysmian E19, E20, Siemon | No radius and no count |
+| Torsion angle notation | Belden 180° | Other documents print ±180° |
+| Torsion length | Prysmian E19, E20, D10e ±1 turn | No sample length; only D10e has the 39 N footnote |
+| Document number notation | Prysmian January and February 2020 sheets 60794-1-2-E3 | Sheets from October 2020 on 60794-1-21-E3 |
+| Acceptance criterion | Belden impact | Family specification name with no number |
+
+The material has limits. The 26 documents read are manufacturer and supplier datasheets and guides, standards information pages and a standards preview. The text of IEC 60794-1-21, IEC 60794-1-2, the new single-subject documents (1-103, 1-104, 1-107), FOTP-41, FOTP-25, FOTP-85 and ICEA S-87-640 was not read. The Corning specifications did not open directly and are not cited, and the Paragon sheet, the CablesCom catalogue and ITU-T L.100 were not read in full and were left out of the evidence. The 1998 Lightwave article is one manufacturer's old explanation and is not used as a current specification number. Differences in datasheet numbers were not raised with manufacturers and are copied as printed. Calculations are DMS calculations, and no cable was tested.
+
+## Checklist
+
+- Did you write the method number, document name and edition year on every crush, impact and torsion line?
+
+- Did you convert the crush load to newtons per 100 mm and note the duration and the number of test positions?
+
+- Did you write the impact energy, striking radius, number of impacts and spacing, and mark missing items as blank?
+
+- Did you write the torsion angle, sample length, degrees per metre, load and cycles?
+
+- Did you write the acceptance limit, the wavelength and the reading point (during, after, before release) and compare only rows with the same conditions?
+
+## Review questions and answers
+
+### 1. One datasheet prints crush as 15 kN/m for installation and another prints 1,500 N/100 mm for 1 minute. Is this the same test?
+
+Answer and explanation: The load numbers are equal, but do not call it the same test. 15 kN/m is 15,000 N over 1,000 mm, which is 1,500 N per 100 mm (DMS calculation). The first document does not print the load duration, the attenuation limit and the reading point on the same line, so until those are checked the test conditions are not called the same.
+
+### 2. Two datasheets both print impact 1 J with 3 impacts. One gives a 300 mm radius and the other 12.5 mm. Is this the same test?
+
+Answer and explanation: It is not the same test. Equal energy and count do not make the condition equal when the striking radius differs. Do not merge the two documents into one row; copy the radius beside the energy. This lesson does not rank which is harsher, and the judgment is made against the requirement of the product family specification.
+
+### 3. One document prints torsion as ±360° over 2 m and another as ±180° over 1 m. Is the twist per length the same? Can they be treated as one specification?
+
+Answer and explanation: The twist per length is the same, 180° per metre (DMS calculation). The sample length, load and cycles differ, so do not call it the same specification. ±180° over 2 m is 90° per metre and differs from both. Leave lines without a printed load or cycle count blank and compare only rows with the same conditions.
+
+## Sources and editions
+
+- [Prysmian: Sirocco HD outdoor microduct cable with 200 um fibres, datasheet GB00 (96-552 fibres) (2026-12 (search metadata 2026-12-02))](https://datasheet.prysmian.com/pdf/datasheet/en-GB/443131/GB00_SiroccoHD) · crush 500 N/100 mm 1 min, impact 1 J 3 impacts R=300 mm, torsion +-360 deg 2 m, acceptance 0.05 dB
+
+- [Reichle & De-Massari (R&M): Data sheet gel-free central loose tube cable 3.0 kN B2ca, CLT-dry K (2025-11-10)](https://www.rdm.com/wp-content/uploads/2025/05/DSH.EN_CLT-dry_K-UTd1GF30k.B2ca_v.ib.1.1.pdf) · crush E3A long term 2000 (prior release) and short term 3000 N/100 mm (after test), impact 3 Nm 3 impacts R=300 mm, torsion 1 m +-180 deg 10 cycles
+
+- [Prysmian: Product datasheet TC09421-en version 2 (tube cable, 13.5 mm) (2024-12-12)](https://ro.prysmian.com/sites/ro.prysmian.com/files/media/documents/Product%20datasheet%20-%20TC09421-en%20v2.pdf) · crush E3A 2000 N/100 mm 10 min reversible, impact 5 J 3 impacts R=300 mm, torsion +-180 deg 2 m 100 N 5 cycles, single-mode values at 1550 nm
+
+- [Prysmian (Draka): E19 UC FIBRE I/O CT CST LSHF-FR B2ca 3.0kN datasheet (2026-12-03)](https://datasheet.prysmiangroup.com/pdf/datasheet/en/239108) · crush 2,200 N/10cm, impact 30 N·m, torsion 5 cycles +-1 turn, no duration, radius, count or length printed
+
+- [Prysmian (Draka): E20 UC FIBRE I/O CT LSHF-FR Dca 3.0kN datasheet (2026-08 (search metadata 2026-08-28))](https://datasheet.prysmiangroup.com/pdf/datasheet/en/239116) · crush 3,500 N/10cm (1 min, reversible), impact 20 N·m, torsion 5 cycles +-1 turn
+
+- [Prysmian (Draka): D10e UC FIBRE I T LSHF-FR B2ca ES9 2.0 zipcord datasheet (2022-2023 (search metadata 2023-08-16))](https://uk.prysmian.com/sites/uk.prysmian.com/files/media/documents/de10-d10e.pdf) · crush 500 N/10cm, impact 1 N·m, torsion 5 cycles +-1 turn with footnote 39 N weight
+
+- [Siemon: Spec sheet single armor single jacket gel-free fibre optic cable 6F-72F (2021 (search metadata 2021-07-12))](https://files.siemon.com/en/specsheet/siemon-single-armor-single-jacket-all-dry-cable_spec-sheet.pdf) · crush two lines both labelled Crush Short Term 2200 and 1100 N/100mm, impact 10 Nm, torsion +-180 deg without length
+
+- [Comtec: Technical data sheet optical fibre cable air blown GCYFTY-ABF 24-288C (2021 (search metadata 2021-07-20))](https://comtec-sol.com/downloads/CM-GCYFTY_ABF_Optic_Cable_%2824%7E288C%29.pdf) · crush 500 N/100 mm >=1 min, impact 1 Nm 3 points 1 each R=300 mm, torsion 1 m 50 N +-180 deg 10 cycles, 0.1 dB during and after test
+
+- [Belden: GPRJF20 technical data sheet (120 fibre outdoor loose tube) (2026-11-12 (revision date))](https://catalog.belden.com/techdata/EN/GPRJF20_techdata.pdf) · crush installation 15 kN/m and operation 7.5 kN/m, impact line without number, torsion 180 deg 2 m 10 cycles
+
+- [Belden: GBCUF96 technical data sheet (96 fibre armoured) (2026-11-12 (revision date))](https://catalog.belden.com/techdata/EN/GBCUF96_techdata.pdf) · crush installation 22 kN/m and operation 11 kN/m, impact line without number
+
+- [Belden: GCRUC844 technical data sheet (144 fibre universal) (2026-11-12 (revision date))](https://catalog.belden.com/techdata/EN/GCRUC844_techdata.pdf) · crush 15 and 7.5 kN/m, impact without number, torsion 180 deg 2 m 10 cycles
+
+- [Prysmian: TV00695-EN FTTH indoor drop cable 2-24 fibres (2020-10-02)](https://se.prysmian.com/sites/default/files/atoms/files/TV00695-EN.pdf) · crush 500 N/100 mm 1 min and 300 N/100 mm 5 min, impact 1 Nm 3 impacts r=12.5 mm, torsion 2 m 20 N +-180 deg 10 cycles, 0.15 dB
+
+- [YOFC (via Energitel): Optical fibre cable technical specification duct cable GYFS-12/24 OM4 version V1.0 (2026-09-24)](https://energiteltelecom.com/wp-content/uploads/20260924-YOFC-Technical-Specification-Duct-Cable-GYFS-1224OM4-By-Cultom.pdf) · crush 2200 N/100 mm 1 min, impact 10 J 1 impact 3 points R=300 mm, torsion 1 m 150 N +-180 deg 10 cycles, 0.4 dB
+
+- [YOFC (via RADD Network): Data sheet toneable round drop cable GYFXJY-1,2B6a1+24AWG V1.0 (2022-01-13 (file name))](https://raddnetwork.com/wp-content/uploads/2023/05/round-drop-toneable-1-2f-yofc-data-sheet-toneable-roud-drop-cable-gyfxjy-1_2b6a124awg-20220113.pdf) · ICEA S-110-717: 50 N/cm 10 min and 100 N/cm 1 min, impact at least 2.94 Nm 2 impacts at 3 locations 150 mm apart, torsion sample no more than 2.0 m 10 cycles, 0.4 dB at 1550 nm
+
+- [YOFC (via Maxeta): Datablad 65012104 universal cable GJYFXHP-4,12B6a1 (2023 (copyright line))](https://maxeta.no/wp-content/uploads/2026/02/65012104-Datablad.pdf) · crush 500 N for 10 min without length unit, impact 1 J hammer radius 12.5 mm 3 impacts, 0.05 dB
+
+- [Prysmian: JN-TRX version 3 microcable 4-6 fibres (2021-02-12)](https://se.prysmian.com/sites/default/files/atoms/files/JN-TRX.pdf) · crush 500 N/100 mm 1 min, impact 3 J 3 impacts R=300 mm, torsion 1 m +-180 deg 10 cycles
+
+- [Prysmian: TC05017-en cable datasheet 2.5 mm (2020-01-17)](https://se.prysmian.com/sites/default/files/atoms/files/TC05017-EN.pdf) · crush 300 N/100 mm 3x500 mm distance, impact 1 Nm 3 impacts r=12.5 mm, torsion +-360 deg 100 N 20 cycles 2 m, cited as IEC 60794-1-2-E3
+
+- [Prysmian Australia: F2-144 LTHN high strength direct burial cable datasheet (2020-11-23)](https://australia.prysmian.com/sites/australia.prysmian.com/files/media/documents/F2-144___LTHN_HSe.pdf) · max crush 6.0 kN/100 mm short term and 3.0 long term, impact 20 J anvil radius 300 mm, torsion 1 m +-180 deg 10 cycles
+
+- [Prysmian: TV04123-en Sirocco HD up to 288 fibres G.657A2 200 um (2020-02-21)](https://www.prysmian.com/sites/default/files/business_markets/markets/downloads/datasheets/TV04123-en%20E0%20%20up%20to%20288%20G.657A2%20200microns%20Sirocco%20HD.pdf) · crush 1000 N/100 mm max 5 min, impact 2 J 3 impacts R=300 mm 0.1 dB, torsion +-180 deg 2 m 100 N, cited as IEC 60794-1-2-E3
+
+- [Focabex (Prysmian Flextube sheets): Micro duct optical cable central tube and Flextube TDS9105 datasheets (2025-03-09 (search metadata, Flextube 2014-04-08))](https://focabex.com/wp-content/uploads/2025/07/MICRODUCT-FOC.pdf) · crush 1500 N/100 mm short term, impact 5 N m R=200 mm 3 spots and 5 J 5 impacts R=300 mm, torsion 1 m 200 N +-180 deg 3 cycles
+
+- [Hexatronic: Microduct 7/3.5 mm TWD datasheet MPB30284 (2023-10-10)](https://www.hexatronic.com/hubfs/datasheets/28701-MPB30284+_en_Hexatronic.pdf) · microduct (not a cable): lists test methods E3, E4 and columns Crush [N/100 mm] and Impact [J]; not used for claims
+
+- [YOFC: iCONEC outdoor fibre optic cables iCONEC-OCTNZ product page (2026 (copyright line))](https://en.yofc.com/view/2998.html) · table heading crush resistance for long/short term (N/100mm); not used for numeric claims
+
+- [IEC (SIST preview): IEC 60794-3-70:2021 outdoor cables family specification for rapid/multiple deployment, preview (2021-04 (Edition 2.0))](https://preview.sist.si/sist-preview/102782/5eab51d93b014d388a5b9da0f3126e79/IEC-60794-3-70-2021.pdf) · clauses 6.5 crush plate/plate 8 000 N 1 min, 6.6 impact 22 J R=300 mm 3 places >=500 mm, 6.9 torsion length 125 x d 10 cycles, other values by agreement
+
+- [IEC: IEC 60794-1-104:2024 impact method E4 (IEC webstore page) (2024-05-03)](https://webstore.iec.ch/en/publication/82734) · partially cancels and replaces IEC 60794-1-21:2015, which will be withdrawn; stability date 2030
+
+- [Lightwave Online (T. Rhyne, Siecor): Understanding and specifying crush performance for optical-fiber cables (1998-12-01)](https://www.lightwaveonline.com/fttx/cables-enclosures/article/16655746/understanding-and-specifying-crush-performance-for-optical-fiber-cables) · FOTP-41 plate 10 cm, load/rate/time/fibres/attenuation left to user, measure under load and after release, buried-cable experiment 33 N/cm max and 26 N/cm average
+
+- [TTI Fiber: IEC 60794 fiber optic cable standard guide (2026-12-24 (updated))](https://www.ttifiber.com/blog/standards-certifications/iec-60794-cable-standards-guide) · secondary guide: E1 to 60794-1-101:2024, E4 to 1-104:2024, E7 to 1-107:2025, E3A/E3B to 1-103 draft; a test method does not state a pass mark
+
+## Continue with
+
+- [Reading outdoor loose tube cable datasheets](/en/education/optical-training/outdoor-loose-tube-cable-datasheet-tensile-load-bend-radius-installation-temperature-readout)
+
+- [Reading FTTH drop cable datasheets](/en/education/optical-training/ftth-drop-cable-datasheet-short-long-term-tensile-bend-radius-span-readout)
+
+- [Optical Network Field Training](/fttx-training)
+

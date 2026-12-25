@@ -1,0 +1,236 @@
+---
+title: "광케이블 사양서의 압축 하중 단위와 시간·충격 에너지와 타격면 반지름·비틀림 각도와 시료 길이·감쇠 한도 판독"
+date: "2026-12-25"
+desc: "광케이블 사양서의 압축·충격·비틀림 줄에서 E3·E4·E7 번호가 같아도 달라지는 조건을 다루는 10분 교안입니다. 압축 하중이 100 mm당 뉴턴으로 몇 분 동안 거는 값인지, 충격 에너지에 타격면 반지름과 횟수가 붙는지, 비틀림 각도를 시료 길이로 나누면 미터당 몇 도인지, 감쇠 한도를 시험 중에 재는지 끝난 뒤에 재는지, 시험 방법 번호가 어느 판본의 문서를 가리키는지를 옮기는 순서로 정리합니다. Prysmian, R&M, Belden, Siemon, Comtec, YOFC 사양서와 IEC 60794-3-70 미리보기, IEC 웹스토어 안내를 비교합니다."
+coverImage: "/images/education/optical-training/optical-cable-datasheet-crush-impact-torsion-load-unit-duration-impact-energy-striking-radius-twist-angle-sample-length-attenuation-limit-readout/cover.svg"
+readTime: "10 min"
+lang: "ko"
+---
+
+광케이블 사양서의 압축·충격·비틀림 줄은 같은 시험 방법 번호(E3, E4, E7)를 적어도 하중 단위와 시간, 충격 에너지와 타격면 반지름, 비틀림 각도와 시료 길이가 문서마다 달라서 숫자만 옮기면 서로 비교할 수 없습니다. 이번에 읽은 사양서에서는 압축 하중이 100 mm당 300 N에서 6,000 N까지, 충격 에너지가 1 J에서 30 N·m까지 적혀 있었고, 같은 1 J도 타격면 반지름이 300 mm인 문서와 12.5 mm인 문서가 함께 있었습니다. 합격 기준은 0.05 dB, 0.1 dB, 0.15 dB, 0.4 dB로 갈렸고, 감쇠를 시험 중에도 재는지 끝난 뒤에만 재는지도 문서마다 달랐습니다. 사양서를 옮길 때는 시험 방법의 번호와 판본, 숫자의 단위와 조건, 감쇠 한도와 측정 시점을 나누어 적고 같은 조건의 줄끼리만 대조합니다.
+
+2026년 12월 25일 확인한 공개 자료 기준입니다.
+
+## 학습 목표
+
+- 압축 하중이 어느 길이에 대한 몇 뉴턴이며 몇 분 동안 거는 값인지 같은 단위로 옮깁니다.
+
+- 충격은 에너지와 함께 타격면 반지름·횟수·위치를, 비틀림은 각도·시료 길이·하중·횟수를 함께 적습니다.
+
+- 합격 기준의 한도와 측정 시점, 시험 방법 번호의 판본을 적고 같은 조건의 줄끼리만 대조합니다.
+
+## 압축 시험 숫자는 어떤 단위와 시간의 값입니까?
+
+압축 시험 숫자는 길이 단위와 하중 시간이 붙은 값으로 읽고, 길이 단위가 다르면 100 mm당 뉴턴으로 바꾸어 옮깁니다. 압축(crush) 시험은 두 판 사이에 케이블을 놓고 눌러 감쇠 변화와 외관을 보는 시험입니다. 읽은 1998년 Lightwave 기사(Siecor 필자)는 FOTP-41의 판 길이가 10 cm이고, 하중과 하중 속도, 하중 시간, 감시할 광섬유 수, 감쇠 측정은 시험 절차가 정하지 않고 사용자에게 남긴다고 설명합니다. 같은 시험 방법을 적어도 하중과 시간이 문서마다 다른 이유입니다.
+
+단위 표기부터 세 가지입니다. N/100 mm와 N/10 cm는 길이가 같아서 숫자가 같습니다. kN/m은 1,000을 곱해 N/m로 바꾸고 10으로 나누어 N/100 mm로 환산합니다. Belden 사양서의 설치 시(단기) 15 kN/m는 1,500 N/100 mm이고 운용 시(장기) 7.5 kN/m는 750 N/100 mm입니다(DMS 계산). 드롭 케이블 사양서가 인용한 ICEA S-110-717은 N/cm로 적어 50 N/cm 10분과 100 N/cm 1분이고, 100 mm당으로 바꾸면 500 N과 1,000 N입니다(DMS 계산).
+
+하중 숫자가 같아도 시간이 다르면 다른 줄입니다. Prysmian 사양서만 읽어도 500 N/100 mm는 1분, 1000 N/100 mm는 최대 5분, 2000 N/100 mm는 10분으로 적혀 있습니다. 한 실내 드롭 케이블 사양서는 500 N/100 mm 1분과 300 N/100 mm 5분을 두 줄로 나란히 적습니다. 길이 단위가 아예 빠진 줄도 있습니다. YOFC 범용 케이블 사양서의 Maxeta 사본은 압축을 500 N, 10분으로만 적어서 몇 mm에 대한 값인지 문서에 없습니다. Siemon 사양서는 2200 N/100 mm와 1100 N/100 mm 두 줄에 모두 같은 이름(Crush Short Term)을 붙였고 어느 쪽이 장기 값인지 적지 않았습니다.
+
+| 문서 | 읽은 줄 | 옮길 때 확인할 점 |
+| --- | --- | --- |
+| Prysmian TC05017 (2020) | 300 N/100 mm, 3×500 mm 간격 | 시험 위치 3곳의 간격이 적혀 있음 |
+| Prysmian Sirocco HD, JN-TRX | 500 N/100 mm, 1분 | 시간이 적혀 있음 |
+| Prysmian TV04123 (2020) | 1000 N/100 mm, 최대 5분 | 시간 앞에 최대가 붙음 |
+| Prysmian TC09421 (2024) | 2000 N/100 mm, 10분 | 시간이 10배 |
+| Prysmian E19, E20 | 2,200 N/10cm, 3,500 N/10cm | 10 cm는 100 mm, E19는 시간 없음, E20은 1분 |
+| R&M CLT-dry | 장기 2000, 단기 3000 N/100 mm | 측정 시점이 장기는 해제 전, 단기는 시험 뒤 |
+| Belden GPRJF20 | 설치 15 kN/m, 운용 7.5 kN/m | 1,500·750 N/100 mm(DMS 계산), 시간 없음 |
+| Siemon 광케이블 | 2200과 1100 N/100 mm | 두 줄이 같은 이름 |
+| YOFC 범용(Maxeta 사본) | 500 N, 10분 | 길이 단위 없음 |
+| YOFC 드롭(ICEA S-110-717) | 50 N/cm 10분, 100 N/cm 1분 | 500·1,000 N/100 mm(DMS 계산) |
+| Prysmian 호주 F2-144 | 단기 6.0, 장기 3.0 kN/100 mm | 직접 매설용 고강도 케이블 |
+| IEC 60794-3-70:2021 | 판/판 8 000 N, 1분 | 신속 전개 케이블 가족 규격 |
+
+![사양서에 적힌 압축 하중을 100 mm당 뉴턴으로 바꾸어 비교한 막대 그림](/images/education/optical-training/optical-cable-datasheet-crush-impact-torsion-load-unit-duration-impact-energy-striking-radius-twist-angle-sample-length-attenuation-limit-readout/bars-ko.svg)
+
+- 막대는 사양서에 적힌 하중을 100 mm당 뉴턴으로 바꾼 DMS 계산이며 실제 시험값이 아닙니다
+
+- 같은 이름의 줄끼리 시간과 합격 기준이 다르므로 막대 길이만으로 케이블의 강함을 비교하지 않습니다
+
+- 시간이 적히지 않은 줄은 막대 옆에 시간 없음으로 표시했습니다
+
+읽은 사양서만으로는 이 하중이 현장 하중을 대표하는지 알 수 없습니다. 같은 1998년 기사는 뒤채움 재료를 달리하고 차량을 올린 경우까지 포함한 한 번의 매설 실험에서 케이블에 걸린 최대 압축 하중이 33 N/cm, 평균이 26 N/cm였다고 적습니다. 오래된 한 제조사의 실험이므로 지금 시공에 그대로 적용하지 않고, 사양서의 하중이 시험 수준이라는 점만 참고합니다.
+
+## 충격 시험은 에너지만 보면 됩니까?
+
+에너지만으로는 부족하며 타격면 반지름, 횟수, 위치를 함께 옮깁니다. 1 J과 1 N·m은 같은 에너지이므로 단위 표기가 J인지 N·m인지는 문제가 아닙니다. 문제는 같은 에너지를 어떤 면으로 몇 번 어디에 가했느냐입니다. 에너지가 같아도 타격면 반지름이 작으면 좁은 면에 힘이 모이므로 케이블 외피가 받는 조건이 달라진다고 읽는 것이 DMS 해석이며, 이 교안은 어느 쪽이 더 가혹한지 판정하지 않습니다.
+
+읽은 줄에서 같은 1 J, 3회가 반지름 300 mm(Prysmian Sirocco HD)로도, 12.5 mm(Prysmian 실내 드롭 TV00695와 TC05017, YOFC 범용 케이블 Maxeta 사본)로도 적혀 있습니다. Comtec 사양서는 1 Nm, 3지점에 지점당 1회, 반지름 300 mm입니다. 에너지는 1 J에서 30 N·m까지 30배 벌어지고, 가장 큰 두 줄(Prysmian E19의 30 N·m, E20의 20 N·m)은 반지름도 횟수도 적지 않았습니다. Siemon의 10 Nm 줄도 같습니다. Belden 사양서는 충격 줄에 숫자 없이 가족 규격 이름만 적었습니다.
+
+| 문서 | 에너지 | 반지름·횟수·위치 |
+| --- | --- | --- |
+| Prysmian Sirocco HD | 1 J | R=300 mm, 3회 |
+| Prysmian TV00695, TC05017 | 1 Nm | r=12.5 mm, 3회 |
+| YOFC 범용(Maxeta 사본) | 1 J | 망치 반지름 12.5 mm, 3회 |
+| Comtec 에어블로운 케이블 | 1 Nm | 300 mm, 3지점 각 1회 |
+| Prysmian TV04123 | 2 J | R=300 mm, 3회 |
+| R&M CLT-dry | 3 Nm | R=300 mm, 3회 |
+| Prysmian JN-TRX | 3 J | R=300 mm, 3회 |
+| Prysmian TC09421 | 5 J | R=300 mm, 3회 |
+| Focabex 파일 안 Prysmian Flextube | 5 N m | R=200 mm, 3지점 |
+| YOFC GYFS | 10 J | 300 mm, 3지점 각 1회 |
+| Prysmian 호주 F2-144 | 20 J | 모루 반지름 300 mm, 횟수 없음 |
+| Prysmian E19, E20 | 30, 20 N·m | 반지름·횟수 없음 |
+| Siemon 광케이블 | 10 Nm | 반지름·횟수 없음 |
+| YOFC 드롭(ICEA S-110-717) | 2.94 N·m 이상 | 2회, 3곳, 150 mm 간격 |
+| IEC 60794-3-70:2021 | 22 J | R=300 mm, 3곳 각 1회, 500 mm 이상 간격 |
+
+## 비틀림 시험은 각도와 시료 길이를 어떻게 함께 읽습니까?
+
+각도를 시료 길이로 나누어 미터당 각도로 바꾸고, 하중과 횟수를 옆에 적습니다. ±180°가 1 m 구간이면 미터당 180°이고 2 m 구간이면 미터당 90°여서, 각도 숫자가 같아도 시료가 길면 구간당 비틀림이 절반입니다(DMS 계산). Prysmian Sirocco HD는 ±360°, 2 m이고 TC05017도 ±360°, 2 m이어서 미터당 180°로 R&M·JN-TRX·YOFC·Comtec의 ±180°, 1 m와 같은 길이당 비틀림입니다. Prysmian TC09421과 TV00695, Belden은 ±180°, 2 m라서 미터당 90°입니다. Belden 줄은 180°로만 적고 ±는 적지 않았습니다.
+
+하중도 줄마다 다릅니다. 시료에 거는 하중이 20 N(TV00695), 50 N(Comtec), 100 N(TC09421, TC05017, TV04123), 150 N(YOFC GYFS), 200 N(Focabex 파일 안 Flextube)로 적혀 있고, 적지 않은 줄도 많습니다. Prysmian E19·E20과 D10e는 ±1회전, 5회로만 적고 시료 길이를 적지 않으며, D10e에는 별표 각주로 표준 비틀림 시험이 설치 상황을 반영해 39 N 추를 쓴다고 적혀 있습니다. Siemon은 ±180°만 적습니다. IEC 60794-3-70:2021 미리보기는 시료 길이를 125×d(d는 케이블 지름으로 읽은 것이 DMS 해석), 횟수 10회로 적고 다른 길이는 고객과 공급자가 합의할 수 있다고 적습니다. d를 케이블 지름으로 읽으면 지름 7.8 mm 케이블은 약 975 mm, 13.5 mm 케이블은 약 1.69 m입니다(DMS 계산).
+
+| 문서 | 각도·시료 길이 | 하중·횟수 | 미터당 각도 |
+| --- | --- | --- | --- |
+| Prysmian Sirocco HD | ±360°, 2 m | 하중·횟수 없음 | 180°/m |
+| Prysmian TC05017 | ±360°, 2 m | 100 N, 20회 | 180°/m |
+| R&M, Prysmian JN-TRX | ±180°, 1 m | 10회 | 180°/m |
+| YOFC GYFS | ±180°, 1 m | 150 N, 10회 | 180°/m |
+| Comtec | ±180°, 1 m | 50 N, 10회 | 180°/m |
+| Focabex 파일 안 Flextube | ±180°, 1 m | 200 N, 3회 | 180°/m |
+| Prysmian TC09421 | ±180°, 2 m | 100 N, 5회 | 90°/m |
+| Prysmian TV00695 | ±180°, 2 m | 20 N, 10회 | 90°/m |
+| Belden GPRJF20 | 180°, 2 m | 10회 | 90°/m(± 표시 없음) |
+| Prysmian TV04123 | ±180°, 2 m | 100 N, 횟수 없음 | 90°/m |
+| Prysmian E19, E20, D10e | ±1회전 | 5회, 길이 없음 | 계산 불가 |
+| Siemon 광케이블 | ±180° | 길이 없음 | 계산 불가 |
+| IEC 60794-3-70:2021 | 길이 125×d | 10회, 각도는 읽은 줄에 없음 | 계산 불가 |
+| YOFC 드롭(ICEA S-110-717) | 길이 2.0 m 이하 | 10회, 각도 없음 | 계산 불가 |
+
+## 합격 기준은 언제 어떤 상태에서 잰 값입니까?
+
+합격 기준은 한도 숫자, 파장, 측정 시점(시험 중인지 끝난 뒤인지 하중을 푼 뒤인지)을 함께 옮깁니다. 읽은 줄의 감쇠 한도는 0.05 dB(Prysmian, R&M, YOFC 범용), 0.1 dB(Comtec, Prysmian TV04123 충격), 0.15 dB(Prysmian TV00695), 0.4 dB(YOFC GYFS, YOFC 드롭)로 나뉩니다. Prysmian TC09421과 TV00695는 한도가 단일 모드 광섬유 값이며 모든 광학 측정을 1550 nm에서 했다고 각주에 적습니다. YOFC 드롭은 1550 nm 한도를 적습니다.
+
+측정 시점은 더 갈립니다. R&M은 장기 하중 줄에 하중을 풀기 전(prior release), 단기 줄에 시험 뒤(after test)를 적습니다. Prysmian TC09421은 압축 줄에 되돌림(reversible)을 적고, Comtec은 시험 중과 시험 뒤(during and after test) 모두 0.1 dB, TV00695의 압축 줄은 시험 뒤와 시험 중 모두 0.15 dB로 적습니다. 시험 뒤에만 재는 줄도 있습니다. 1998년 기사는 하중을 걸고 있는 동안의 감쇠와 하중을 푼 뒤의 감쇠를 모두 재는 방식이 가장 실용적이라고 설명하고, 연속성만 확인하는 기준이면 10 dB 이상 증가해도 통과할 수 있다고 지적합니다. IEC 60794-3-70:2021은 이 가족 규격에서 단기 하중을 푼 뒤 감쇠 변화가 없어야 하고 판이나 타격면 자국은 손상으로 보지 않는다고 적습니다.
+
+![광케이블 사양서의 압축·충격·비틀림 줄을 시험 방법, 조건, 합격 기준 순서로 옮기는 개념도](/images/education/optical-training/optical-cable-datasheet-crush-impact-torsion-load-unit-duration-impact-energy-striking-radius-twist-angle-sample-length-attenuation-limit-readout/concept-ko.svg)
+
+## 사양서의 E3·E4·E7 번호는 지금도 그대로 읽습니까?
+
+번호 뒤의 문서 이름과 판본 연도를 함께 적고, 사양서가 가리키는 문서가 어느 시점의 것인지 확인합니다. 읽은 사양서는 같은 시험을 IEC 60794-1-21-E3, IEC 60794-1-2-E3, IEC 60794-1-21: E3A, CEI EN 60794-1-21-E3처럼 다르게 적습니다. Prysmian의 2020년 1월 TC05017과 2월 TV04123은 1-2로, 2020년 10월 TV00695와 2021년 JN-TRX, 2024년 TC09421은 1-21로 적었습니다.
+
+IEC 웹스토어의 IEC 60794-1-104:2024(충격, 방법 E4) 소개는 이 문서가 IEC 60794-1-21:2015의 일부를 대체하며 1-21:2015는 철회될 예정이라고 적고, 발행일은 2024년 5월 3일입니다. 이차 자료인 TTI Fiber 해설(2026년 12월 24일 갱신)은 인장 E1이 60794-1-101:2024, 충격 E4가 1-104:2024, 비틀림 E7이 1-107:2025로 옮겨졌고 압축 E3A·E3B의 1-103은 해설 작성 때 아직 초안이었다고 적으며, 시험 방법 문서는 합격 기준을 직접 정하지 않고 제품 규격이 정한다고 설명합니다. 이 교안은 IEC 60794-1-21과 새 단일 주제 문서의 본문을 읽지 못했으므로 번호가 같다고 시험 조건까지 같다고 적지 않습니다. 사양서의 번호는 문서 이름과 판본 연도를 확인하기 전에는 같은 시험으로 합치지 않습니다.
+
+## 사양서를 옮기고 비교하는 순서는 무엇입니까?
+
+시험 방법과 판본, 압축, 충격, 비틀림, 합격 기준 순서로 나누어 적습니다.
+
+- 시험 방법은 번호와 문서 이름, 판본 연도를 적고 사양서가 가리키는 제품군 규격(예: IEC 60794-3-10)을 적습니다
+
+- 압축은 하중과 길이 단위(100 mm당 뉴턴으로 환산), 시간, 판 방식(E3A 판/판 등), 시험 위치 수를 적습니다
+
+- 충격은 에너지(J 또는 N·m), 타격면 반지름, 횟수, 위치와 간격을 적습니다
+
+- 비틀림은 각도(±), 시료 길이, 미터당 각도, 하중, 횟수를 적습니다
+
+- 합격 기준은 한도(dB), 파장, 측정 시점, 외관 기준(손상 없음)을 적고 시험 방법의 번호와 같은 줄에 연결합니다
+
+이 순서는 제품을 평가하는 것이 아니라 사양서의 숫자를 같은 기준으로 옮기는 방법입니다. 인장하중·굽힘 반경·설치 온도 줄은 11월 14일 [옥외 루즈튜브 광케이블 사양서 교안](/education/optical-training/outdoor-loose-tube-cable-datasheet-tensile-load-bend-radius-installation-temperature-readout)에서, 케이블 지름 범위별 인장은 11월 16일 [FTTH 드롭 케이블 사양서 교안](/education/optical-training/ftth-drop-cable-datasheet-short-long-term-tensile-bend-radius-span-readout)에서 다뤘습니다. 현장 교육 과정은 [광통신 현장 교육](/education/optical-training)에서 안내합니다.
+
+## 사양서끼리 맞지 않는 줄은 어떻게 처리합니까?
+
+문서에 적힌 대로 옮기고 어긋나는 줄을 표시합니다. 이번에 읽은 문서에서 어긋난 줄은 다음과 같습니다.
+
+| 대상 | 읽은 문서 | 어긋나는 점 |
+| --- | --- | --- |
+| 압축 줄 이름 | Siemon 두 줄 모두 Crush Short Term | 2200과 1100 N/100 mm, 장기 줄이 어느 쪽인지 없음 |
+| 압축 길이 단위 | YOFC 범용(Maxeta 사본) 500 N, 10분 | 판 길이 또는 길이 단위가 없음 |
+| 압축 시간 | Prysmian E19 2,200 N/10cm | E20은 1분, E19는 시간 없음 |
+| 충격 1 J | Prysmian Sirocco HD R=300 mm | TV00695·TC05017·YOFC 범용은 12.5 mm |
+| 충격 반지름 | Prysmian E19, E20, Siemon | 반지름과 횟수 없음 |
+| 비틀림 각도 표기 | Belden 180° | 다른 문서는 ±180° |
+| 비틀림 길이 | Prysmian E19, E20, D10e ±1회전 | 시료 길이 없음, D10e에만 39 N 각주 |
+| 문서 번호 표기 | Prysmian 2020년 1·2월 사양서 60794-1-2-E3 | 2020년 10월 이후 사양서 60794-1-21-E3 |
+| 합격 기준 | Belden 충격 | 숫자 없이 규격 이름만 |
+
+이번 자료의 한계도 있습니다. 읽은 문서는 제조사·공급사 사양서와 안내서, 표준 소개 페이지와 표준 미리보기 26건입니다. IEC 60794-1-21, IEC 60794-1-2, 새 단일 주제 문서(1-103, 1-104, 1-107)와 FOTP-41·FOTP-25·FOTP-85, ICEA S-87-640 본문은 읽지 못했습니다. Corning 규격서는 직접 열리지 않아 인용하지 않았고, Paragon, CablesCom 카탈로그, ITU-T L.100도 본문을 읽지 못해 근거에서 뺐습니다. 1998년 Lightwave 기사는 오래된 한 제조사의 설명이어서 현재 규격 숫자로 쓰지 않았습니다. 사양서 숫자의 의미 차이는 제조사에 문의하지 않고 인쇄된 대로 적었으며, 계산은 DMS 계산이고 실제 케이블을 시험한 것이 아닙니다.
+
+## 업무 점검표
+
+- 압축, 충격, 비틀림 줄마다 시험 방법의 번호와 문서 이름, 판본 연도를 적었습니까?
+
+- 압축 하중을 100 mm당 뉴턴으로 바꾸고 하중 시간과 시험 위치 수를 적었습니까?
+
+- 충격의 에너지, 타격면 반지름, 횟수, 위치 간격을 적었고 빠진 항목은 빈 칸으로 표시했습니까?
+
+- 비틀림의 각도, 시료 길이, 미터당 각도, 하중, 횟수를 적었습니까?
+
+- 합격 기준의 한도와 파장, 측정 시점(시험 중, 시험 뒤, 하중 해제 전)을 적고 같은 조건의 줄끼리만 대조했습니까?
+
+## 확인 문제와 정답
+
+### 1. 한 사양서는 압축을 설치 시 15 kN/m라고 적고, 다른 사양서는 1,500 N/100 mm, 1분이라고 적습니다. 같은 시험입니까?
+
+정답·해설: 하중 숫자는 같지만 같은 시험이라고 적지 않습니다. 15 kN/m는 15,000 N을 1,000 mm로 나눈 값이어서 100 mm당 1,500 N과 같습니다(DMS 계산). 앞 문서는 하중 시간과 감쇠 한도, 측정 시점이 같은 줄에 없으므로 이 항목들을 확인하기 전에는 시험 조건이 같다고 하지 않습니다.
+
+### 2. 두 사양서가 모두 충격 1 J, 3회를 적습니다. 한 문서는 반지름 300 mm, 다른 문서는 12.5 mm입니다. 같은 시험입니까?
+
+정답·해설: 같은 시험이 아닙니다. 에너지와 횟수가 같아도 타격면 반지름이 다르면 시험 조건이 다릅니다. 두 문서를 한 줄로 합치지 않고 반지름을 함께 옮겨 표시합니다. 어느 쪽이 더 가혹한지는 이 교안이 판정하지 않으며 제품군 규격의 요구와 대조해 판단합니다.
+
+### 3. 한 문서는 비틀림을 ±360°, 2 m, 다른 문서는 ±180°, 1 m로 적습니다. 길이당 비틀림은 같습니까? 같은 사양이라고 볼 수 있습니까?
+
+정답·해설: 길이당 비틀림은 둘 다 미터당 180°로 같습니다(DMS 계산). 그러나 시료 길이, 하중, 횟수가 다르므로 같은 사양이라고 적지 않습니다. ±180°, 2 m는 미터당 90°이므로 둘과 다릅니다. 하중과 횟수가 적히지 않은 줄은 빈 칸으로 두고 같은 조건의 줄끼리만 대조합니다.
+
+## 출처와 판본
+
+- [Prysmian: Sirocco HD outdoor microduct cable with 200 um fibres, datasheet GB00 (96-552 fibres) (2026-12-02(검색 정보상))](https://datasheet.prysmian.com/pdf/datasheet/en-GB/443131/GB00_SiroccoHD) · 압축 500 N/100 mm 1분, 충격 1 J 3회 R=300 mm, 비틀림 ±360° 2 m, 한도 0.05 dB
+
+- [Reichle & De-Massari (R&M): Data sheet gel-free central loose tube cable 3.0 kN B2ca, CLT-dry K (2025-11-10)](https://www.rdm.com/wp-content/uploads/2025/05/DSH.EN_CLT-dry_K-UTd1GF30k.B2ca_v.ib.1.1.pdf) · 압축 E3A 장기 2000(해제 전)·단기 3000 N/100 mm(시험 뒤), 충격 3 Nm 3회 R=300 mm, 비틀림 1 m ±180° 10회
+
+- [Prysmian: Product datasheet TC09421-en version 2 (tube cable, 13.5 mm) (2024-12-12)](https://ro.prysmian.com/sites/ro.prysmian.com/files/media/documents/Product%20datasheet%20-%20TC09421-en%20v2.pdf) · 압축 E3A 2000 N/100 mm 10분 되돌림, 충격 5 J 3회 R=300 mm, 비틀림 ±180° 2 m 100 N 5회, 단일 모드 1550 nm 값
+
+- [Prysmian (Draka): E19 UC FIBRE I/O CT CST LSHF-FR B2ca 3.0kN datasheet (2026-12-03)](https://datasheet.prysmiangroup.com/pdf/datasheet/en/239108) · 압축 2,200 N/10cm, 충격 30 N·m, 비틀림 ±1회전 5회, 시간·반지름·횟수·길이 없음
+
+- [Prysmian (Draka): E20 UC FIBRE I/O CT LSHF-FR Dca 3.0kN datasheet (2026-08-28(검색 정보상))](https://datasheet.prysmiangroup.com/pdf/datasheet/en/239116) · 압축 3,500 N/10cm(1분, 되돌림), 충격 20 N·m, 비틀림 ±1회전 5회
+
+- [Prysmian (Draka): D10e UC FIBRE I T LSHF-FR B2ca ES9 2.0 zipcord datasheet (2023-08-16(검색 정보상))](https://uk.prysmian.com/sites/uk.prysmian.com/files/media/documents/de10-d10e.pdf) · 압축 500 N/10cm, 충격 1 N·m, 비틀림 ±1회전 5회와 39 N 추 각주
+
+- [Siemon: Spec sheet single armor single jacket gel-free fibre optic cable 6F-72F (2021-07-12(검색 정보상))](https://files.siemon.com/en/specsheet/siemon-single-armor-single-jacket-all-dry-cable_spec-sheet.pdf) · 압축 2200·1100 N/100mm 두 줄 모두 Crush Short Term, 충격 10 Nm, 비틀림 ±180° 길이 없음
+
+- [Comtec: Technical data sheet optical fibre cable air blown GCYFTY-ABF 24-288C (2021-07-20(검색 정보상))](https://comtec-sol.com/downloads/CM-GCYFTY_ABF_Optic_Cable_%2824%7E288C%29.pdf) · 압축 500 N/100 mm 1분 이상, 충격 1 Nm 3지점 각 1회 300 mm, 비틀림 1 m 50 N ±180° 10회, 한도 0.1 dB 시험 중·뒤
+
+- [Belden: GPRJF20 technical data sheet (120 fibre outdoor loose tube) (2026-11-12(개정일))](https://catalog.belden.com/techdata/EN/GPRJF20_techdata.pdf) · 압축 설치 15 kN/m·운용 7.5 kN/m, 충격 줄 숫자 없음, 비틀림 180° 2 m 10회
+
+- [Belden: GBCUF96 technical data sheet (96 fibre armoured) (2026-11-12(개정일))](https://catalog.belden.com/techdata/EN/GBCUF96_techdata.pdf) · 압축 설치 22 kN/m·운용 11 kN/m, 충격 줄 숫자 없음
+
+- [Belden: GCRUC844 technical data sheet (144 fibre universal) (2026-11-12(개정일))](https://catalog.belden.com/techdata/EN/GCRUC844_techdata.pdf) · 압축 15·7.5 kN/m, 충격 숫자 없음, 비틀림 180° 2 m 10회
+
+- [Prysmian: TV00695-EN FTTH indoor drop cable 2-24 fibres (2020-10-02)](https://se.prysmian.com/sites/default/files/atoms/files/TV00695-EN.pdf) · 압축 500 N/100 mm 1분·300 N/100 mm 5분, 충격 1 Nm 3회 r=12.5 mm, 비틀림 2 m 20 N ±180° 10회, 0.15 dB
+
+- [YOFC (via Energitel): Optical fibre cable technical specification duct cable GYFS-12/24 OM4 version V1.0 (2026-09-24)](https://energiteltelecom.com/wp-content/uploads/20260924-YOFC-Technical-Specification-Duct-Cable-GYFS-1224OM4-By-Cultom.pdf) · 압축 2200 N/100 mm 1분, 충격 10 J 3지점 각 1회 R=300 mm, 비틀림 1 m 150 N ±180° 10회, 0.4 dB
+
+- [YOFC (via RADD Network): Data sheet toneable round drop cable GYFXJY-1,2B6a1+24AWG V1.0 (2022-01-13(파일명))](https://raddnetwork.com/wp-content/uploads/2023/05/round-drop-toneable-1-2f-yofc-data-sheet-toneable-roud-drop-cable-gyfxjy-1_2b6a124awg-20220113.pdf) · ICEA S-110-717: 50 N/cm 10분·100 N/cm 1분, 충격 2.94 N·m 이상 2회 3곳 150 mm, 비틀림 시료 2.0 m 이하 10회, 1550 nm 0.4 dB
+
+- [YOFC (via Maxeta): Datablad 65012104 universal cable GJYFXHP-4,12B6a1 (2023(저작권 표기))](https://maxeta.no/wp-content/uploads/2026/02/65012104-Datablad.pdf) · 압축 500 N 10분 길이 단위 없음, 충격 1 J 망치 반지름 12.5 mm 3회, 0.05 dB
+
+- [Prysmian: JN-TRX version 3 microcable 4-6 fibres (2021-02-12)](https://se.prysmian.com/sites/default/files/atoms/files/JN-TRX.pdf) · 압축 500 N/100 mm 1분, 충격 3 J 3회 R=300 mm, 비틀림 1 m ±180° 10회
+
+- [Prysmian: TC05017-en cable datasheet 2.5 mm (2020-01-17)](https://se.prysmian.com/sites/default/files/atoms/files/TC05017-EN.pdf) · 압축 300 N/100 mm 3×500 mm 간격, 충격 1 Nm 3회 r=12.5 mm, 비틀림 ±360° 100 N 20회 2 m, 60794-1-2-E3 표기
+
+- [Prysmian Australia: F2-144 LTHN high strength direct burial cable datasheet (2020-11-23)](https://australia.prysmian.com/sites/australia.prysmian.com/files/media/documents/F2-144___LTHN_HSe.pdf) · 최대 압축 단기 6.0·장기 3.0 kN/100 mm, 충격 20 J 모루 반지름 300 mm, 비틀림 1 m ±180° 10회
+
+- [Prysmian: TV04123-en Sirocco HD up to 288 fibres G.657A2 200 um (2020-02-21)](https://www.prysmian.com/sites/default/files/business_markets/markets/downloads/datasheets/TV04123-en%20E0%20%20up%20to%20288%20G.657A2%20200microns%20Sirocco%20HD.pdf) · 압축 1000 N/100 mm 최대 5분, 충격 2 J 3회 R=300 mm 0.1 dB, 비틀림 ±180° 2 m 100 N, 60794-1-2-E3 표기
+
+- [Focabex (Prysmian Flextube sheets): Micro duct optical cable central tube and Flextube TDS9105 datasheets (2025-03-09(검색 정보상, Flextube 2014-04-08))](https://focabex.com/wp-content/uploads/2025/07/MICRODUCT-FOC.pdf) · 압축 1500 N/100 mm 단기, 충격 5 N m R=200 mm 3지점과 5 J 5회 R=300 mm, 비틀림 1 m 200 N ±180° 3회
+
+- [Hexatronic: Microduct 7/3.5 mm TWD datasheet MPB30284 (2023-10-10)](https://www.hexatronic.com/hubfs/datasheets/28701-MPB30284+_en_Hexatronic.pdf) · 마이크로덕트(케이블 아님): 시험 방법 E3·E4와 Crush [N/100 mm]·Impact [J] 열 확인, 주장 근거로 쓰지 않음
+
+- [YOFC: iCONEC outdoor fibre optic cables iCONEC-OCTNZ product page (2026(저작권 표기))](https://en.yofc.com/view/2998.html) · 표 제목 Crush resistance for long/short term (N/100mm) 확인, 숫자 주장에는 쓰지 않음
+
+- [IEC (SIST preview): IEC 60794-3-70:2021 outdoor cables family specification for rapid/multiple deployment, preview (2021-04(Edition 2.0))](https://preview.sist.si/sist-preview/102782/5eab51d93b014d388a5b9da0f3126e79/IEC-60794-3-70-2021.pdf) · 6.5 압축 판/판 8 000 N 1분, 6.6 충격 22 J R=300 mm 3곳 500 mm 이상, 6.9 비틀림 길이 125×d 10회, 다른 값은 합의
+
+- [IEC: IEC 60794-1-104:2024 impact method E4 (IEC webstore page) (2024-05-03)](https://webstore.iec.ch/en/publication/82734) · IEC 60794-1-21:2015를 일부 대체하며 1-21:2015는 철회 예정, 안정 기한 2030
+
+- [Lightwave Online (T. Rhyne, Siecor): Understanding and specifying crush performance for optical-fiber cables (1998-12-01)](https://www.lightwaveonline.com/fttx/cables-enclosures/article/16655746/understanding-and-specifying-crush-performance-for-optical-fiber-cables) · FOTP-41 판 10 cm, 하중·속도·시간·광섬유 수·감쇠 측정은 사용자에게 남김, 하중 중·해제 뒤 측정, 매설 실험 최대 33·평균 26 N/cm
+
+- [TTI Fiber: IEC 60794 fiber optic cable standard guide (2026-12-24(갱신))](https://www.ttifiber.com/blog/standards-certifications/iec-60794-cable-standards-guide) · 이차 해설: E1→60794-1-101:2024, E4→1-104:2024, E7→1-107:2025, E3A·E3B→1-103 초안, 시험 방법은 합격 기준을 정하지 않음
+
+## 다음에 볼 교안
+
+- [옥외 루즈튜브 광케이블 사양서 판독](/education/optical-training/outdoor-loose-tube-cable-datasheet-tensile-load-bend-radius-installation-temperature-readout)
+
+- [FTTH 드롭 케이블 사양서 판독](/education/optical-training/ftth-drop-cable-datasheet-short-long-term-tensile-bend-radius-span-readout)
+
+- [광통신 현장 교육 과정 안내](/education/optical-training)
