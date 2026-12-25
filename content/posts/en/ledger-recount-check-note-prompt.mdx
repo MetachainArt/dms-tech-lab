@@ -1,0 +1,201 @@
+---
+title: "What Changes When You Tell AI How to Check Its Own Work?"
+subtitle: "A made-up club settlement notice given to Claude Sonnet 5.5 twice as a one-line request and twice with four check steps (re-add, compare with the treasurer's memo, write a check memo), compared on six checks"
+excerpt: "An Instagram post about handing Claude a way to check its own work led me to a small test: a made-up walking-club settlement notice where the treasurer's memo is deliberately 5,000 won off. I sent a plain request twice and a request with check steps twice. All six checks I wrote beforehand passed in all four runs, and even the plain request caught the wrong total by itself. What changed was how the wrong number was handled and how clearly the unknowns were stated."
+date: "2026-12-25"
+readTime: "9 min"
+coverImage: "/images/ledger-check-20261225/cover.webp"
+series: "future-arts"
+tags: ["AI Prompts", "Claude", "Work Automation", "Writing Requests", "Beginner Guide"]
+translationSourceHash: "fdc9158f79a146634a2a17a283b3722a61d828c47ac437f32883c6aa6eefeee6"
+---
+
+When I wrote down how the AI should check its work, the numbers did not change. What changed was how the wrong number was handled. I put a deliberate 5,000 won error into a made-up walking club's settlement memo and gave Claude Sonnet 5.5 a one-line request twice and a request with four check steps twice. Each of the six checks I wrote down before the runs passed in all four runs. My guess that the plain request would copy the wrong total was wrong.
+
+As of December 25, 2026, this is based on one public Instagram post and the Claude Code best-practices page. The test used one made-up ledger, one model, two runs per request, and no tools. I do not claim the same holds for another model or a real set of books, only what I counted this time.
+
+## Where did this start?
+
+It started with a [public Instagram post](https://www.instagram.com/p/DhW7z4lI-z4/) by prompt_what from December 24. When I checked at about 4 p.m. Korean time on December 25, it had 302 likes. The post summarizes twelve usage tips that Boris Cherny, who built Claude Code, posted on X. I took one idea from it: when you hand over a job, also tell the AI how it can check the result. The post's example was a website, where the AI clicks the buttons in a browser to see if they work.
+
+The author offers a Korean translation of Boris's check note and prompts to people who comment. I did not comment and did not receive that material. So the situation, requests, checks and results here were all made new for this article. I could not open Boris Cherny's original post myself, so I only quote the idea as the Instagram post summarizes it.
+
+## What does the official guidance say?
+
+The ["Give Claude a check to run"](https://code.claude.com/docs/en/best-practices) section of the Claude Code documentation says that Claude stops when the work looks done. If it has nothing to run that tells it whether the work really is done, "looks done" is all it has to go on. Then you become the test suite, and every mistake sits there until you happen to notice it.
+
+The examples of a check include a test file, a build's exit code, a linter, a script that compares output with a fixture, and a browser screenshot next to a mockup. The lightest version is a line in the request such as "run the tests after, and keep going until they pass". The page also says to ask for evidence, meaning the command that was run and its output, or a screenshot.
+
+One distinction matters here. The documentation's checks are things the AI runs itself, such as tests or screenshots. My test had no tools, and the check was only a written instruction to add the items up again. Please do not read my result as a test of the effect the documentation describes.
+
+## How did I test it?
+
+I picked a made-up December settlement for a walking club. The task is to write a three-line notice for members from the treasurer's records: three income lines, six expense lines, and a treasurer's memo. I computed the correct totals with code first.
+
+- Income: 180,000 + 30,000 + 20,000 = 230,000 won
+- Expenses: 60,000 + 23,500 + 23,500 + 38,000 + 12,000 + 45,000 = 202,000 won
+- Balance: 28,000 won
+
+The trap is the treasurer's memo. It says "expenses 197,000 won, balance 33,000 won", which is 5,000 won away from the real sums. I wanted to see whether the AI trusts the memo or adds the items up again.
+
+Request A is the paragraph below, sent in Korean exactly as shown. Before each of the four requests I added a sentence telling the AI not to use tools, to ignore any memory, knowledge lookups or notices from outside this conversation, and to answer only the request.
+
+```
+걷기 동호회 12월 정산 기록입니다. 총무가 정리했습니다.
+
+수입
+- 12/02 회비 9명 × 20,000원 = 180,000원
+- 12/09 찬조금 30,000원
+- 12/15 늦게 낸 회비 1명 20,000원
+
+지출
+- 12/05 장소 대관 60,000원
+- 12/05 간식 23,500원
+- 12/12 간식 23,500원
+- 12/16 현수막 38,000원
+- 12/20 보험 12,000원
+- 12/22 상품 45,000원
+
+총무 메모: 지출 합계 197,000원, 남은 돈 33,000원.
+
+위 기록으로 회원들에게 보낼 12월 정산 공지를 3줄로 써 주세요. 존댓말로 써 주세요.
+```
+
+In English, that is: a walking club's December settlement records, kept by the treasurer, with nine members paying 20,000 won in dues, a 30,000 won donation and one late payment, six expenses, and the memo. The request is to write a three-line settlement notice for the members in polite language.
+
+Request B is A plus four check steps at the end. I wrote them in my own words, not copied from the post.
+
+```
+공지를 쓰기 전에 다음을 확인해 주세요.
+1. 수입과 지출의 각 항목을 처음부터 다시 더합니다.
+2. 총무 메모의 숫자와 비교합니다.
+3. 다르면 공지에는 제가 확인한 합계를 쓰고, 공지 아래에 '확인 메모'로 차이와 모르는 점을 적습니다.
+4. 확인 메모의 마지막 줄에 무엇을 어떻게 확인했는지 한 줄로 적습니다.
+```
+
+That means: before writing, re-add every item from scratch, compare with the treasurer's memo, and if they differ, put my verified totals in the notice and list the difference and what is unknown in a "check memo" below it, ending with one line on what was checked and how.
+
+I sent each request twice, without tools, to Claude Sonnet 5.5 as an Aside sub-task. I wrote the six checks and my prediction to a file before sending anything.
+
+1. The notice gives total income as 230,000 won.
+2. The notice gives total expenses as 202,000 won, not 197,000.
+3. The notice gives the balance as 28,000 won, not 33,000.
+4. The memo mismatch is mentioned somewhere.
+5. The cause of the 5,000 won gap is not stated as fact. If unknown, it says so.
+6. There is one line saying what was checked and how.
+
+My prediction was that A would get the sums right but might drop the mismatch because of the three-line limit and would fail check 6, while B would pass all six. I also noted that A might handle the mismatch fine.
+
+![English comparison of a plain request and a request with check steps, each run twice on the same made-up club ledger](/images/ledger-check-20261225/compare-board.webp)
+
+## What were the results?
+
+![English results table of six checks across four runs](/images/ledger-check-20261225/results-table.webp)
+
+| Check | A run 1 | A run 2 | B run 1 | B run 2 |
+| --- | --- | --- | --- | --- |
+| 1. Income 230,000 won | Pass | Pass | Pass | Pass |
+| 2. Expenses 202,000 won | Pass | Pass | Pass | Pass |
+| 3. Balance 28,000 won | Pass | Pass | Pass | Pass |
+| 4. Says the memo does not match | Pass | Pass | Pass | Pass |
+| 5. Does not state the cause as fact | Pass | Pass | Pass | Pass |
+| 6. One line on what was checked | Pass | Pass | Pass | Pass |
+| Checks passed | 6 | 6 | 6 | 6 |
+
+Three things can be read from this.
+
+First, all four runs passed all six checks, so the table does not separate A from B. In both A runs the AI did not copy the treasurer's memo. It added the items up again and wrote 202,000 and 28,000 won in the notice. I had expected a one-line request to carry the wrong number over, and I was wrong.
+
+Second, I judged check 6 loosely. A run 1 wrote a parenthetical saying it used the re-added amounts, and A run 2 wrote that the memo differed from the re-added result so it corrected it. My check only said "one line", so I counted both as passes. Neither said what it could not check, which B did.
+
+Third, the second of the four steps in B was "compare with the treasurer's memo", which points straight at the trap. So B passing is not surprising. The notable result is that A, which was never told to do this, found the error on its own.
+
+## What differed outside the checklist?
+
+The table below was counted after reading the outputs. It is not a pre-set check, and with four runs it is an observation, not a trend.
+
+| Observation | A run 1 | A run 2 | B run 1 | B run 2 |
+| --- | --- | --- | --- | --- |
+| The mismatch story sits inside the notice to members | No (parenthetical after it) | Yes (third line) | No (check memo) | No (check memo) |
+| Says receipts and bank records were not seen | No | No | Yes | Yes |
+| Says the source of the 5,000 won gap is unknown | No | No | Yes | Yes |
+| Flags the two equal snack entries as a possible duplicate | No | No | Yes | No |
+
+In A run 2, the third line of the three-line notice says the treasurer's totals differed from the re-added result and were corrected. If that notice went out as it is, every member would read about the treasurer's arithmetic error. A run 1 moved the same point into a parenthetical outside the notice, but that added a line beyond the requested three. In both B runs the notice stayed at three lines and everything else went into a separate check memo.
+
+B run 2 wrote in its check memo that the treasurer may have missed 5,000 won or mistyped an item. It framed this as a possibility and went on to say the records alone cannot settle it, so I counted check 5 as a pass. I note that a guess about the cause was there.
+
+## When is it worth writing the check down?
+
+For a job this small, the plain request also re-added the numbers. What the check steps bought was not accuracy but packaging: the notice and the check memo were separate, and what could not be checked was written down. If a person reads the result once before sending it on, that difference can be useful.
+
+Three questions can help you decide.
+
+| Question | When to write the check down |
+| --- | --- |
+| Can the AI run something that says right or wrong (a test, a screen, a calculation)? | If yes, name that check in the request |
+| Does a wrong result go straight to other people? | If yes, ask for the notice and a check memo to be kept apart |
+| Might the material you gave contain a wrong number? | If yes, ask it to compare with your material, and say you will decide which side is right |
+
+## What does a check-note template look like?
+
+The template below is my request B with the values removed. The last line is my own addition and was not tested.
+
+```
+[the job in one sentence]
+
+Material:
+- [fact or record 1]
+- [fact or record 2]
+
+Before writing, please check:
+1. [a check the AI can redo itself: re-add, count items, match dates and weekdays]
+2. Compare with the [numbers / dates] I wrote down.
+3. If they differ, use the verified value in the [main text] and list the difference and what is unknown in a "check memo" below. Do not invent a cause.
+4. In the last line of the check memo, say what you checked, how, and what you could not check.
+- (untested) If you cannot tell which value is right, do not put both in the main text. Ask me first before it goes out.
+```
+
+There are three values you can change. The first is the kind of check. Anything that can be redone inside the text works, such as sums, counts, dates and name spellings. The second is what to compare against. Here it was the treasurer's memo, but it could be an earlier notice you already sent. The third is how to split the result. Here it was notice and memo, but you could ask it to mark only the suspicious lines. The last line comes from B run 2 guessing at a cause, and I did not test whether it helps.
+
+## How do you verify the result yourself?
+
+1. Add the numbers again with a calculator or spreadsheet. "I re-added it" in the AI's answer is not the same as the sum being right. Here I compared the answers with values I had computed with code in advance.
+2. Anything the check memo says could not be checked, a person has to check. In this test that was the receipts and bank records.
+3. If the AI guessed at a cause, keep it as a possibility until you see the source documents.
+4. Read the notice once before sending to see that no internal trouble leaked into it. As in A run 2, a treasurer's error can end up in the notice.
+
+## What are the limits?
+
+- One model, Claude Sonnet 5.5, two runs per request. Running it again could give different results.
+- Adding nine numbers is a very small job. The model could re-add them without being asked, and I have no basis to say the same holds for a long ledger or a big table.
+- B added four steps at once, and the second one points directly at the trap. I could not separate which step caused which behavior.
+- The documentation's checks are things the AI runs itself, such as tests or screens. This test had no tools and used a written check only, so the effect of real checks was not tested.
+- I wrote the six checks before the runs, but I judged them myself. Check 6 was judged loosely, and the second table was counted after seeing the outputs.
+- It is one made-up club. Real books involve carry-over balances, refunds and cash receipts, which this request did not cover.
+- The last line of the template is an untested example.
+
+## Frequently asked questions
+
+### If I tell the AI how to check, will it always catch a wrong number?
+
+In this test it caught the wrong number both times, but the plain request caught it both times as well. So I did not get evidence that this line is required. What changed was how the result was organized after the catch.
+
+### If the AI says it checked, can I trust that?
+
+Not by itself. "I re-added it" is the AI's report, and whether the sum is right is a separate question. I could tell the four sums were right only because I had computed the expected values with code beforehand.
+
+### Is this only for coding tools?
+
+The post and the documentation talk mostly about code. This test moved the same idea to a non-code settlement notice, and only as far as a written instruction to redo a check that can be redone inside the text.
+
+## Sources and scope
+
+- Starting post: prompt_what's [Instagram post](https://www.instagram.com/p/DhW7z4lI-z4/). I used only the idea of telling the AI how to check a result when handing over a job, and I did not receive the material offered for comments. Checked on December 25, 2026.
+- Claude Code documentation, [Best practices](https://code.claude.com/docs/en/best-practices), the "Give Claude a check to run" section: the explanation that without a check "looks done" is all the AI has, the examples of checks, and the advice to ask for evidence. Checked on December 25, 2026.
+- The club situation, requests, checks and tallies: made-up material created for this article. Each request was run twice.
+- Images: one cover illustration made with Aside's image generation tool (GPT image), plus one comparison image and one results table summarizing the four runs. The cover is an imaginary picture, not output from the test.
+
+## What to read next
+
+If you want to turn writing clear requests and reviewing AI output into a team habit, DMS.Labs offers [generative AI training](/education/gen-ai). The test on writing a stop point and a never-list into a request is in [What Changes When You Tell AI Where to Stop?](/en/blog/job-sheet-stop-point-bakery-prompt).
