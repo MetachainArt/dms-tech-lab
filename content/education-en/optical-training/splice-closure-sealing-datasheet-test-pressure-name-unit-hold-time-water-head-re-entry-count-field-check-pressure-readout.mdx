@@ -1,0 +1,217 @@
+---
+title: "Reading Splice Closure Sealing Datasheets: Test Pressure Name and Unit, Hold Time, Water Head, Re-entry Count, Field Check Pressure"
+date: "2026-12-26"
+desc: "A 10-minute lesson on what a pressure number on a splice closure sealing datasheet really is: a test overpressure or a field check limit, how 40 kPa and 5 psi are copied on one unit, how a 15-minute bubble test differs from a 12-hour pressure decay test, how IP68 differs from a 5 m or 6 m water head, and under which conditions a count of 5 or 10 re-entries is counted. It compares CommScope, HellermannTyton, Ztong, TEC 87080:2025, 3M, PLP, Panduit, ELPA and Prysmian documents with IEC 61300-2-38, 2-33 and 61753 previews and shows the order for copying a datasheet."
+coverImage: "/images/education/optical-training/splice-closure-sealing-datasheet-test-pressure-name-unit-hold-time-water-head-re-entry-count-field-check-pressure-readout/cover.svg"
+readTime: "10 min"
+lang: "en"
+---
+
+A splice closure sealing datasheet prints several pressure numbers, and they are not the same kind of pressure. In the documents read for this lesson the test overpressure appears as 20 kPa, 40 kPa, 60 kPa, 100 kPa, 0.5 kg/cm² and 1.5 kg/cm², while the limit for a field soap-water check appears as 5 psi or 10 psi. Hold time splits into 15 minutes of bubble watching, 12 hours or 24 hours of pressure decay and 7 days of immersion, water head into 5 m and 6 m, and re-entries into 5, 10 and lines with no number at all. When you copy a datasheet, write down the name and unit of each pressure, the method (bubbles or pressure decay) and its time, the water head and whether the closure was pressurised, and the re-entry count with the conditions between re-entries, and compare only rows that share the same conditions.
+
+Based on public documents checked on 26 December 2026.
+
+## Learning objectives
+
+- Sort each pressure number into a test overpressure, a field check limit or a starting pressure for a decay test, and copy it with a kPa conversion.
+
+- Record the time and acceptance limit of the bubble test and the pressure decay test, the water head and whether it was pressurised, and the re-entry count with the temperature conditions in between.
+
+- Keep an IP68 mark and a standard number separate from the conditions in a test report, and leave anything not printed as a blank.
+
+## What kind of pressure is each number on a sealing datasheet?
+
+Decide first which of three kinds a pressure number is, then convert it to kPa. The three kinds are the overpressure used in a qualification test, the maximum pressure for a field check with soap water after installation, and the starting pressure of a decay test in which air is trapped and the drop is read. This split is DMS's reading of the documents; the documents do not define three names.
+
+Field checks are printed as limits. The PLP COYOTE RUNT installation guide (2002) gives 5 psi (34.5 kPa) as the maximum and warns that the closure volume is small, the pressure rises very quickly, and going above 5 psi may rupture the closure and injure the installer. The CommScope FOSC 450 BS instruction says not to flash test above 5 psi and to release the pressure afterwards, and the FOSC 450 A II instruction says to flash test to 5 psi and soap the seals. The 3M 2178-L/S series instructions (April 2010) and the PLP COYOTE instruction (2004) give 10 psi as the maximum. These lines are limits not to exceed, not target pressures and not acceptance criteria. It is the same reading as in the 7 October lesson on the [dome closure seal check](/en/education/optical-training/dome-closure-seal-flash-test), where the 10 psi in a Panduit instruction is a ceiling and the hold time is not in the document.
+
+Test pressures are printed with a tolerance. The CommScope FOSC Modular performance specification (RUD 5598 A, October 2021) gives 40 kPa with a 2 kPa tolerance as the sealing acceptance condition, and 20 kPa for the re-entry and temperature cycle tests of categories A and G and 40 kPa for category S in the same document. One document therefore carries both 20 kPa and 40 kPa. The HellermannTyton dome closure datasheet and the Ztong GJS-III-6001 specification print 40 kPa with 2 kPa tolerance, and the FOSC manual SFO-SCLV-220 hosted by ELPA prints 100 kPa with 5 kPa tolerance for sealing and 60 kPa with 5 kPa tolerance for the temperature cycle. The Indian TEC 87080:2025 prints 1.5 Kg/sq. cm for gas tightness and 0.5 Kg/sq. cm for the impact, static load and environmental cycle tests. Reading kg as kgf, 1.5 kgf/cm² is about 147 kPa and 0.5 kgf/cm² about 49 kPa (DMS calculation; reading kg as kgf is a DMS interpretation).
+
+The recommended severity table in the IEC 61300-2-38:2023 preview splits by category. Indoor (C), outdoor aerial (A) and outdoor ground level (G) use 20 kPa, and outdoor subterranean (S) uses 40 kPa; the bubble test lasts at least 15 minutes and the maximum pressure loss for the decay method is 2 kPa. The same preview gives 40 kPa as the preferred test overpressure for unpressurised systems and 98 kPa for pressurised systems. The IEC 61753-111-08:2021 summary (performance standard for ground category closures) says sealing tests are done at 20 kPa overpressure. A bare 40 kPa therefore does not tell you which category the test belongs to, and it is not merged into a row with 20 kPa.
+
+| Document | Line read | Name and kPa conversion |
+| --- | --- | --- |
+| CommScope FOSC Modular RUD 5598 A | Sealing criterion 40 kPa, A and G re-entry 20 kPa, S re-entry 40 kPa | Test overpressure 40, 20, 40 kPa |
+| HellermannTyton dome closure datasheet | 40 kPa, tolerance 2 kPa | Test overpressure 40 kPa |
+| Ztong GJS-III-6001 | 40 kPa, tolerance 2 kPa | Test overpressure 40 kPa |
+| ELPA SFO-SCLV-220 manual | Sealing 100 kPa, temperature cycle 60 kPa | Test overpressure 100, 60 kPa |
+| TEC 87080:2025 | Gas tightness 1.5, impact, static load and environmental cycle 0.5 Kg/sq. cm | Test overpressure about 147, 49 kPa (DMS calculation) |
+| IEC 61300-2-38:2023 Table 1 | C, A, G 20 kPa, S 40 kPa, pressurised systems 98 kPa | Recommended severity |
+| PLP RUNT, FOSC 450 BS and A II | 5 psi | Field check limit 34.5 kPa (DMS calculation) |
+| 3M 2178-L/S, PLP COYOTE | 10 psi | Field check limit 68.9 kPa (DMS calculation) |
+| Panduit specification sheet (April 2026) | Flash test valve 5 psi (40 kPa) | The two printed numbers do not match |
+
+![Bar chart of the pressures printed in sealing datasheets, converted to kPa and split into test overpressures and field check limits](/images/education/optical-training/splice-closure-sealing-datasheet-test-pressure-name-unit-hold-time-water-head-re-entry-count-field-check-pressure-readout/bars-en.svg)
+
+- The bars are DMS calculations of datasheet pressures in kPa, not test values
+
+- Dark bars are test overpressures and light bars are field check limits, and neither is an acceptance criterion for the other
+
+- Bars of equal length are not merged into one row if the test method and time differ
+
+Unit notation also disagrees. One psi is about 6.895 kPa, so 5 psi is 34.5 kPa and 10 psi is 68.9 kPa, and the 5 psi (34.5 kPa) printed in the PLP RUNT guide is a consistent pair. The Panduit sheet prints 5 psi next to 40 kPa, but 40 kPa is about 5.8 psi, so the two numbers are not the same pressure. The 3M instruction pairs 10 psi with 0.67 bar, which converts to about 0.69 bar (DMS calculation). The document alone does not say which is right, so copy the numbers as printed and mark the row.
+
+## How do the bubble test and the pressure decay test differ in time and acceptance?
+
+The bubble test pressurises the closure, submerges it and watches for bubbles for about 15 minutes, and the decay test traps the pressure and reads the difference between the first and last readings. The IEC 61300-2-38:2023 preview calls them method A (bubbles) and method B (pressure decay), says method A suits a check right after installation or after a performance test, and says method B is used to read the pressure before and after a mechanical test at a specified temperature. It also notes that in the field the check is usually done with soap water.
+
+The time in method B differs between documents. The CommScope specification allows less than 12 hours between the first and last reading with a pressure difference of 2 kPa or less, preconditions the sample at the test temperature for at least 4 hours, and asks for readings at the same atmospheric conditions or a correction with the pressure, volume and temperature relation. The Ztong specification also gives 12 hours and 2 kPa or less. The IEC 61300-2-38:2023 preview, on the other hand, says atmospheric pressure changes with time and that the test should not exceed 2 hours between the first and last reading unless the change is compensated for. Whether that sentence carried the same number in the 2006 edition is not known, because the 2006 edition was not read; only the fact that the CommScope specification lists IEC 61300-2-38 (2006) in its references was confirmed. Do not merge 2 hours and 12 hours into one row, and write down which edition a specification points to.
+
+The shape of the criterion also differs. HellermannTyton preconditions for 2 hours at room temperature before the bubble test and for at least 4 hours at the test temperature and pressure before the decay test, and prints a gauge resolution of 0.1 kPa. The ELPA manual pressurises to 100 kPa, immerses for 15 minutes and then watches for 24 hours with no pressure change. TEC allows a pressure fall of less than 0.05 kg/cm² in 24 hours, which is about 4.9 kPa or about 3.3 % of 1.5 kg/cm² (DMS calculation). The 2 kPa in the CommScope specification is 5 % of 40 kPa (DMS calculation). A smaller number is not automatically stricter; read it as a percentage of the test pressure, and this lesson does not rank which is stricter.
+
+| Document | Bubble test (method A) | Pressure decay test (method B) |
+| --- | --- | --- |
+| CommScope RUD 5598 A | 40 kPa, 15 min, no continuous bubbles | Less than 12 h, 2 kPa or less, 4 h or more preconditioning |
+| HellermannTyton | 40 kPa, 15 min, 2 h preconditioning | Less than 2 kPa, 4 h preconditioning, resolution 0.1 kPa |
+| Ztong GJS-III-6001 | 40 kPa, 23 °C, 15 min | 12 h, 2 kPa or less |
+| ELPA SFO-SCLV-220 | 100 kPa, 15 min then 24 h observation | Fall of 5 kPa or less during temperature cycle (60 kPa) |
+| TEC 87080:2025 | No bubble test line in the part read | 1.5 kg/cm², 24 h, fall of less than 0.05 kg/cm² |
+| IEC 61300-2-38:2023 | At least 15 min | Maximum loss 2 kPa, 2 h between readings (without compensation) |
+| 3M, PLP, FOSC 450 | Soap-water check, no time printed | No such line |
+
+![Concept diagram of the order for copying pressure, time, water head and re-entry lines of a closure sealing datasheet](/images/education/optical-training/splice-closure-sealing-datasheet-test-pressure-name-unit-hold-time-water-head-re-entry-count-field-check-pressure-readout/concept-en.svg)
+
+## Is water head or IP68 the same as the test pressure?
+
+No. Water head is the depth of immersion, and in many documents the closure is not pressurised during it. The CommScope specification gives the IEC 61300-2-23 water immersion test as 5 m of water for 7 days with no overpressure, sealed off at the test temperature, and the Ztong specification gives IP68 as 5 m for 7 days without inflating. HellermannTyton gives 6 m for 7 days with a test pressure of 0 kPa and a tolerance of 2 kPa, and TEC gives 6.00 m for 7 days at ambient temperature with no water vapour allowed inside. The pressure of 5 m of water is about 49 kPa and that of 6 m about 59 kPa (DMS calculation). These numbers are pressure from the water outside, so they belong to a test pointing in the opposite direction from a 40 kPa overpressure applied from the inside.
+
+The IP68 mark is shorter still. The Prysmian Eagle datasheet gives water resistance as IP68 and says testing followed Telcordia GR 771, IEC 61300 and 60068, but prints no pressure, time or depth. The Panduit sheet prints GR-771-CORE and IP68 rated and no depth or period. The CommScope specification says that meeting its requirements automatically meets IP68 under IEC 60529 and prints the 5 m water head next to it, but that link is not visible in the Prysmian and Panduit documents. IP68 is a protection class the manufacturer marks, and the CommScope document describes X8 only as continuous immersion in water. The depth and time can only be read from the 5 m water head line of the same document, so if a datasheet has no such numbers they have to be found in the test report. The text of IEC 60529 was not read, so this lesson does not explain the definition of the IP classes.
+
+The 1.5 m and 24 hours in the ELPA manual are not a water head test but the immersion condition of a withstand voltage test at DC 15 kV for 1 minute. This is why you ask what a depth number is checking, even when the depth is the same.
+
+| Document | Water head and period | Pressurised? |
+| --- | --- | --- |
+| CommScope RUD 5598 A | 5 m, 7 days, 23 ± 5 °C | No overpressure |
+| Ztong GJS-III-6001 | 5 m, 7 days, 15 to 35 °C | Not inflated |
+| HellermannTyton | 6 m, 7 days, 23 ± 3 °C | 0 kPa (tolerance 2 kPa) |
+| TEC 87080:2025 | 6.00 m, 7 days, ambient | No pressure line |
+| ELPA SFO-SCLV-220 | 1.5 m, 24 h (withstand voltage test) | No pressure line |
+| Prysmian Eagle, Panduit | IP68 mark only | No depth, period or pressure |
+
+## Under which conditions is the re-entry count counted?
+
+A re-entry count can be compared only when the temperature cycles between re-entries, the pressure and the acceptance check after closing are printed with it. The CommScope specification gives 5 re-entries with at least one temperature cycle between each. Categories A and G use -40 °C and +65 °C with 4 hours dwell, 1 °C per minute and 20 kPa, category S uses -30 °C and +60 °C at 40 kPa, and the sealing acceptance criteria are checked after closing. HellermannTyton gives 10 re-entries at 23 °C with ageing of at least one temperature cycle between them, and no pressure value is printed in that re-entry block. The temperature change test in the same document is 20 cycles between -40 °C and +65 °C at 40 kPa, while the temperature change test in the CommScope document is 12 cycles.
+
+On the standards side the numbers appear to have been reduced. The IEC 61753-111-08:2021 summary says the assembly and disassembly duration was reduced to 5 cycles and the temperature change duration to 12 cycles. The preview of the IEC 61300-2-33:2026 fourth edition commented version says in its comments that the number of cycles for protective housings and hardened connectors was changed to 5 to align with mechanical splices; the numbers of the table by category (Table 2) are not in the preview. Which edition's value the HellermannTyton 10 re-entries and 20 cycles match cannot be known from the documents.
+
+Many documents print no number. TEC 87080:2025 says the closure must open and close repeatedly and replace the sealing parts only if required, prints no count, and asks for the re-opening method in the manual. The same document forbids heat shrink for the cable entries and sealing, allowing mechanical sealing only, and requires a pressure valve so that the seal can be checked under pressure after installation. The PLP COYOTE instruction says only that the closure is designed for numerous re-entries. The 3M instruction says to reapply silicone grease to the gasket when resealing and to repeat the check to a maximum of 10 psi. The ELPA manual says the resealed closure is checked at 100 kPa for 15 minutes and 24 hours, with no count. The Panduit sheet says the closure is re-enterable and reusable and needs no special tools or heat-shrink replacement kits, with no count.
+
+| Document | Re-entries | Conditions between and checks after closing |
+| --- | --- | --- |
+| CommScope RUD 5598 A | 5 | At least one temperature cycle between, A and G 20 kPa, S 40 kPa, sealing criteria checked |
+| HellermannTyton | 10 | 23 °C, at least one temperature cycle of ageing between, pressure not printed |
+| IEC 61753-111-08:2021 summary | Reduced to 5 | Only the change in count is stated |
+| IEC 61300-2-33:2026 commented version | Changed to 5 (comment 7) | Table body not in the preview |
+| TEC 87080:2025 | No count | Repeated opening possible, replace sealing parts only if required |
+| 3M 2178-L/S | No count | Silicone grease on the gasket, recheck to 10 psi maximum |
+| PLP COYOTE, Panduit | No count | Only "numerous" or "reusable" |
+
+## Practice case: how do you read three lines of a tender specification?
+
+Suppose a made-up tender specification says IP68, 40 kPa sealing and 5 re-entries. This case is invented for the lesson and is not a real customer or a DMS test result. Do not copy the three lines straight into an acceptance criterion; first ask whether the 40 kPa is the bubble test overpressure or the starting pressure of a decay test, whether the hold time is 15 minutes, 12 hours or 24 hours, and whether the method is A or B. For IP68, ask how many metres of water head for how many days and whether the closure was pressurised, and for the 5 re-entries, ask whether temperature cycles were applied between them and which acceptance criteria apply after closing. If the document does not answer, look in the test report or the manufacturer's test report, and if it is still missing, leave it as a blank. Do not fill it with a guess.
+
+The field check pressure is a separate line. A 5 psi or 10 psi is the check limit set by the product guide, so do not compare it with the 40 kPa of a qualification test; match the pressure limit of the check equipment to that limit. A closure with a small enclosed volume reaches pressure very quickly, so take care not to exceed the limit, as PLP warns.
+
+## In what order do you copy and compare a datasheet?
+
+Split it into the document and edition, pressure, time and acceptance, water head and re-entry.
+
+- For the document, write the manufacturer, document number and date, and the number and edition of the standard it points to (for example IEC 61300-2-38 2006 or 2023)
+
+- For pressure, write the value and unit, the name (test overpressure, field check limit, starting pressure of a decay test) and the kPa conversion beside it
+
+- For time and acceptance, separate methods A and B and write the bubble test time, the allowed pressure loss (in kPa and as a share of the test pressure) and the time between the first and last reading
+
+- For water head, write the depth, period, temperature and whether it was pressurised, and keep it apart from the IP68 mark
+
+- For re-entry, write the count, the temperature cycles and pressure in between, the acceptance criteria after closing and whether sealing parts are replaced
+
+This order does not evaluate a product; it is a way to copy datasheet numbers on the same basis. The fusion capacity, tray count and cable port lines of a closure were covered in the 9 November [closure datasheet lesson](/en/education/optical-training/splice-closure-datasheet-splice-capacity-tray-count-cable-port-readout), cable preparation and tray securing in the [closure cable preparation and re-entry lesson](/en/education/optical-training/closure-cable-preparation-tray-reentry), and the same way of reading pressure names and times in the 23 December [duct plug and seal datasheet lesson](/en/education/optical-training/duct-plug-seal-datasheet-duct-inside-diameter-range-cable-port-range-pressure-name-time-re-entry-readout). The field training course is described under [optical field training](/fttx-training).
+
+## What do you do with lines that disagree?
+
+Copy them as printed and mark the lines that disagree. The lines that disagreed in the documents read for this lesson are as follows.
+
+| Item | Document read | Where it disagrees |
+| --- | --- | --- |
+| Pressure pair | Panduit sheet 5 psi (40 kPa) | 5 psi is 34.5 kPa and 40 kPa is about 5.8 psi |
+| Pressure pair | 3M 2178-L/S 10 psi (0.67 bar) | Converts to about 0.69 bar (DMS calculation) |
+| Two pressures in one document | CommScope RUD 5598 A | Sealing criterion 40 kPa, A and G re-entry 20 kPa |
+| Interval between decay readings | CommScope and Ztong 12 h | IEC 61300-2-38:2023 preview says 2 h (without compensation) |
+| Water head | CommScope and Ztong 5 m | HellermannTyton and TEC 6 m |
+| Re-entry count | CommScope 5 | HellermannTyton 10, the other documents print no count |
+| Temperature cycles | HellermannTyton 20 cycles | CommScope 12 cycles |
+| Pressure unit | TEC Kg/sq. cm | Reading kg as kgf is a DMS interpretation |
+
+There are limits to this material. The documents read are manufacturer and supplier datasheets, installation instructions and manuals, a TEC standard document, and standard summary pages and previews, 17 in all. The bodies of Telcordia GR-771, EN 50411-2-4, IEC 60529, IEC 61753-1 and the 2006 edition of IEC 61300-2-38 were not read. Documents from Corning and RLH did not open directly and are not cited, and the earlier TEC general requirement document of April 2010 (TEC/GR/TX/OJC-002/03/APR-2010) returned 404. The dates of the HellermannTyton and ELPA documents are search metadata dates. Differences in what the datasheet numbers mean were not raised with manufacturers and are written as printed, the calculations are DMS calculations, and no closure was pressure tested.
+
+## Checklist
+
+- Is each pressure number written with its name (test overpressure, field check limit, starting pressure of a decay test), its unit and a kPa conversion?
+
+- Are the bubble test and the pressure decay test separated, with time, limit, preconditioning and reading interval?
+
+- Are the water head, the period and whether it was pressurised written, and is IP68 kept apart?
+
+- Are the re-entry count, the temperature cycles and pressure between re-entries, the acceptance check after closing and the replacement of sealing parts written?
+
+- Are the number and edition of the referenced standard written, are missing items left blank and are disagreeing lines marked?
+
+## Review questions and answers
+
+### 1. One datasheet gives the sealing test pressure as 40 kPa, and an installation guide gives the check pressure as 5 psi maximum. Since 5 psi is lower than 40 kPa, is the guide a looser test?
+
+Answer and explanation: The two lines cannot be compared. 5 psi is 34.5 kPa, but it is a limit not to exceed in a field soap-water check, while 40 kPa is a test overpressure with a method and a time attached (DMS calculation). The names differ, so do not merge them into one row; record the limit as a limit of the check equipment.
+
+### 2. One document gives a decay test as 2 kPa or less in 12 hours, and an IEC preview gives the reading interval as 2 hours. Which is right?
+
+Answer and explanation: This lesson does not decide. It is not confirmed whether the 12 hour line is a value from the edition the specification points to (the 2006 edition appears in its reference list), and the 2 hour line is in the 2023 edition preview with an exception when atmospheric changes are compensated. Write the two lines separately and check which edition the specification points to and whether atmospheric compensation was used.
+
+### 3. A datasheet only says IP68 and 5 re-entries. What can you confirm from these two lines?
+
+Answer and explanation: The test conditions cannot be known from the two lines. IP68 lacks the water head in metres, the days and whether the closure was pressurised, and the 5 re-entries lack the temperature cycles and pressure between them and the acceptance criteria after closing. Look for these in the test report or the manufacturer's test report, and if they are missing, leave them blank and mark them unconfirmed.
+
+## Sources and editions
+
+- [CommScope: Performance Specification FOSC Modular Splice Closure, RUD 5598 A (copy hosted by a distributor) (2021-10-05)](https://www.alldataresource.com/assets/files_commscope_new/Commscope-760253908-Single-ended-round-fiber-closure-Technical-Publication.pdf) · sealing criterion 40 kPa 15 min bubbles and under 12 h with 2 kPa or less, re-entry 5 with temperature cycle at 20 kPa (A, G) and 40 kPa (S), water immersion 5 m 7 days, 12 temperature cycles, IEC 61300-2-38 (2006) in the reference list
+
+- [CommScope: Ordering Guide: FOSC Modular Closure (2023 (copyright notice))](https://www.commscope.com/globalassets/digizuite/934328-co-116094-en-fosc-modular-closure-ordering-guide.pdf) · IP68, 5 m water head, 40 kPa tightness, seals compliant with prEN50411 type 1
+
+- [HellermannTyton: Sealed Dome Closures Technical Data Sheet (dome closure datasheet) (2018-11 (search metadata 2018-11-14))](https://www.hellermanntyton.com/shared/assets/1036714.pdf) · bubble test 40 kPa 15 min with 2 h preconditioning, decay test under 2 kPa with 4 h preconditioning and 0.1 kPa resolution, re-entries 10, 20 temperature cycles at 40 kPa, water column 6 m 7 days at 0 kPa
+
+- [Ztong: GJS-III-6001 Fiber Optic Splice Closure Technical Specification, Rev 1.0 (2023-07-04)](http://oss.ztong.com/%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6-%E8%8B%B1%E6%96%87/6%E7%B3%BB%E5%88%97/GJS-III-6001-Fiber-Optic-Splice-Closure-Technical-Specification-EN.pdf) · air tightness 40 kPa 23 C 15 min, pressure loss 12 h 2 kPa or less, IP68 5 m 7 days not inflated, reference ITU-T L.13
+
+- [Ztong: GJS-III-6013 Fiber Optic Splice Closure Technical Specification, Rev 1.0 (2023-07-05)](http://oss.ztong.com/%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6-%E8%8B%B1%E6%96%87/6%E7%B3%BB%E5%88%97/GJS-III-6013-Fiber-Optic-Splice-Closure-Technical-Specification-EN.pdf) · same 40 kPa 15 min and 12 h 2 kPa lines as GJS-III-6001, IP68 5 m 7 days
+
+- [Telecommunication Engineering Centre (India): TEC 87080:2025 Splice Closure for Optical Fibre Cables, release 4 (supersedes TEC 87080:2010) (2025-08 (release 4))](https://www.tec.gov.in/pdf/GRs/TX_GR_Splice_Closure_87080-2025.pdf) · gas tightness 1.5 Kg/sq. cm 24 h with fall under 0.05, water head 6.00 m 7 days, 0.5 Kg/sq. cm for impact, static load and environmental cycle, mechanical sealing only with no heat shrink, pressure valve, repeated opening with no count
+
+- [3M: Fiber Optic Splice Closure 2178-L/S Series with Gasket, instructions 78-8130-1910-2-G (distributor copy) (2010-04)](https://s3-us-west-1.amazonaws.com/foscoshopify/pdf/2178LS-FR.pdf) · flash test 10 psi (0.67 bar) maximum then release, reseal with silicone grease on the gasket, torque 240 in-lb (27.12 N-m)
+
+- [Preformed Line Products (PLP): COYOTE RUNT Closures for Underground, Aerial and Buried Splices, SP2890-1 (2002-01)](https://plp.com/gb/images/pdfs/Communications/Fiber_Networks/Coyote_Closure_Splice_Cases_OPGW-ADSS/Coyote_RUNT_Closure_OPGW-ADSS/sp2890-1.pdf) · flash test 5 psi (34.5 kPa) maximum, small volume reaches 5 psi quickly and may rupture
+
+- [Preformed Line Products (PLP): COYOTE Closure installation instruction SP2822-5 (2004-10)](https://www.plp.com/za/images/pdfs/Communications/Fiber_Networks/Coyote_Closure_Splice_Cases_OPGW-ADSS/Coyote_Closure_OPGW-ADSS/sp2822-5.pdf) · flash test with soap to a maximum of 10 psi, designed for numerous re-entries
+
+- [CommScope: FOSC 450 A II closure installation instruction (PML 8B8356) (2016 (copyright notice 2001, 2009, 2016))](https://images.salsify.com/image/upload/s--mjrX9YgC--/e83126039fe4083a81dfd3e23848cae654fbf976.pdf) · test seals: flash test to 5 psi, soap the seals, release the pressure
+
+- [CommScope: FOSC 450 BS closure installation instruction (PML K5830B, host copy) (2008-01 (print code, copyright notice includes 2016))](https://objects.xpressconnect.com/PD663616.PDF) · do not flash test above 5 psi, release air pressure after the flash test, gel-sealed re-entry procedure
+
+- [Panduit: Fiber Optic Splice Closure specification sheet FBSP314-WW-ENG (2026-04)](https://www.panduit.com/content/dam/panduit/en/products/media/4/74/274/6274/111846274.pdf) · Flash test valve at 5 psi (40 kPa), GR-771-CORE and IP68 rated, re-enterable and reusable with no count
+
+- [ELPA (host of the manufacturer manual): FOSC manual SFO-SCLV-220 (2018-06 (search metadata 2018-06-13))](https://www.elpa.lt/public/files/Downloads/18110/SFO-SCLV-220%20manual.pdf) · sealing 100 kPa 15 min then 24 h no change, re-sealing same, temperature cycle 60 kPa with fall of 5 kPa or less, withstand voltage test at 1.5 m depth 24 h
+
+- [Prysmian: Eagle Splice Closure datasheet (2024-08 (search metadata 2024-08-13))](https://na.prysmian.com/sites/na.prysmian.com/files/media/products/Prysmian-Eagle-Splice-Closure.pdf) · IP68 water resistance, tested to Telcordia GR 771, IEC 61300 and 60068, no pressure, time or depth printed
+
+- [IEC (iTeh sample page): IEC 61300-2-38:2023 Sealing for fibre optic sealed closures and hardened connectors using air pressure (preview text) (2023-07-28)](https://standards.iteh.ai/catalog/standards/iec/31b9a81d-1753-4553-9cf4-14445fe0ddac/iec-61300-2-38-2023) · method A bubbles at least 15 min, method B pressure decay with 2 h between readings unless compensated, severities C A G 20 kPa and S 40 kPa, 2 kPa maximum loss, 40 kPa and 98 kPa
+
+- [IEC (en-standard.eu preview): IEC 61300-2-33:2026 edition 4.0 commented version, assembly and disassembly (preview) (2026-04)](https://www.en-standard.eu/publicdoc/iec_previews/4203550.pdf) · scope covers sealing performance after frequent opening and closing, comment 7 says the number of cycles was modified to 5, Table 2 body not in the preview
+
+- [IEC: IEC 61753-111-08:2021 Sealed closures for category G, webstore summary (2021-04-07)](https://webstore.iec.ch/en/publication/65012) · sealing tests at 20 kPa overpressure, pass-fail pressure loss added, assembly and disassembly reduced to 5 cycles, change of temperature reduced to 12 cycles
+
+## Continue with
+
+- [Dome closure seal check and leak response](/en/education/optical-training/dome-closure-seal-flash-test)
+
+- [Reading splice closure datasheets: splice capacity, tray count and cable ports](/en/education/optical-training/splice-closure-datasheet-splice-capacity-tray-count-cable-port-readout)
+
+- [Optical field training overview](/fttx-training)
+

@@ -1,0 +1,217 @@
+---
+title: "접속함체 밀봉 사양서의 시험 압력 이름과 단위·유지 시간·수두·재개방 횟수·현장 점검 압력 판독"
+date: "2026-12-26"
+desc: "접속함체 밀봉 사양서에 적힌 압력 숫자가 시험 압력인지 현장 점검 상한인지, 40 kPa와 5 psi를 어떻게 같은 단위로 옮기는지, 기포 시험 15분과 압력 강하 12시간이 무엇이 다른지, IP68과 수두 5 m·6 m를 어떻게 구분하는지, 재개방 5회와 10회가 어떤 조건의 숫자인지 정리한 10분 교안입니다. CommScope, HellermannTyton, Ztong, TEC 87080:2025, 3M, PLP, Panduit, ELPA, Prysmian 문서와 IEC 61300-2-38·2-33·61753 미리보기를 비교하고 사양서를 옮기는 순서를 보여 줍니다."
+coverImage: "/images/education/optical-training/splice-closure-sealing-datasheet-test-pressure-name-unit-hold-time-water-head-re-entry-count-field-check-pressure-readout/cover.svg"
+readTime: "10 min"
+lang: "ko"
+---
+
+접속함체 밀봉 사양서에는 압력 숫자가 여러 개 나오지만 같은 이름의 압력이 아닙니다. 이번에 읽은 문서에서는 시험 압력이 20 kPa, 40 kPa, 60 kPa, 100 kPa, 0.5와 1.5 kg/cm²로 적혀 있었고, 현장에서 비눗물로 점검할 때의 상한은 5 psi와 10 psi로 적혀 있었습니다. 유지 시간도 기포 15분, 압력 강하 12시간, 24시간, 7일로 갈리고, 수두는 5 m와 6 m, 재개방 횟수는 5회와 10회, 숫자 없는 줄로 나뉩니다. 사양서를 옮길 때는 압력의 이름과 단위, 시험 방법(기포인지 압력 강하인지)과 시간, 수두와 가압 여부, 재개방 횟수와 그 사이의 조건을 따로 적고, 같은 조건의 줄끼리만 대조합니다.
+
+2026년 12월 26일 확인한 공개 자료 기준입니다.
+
+## 학습 목표
+
+- 압력 숫자가 시험 압력인지, 현장 점검 상한인지, 유지 압력 시험의 가압값인지 이름으로 나누고 kPa로 환산해 옮깁니다.
+
+- 기포 시험과 압력 강하 시험의 시간과 합격 기준, 수두와 가압 여부, 재개방 횟수와 그 사이의 온도 조건을 함께 적습니다.
+
+- 사양서의 IP68과 표준 번호 표기를 시험 성적서의 조건과 구분하고, 적혀 있지 않은 항목은 빈 칸으로 남깁니다.
+
+## 밀봉 사양서의 압력 숫자는 어떤 이름의 압력입니까?
+
+압력 숫자는 세 가지 이름 중 어느 것인지 먼저 가르고, 단위를 kPa로 맞추어 옮깁니다. 세 가지는 인증 시험의 가압값(시험 압력), 설치 뒤 비눗물로 새는지 보는 현장 점검의 최대 압력, 압력을 가둔 채 떨어지는 양을 보는 유지 시험의 시작 압력입니다. 이 구분은 읽은 문서의 문장을 DMS가 나눈 것이며 문서가 세 이름을 이렇게 정해 둔 것은 아닙니다.
+
+현장 점검 쪽은 상한으로 적힙니다. PLP COYOTE RUNT 설치 안내서(2002)는 5 psi(34.5 kPa)를 최대로 적고, 닫힌 부피가 작아서 압력이 매우 빨리 올라가므로 5 psi를 넘기면 함체가 파열해 부상이 날 수 있다고 경고합니다. CommScope FOSC 450 BS 설치 안내서는 5 psi를 넘겨 점검하지 말고 점검 뒤 압력을 빼라고 적고, FOSC 450 A II 안내서는 5 psi까지 점검하고 비눗물로 밀봉부를 확인하라고 적습니다. 3M 2178-L/S 시리즈 안내서(2010년 4월)와 PLP COYOTE 안내서(2004)는 최대 10 psi로 적습니다. 이 줄들은 목표 압력이나 합격 기준이 아니라 넘지 말아야 할 한도로 읽습니다. 앞서 10월 7일 [돔 접속함체 밀폐 점검 교안](/education/optical-training/dome-closure-seal-flash-test)에서 Panduit 설치 안내서의 10 psi 상한과 유지 시간이 문서에 없다는 점을 다룬 것과 같은 읽기입니다.
+
+시험 압력 쪽은 허용 오차와 함께 적힙니다. CommScope FOSC Modular 사양서(RUD 5598 A, 2021년 10월)는 밀봉 합격 기준을 40 kPa(오차 2 kPa)로 적고, 같은 문서의 A·G 범주 재개방과 온도 사이클 시험은 20 kPa, S 범주는 40 kPa로 적습니다. 한 문서 안에 20 kPa와 40 kPa가 함께 나오는 셈입니다. HellermannTyton 돔 함체 데이터시트와 Ztong GJS-III-6001 사양서는 40 kPa에 오차 2 kPa이고, ELPA가 올린 FOSC 설명서(SFO-SCLV-220)는 밀봉 100 kPa(오차 5 kPa)와 온도 사이클 60 kPa(오차 5 kPa)를 적습니다. 인도 TEC 87080:2025는 가스 기밀을 1.5 Kg/sq. cm, 충격과 정하중, 환경 사이클의 가압을 0.5 Kg/sq. cm로 적습니다. kg을 kgf로 읽으면 1.5 kgf/cm²는 약 147 kPa, 0.5 kgf/cm²는 약 49 kPa입니다(DMS 계산, kg을 kgf로 읽은 것은 DMS 해석).
+
+IEC 61300-2-38:2023 미리보기의 권장 시험 수준 표는 범주별로 값을 나눕니다. 실내(C), 옥외 공중(A), 옥외 지상(G)은 20 kPa, 옥외 지하(S)는 40 kPa이고, 기포 시험은 15분 이상, 압력 강하 시험의 최대 손실은 2 kPa입니다. 같은 미리보기는 비가압 시스템의 우선 시험 압력을 40 kPa, 가압 시스템을 98 kPa로 적습니다. IEC 61753-111-08:2021(지상 범주 함체 성능 표준) 소개문은 밀봉 시험을 20 kPa로 한다고 적습니다. 그래서 40 kPa라는 숫자만 보고는 어느 범주의 시험인지 알 수 없고, 20 kPa 줄과 같은 줄로 합치지 않습니다.
+
+| 문서 | 읽은 줄 | 이름과 kPa 환산 |
+| --- | --- | --- |
+| CommScope FOSC Modular RUD 5598 A | 밀봉 합격 기준 40 kPa, A·G 재개방 20 kPa, S 재개방 40 kPa | 시험 압력 40·20·40 kPa |
+| HellermannTyton 돔 함체 데이터시트 | 40 kPa, 오차 2 kPa | 시험 압력 40 kPa |
+| Ztong GJS-III-6001 | 40 kPa, 오차 2 kPa | 시험 압력 40 kPa |
+| ELPA SFO-SCLV-220 설명서 | 밀봉 100 kPa, 온도 사이클 60 kPa | 시험 압력 100·60 kPa |
+| TEC 87080:2025 | 가스 기밀 1.5, 충격·정하중·환경 사이클 0.5 Kg/sq. cm | 시험 압력 약 147·49 kPa(DMS 계산) |
+| IEC 61300-2-38:2023 표 1 | C·A·G 20, S 40 kPa, 가압 시스템 98 kPa | 권장 시험 수준 |
+| PLP RUNT, FOSC 450 BS·A II | 5 psi | 현장 점검 상한 34.5 kPa(DMS 계산) |
+| 3M 2178-L/S, PLP COYOTE | 10 psi | 현장 점검 상한 68.9 kPa(DMS 계산) |
+| Panduit 사양서(2026년 4월) | Flash test valve 5 psi (40 kPa) | 병기된 두 숫자가 서로 다름 |
+
+![사양서에 적힌 압력을 kPa로 바꾸어 시험 압력과 현장 점검 상한으로 나눈 막대 그림](/images/education/optical-training/splice-closure-sealing-datasheet-test-pressure-name-unit-hold-time-water-head-re-entry-count-field-check-pressure-readout/bars-ko.svg)
+
+- 막대는 사양서에 적힌 압력을 kPa로 바꾼 DMS 계산이며 실제 시험값이 아닙니다
+
+- 짙은 막대는 시험 압력, 옅은 막대는 현장 점검 상한이며 서로 합격 기준이 되지 않습니다
+
+- 같은 길이의 막대라도 시험 방법과 시간이 다르면 같은 줄로 합치지 않습니다
+
+단위 표기도 어긋납니다. 1 psi는 약 6.895 kPa이므로 5 psi는 34.5 kPa, 10 psi는 68.9 kPa이며, PLP RUNT 안내서가 적은 5 psi(34.5 kPa)가 맞는 병기입니다. 반면 Panduit 사양서는 5 psi를 40 kPa와 함께 적는데, 40 kPa는 약 5.8 psi라서 두 숫자가 같은 압력이 아닙니다. 3M 안내서는 10 psi를 0.67 bar로 병기하지만 환산하면 약 0.69 bar입니다(DMS 계산). 어느 쪽이 맞는지는 문서만으로 판단하지 않고 인쇄된 대로 옮기고 어긋난 줄로 표시합니다.
+
+## 기포 시험과 압력 강하 시험은 시간과 합격 기준이 어떻게 다릅니까?
+
+기포 시험은 가압한 채 물에 담가 15분 안팎 동안 기포가 나오는지 보고, 압력 강하 시험은 압력을 가둔 채 처음과 끝의 압력 차이를 봅니다. IEC 61300-2-38:2023 미리보기는 이 둘을 방법 A(기포)와 방법 B(압력 강하)로 부르고, 방법 A는 설치 직후나 성능 시험 뒤의 밀봉 확인에, 방법 B는 정해진 온도에서 기계 시험 전후의 압력 차이를 재는 데 쓴다고 설명합니다. 현장에서는 보통 비눗물로 방법 A를 대신한다고도 적습니다.
+
+방법 B의 시간 숫자는 문서마다 다릅니다. CommScope 사양서는 처음과 마지막 측정 사이를 12시간 미만으로 하고 압력 차이를 2 kPa 이내로 적으며, 시료를 시험 온도에서 4시간 이상 전처리하고 같은 대기 조건에서 재거나 압력·부피·온도의 관계로 보정하라고 적습니다. Ztong 사양서도 12시간에 2 kPa 이하입니다. 반면 IEC 61300-2-38:2023 미리보기에는 대기압이 시간에 따라 바뀌므로 처음과 마지막 측정 사이를 2시간을 넘기지 말라는 문장이 있고, 대기압 변화를 보정하면 예외라고 적습니다. 이 문장이 2006년판에서도 같은 숫자였는지는 2006년판을 읽지 못해 알 수 없고, CommScope 사양서가 참고 목록에 IEC 61300-2-38(2006)을 적고 있다는 사실만 확인했습니다. 2시간과 12시간을 같은 줄로 합치지 않고 어느 판본을 가리키는지 적습니다.
+
+기준의 모양도 다릅니다. HellermannTyton은 기포 시험 전에 실온에서 2시간, 압력 강하 시험 전에 시험 온도와 시험 압력에서 4시간 이상 전처리하고 압력계 분해능을 0.1 kPa로 적습니다. ELPA 설명서는 100 kPa로 가압해 물에 15분 담근 뒤 24시간 관찰해 압력 변화가 없어야 한다고 적습니다. TEC는 24시간 동안 압력 하락이 0.05 kg/cm² 미만이어야 한다고 적고, 이를 kPa로 바꾸면 약 4.9 kPa로 1.5 kg/cm²의 약 3.3%입니다(DMS 계산). CommScope의 2 kPa는 40 kPa의 5%입니다(DMS 계산). 숫자가 작다고 더 엄격한 것이 아니라 시험 압력의 몇 퍼센트인지로 보아야 하며, 이 교안은 어느 쪽이 더 엄격한지 판정하지 않습니다.
+
+| 문서 | 기포 시험(방법 A) | 압력 강하 시험(방법 B) |
+| --- | --- | --- |
+| CommScope RUD 5598 A | 40 kPa, 15분, 기포 연속 방출 없음 | 12시간 미만, 2 kPa 이내, 4시간 이상 전처리 |
+| HellermannTyton | 40 kPa, 15분, 전처리 2시간 | 2 kPa 미만, 전처리 4시간, 분해능 0.1 kPa |
+| Ztong GJS-III-6001 | 40 kPa, 23℃, 15분 | 12시간, 2 kPa 이하 |
+| ELPA SFO-SCLV-220 | 100 kPa, 15분 뒤 24시간 관찰 | 온도 사이클 중 5 kPa 이하 감소(60 kPa) |
+| TEC 87080:2025 | 기포 시험 줄은 읽은 쪽에 없음 | 1.5 kg/cm², 24시간, 0.05 kg/cm² 미만 감소 |
+| IEC 61300-2-38:2023 | 15분 이상 | 최대 손실 2 kPa, 측정 간격 2시간 이내(보정이 없을 때) |
+| 3M, PLP, FOSC 450 | 비눗물 점검, 시간 미표기 | 해당 줄 없음 |
+
+![접속함체 밀봉 사양서의 압력, 시간, 수두와 재개방을 옮기는 순서를 나타낸 개념도](/images/education/optical-training/splice-closure-sealing-datasheet-test-pressure-name-unit-hold-time-water-head-re-entry-count-field-check-pressure-readout/concept-ko.svg)
+
+## 수두와 IP68은 시험 압력과 같은 뜻입니까?
+
+같은 뜻이 아닙니다. 수두는 물에 담근 깊이이고 가압하지 않은 상태의 시험인 경우가 많습니다. CommScope 사양서는 IEC 61300-2-23 물 침지 시험을 5 m 수두, 7일, 가압 없이 시험 온도에서 밀봉한 상태로 적고, Ztong 사양서도 IP68을 5 m, 7일, 가압하지 않음으로 적습니다. HellermannTyton은 수두 6 m, 7일, 시험 압력 0 kPa에 오차 2 kPa로, TEC는 6.00 m, 7일, 주위 온도에서 함체 안에 수증기가 없어야 한다고 적습니다. 물 5 m의 압력은 약 49 kPa이고 6 m는 약 59 kPa입니다(DMS 계산). 이 값은 바깥에서 누르는 물의 압력이어서, 안쪽에서 가압하는 40 kPa 시험 압력과는 방향이 다른 시험의 숫자입니다.
+
+IP68 표기는 더 짧습니다. Prysmian Eagle 데이터시트는 물 저항을 IP68로, 시험을 Telcordia GR 771과 IEC 61300, 60068에 따랐다고 적을 뿐 시험 압력이나 시간, 깊이를 적지 않습니다. Panduit 사양서도 GR-771-CORE와 IP68 rated를 적고 깊이와 기간은 적지 않습니다. CommScope 사양서는 문서 요건을 만족하면 IEC 60529에 따른 IP68을 자동으로 만족한다고 적고 5 m 수두를 함께 적지만, Prysmian과 Panduit 문서에서는 그 연결이 보이지 않습니다. IP68은 제조사가 표기하는 보호 등급이고, CommScope 문서는 X8을 연속 침수(continuous immersion in water)라고만 적습니다. 깊이와 시간은 같은 문서의 5 m 수두 줄에서 읽을 수 있을 뿐이므로, 사양서에 그 숫자가 없으면 시험 성적서에서 찾아야 합니다. IP 코드의 본문(IEC 60529)은 읽지 못했으므로 IP 등급의 정의는 설명하지 않습니다.
+
+ELPA 설명서의 1.5 m, 24시간은 수두 시험이 아니라 DC 15 kV를 1분 거는 내전압 시험의 침지 조건입니다. 같은 깊이 숫자라도 무엇을 확인하는 시험인지 묻는 이유입니다.
+
+| 문서 | 수두와 기간 | 가압 여부 |
+| --- | --- | --- |
+| CommScope RUD 5598 A | 5 m, 7일, 23±5℃ | 가압 없음 |
+| Ztong GJS-III-6001 | 5 m, 7일, 15에서 35℃ | 부풀리지 않음 |
+| HellermannTyton | 6 m, 7일, 23±3℃ | 0 kPa(오차 2 kPa) |
+| TEC 87080:2025 | 6.00 m, 7일, 주위 온도 | 가압 줄 없음 |
+| ELPA SFO-SCLV-220 | 1.5 m, 24시간(내전압 시험) | 가압 줄 없음 |
+| Prysmian Eagle, Panduit | IP68 표기만 | 깊이·기간·압력 없음 |
+
+## 재개방 횟수는 어떤 조건에서 센 숫자입니까?
+
+재개방 횟수는 그 사이의 온도 사이클과 가압, 닫은 뒤의 확인 기준이 함께 적혀 있어야 비교할 수 있습니다. CommScope 사양서는 5회를 적고, 매 재개방 사이에 온도 사이클을 1회 이상 걸라고 합니다. A·G 범주는 -40℃와 +65℃에서 각 4시간, 분당 1℃, 20 kPa이고 S 범주는 -30℃와 +60℃, 40 kPa이며, 닫은 뒤 밀봉 합격 기준을 확인합니다. HellermannTyton은 10회를 적고 23℃에서 매 재개방 사이에 온도 사이클 1회 이상의 노화를 걸며, 이 재개방 줄에는 가압 값이 적혀 있지 않습니다. 같은 문서의 온도 변화 시험은 -40℃에서 +65℃ 사이 20사이클, 40 kPa입니다. CommScope 문서의 온도 변화 시험은 12사이클입니다.
+
+표준 쪽에서는 횟수가 줄어든 흔적이 보입니다. IEC 61753-111-08:2021 소개문은 조립·분해 시험의 반복 횟수를 5회로 줄이고 온도 변화 시험을 12사이클로 줄였다고 적습니다. IEC 61300-2-33:2026 제4판 주석본 미리보기는 보호 하우징과 하드닝 커넥터의 횟수를 기계식 접속자에 맞추어 5로 바꾸었다고 주석에 적고, 범주별 횟수 표(표 2)의 숫자 자체는 미리보기에 없습니다. HellermannTyton의 10회와 20사이클이 이 표준의 어느 판본 값과 같은지는 자료에 없어서 알 수 없습니다.
+
+숫자 없는 문서도 많습니다. TEC 87080:2025는 반복해서 열고 닫을 수 있어야 하고 필요할 때만 밀봉 부품을 교체한다고 적으며 횟수는 적지 않고, 재개방 방법을 설명서에 넣으라고 요구합니다. 같은 문서는 케이블 입구와 밀봉에 열수축 재료를 쓰지 못하게 하고(기계식 밀봉만 허용), 설치 뒤 압력을 걸어 밀봉을 확인할 수 있는 압력 밸브를 요구합니다. PLP COYOTE 안내서는 함체가 여러 번 재개방하도록 설계됐다고만 적습니다. 3M 안내서는 다시 밀봉할 때 가스켓에 실리콘 그리스를 다시 바르고 10 psi 최대로 다시 점검하라고 적습니다. ELPA 설명서는 재개방 뒤 다시 밀봉한 상태를 100 kPa, 15분과 24시간으로 확인한다고 적고 횟수는 없습니다. Panduit 사양서는 재개방과 재사용이 가능하고 특별한 공구나 열수축 교체 키트가 필요 없다고 적을 뿐 횟수가 없습니다.
+
+| 문서 | 재개방 횟수 | 사이 조건과 닫은 뒤 확인 |
+| --- | --- | --- |
+| CommScope RUD 5598 A | 5회 | 사이마다 온도 사이클 1회 이상, A·G 20 kPa, S 40 kPa, 밀봉 합격 기준 확인 |
+| HellermannTyton | 10회 | 23℃, 사이마다 온도 사이클 1회 이상 노화, 가압 값 미표기 |
+| IEC 61753-111-08:2021 소개문 | 5회로 줄임 | 소개문에 횟수 변경만 적힘 |
+| IEC 61300-2-33:2026 주석본 | 5로 변경(주석 7) | 표 본문은 미리보기에 없음 |
+| TEC 87080:2025 | 횟수 없음 | 반복 개폐 가능, 필요할 때만 밀봉 부품 교체 |
+| 3M 2178-L/S | 횟수 없음 | 가스켓에 실리콘 그리스, 10 psi 최대로 재점검 |
+| PLP COYOTE, Panduit | 횟수 없음 | 여러 번, 재사용 가능이라고만 표기 |
+
+## 가상 사례: 입찰 사양서의 세 줄은 어떻게 읽습니까?
+
+가상의 입찰 사양서가 IP68, 40 kPa 밀봉, 재개방 5회라고 적었다고 하겠습니다. 이 사례는 학습을 위해 만든 가상 상황이며 실제 고객이나 리도의 시험 결과가 아닙니다. 세 줄을 곧바로 합격 기준으로 옮기지 않고 먼저 묻습니다. 40 kPa가 기포 시험의 가압값인지 압력 강하 시험의 시작 압력인지, 유지 시간은 15분인지 12시간인지 24시간인지, 방법이 A인지 B인지입니다. IP68은 수두 몇 m와 며칠인지 가압하지 않은 상태인지, 재개방 5회는 사이에 온도 사이클을 걸었는지와 닫은 뒤에 어떤 합격 기준을 적용하는지입니다. 이 질문이 문서에 없으면 시험 성적서나 제조사의 시험 보고서에서 찾고, 그래도 없으면 빈 칸으로 남깁니다. 값을 추정해서 채우지 않습니다.
+
+현장 점검 압력은 별도의 줄입니다. 5 psi나 10 psi는 제품 안내서가 정한 점검 상한이므로 인증 시험의 40 kPa와 비교하지 않고, 점검 장비의 압력 한도를 이 상한에 맞춥니다. 닫힌 부피가 작은 함체는 압력이 매우 빨리 올라가므로 PLP가 경고한 대로 상한을 넘기지 않도록 조심합니다.
+
+## 사양서를 옮기고 비교하는 순서는 무엇입니까?
+
+문서와 판본, 압력, 시간과 합격 기준, 수두, 재개방 순서로 나누어 적습니다.
+
+- 문서는 제조사와 문서 번호, 날짜, 가리키는 표준의 번호와 판본(예: IEC 61300-2-38 2006 또는 2023)을 적습니다
+
+- 압력은 값과 단위, 이름(시험 압력, 현장 점검 상한, 유지 시험의 가압값)을 적고 kPa로 환산한 값을 옆에 적습니다
+
+- 시간과 합격 기준은 방법 A와 B를 나누어 기포 시험 시간과 압력 강하의 한도(kPa와 시험 압력 대비 비율)와 첫 측정과 끝 측정 사이의 시간을 적습니다
+
+- 수두는 깊이와 기간, 온도, 가압 여부를 적고 IP68 표기와 따로 둡니다
+
+- 재개방은 횟수와 사이의 온도 사이클, 가압, 닫은 뒤 확인 기준, 밀봉 부품의 교체 여부를 적습니다
+
+이 순서는 제품을 평가하는 것이 아니라 사양서의 숫자를 같은 기준으로 옮기는 방법입니다. 함체의 융착 용량과 트레이 수, 케이블 포트 줄은 11월 9일 [접속함체 사양서 교안](/education/optical-training/splice-closure-datasheet-splice-capacity-tray-count-cable-port-readout)에서, 케이블 준비와 트레이 고정은 [접속함체 케이블 준비와 재개방 교안](/education/optical-training/closure-cable-preparation-tray-reentry)에서, 압력 이름과 시간을 읽는 같은 방식은 12월 23일 [덕트 플러그·씰 사양서 교안](/education/optical-training/duct-plug-seal-datasheet-duct-inside-diameter-range-cable-port-range-pressure-name-time-re-entry-readout)에서 다뤘습니다. 현장 교육 과정은 [광통신 현장 교육](/education/optical-training)에서 안내합니다.
+
+## 사양서끼리 맞지 않는 줄은 어떻게 처리합니까?
+
+문서에 적힌 대로 옮기고 어긋나는 줄을 표시합니다. 이번에 읽은 문서에서 어긋난 줄은 다음과 같습니다.
+
+| 대상 | 읽은 문서 | 어긋나는 점 |
+| --- | --- | --- |
+| 압력 병기 | Panduit 사양서 5 psi (40 kPa) | 5 psi는 34.5 kPa, 40 kPa는 약 5.8 psi |
+| 압력 병기 | 3M 2178-L/S 10 psi (0.67 bar) | 환산하면 약 0.69 bar(DMS 계산) |
+| 한 문서의 두 압력 | CommScope RUD 5598 A | 밀봉 합격 기준 40 kPa, A·G 재개방 20 kPa |
+| 압력 강하 측정 간격 | CommScope와 Ztong 12시간 | IEC 61300-2-38:2023 미리보기는 2시간 이내(보정이 없을 때) |
+| 수두 | CommScope와 Ztong 5 m | HellermannTyton과 TEC는 6 m |
+| 재개방 횟수 | CommScope 5회 | HellermannTyton 10회, 나머지 문서는 횟수 없음 |
+| 온도 사이클 횟수 | HellermannTyton 20사이클 | CommScope 12사이클 |
+| 압력 단위 | TEC Kg/sq. cm | kg을 kgf로 읽은 것은 DMS 해석 |
+
+이번 자료의 한계도 있습니다. 읽은 문서는 제조사와 공급사의 사양서·설치 안내서·설명서, TEC 표준 문서, 표준 소개 페이지와 미리보기 17건입니다. Telcordia GR-771과 EN 50411-2-4, IEC 60529, IEC 61753-1과 IEC 61300-2-38의 2006년판 본문은 읽지 못했습니다. Corning와 RLH의 문서는 직접 열리지 않아 인용하지 않았고, TEC의 2010년 4월 일반 요건 문서(TEC/GR/TX/OJC-002/03/APR-2010)는 404로 열리지 않았습니다. HellermannTyton과 ELPA 문서의 날짜는 검색 정보상 날짜입니다. 사양서 숫자의 의미 차이는 제조사에 문의하지 않고 인쇄된 대로 적었으며, 계산은 DMS 계산이고 실제 함체의 가압 시험은 하지 않았습니다.
+
+## 업무 점검표
+
+- 압력 숫자마다 이름(시험 압력, 현장 점검 상한, 유지 시험의 가압값)과 단위를 적고 kPa로 환산했습니까?
+
+- 기포 시험과 압력 강하 시험을 나누어 시간, 한도, 전처리, 측정 간격을 적었습니까?
+
+- 수두는 깊이와 기간, 가압 여부를 적었고 IP68 표기와 따로 두었습니까?
+
+- 재개방 횟수와 그 사이의 온도 사이클, 가압, 닫은 뒤 확인 기준, 밀봉 부품 교체 여부를 적었습니까?
+
+- 가리키는 표준의 번호와 판본을 적고, 적혀 있지 않은 항목을 빈 칸으로 두었으며 어긋난 줄을 표시했습니까?
+
+## 확인 문제와 정답
+
+### 1. 한 사양서는 밀봉 시험 압력을 40 kPa로, 다른 설치 안내서는 점검 압력을 최대 5 psi로 적습니다. 5 psi는 40 kPa보다 낮으니 안내서가 더 느슨한 시험입니까?
+
+정답·해설: 비교할 수 없는 줄입니다. 5 psi는 34.5 kPa이지만 이 값은 현장에서 비눗물로 점검할 때 넘지 말아야 할 상한이고, 40 kPa는 시험 방법과 시간이 붙은 시험 압력입니다(DMS 계산). 이름이 다르므로 한 줄로 합치지 않고, 상한은 점검 장비의 한도로 기록합니다.
+
+### 2. 한 문서는 압력 강하 시험을 12시간에 2 kPa 이내로, IEC 미리보기는 측정 간격을 2시간 이내로 적습니다. 어느 쪽이 맞습니까?
+
+정답·해설: 이 교안은 어느 쪽이 맞다고 정하지 않습니다. 12시간 줄은 사양서가 가리키는 판본(2006년판을 참고 목록에 적음)의 값인지 확인되지 않았고, 2시간 줄은 2023년판 미리보기에 있으며 대기압 변화를 보정하면 예외라고 적혀 있습니다. 두 줄을 따로 적고, 사양서가 가리키는 판본과 대기압 보정 여부를 확인합니다.
+
+### 3. 사양서에 IP68과 재개방 5회만 적혀 있습니다. 이 두 줄만으로 무엇을 확인할 수 있습니까?
+
+정답·해설: 두 줄만으로는 시험 조건을 알 수 없습니다. IP68은 수두 몇 m, 며칠, 가압하지 않은 상태인지가 없고, 재개방 5회는 사이의 온도 사이클과 가압, 닫은 뒤의 합격 기준이 없습니다. 이 항목들은 시험 성적서나 제조사의 시험 보고서에서 찾고, 없으면 빈 칸으로 남겨 미확인으로 표시합니다.
+
+## 출처와 판본
+
+- [CommScope: Performance Specification FOSC Modular Splice Closure, RUD 5598 A (copy hosted by a distributor) (2021-10-05)](https://www.alldataresource.com/assets/files_commscope_new/Commscope-760253908-Single-ended-round-fiber-closure-Technical-Publication.pdf) · 밀봉 합격 기준 40 kPa 15분 기포와 12시간 미만 2 kPa 이내, 재개방 5회와 20 kPa(A·G)·40 kPa(S) 온도 사이클, 물 침지 5 m 7일, 온도 변화 12사이클, 참고 목록의 IEC 61300-2-38(2006)
+
+- [CommScope: Ordering Guide: FOSC Modular Closure (2023(저작권 표기))](https://www.commscope.com/globalassets/digizuite/934328-co-116094-en-fosc-modular-closure-ordering-guide.pdf) · IP68, 5 m 수두, 40 kPa 기밀, prEN50411 type 1 적합 표기
+
+- [HellermannTyton: Sealed Dome Closures Technical Data Sheet (dome closure datasheet) (2018-11(검색 정보상 2018-11-14))](https://www.hellermanntyton.com/shared/assets/1036714.pdf) · 기포 시험 40 kPa 15분과 2시간 전처리, 압력 강하 2 kPa 미만과 4시간 전처리·분해능 0.1 kPa, 재개방 10회, 40 kPa 온도 20사이클, 수두 6 m 7일 0 kPa
+
+- [Ztong: GJS-III-6001 Fiber Optic Splice Closure Technical Specification, Rev 1.0 (2023-07-04)](http://oss.ztong.com/%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6-%E8%8B%B1%E6%96%87/6%E7%B3%BB%E5%88%97/GJS-III-6001-Fiber-Optic-Splice-Closure-Technical-Specification-EN.pdf) · 기밀 40 kPa 23℃ 15분, 압력 손실 12시간 2 kPa 이하, IP68 5 m 7일 부풀리지 않음, 참조 ITU-T L.13
+
+- [Ztong: GJS-III-6013 Fiber Optic Splice Closure Technical Specification, Rev 1.0 (2023-07-05)](http://oss.ztong.com/%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6-%E8%8B%B1%E6%96%87/6%E7%B3%BB%E5%88%97/GJS-III-6013-Fiber-Optic-Splice-Closure-Technical-Specification-EN.pdf) · GJS-III-6001과 같은 40 kPa 15분과 12시간 2 kPa 줄, IP68 5 m 7일
+
+- [Telecommunication Engineering Centre (India): TEC 87080:2025 Splice Closure for Optical Fibre Cables, release 4 (supersedes TEC 87080:2010) (2025-08(4차 배포))](https://www.tec.gov.in/pdf/GRs/TX_GR_Splice_Closure_87080-2025.pdf) · 가스 기밀 1.5 Kg/sq. cm 24시간 0.05 미만 하락, 수두 6.00 m 7일, 충격·정하중·환경 사이클 0.5 Kg/sq. cm, 열수축 금지 기계식 밀봉, 압력 밸브, 횟수 없는 반복 개폐
+
+- [3M: Fiber Optic Splice Closure 2178-L/S Series with Gasket, instructions 78-8130-1910-2-G (distributor copy) (2010-04)](https://s3-us-west-1.amazonaws.com/foscoshopify/pdf/2178LS-FR.pdf) · 10 psi(0.67 bar) 최대 점검 뒤 압력 해제, 재밀봉 때 가스켓에 실리콘 그리스, 토크 240 in-lb(27.12 N·m)
+
+- [Preformed Line Products (PLP): COYOTE RUNT Closures for Underground, Aerial and Buried Splices, SP2890-1 (2002-01)](https://plp.com/gb/images/pdfs/Communications/Fiber_Networks/Coyote_Closure_Splice_Cases_OPGW-ADSS/Coyote_RUNT_Closure_OPGW-ADSS/sp2890-1.pdf) · 점검 최대 5 psi(34.5 kPa), 부피가 작아 5 psi에 빨리 도달하고 파열할 수 있음
+
+- [Preformed Line Products (PLP): COYOTE Closure installation instruction SP2822-5 (2004-10)](https://www.plp.com/za/images/pdfs/Communications/Fiber_Networks/Coyote_Closure_Splice_Cases_OPGW-ADSS/Coyote_Closure_OPGW-ADSS/sp2822-5.pdf) · 비눗물 점검 최대 10 psi, 여러 번 재개방 설계
+
+- [CommScope: FOSC 450 A II closure installation instruction (PML 8B8356) (2016(저작권 표기 2001, 2009, 2016))](https://images.salsify.com/image/upload/s--mjrX9YgC--/e83126039fe4083a81dfd3e23848cae654fbf976.pdf) · 밀봉 시험: 5 psi 점검, 밀봉부에 비눗물, 압력 해제
+
+- [CommScope: FOSC 450 BS closure installation instruction (PML K5830B, host copy) (2008-01(인쇄 표기, 저작권 표기에 2016 포함))](https://objects.xpressconnect.com/PD663616.PDF) · 5 psi 초과 점검 금지, 점검 뒤 압력 해제, 젤 밀봉 재개방 절차
+
+- [Panduit: Fiber Optic Splice Closure specification sheet FBSP314-WW-ENG (2026-04)](https://www.panduit.com/content/dam/panduit/en/products/media/4/74/274/6274/111846274.pdf) · 점검 밸브 5 psi (40 kPa) 병기, GR-771-CORE와 IP68 rated, 횟수 없는 재개방·재사용
+
+- [ELPA (host of the manufacturer manual): FOSC manual SFO-SCLV-220 (2018-06(검색 정보상 2018-06-13))](https://www.elpa.lt/public/files/Downloads/18110/SFO-SCLV-220%20manual.pdf) · 밀봉 100 kPa 15분 뒤 24시간 변화 없음, 재밀봉 동일, 온도 사이클 60 kPa 5 kPa 이하 감소, 1.5 m 깊이 24시간 내전압 시험
+
+- [Prysmian: Eagle Splice Closure datasheet (2024-08(검색 정보상 2024-08-13))](https://na.prysmian.com/sites/na.prysmian.com/files/media/products/Prysmian-Eagle-Splice-Closure.pdf) · IP68 물 저항, Telcordia GR 771과 IEC 61300·60068 시험 표기, 압력·시간·깊이 없음
+
+- [IEC (iTeh sample page): IEC 61300-2-38:2023 Sealing for fibre optic sealed closures and hardened connectors using air pressure (preview text) (2023-07-28)](https://standards.iteh.ai/catalog/standards/iec/31b9a81d-1753-4553-9cf4-14445fe0ddac/iec-61300-2-38-2023) · 방법 A 기포 15분 이상, 방법 B 압력 강하 보정 없으면 측정 간격 2시간, 범주 C·A·G 20 kPa와 S 40 kPa, 최대 손실 2 kPa, 40 kPa와 98 kPa
+
+- [IEC (en-standard.eu preview): IEC 61300-2-33:2026 edition 4.0 commented version, assembly and disassembly (preview) (2026-04)](https://www.en-standard.eu/publicdoc/iec_previews/4203550.pdf) · 범위에 잦은 개폐 뒤 밀봉 성능 포함, 주석 7에 횟수를 5로 변경, 표 2 본문은 미리보기에 없음
+
+- [IEC: IEC 61753-111-08:2021 Sealed closures for category G, webstore summary (2021-04-07)](https://webstore.iec.ch/en/publication/65012) · 밀봉 시험 20 kPa, 압력 손실 합격 기준 추가, 조립·분해 5회로 감소, 온도 변화 12사이클로 감소
+
+## 다음에 볼 교안
+
+- [돔 접속함체 밀폐 점검과 누설 대응](/education/optical-training/dome-closure-seal-flash-test)
+
+- [접속함체 사양서의 융착 용량·트레이 수·케이블 포트 판독](/education/optical-training/splice-closure-datasheet-splice-capacity-tray-count-cable-port-readout)
+
+- [광통신 현장 교육 과정 안내](/education/optical-training)
+
