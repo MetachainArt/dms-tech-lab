@@ -1,3 +1,4 @@
+import { headStartFinishEssayKo } from "@/lib/ideas-essay-headstart";
 import { answerInQuestionEssayKo } from "@/lib/ideas-essay-question";
 import { endingMemoryEssayKo } from "@/lib/ideas-essay-ending";
 import { knowledgeCurseEssayKo } from "@/lib/ideas-essay-curse";
@@ -132,8 +133,9 @@ export default function GalleryPage() {
         eyebrow="Ideas / Reedo" lead="Images &" accent="words." variant="insights"
         title="아이디어"
         description="작업하면서 남긴 사진과 글. 기록이기도 하고 생각이기도 하고, 때로는 그냥 좋아서 담아둔 것들."
-        note={<><span>{galleryPieces.length + 26} pieces · 2025 — 2026</span><span>A space where images and words meet</span></>}
+        note={<><span>{galleryPieces.length + 27} pieces · 2025 — 2026</span><span>A space where images and words meet</span></>}
       />
+      <div className={styles.essay}><EssayPiece essay={headStartFinishEssayKo} locale="ko" /></div>
       <div className={styles.essay}><EssayPiece essay={answerInQuestionEssayKo} locale="ko" /></div>
       <div className={styles.essay}><EssayPiece essay={endingMemoryEssayKo} locale="ko" /></div>
       <div className={styles.essay}><EssayPiece essay={knowledgeCurseEssayKo} locale="ko" /></div>
