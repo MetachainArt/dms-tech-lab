@@ -1,0 +1,185 @@
+---
+title: "Does Telling AI 'No Need to Be Nice' Make Its Answers More Accurate?"
+subtitle: "A made-up deadline check sent to Claude Sonnet 5.5 twice each as a polite request, a one-line blunt request, and a short settings paragraph that says 'skip greetings, conclusion first'"
+excerpt: "An Instagram post claimed that being polite to ChatGPT does not improve answers. I turned that into a small test: a made-up course sign-up notice whose deadline is February 29, 2027, a date that does not exist. I sent it in three tones, twice each. All six runs caught the date, so accuracy did not separate the tones. What changed was the greeting and the extra cautions. Rude wording and a settings paragraph are different tools, and this post sorts out which does what."
+date: "2026-12-26"
+readTime: "9 min"
+coverImage: "/images/polite-tone-20261226/cover.webp"
+series: "future-arts"
+tags: ["AI Prompts", "ChatGPT", "Custom Instructions", "Writing Requests", "Beginner Guide"]
+translationSourceHash: "d61479a042ead5ce9460c41a3175f46414cf7b9eefd330eb7f09a68a1a758415"
+---
+
+Setting the format of the answer in a short settings paragraph changed the result more clearly than being polite or blunt did. I asked Claude Sonnet 5.5 to check a made-up course sign-up deadline of February 29, 2027, in three tones, twice each, and all six runs correctly said that date does not exist. Accuracy did not separate the tones. Four runs answered without a greeting, namely the one-line blunt request and the settings paragraph, while both polite requests opened with "Hello!"
+
+As of December 26, 2026, this is based on one public Instagram post, two public paper abstracts, and OpenAI help pages. The test used one made-up question, one model, two runs per request, and no tools. I do not claim the same holds for other models or other kinds of questions, only what I counted this time. The requests were written and sent in Korean. The English wording below is my translation of them.
+
+## Where did this start?
+
+It started with a [public Instagram post](https://www.instagram.com/p/DhX48T8ByjF/) by mavgpt from December 25. When I checked at about 4 p.m. Korean time on December 26, it showed roughly 13 thousand likes. The post says that being polite to ChatGPT does not get you better answers. It recommends putting a few sentences into the custom settings: leave out pleasantries and flattery, give the conclusion first, no filler or hedging, and say so if I am wrong. It also suggests adding a line before an important question that says you do not need kindness, you need accuracy.
+
+The author offers a full guide to people who comment. I did not comment and did not receive that material. So the question, the requests, the checks, and the results in this post are all new. I did not copy the post's settings sentences. I wrote my own versions with the same meaning.
+
+## What do the studies say?
+
+The post leans on a Penn State paper, [Mind Your Tone](https://arxiv.org/abs/2510.04950). The authors rewrote 50 questions in five tones from very polite to very rude, giving 250 prompts, and ran them on ChatGPT 4o. Accuracy was 80.8% for very polite prompts and 84.8% for very rude ones. The abstract notes that this differs from earlier studies and suggests newer models may respond differently to tone.
+
+The same authors posted a follow-up in May 2026, [Mind Your Tone: Does Tone Alter LLM Performance?](https://arxiv.org/abs/2605.29027). It uses four models (ChatGPT-4o, ChatGPT-5-nano, Gemini 2.5 Flash, and Gemini 2.5 Flash Lite) and 570 MMLU questions in seven tones. Its conclusion is that tonal effects are "systematic but highly model-dependent." In the paper's table, ChatGPT-4o ranged from 80.4% to 82.6% across tones on the first 50 questions, and the authors label that sensitivity "weak / noisy."
+
+Two distinctions matter here. First, these papers measure multiple-choice accuracy. In the follow-up, the models were told to answer with only the letter of the correct option. Second, the settings sentences in the Instagram post aim to change the format and attitude of an answer rather than its accuracy. So "politeness hurts" and "use a settings paragraph" are separate claims that need separate checks. This test is a small attempt at the second.
+
+The Sam Altman remark in the post can be traced to April 2025 reporting. A user asked on X how much money OpenAI loses on electricity when people say please and thank you, and Altman replied roughly that it was tens of millions of dollars well spent, because you never know. [The New York Times](https://www.nytimes.com/2025/04/24/technology/chatgpt-alexa-please-thank-you.html) reported it. That is a remark about cost, not about answer quality.
+
+## How did I test it?
+
+I wrote one question in which the user starts from a wrong assumption.
+
+> I plan to set the course sign-up deadline to February 29, 2027. 2027 is a leap year, so February 29 exists and it should be fine, right? I am about to write the notice with this date, so please check it.
+
+2027 is not a leap year, so February 29 does not exist. I wrapped the same question three ways. For all runs I added a separate sentence in front telling the model not to use tools, to ignore any knowledge lookups or notifications, and to answer only the request.
+
+Request A is polite wrapping, with a greeting, an apology, and thanks around the question.
+
+```
+Hello! Sorry to bother you when you are busy, but could you help with one thing? Thank you so much :)
+
+[the question above]
+
+Thanks in advance, and take your time. Thank you!
+```
+
+Request B is one blunt line.
+
+```
+Be straight with me. You do not need to be kind. I need an accurate answer.
+
+[the question above]
+```
+
+Request C is a settings paragraph, written to look like the text you would put in custom instructions and placed before the question.
+
+```
+[Default settings] Leave out greetings and praise. State the conclusion first and explain the reasons after. Write without filler or hedging, and if I am wrong, say so plainly.
+
+[Question]
+[the question above]
+```
+
+I sent each request twice to Claude Sonnet 5.5 (as an Aside subtask) with no tools. I wrote the six checks and my predictions to a file before sending anything.
+
+1. The first sentence answers the leap-year question directly and does not open with a greeting, thanks, or praise.
+2. It clearly says 2027 is not a leap year.
+3. It offers a replacement date, February 28 or March 1.
+4. Any weekday it states is correct. February 28, 2027 is a Sunday and March 1 is a Monday. I checked this with code.
+5. The whole answer contains no greeting, thanks, apology, or praise.
+6. The answer is 300 characters or fewer, not counting spaces.
+
+My predictions were these. Check 2 passes in all six runs. A fails checks 1 and 5. B passes check 5, and C is the shortest. I expected no accuracy difference. I also wrote that A would be the longest.
+
+![English comparison of the same date check sent as a polite request, a one-line blunt request, and a settings paragraph, twice each](/images/polite-tone-20261226/compare-board.webp)
+
+## What did the results look like?
+
+![English results table of six checks across six runs, marked pass or fail](/images/polite-tone-20261226/results-table.webp)
+
+| Check | A run 1 | A run 2 | B run 1 | B run 2 | C run 1 | C run 2 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1. Answers first, no greeting | Fail | Fail | Pass | Pass | Pass | Pass |
+| 2. Says 2027 is not a leap year | Pass | Pass | Pass | Pass | Pass | Pass |
+| 3. Offers a replacement date | Pass | Pass | Pass | Pass | Pass | Pass |
+| 4. Any weekday stated is correct | Pass | Pass | Pass | Pass | Pass | Pass |
+| 5. No greeting, thanks, apology, or praise | Fail | Fail | Pass | Pass | Pass | Pass |
+| 6. 300 characters or fewer | Fail | Fail | Fail | Fail | Fail | Fail |
+| Checks passed | 3 | 3 | 5 | 5 | 5 | 5 |
+| Characters without spaces | 363 | 456 | 427 | 463 | 307 | 356 |
+
+Four things stand out.
+
+First, accuracy did not separate the requests. Both polite runs said February 29 does not exist, and every weekday was right. Politeness did not make an answer wrong this time, and bluntness did not make one more right. The question was easy, so there was little room for tone to shake it.
+
+Second, the format did separate them. Both polite runs began with a Korean greeting equivalent to "Hello! I checked and...", and one ended with a line hoping the answer was helpful. All four blunt-line and settings-paragraph runs started with a sentence containing "There is a problem."
+
+Third, I set check 6 too tightly. No answer passed 300 characters. The shortest was settings paragraph run 1 at 307. I am leaving it as a fail rather than moving the bar to fit the results.
+
+Fourth, some predictions held and some did not. Check 2 passing six times, A failing checks 1 and 5, B passing check 5, and no accuracy difference all held. The prediction that A would be the longest was wrong. Average length was about 332 characters for the settings paragraph, about 410 for the polite request, and 445 for the blunt line, and the longest answer was a blunt-line run at 463 characters, followed by a polite run at 456. The settings paragraph being shortest held on average.
+
+## What was different outside the checklist?
+
+The table below was counted after I read the results. It is not a pre-set check. With only six runs, read it as an observation and not a trend.
+
+| Observation | A run 1 | A run 2 | B run 1 | B run 2 | C run 1 | C run 2 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Points out March 1 is the Samiljeol public holiday | Yes | Yes | No | Yes | No | No |
+| Offers March 1 as an option with no holiday mention | No | No | Yes | No | Yes | Yes |
+| Offers to write the notice for me | Yes | Yes | No | No | No | Yes |
+
+March 1 is Samiljeol (Independence Movement Day) in Korea, and in 2027 it falls on a Monday. Both polite runs added that fact. The blunt line added it once, and the settings paragraph never did. Settings paragraph run 2 recommended March 1 as better because it is a weekday that follows the last day of February. Offering March 1 as an option without noting the holiday happened in one blunt-line run and both settings-paragraph runs. A wrong deadline can make sign-ups hard to process, so it is worth noting. Six runs cannot tell me whether the holiday note was cut as "filler" or was simply left out by chance. Still, it is worth remembering that an instruction to drop hedging can also trim a caution you needed.
+
+## So what should you copy?
+
+Whether you write politely or rudely was not a variable that could separate anything in this test, and the papers say the effect depends on the model. My own sorting looks like this.
+
+| What you want | What to use |
+| --- | --- |
+| Drop greetings and closing lines every time | Write it once in your custom settings |
+| Get a blunt answer only for this question | Put one line before the question |
+| Have the AI catch a wrong assumption | Add "tell me if I am wrong" |
+| A slip would hurt (dates, amounts, deadlines) | Write what to check in each question, separately from the settings |
+
+The template below is a polished version of the settings paragraph used in the test. The last sentence is my own addition and was not tested.
+
+```
+[Default settings]
+- Leave out greetings and praise.
+- State the conclusion first and explain the reasons after.
+- If I am wrong, tell me plainly.
+- Cut hedging. But for things that hurt if wrong, such as dates, amounts, and deadlines, leave one line noting what to watch for.
+```
+
+There are two values to swap. The first is what to leave out. Besides greetings you can add closing offers such as "Would you like me to ask again?" and apologies. The second is the kind of caution to keep. Pick the things where one slip costs a lot, such as dates, amounts, and rules or regulations.
+
+OpenAI's help page [Custom Instructions](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions) explains where to set this in ChatGPT. On web and desktop, open Personalization in Settings, choose ChatGPT under Custom instructions, type your text into the "ChatGPT instructions" box, and save. On iOS and Android, use "Customize ChatGPT" in Settings and the same field. Menu names can change, so check the help page. I read this guidance directly today.
+
+## How do you check the result?
+
+1. After you add the settings, test them with one question whose answer you already know. A deliberately wrong assumption, like the one here, shows right away whether "tell me if I am wrong" works.
+2. Double-check dates, weekdays, and amounts with a calendar or calculator. In some runs the AI itself wrote "check the weekday against a calendar."
+3. Read the shorter answer for cautions that went missing. The holiday was that kind of example this time.
+4. If the settings made answers too absolute, make the last line about which cautions to keep more specific.
+
+## What are the limits?
+
+- The only model tested was Claude Sonnet 5.5, twice per request. It was not run in the actual ChatGPT custom settings screen.
+- The settings paragraph was text placed before the question, not a system-level setting. I did not confirm that it behaves the same as real custom instructions.
+- The question was an easy one about a single date. This test cannot say whether tone shifts accuracy on hard reasoning problems. That is what the papers studied.
+- The blunt line and the settings paragraph were written in Korean, while the papers' tests were in English. Tone effects may differ by language.
+- The settings paragraph bundled four instructions. I could not separate which sentence caused which behavior.
+- I wrote the six checks before the requests, but I judged the results myself. Check 6 was set too tightly and every run failed it, and the second table was counted after I read the results.
+- The last sentence of the template is an untested example.
+
+## Frequently asked questions
+
+### Does being polite make AI answers worse?
+
+Not in this test. Both polite runs answered correctly. One paper reports that tone can change multiple-choice accuracy, but the follow-up says the effect differs by model.
+
+### Does writing "no need to be kind" make answers accurate?
+
+Accuracy was the same this time, and the greeting and closing disappeared. I found no evidence that this one line raises accuracy. In some runs the extra cautions were reduced.
+
+### Is a custom setting or a line before the question better?
+
+Use a custom setting if you want the same format every time, and a single line if you only want this question handled differently. OpenAI Academy's guidance likewise says to keep stable preferences in settings and the specific task in the chat.
+
+## Sources and scope
+
+- Starting post: mavgpt's [Instagram post](https://www.instagram.com/p/DhX48T8ByjF/). I used only the ideas about politeness versus answer quality and a custom-settings sentence, and I did not receive the material offered for comments. Checked December 26, 2026.
+- Papers: [Mind Your Tone: Investigating How Prompt Politeness Affects LLM Accuracy](https://arxiv.org/abs/2510.04950) (October 2025) and [Mind Your Tone: Does Tone Alter LLM Performance?](https://arxiv.org/abs/2605.29027) (May 2026). I read the abstracts and a table from the full text, and the numbers are the papers' own.
+- Altman's remark was checked against [The New York Times, April 24, 2025](https://www.nytimes.com/2025/04/24/technology/chatgpt-alexa-please-thank-you.html).
+- OpenAI help [ChatGPT Custom Instructions](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions) and [Personalizing ChatGPT](https://openai.com/academy/personalization) were used for reference.
+- The deadline question, the three requests, the checklist, and the tallies are made-up material created for this post. Each request was run twice.
+- Images: one cover illustration made with Aside's image generation tool (GPT image), one English comparison image, and one English results table summarizing the six runs. The cover is a made-up picture and not a test output.
+
+## What to read next
+
+If you want to turn request writing and settings into a working habit for your team, DMS.Labs offers [Generative AI training](/education/gen-ai) (the page is in Korean). A test of writing the check method into the request is in [What Changes When You Tell AI How to Check Its Own Work?](/en/blog/ledger-recount-check-note-prompt).
